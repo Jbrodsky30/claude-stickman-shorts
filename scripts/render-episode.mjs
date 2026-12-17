@@ -93,6 +93,7 @@ const evenWords = (text, sec) => {
 };
 
 // ---- Voices + audio facts
+const timingEstimated = [];
 ep.shots.forEach((s, i) => {
   (s.lines ?? []).forEach((l, j) => {
     if (voices && !l.audio) {
@@ -101,7 +102,12 @@ ep.shots.forEach((s, i) => {
       if (!voice) warnings.push(`no voice for speaker "${l.speaker ?? "narrator"}" (set "voices" in the script or VOICE); line timed silently`);
       else {
         const r = spawnSync("node", [path.join(root, "scripts/voiceover.mjs"), name, l.text, "--voice", voice, "--trim", "--loud", "-16"], { cwd: root, encoding: "utf8" });
-        if (r.status === 0) l.audio = `audio/voice/${name}.wav`;
+        if (r.status === 0) {
+          l.audio = `audio/voice/${name}.wav`;
+          const capLine = (r.stdout || "").split("\n").find((x) => x.startsWith("captions"));
+          if (capLine) log(`${name}: ${capLine.replace(/^captions\s+\S+\s*/, "")}`);
+          if (/estimated|speech regions/.test(capLine ?? "")) timingEstimated.push(name);
+        }
         else warnings.push(`voice failed for ${name}: ${(r.stderr || r.stdout || "").trim().split("\n").pop()}`);
       }
     }
@@ -128,6 +134,8 @@ ep.shots.forEach((s, i) => {
   });
   s.sfx = (s.sfx ?? []).filter((x) => existsSync(path.join(root, "public/audio/sfx", `${x.name}.wav`)));
 });
+
+if (timingEstimated.length) warnings.push(`estimated caption timing (no Whisper) for ${timingEstimated.length} line(s)`);
 
 // ---- Shot timing (same rules as src/episode/layout.ts: keep the two in sync)
 const FPS = 30, LEAD = 0.3, GAP = 0.35, TAIL = 0.5, WPS = 2.6;
