@@ -54,7 +54,7 @@ try {
 }
 
 // ---- Validate (kept simple and readable; full schema in docs/episode.schema.json)
-const SETS = ["village", "hall", "plain"];
+const SETS = ["village", "hall", "plain", "home", "cave"];
 const ACTIONS = ["idle", "walk", "wave", "raise", "point", "talk"];
 const MOODS = ["neutral", "happy", "sad", "angry", "worried", "surprised"];
 const errors = [];

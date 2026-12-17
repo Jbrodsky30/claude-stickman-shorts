@@ -38,7 +38,7 @@ On failure: `{"ok":false,"error":"..."}` and exit code 1. Everything else (progr
 
 | Field | What it does |
 | --- | --- |
-| `set` | `village` (golden hour, layered hills and houses), `hall` (dark stone hall with torches), `plain` (soft backdrop for close dialogue) |
+| `set` | `village` (golden hour, layered hills and houses), `hall` (dark stone hall with torches), `plain` (soft backdrop for close dialogue), `home` (family home at night), `cave` (dungeon cave with glowing crystals) |
 | `camera` | `push` slow zoom (1.0 to 1.3), `pan` sideways drift (-1 to 1, in the village the layers move at different speeds for depth), `shake` impact |
 | `characters` | `who` (cast id), `action` (idle, walk, wave, raise, point, talk), `x` or `from`/`to` (0 to 1 across the frame), `facing`, `mood` (neutral, happy, sad, angry, worried, surprised), `scale` |
 | `effects` | `glow` or `rays` around a character, starting `at` seconds into the shot |
@@ -55,7 +55,8 @@ Shots get as long as their lines need (about 2.6 words per second without audio,
 > line, keep every line under 18 words, put the speaker's own id in `speaker`, use `mood` to show feelings, use
 > `walk` when someone enters, use `glow` and `rays` only for real power moments, set `midpoint_shot` to the shot
 > where the midpoint hook starts, and only show system elements that have been unlocked by this episode.
-> Available sets: village, hall, plain. Available cast ids: milo, villager1 to villager5.
+> Available sets: village, hall, plain, home, cave. Available cast ids: milo, mom, theo, kane, nibs (goat),
+> villager1 to villager5.
 > Schema: (paste docs/episode.schema.json)
 
 ## Adding things

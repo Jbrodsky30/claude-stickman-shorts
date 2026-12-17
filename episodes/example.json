@@ -78,18 +78,33 @@
       ]
     },
     {
-      "set": "plain",
+      "set": "home",
       "camera": {
-        "push": 1.08
+        "push": 1.06
       },
       "characters": [
         {
+          "who": "mom",
+          "x": 0.25,
+          "mood": "worried",
+          "facing": 1
+        },
+        {
+          "who": "theo",
+          "x": 0.38,
+          "mood": "happy",
+          "facing": 1
+        },
+        {
           "who": "milo",
-          "x": 0.5,
+          "x": 0.62,
           "action": "talk",
-          "mood": "neutral",
-          "facing": 1,
-          "scale": 1.3
+          "facing": -1
+        },
+        {
+          "who": "nibs",
+          "x": 0.82,
+          "facing": -1
         }
       ],
       "lines": [
@@ -139,7 +154,42 @@
       ]
     },
     {
-      "set": "hall",
+      "set": "cave",
+      "camera": {
+        "pan": 0.5
+      },
+      "timer": {
+        "label": "TORCH TIME",
+        "from": 27
+      },
+      "sfx": [
+        {
+          "name": "gravel-steps",
+          "at": 0.2,
+          "volume": 0.5
+        }
+      ],
+      "characters": [
+        {
+          "who": "milo",
+          "action": "walk",
+          "from": 0.05,
+          "to": 0.55,
+          "mood": "worried"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Down here, the walls glowed.",
+          "highlight": [
+            "GLOWED"
+          ]
+        }
+      ]
+    },
+    {
+      "set": "cave",
       "seconds": 4,
       "camera": {
         "push": 1.12,
@@ -147,7 +197,7 @@
       },
       "timer": {
         "label": "TORCH TIME",
-        "from": 26
+        "from": 24
       },
       "sfx": [
         {

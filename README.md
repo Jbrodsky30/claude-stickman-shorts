@@ -9,7 +9,8 @@ All of the original series' look, cast, sets, stories, voices and media have bee
 | Part | File | What it does |
 | --- | --- | --- |
 | Stick figure rig | `src/kit/Stick.tsx` | Poses, distance driven walk (no foot sliding), hand and foot reach (IK), props held in hand |
-| Four legged rig | `src/kit/Dog.tsx` | Walk, wag, head tilt. Base for animal characters |
+| Goat rig | `src/kit/Goat.tsx` | **Placeholder** Nibs: walk, chew, mouth open |
+| Rooms | `src/sets/Rooms.tsx` | **Placeholder** family home at night, dungeon cave with glowing crystals |
 | On screen tools | `src/kit/Overlays.tsx` | Word synced captions, card that slams in, camera push and shake, vignette, blur |
 | Mixing helper | `src/kit/mix.ts` | Lowers music while someone speaks ("ducking") |
 | Palette and fonts | `src/kit/style.ts` | **Placeholder** colours, replace with the series palette |

@@ -1,7 +1,9 @@
 import { Audio } from "@remotion/media";
 import React from "react";
 import { AbsoluteFill, type CalculateMetadataFunction, interpolate, random, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { lookFor } from "../cast/cast";
+import { lookFor, SIZE } from "../cast/cast";
+import { Goat } from "../kit/Goat";
+import { Cave, Home } from "../sets/Rooms";
 import { Glow, Grain, LightRays, TimerCard } from "../kit/Atmos";
 import { mixDuck } from "./mixDuck";
 import { Cam, Captions, type CapLine, Vignette } from "../kit/Overlays";
@@ -45,7 +47,7 @@ const useLayoutDims = () => {
 
 /** Where a character is and how it stands at a given frame of the shot. */
 const place = (c: CharacterCue, i: number, frame: number, W: number, u: number, scale: number) => {
-  const s = scale * (c.scale ?? 1);
+  const s = scale * (c.scale ?? 1) * (SIZE[c.who] ?? 1);
   if (c.action === "walk") {
     const x0 = (c.from ?? 0) * W;
     const x1 = (c.to ?? c.x ?? 0.5) * W;
@@ -89,6 +91,8 @@ const ShotView: React.FC<{ shot: LaidShot }> = ({ shot }) => {
             {hallTorches(W, H).map(([x, y], i) => <Glow key={i} id={`tg${i}`} x={x} y={y} r={170 * u * (1 + 0.05 * Math.sin(frame / 3 + i))} color="#ff9a3c" strength={0.45} />)}
           </>
         ) : null}
+        {shot.set === "home" ? <Home width={W} height={H} ground={ground} frame={frame} /> : null}
+        {shot.set === "cave" ? <Cave width={W} height={H} ground={ground} frame={frame} /> : null}
         {shot.set === "plain" ? (
           <>
             <defs>
@@ -113,6 +117,12 @@ const ShotView: React.FC<{ shot: LaidShot }> = ({ shot }) => {
         })}
         {chars.map(({ c, i, x, pose, facing, s }) => {
           const talking = speaking === c.who;
+          if (c.who === "nibs") {
+            const dxg = shot.set === "village" ? camX * 0.9 : 0;
+            const walking = c.action === "walk" && pose !== undefined && Math.abs(x - (c.to ?? c.x ?? 0.5) * W) > 1;
+            const chew = (Math.sin(frame / 3) + 1) / 2;
+            return <Goat key={`nibs${i}`} x={x - dxg} floor={floor} scale={s * 2} facing={facing} walking={walking} phase={x / (260 * s * 2)} chew={chew} mouthOpen={talking ? 1 : 0} />;
+          }
           const face = FACE[c.mood ?? "neutral"];
           const mouth = talking ? (random(`m${c.who}${Math.floor(frame / 4)}`) > 0.45 ? "open" : face.mouth) : face.mouth;
           const look: Look = { ...lookFor(c.who), ...face, mouth };
