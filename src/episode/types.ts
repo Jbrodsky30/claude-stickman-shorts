@@ -3,7 +3,7 @@ import type { Caption } from "@remotion/captions";
 /** The scene script Claude writes. See docs/SCENE-SCRIPT.md and docs/episode.schema.json. */
 export type Mood = "neutral" | "happy" | "sad" | "angry" | "worried" | "surprised";
 export type Action = "idle" | "walk" | "wave" | "raise" | "point" | "talk";
-export type SetName = "village" | "hall" | "plain" | "home" | "cave";
+export type SetName = "village" | "hall" | "plain" | "home" | "cave" | "backend" | "ward";
 
 export interface CharacterCue {
   who: string; // cast id, e.g. "milo" (see src/cast/cast.ts)

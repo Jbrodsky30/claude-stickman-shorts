@@ -1,0 +1,218 @@
+{
+ "id": "sample-b-mystery",
+ "title": "Sample B, Back End Mystery: Rules of the Back End",
+ "music": "drone",
+ "voices": {
+  "narrator": "am_adam",
+  "milo": "am_adam",
+  "kane": "bm_george",
+  "theo": "am_michael",
+  "keeper": "bm_lewis"
+ },
+ "midpoint_shot": 3,
+ "shots": [
+  {
+   "set": "backend",
+   "camera": {
+    "push": 1.08,
+    "pan": 0.4
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.3,
+     "facing": 1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "light-buzz",
+     "at": 0,
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Every dungeon has a back end. Only janitors can find it.",
+     "highlight": [
+      "BACK",
+      "END"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "camera": {
+    "push": 1.15
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "action": "walk",
+     "from": 0.1,
+     "to": 0.4,
+     "facing": 1,
+     "mood": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0.1,
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Rule one. Never run. Keepers have right of way.",
+     "highlight": [
+      "NEVER",
+      "RUN"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.3,
+     "mood": "worried",
+     "facing": 1
+    },
+    {
+     "who": "keeper",
+     "x": 0.88,
+     "facing": -1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0.2,
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Rule two. If you hear keys, you're already late.",
+     "highlight": [
+      "KEYS"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "camera": {
+    "push": 1.25,
+    "shake": 5
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.3,
+     "mood": "surprised",
+     "facing": 1
+    },
+    {
+     "who": "keeper",
+     "x": 0.55,
+     "action": "talk",
+     "facing": -1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tinnitus",
+     "at": 0,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "keeper",
+     "text": "Daniel Reyes's son. You're late for your shift.",
+     "highlight": [
+      "LATE"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.4,
+     "mood": "worried",
+     "facing": 1
+    },
+    {
+     "who": "nibs",
+     "x": 0.6,
+     "facing": -1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sparkle",
+     "at": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Rule three. Do not feed the inventory.",
+     "highlight": [
+      "INVENTORY"
+     ]
+    },
+    {
+     "speaker": "milo",
+     "text": "Nibs. No."
+    }
+   ]
+  },
+  {
+   "set": "plain",
+   "camera": {
+    "push": 1.2
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "mood": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.2,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Nobody found this place in twenty years. So why does it know my dad's name?",
+     "highlight": [
+      "DAD'S"
+     ]
+    }
+   ]
+  }
+ ]
+}

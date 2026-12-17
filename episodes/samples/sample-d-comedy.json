@@ -1,0 +1,282 @@
+{
+ "id": "sample-d-comedy",
+ "title": "Sample D, Workplace Comedy Short: My Goat Ate His Sword",
+ "music": "drone",
+ "voices": {
+  "narrator": "am_adam",
+  "milo": "am_adam",
+  "kane": "bm_george",
+  "theo": "am_michael",
+  "keeper": "bm_lewis"
+ },
+ "midpoint_shot": 3,
+ "shots": [
+  {
+   "set": "cave",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "villager2",
+     "x": 0.35,
+     "mood": "angry",
+     "facing": 1
+    },
+    {
+     "who": "milo",
+     "x": 0.65,
+     "facing": -1
+    },
+    {
+     "who": "nibs",
+     "x": 0.8,
+     "facing": -1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "A C rank fighter told me janitors can't fight.",
+     "highlight": [
+      "C",
+      "RANK"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "camera": {
+    "push": 1.15
+   },
+   "characters": [
+    {
+     "who": "villager2",
+     "x": 0.38,
+     "action": "point",
+     "mood": "angry",
+     "facing": 1
+    },
+    {
+     "who": "milo",
+     "x": 0.65,
+     "facing": -1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "villager2",
+     "text": "Go mop something, F rank.",
+     "highlight": [
+      "F",
+      "RANK"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "villager2",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "neutral"
+    },
+    {
+     "who": "milo",
+     "x": 0.7,
+     "facing": -1
+    },
+    {
+     "who": "nibs",
+     "action": "walk",
+     "from": 0.62,
+     "to": 0.42,
+     "facing": -1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Nibs disagreed.",
+     "highlight": [
+      "NIBS"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "camera": {
+    "shake": 12,
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "villager2",
+     "x": 0.3,
+     "mood": "surprised",
+     "facing": 1
+    },
+    {
+     "who": "nibs",
+     "x": 0.42,
+     "facing": -1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crank",
+     "at": 0.2
+    },
+    {
+     "name": "debris",
+     "at": 1.2
+    },
+    {
+     "name": "crank",
+     "at": 2.2
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Nibs ate his sword. Then his shield. Then his belt.",
+     "highlight": [
+      "SWORD",
+      "SHIELD",
+      "BELT"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "camera": {
+    "push": 1.15
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "action": "raise",
+     "mood": "happy"
+    }
+   ],
+   "effects": [
+    {
+     "type": "glow",
+     "who": "milo",
+     "at": 0.2,
+     "color": "#5fe3d0"
+    },
+    {
+     "type": "rays",
+     "who": "milo",
+     "at": 0.2,
+     "color": "#5fe3d0"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sparkle",
+     "at": 0.2
+    },
+    {
+     "name": "ding",
+     "at": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And I learned a new skill. Wet Floor.",
+     "highlight": [
+      "WET",
+      "FLOOR"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "camera": {
+    "shake": 10
+   },
+   "characters": [
+    {
+     "who": "villager2",
+     "action": "walk",
+     "from": 0.2,
+     "to": 0.6,
+     "mood": "surprised",
+     "facing": 1
+    },
+    {
+     "who": "milo",
+     "x": 0.82,
+     "facing": -1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "brake-screech",
+     "at": 0.6,
+     "volume": 0.6
+    },
+    {
+     "name": "sub-hit",
+     "at": 1.3
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "He did not stay standing.",
+     "highlight": [
+      "NOT"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "plain",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.45,
+     "action": "talk",
+     "mood": "happy"
+    },
+    {
+     "who": "nibs",
+     "x": 0.66,
+     "facing": -1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Sorry. The caution sign was right behind you.",
+     "highlight": [
+      "CAUTION"
+     ]
+    }
+   ]
+  }
+ ]
+}

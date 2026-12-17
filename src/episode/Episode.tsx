@@ -4,6 +4,7 @@ import { AbsoluteFill, type CalculateMetadataFunction, interpolate, random, Sequ
 import { lookFor, SIZE } from "../cast/cast";
 import { Goat } from "../kit/Goat";
 import { Cave, Home } from "../sets/Rooms";
+import { BackEnd, Ward } from "../sets/Staff";
 import { Glow, Grain, LightRays, TimerCard } from "../kit/Atmos";
 import { mixDuck } from "./mixDuck";
 import { Cam, Captions, type CapLine, Vignette } from "../kit/Overlays";
@@ -93,6 +94,8 @@ const ShotView: React.FC<{ shot: LaidShot }> = ({ shot }) => {
         ) : null}
         {shot.set === "home" ? <Home width={W} height={H} ground={ground} frame={frame} /> : null}
         {shot.set === "cave" ? <Cave width={W} height={H} ground={ground} frame={frame} /> : null}
+        {shot.set === "backend" ? <BackEnd width={W} height={H} ground={ground} frame={frame} /> : null}
+        {shot.set === "ward" ? <Ward width={W} height={H} ground={ground} frame={frame} /> : null}
         {shot.set === "plain" ? (
           <>
             <defs>

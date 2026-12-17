@@ -16,6 +16,9 @@ export const MOM: Look = { ...TOON, body: C.skin, outfit: "#6f8a6a", outfitTrim:
 export const THEO: Look = { ...TOON, body: C.skin, outfit: "#c2683a", outfitTrim: "#9a4f2a", shortHair: "#3b2a1f", mouth: "smile", headScale: 1.7 };
 export const KANE: Look = { ...TOON, body: C.skin, outfit: "#3b3446", outfitTrim: "#8f2f3a", shortHair: "#1c1a22", mouth: "flat", brows: -1 };
 
+/** Keeper: faceless back end guardian. Grey hood, blank eyes, long coverall. */
+export const KEEPER: Look = { ...TOON, body: "#8a929c", skin: "#8a929c", outfit: "#4b5563", outfitTrim: "#2f3640", hood: "#3a414c", blankEyes: true, mouth: "flat", outfitLength: 0.85, headScale: 1.4 };
+
 /** Background villagers: muted outfits, varied faces. */
 export const VILLAGERS: Look[] = [
   { ...TOON, body: C.skin, outfit: "#7d6b52", outfitTrim: "#5f513e", mouth: "smile" },
@@ -34,6 +37,7 @@ export const CAST: Record<string, Look> = {
   mom: MOM,
   theo: THEO,
   kane: KANE,
+  keeper: KEEPER,
   villager1: VILLAGERS[0],
   villager2: VILLAGERS[1],
   villager3: VILLAGERS[2],
@@ -42,7 +46,7 @@ export const CAST: Record<string, Look> = {
 };
 
 /** Default size per character (Theo is younger, so smaller). */
-export const SIZE: Record<string, number> = { theo: 0.82, nibs: 1 };
+export const SIZE: Record<string, number> = { theo: 0.82, nibs: 1, keeper: 1.15 };
 
 export const lookFor = (who: string): Look => {
   if (CAST[who]) return CAST[who];
