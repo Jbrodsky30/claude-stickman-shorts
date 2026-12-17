@@ -6,3 +6,5 @@ out/
 .DS_Store
 .env
 reference/
+public/audio/voice/
+public/captions/

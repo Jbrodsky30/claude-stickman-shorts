@@ -20,3 +20,20 @@ export const VILLAGERS: Look[] = [
   { ...TOON, body: C.skin, outfit: "#5d6b8a", outfitTrim: "#45506b", mouth: "smile", brows: 0 },
   { ...TOON, body: C.skin, outfit: "#7a6a86", outfitTrim: "#5c4f66", mouth: "open" },
 ];
+
+/** Lookup used by scene scripts ("who": "milo"). Unknown ids fall back to a villager look. */
+export const CAST: Record<string, Look> = {
+  milo: MILO,
+  villager1: VILLAGERS[0],
+  villager2: VILLAGERS[1],
+  villager3: VILLAGERS[2],
+  villager4: VILLAGERS[3],
+  villager5: VILLAGERS[4],
+};
+
+export const lookFor = (who: string): Look => {
+  if (CAST[who]) return CAST[who];
+  let h = 0;
+  for (const ch of who) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return VILLAGERS[h % VILLAGERS.length];
+};

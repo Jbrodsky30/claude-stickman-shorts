@@ -2,10 +2,14 @@ import { Composition } from "remotion";
 import { Starter, STARTER_TOTAL, starterMetadata } from "./templates/Starter";
 import { MiloTest, MILO_TEST_TOTAL, miloTestMetadata } from "./test/MiloTest";
 import { StyleTest, STYLE_TEST_TOTAL } from "./test/StyleTest";
+import { Episode, episodeMetadata } from "./episode/Episode";
+import { SAMPLE } from "./episode/sample";
 
 /** Register every episode here. Use the format prop so one episode renders wide and tall. */
 export const RemotionRoot: React.FC = () => (
   <>
+    {/* Scene script renderer: scripts/render-episode.mjs passes { script, format } as input props */}
+    <Composition id="Episode" component={Episode} durationInFrames={300} fps={30} width={1920} height={1080} defaultProps={{ script: SAMPLE, format: "wide" as const }} calculateMetadata={episodeMetadata} />
     <Composition id="MiloTest-Wide" component={MiloTest} durationInFrames={MILO_TEST_TOTAL} fps={30} width={1920} height={1080} defaultProps={{ format: "horizontal" as const }} calculateMetadata={miloTestMetadata} />
     <Composition id="MiloTest-Tall" component={MiloTest} durationInFrames={MILO_TEST_TOTAL} fps={30} width={1080} height={1920} defaultProps={{ format: "vertical" as const }} calculateMetadata={miloTestMetadata} />
     <Composition id="StyleTest-Wide" component={StyleTest} durationInFrames={STYLE_TEST_TOTAL} fps={30} width={1920} height={1080} />
