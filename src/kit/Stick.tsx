@@ -35,21 +35,6 @@ export interface Look {
   hood?: string; // hoodie hood color (rim behind the head)
 }
 
-export const YOU: Look = { body: C.skin, band: true };
-export const BUNKER_MAN: Look = { body: C.olive, headlamp: true };
-export const MOM: Look = { body: C.momPurple, bun: true };
-export const MAGS: Look = { body: "#2f3e5c", cap: "#232f47" };
-export const ELI: Look = { body: "#4a4a4f", hood: "#3a3a3f" };
-/** Background passengers: muted body colors, no accessories. */
-export const RUTH: Look = { body: "#8c8c94", bun: true, hair: "#b9b6ae", glasses: true };
-export const SOLDIER: Look = { body: "#4c5236", helmet: true };
-export const JUNE: Look = { body: "#3f7a4a", shortHair: "#7a2e2a" };
-export const MARCO: Look = { body: "#8fa9c2", tie: "#b3352b" };
-export const WALT: Look = { body: "#cdbf9c", flatCap: "#6b5a44", hearingAid: true };
-export const HALE: Look = { body: "#e4e9ec", glasses: true };
-/** The Turned: grey-green skin, blank eyes, dull torn clothes (vary by index). */
-export const TURNED: Look[] = ["#5d5a4f", "#4f5d66", "#6b4f4a", "#57604a", "#6a6358", "#4a4f5d"].map((body) => ({ body, skin: "#8e9a86", blankEyes: true }));
-export const PASSENGERS: Look[] = ["#7a5a48", "#5f6f52", "#6b5f7a", "#8a7a5a", "#4f6670", "#7a4f4f"].map((body) => ({ body }));
 
 const L = { thigh: 128, shin: 126, torso: 190, neck: 18, upper: 104, fore: 100, head: 68 };
 const LIMB_W = 25;

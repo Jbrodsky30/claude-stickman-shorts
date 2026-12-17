@@ -5,6 +5,11 @@ description: Make and clone short-form and YouTube videos with Remotion and 2D a
 
 # Stickman Shorts
 
+> **Engine only branch.** The original house style (STYLE.md), story format (STORY.md), cast, sets and example
+> episodes were removed. Ignore any rule below that points at them. The series look, cast and story rules will be
+> rewritten here as this project's own skill. Start new scenes from `src/test/MiloTest.tsx` or `src/templates/Starter.tsx`.
+
+
 Flat-2D animated videos built as SVG React components in Remotion, in any aspect ratio.
 
 - **Built-in format:** vertical (1080×1920, 30 fps) stick-figure "You Decide" story shorts. Each part is ~75–90 s,
