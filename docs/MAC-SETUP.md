@@ -33,27 +33,33 @@ open out/example
 The first run also downloads a small Chrome that Remotion draws frames with. You should see
 `example-wide.mp4`, `example-tall.mp4`, and the two tall parts.
 
-## 4. Free local voices (Kokoro)
+## 4. Free local voices (Kokoro) and exact caption timing (Whisper)
 
-Kokoro is a free voice model that runs on your Mac. The easiest way to run it is a ready made "container":
+Kokoro is a free voice model; mlx-audio runs it natively on Apple Silicon (no Docker needed).
+Whisper listens to each voice line and records exactly when every word is spoken, so captions land on time.
 
-1. Install **Docker Desktop** from https://www.docker.com/products/docker-desktop/ and open it once.
-2. Start the voice server (leave this Terminal window open):
+```bash
+# Install both (uv is a fast Python installer)
+uv tool install "mlx-audio[server]"
+uv tool install mlx-whisper
 
-   ```bash
-   docker run --rm -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu:latest
-   ```
+# Start the voice server (leave this Terminal window open)
+mlx_audio.server --port 8880
+```
 
-3. In a second Terminal window, render with voices:
+In a second Terminal window, render with voices:
 
-   ```bash
-   cd ~/studio/claude-stickman-shorts
-   TTS_URL=http://localhost:8880 TTS_MODEL=kokoro node scripts/render-episode.mjs episodes/example.json --voices
-   ```
+```bash
+cd ~/studio/claude-stickman-shorts
+TTS_URL=http://localhost:8880 TTS_MODEL=mlx-community/Kokoro-82M-bf16 \
+  node scripts/render-episode.mjs episodes/example.json --voices
+```
 
-Voice ids such as `af_heart` (female) and `am_adam` (male) go in the script's `voices` map. Any other
-OpenAI compatible voice server works the same way (VoiceStudio with Chatterbox or Qwen3-TTS, or a paid API):
-change `TTS_URL`, `TTS_MODEL` and, if needed, `TTS_API_KEY`.
+- Voice ids such as `af_heart` (female) and `am_adam` (male) go in the script's `voices` map.
+- If `mlx_whisper` is installed, captions use its real word timings automatically
+  (model `mlx-community/whisper-large-v3-turbo`; change with `WHISPER_MODEL`, turn off with `WHISPER=off`).
+- Any other OpenAI compatible voice server works the same way (Kokoro-FastAPI in Docker, VoiceStudio with
+  Chatterbox or Qwen3-TTS, or a paid API): change `TTS_URL`, `TTS_MODEL` and, if needed, `TTS_API_KEY`.
 
 ## 5. Preview and edit by hand
 
