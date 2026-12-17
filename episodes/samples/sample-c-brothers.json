@@ -1,0 +1,230 @@
+{
+ "id": "sample-c-brothers",
+ "title": "Sample C, Brothers: My Brother Awakened the SSS Class",
+ "music": "drone",
+ "voices": {
+  "narrator": "am_adam",
+  "milo": "am_adam",
+  "kane": "bm_george",
+  "theo": "am_michael",
+  "keeper": "bm_lewis"
+ },
+ "midpoint_shot": 2,
+ "shots": [
+  {
+   "set": "ward",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.62,
+     "mood": "sad",
+     "facing": -1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tick",
+     "at": 0.2,
+     "volume": 0.4
+    }
+   ],
+   "timer": {
+    "label": "CARE BILL DUE",
+    "from": 72,
+    "color": "#b9a5ff"
+   },
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Mom has been asleep for twelve years. I pay for every day.",
+     "highlight": [
+      "TWELVE"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.38,
+     "action": "talk",
+     "mood": "angry",
+     "facing": 1
+    },
+    {
+     "who": "milo",
+     "x": 0.64,
+     "mood": "sad",
+     "facing": -1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "theo",
+     "text": "Don't come to Awakening Day. Please. Not in the uniform.",
+     "highlight": [
+      "PLEASE"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "hall",
+   "camera": {
+    "push": 1.15,
+    "shake": 6
+   },
+   "characters": [
+    {
+     "who": "villager1",
+     "x": 0.15,
+     "mood": "surprised",
+     "facing": 1
+    },
+    {
+     "who": "theo",
+     "x": 0.5,
+     "action": "raise",
+     "mood": "surprised"
+    },
+    {
+     "who": "villager4",
+     "x": 0.85,
+     "mood": "surprised",
+     "facing": -1
+    }
+   ],
+   "effects": [
+    {
+     "type": "rays",
+     "who": "theo",
+     "at": 0.4,
+     "color": "#ffd23f"
+    },
+    {
+     "type": "glow",
+     "who": "theo",
+     "at": 0.4,
+     "color": "#ffd23f"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "alert-chorus",
+     "at": 0.4,
+     "volume": 0.6
+    },
+    {
+     "name": "sub-hit",
+     "at": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Then the board lit up. SSS. Hero class. The first in twenty years.",
+     "highlight": [
+      "SSS",
+      "HERO"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "hall",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "action": "walk",
+     "from": 0.95,
+     "to": 0.66,
+     "facing": -1
+    },
+    {
+     "who": "theo",
+     "x": 0.42,
+     "mood": "happy",
+     "facing": 1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Crown Hall would be honored to train you, Theo.",
+     "highlight": [
+      "CROWN",
+      "HALL"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "plain",
+   "camera": {
+    "push": 1.02
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "mood": "sad"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "murmur",
+     "at": 0,
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Everyone cheered. Nobody looked at the janitor.",
+     "highlight": [
+      "NOBODY"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "plain",
+   "camera": {
+    "push": 1.25
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "mood": "angry"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": 1.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And the man who recruited my brother led the raid that killed our dad.",
+     "highlight": [
+      "KILLED"
+     ]
+    }
+   ]
+  }
+ ]
+}

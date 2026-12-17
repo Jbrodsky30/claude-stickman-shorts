@@ -1,0 +1,312 @@
+{
+ "id": "sample-a-climb",
+ "title": "Sample A, Underdog Climb: They Used the Janitor as Bait",
+ "music": "drone",
+ "voices": {
+  "narrator": "am_adam",
+  "milo": "am_adam",
+  "kane": "bm_george",
+  "theo": "am_michael",
+  "keeper": "bm_lewis"
+ },
+ "midpoint_shot": 3,
+ "shots": [
+  {
+   "set": "cave",
+   "camera": {
+    "shake": 14,
+    "push": 1.08
+   },
+   "timer": {
+    "label": "RED SEAL",
+    "from": 30,
+    "color": "#ff4d5e"
+   },
+   "characters": [
+    {
+     "who": "villager1",
+     "x": 0.15,
+     "mood": "surprised"
+    },
+    {
+     "who": "kane",
+     "x": 0.38,
+     "facing": 1
+    },
+    {
+     "who": "villager3",
+     "x": 0.6,
+     "mood": "worried",
+     "facing": -1
+    },
+    {
+     "who": "milo",
+     "x": 0.82,
+     "mood": "worried",
+     "facing": -1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "seal-boom",
+     "at": 0.1
+    },
+    {
+     "name": "tinnitus",
+     "at": 0.6,
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "The dungeon sealed. A red seal. The boss was way above our level.",
+     "highlight": [
+      "RED",
+      "SEAL"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "camera": {
+    "push": 1.2
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.4,
+     "action": "talk",
+     "facing": 1
+    },
+    {
+     "who": "milo",
+     "x": 0.7,
+     "mood": "surprised",
+     "facing": -1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.2,
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Drop the janitor. It goes for the closest heartbeat.",
+     "highlight": [
+      "JANITOR"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "camera": {
+    "push": 1.1,
+    "shake": 8
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.45,
+     "action": "point",
+     "facing": 1
+    },
+    {
+     "who": "milo",
+     "x": 0.7,
+     "mood": "surprised",
+     "facing": -1
+    },
+    {
+     "who": "villager2",
+     "x": 0.2,
+     "mood": "sad",
+     "facing": 1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.3
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "The law says Staff are expendable. So nobody stopped him.",
+     "highlight": [
+      "EXPENDABLE"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "camera": {
+    "push": 1.22
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "action": "walk",
+     "from": 0.08,
+     "to": 0.45,
+     "facing": 1,
+     "mood": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "light-buzz",
+     "at": 0,
+     "volume": 0.5
+    },
+    {
+     "name": "ding",
+     "at": 1.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "At the bottom of the pit was a door nobody else could see.",
+     "highlight": [
+      "STAFF",
+      "ONLY"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.35,
+     "mood": "surprised",
+     "facing": 1
+    },
+    {
+     "who": "nibs",
+     "x": 0.6,
+     "facing": -1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crank",
+     "at": 0.2,
+     "volume": 0.5
+    },
+    {
+     "name": "sparkle",
+     "at": 1.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Behind it, something tiny was eating a steel pipe.",
+     "highlight": [
+      "EATING"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "camera": {
+    "push": 1.15
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "action": "raise",
+     "mood": "surprised"
+    }
+   ],
+   "effects": [
+    {
+     "type": "rays",
+     "who": "milo",
+     "at": 0.3,
+     "color": "#5fe3d0"
+    },
+    {
+     "type": "glow",
+     "who": "milo",
+     "at": 0.3,
+     "color": "#5fe3d0"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": 0.3
+    },
+    {
+     "name": "sparkle",
+     "at": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "It looked at me. And my screen lit up.",
+     "highlight": [
+      "LIT",
+      "UP"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "action": "walk",
+     "from": 0.05,
+     "to": 0.3,
+     "facing": 1,
+     "mood": "angry"
+    },
+    {
+     "who": "kane",
+     "x": 0.72,
+     "mood": "surprised",
+     "facing": -1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ending-swell",
+     "at": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "When I climbed out, the captain stopped smiling.",
+     "highlight": [
+      "STOPPED",
+      "SMILING"
+     ]
+    }
+   ]
+  }
+ ]
+}

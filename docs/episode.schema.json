@@ -19,7 +19,7 @@
         "required": ["set"],
         "additionalProperties": false,
         "properties": {
-          "set": { "enum": ["village", "hall", "plain", "home", "cave"], "description": "village = golden hour village, hall = dark torch hall, plain = soft backdrop for close dialogue, home = family home at night, cave = dungeon cave with glowing crystals" },
+          "set": { "enum": ["village", "hall", "plain", "home", "cave", "backend", "ward"], "description": "village = golden hour village, hall = dark torch hall, plain = soft backdrop for close dialogue, home = family home at night, cave = dungeon cave with glowing crystals, backend = hidden service corridor with pipes and a STAFF ONLY door, ward = Sleeper ward with beds and heart monitors" },
           "seconds": { "type": "number", "minimum": 0, "description": "Minimum length. The shot always grows to fit its lines." },
           "camera": {
             "type": "object",
@@ -38,7 +38,7 @@
               "required": ["who"],
               "additionalProperties": false,
               "properties": {
-                "who": { "type": "string", "description": "Cast id from src/cast/cast.ts: milo, mom, theo, kane, nibs (the goat), villager1 to villager5. Unknown ids get a villager look." },
+                "who": { "type": "string", "description": "Cast id from src/cast/cast.ts: milo, mom, theo, kane, keeper, nibs (the goat), villager1 to villager5. Unknown ids get a villager look." },
                 "action": { "enum": ["idle", "walk", "wave", "raise", "point", "talk"], "default": "idle" },
                 "x": { "type": "number", "minimum": 0, "maximum": 1, "description": "Standing position" },
                 "from": { "type": "number", "minimum": -0.2, "maximum": 1.2, "description": "Walk start (action walk)" },
