@@ -15,7 +15,7 @@ export interface CapLine {
 const clean = (w: string) => w.trim().toUpperCase().replace(/[^A-Z0-9'-]/g, "");
 
 /** Word-by-word captions: pages of ≤4 words, break on punctuation. */
-export const Captions: React.FC<{ lines: CapLine[]; lowFrom?: number }> = ({ lines, lowFrom = Infinity }) => {
+export const Captions: React.FC<{ lines: CapLine[]; lowFrom?: number; size?: number }> = ({ lines, lowFrom = Infinity, size = 1 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const line = lines.find((l) => frame >= l.start && frame < l.end);
@@ -40,7 +40,7 @@ export const Captions: React.FC<{ lines: CapLine[]; lowFrom?: number }> = ({ lin
       <div
         style={{
           position: "absolute", top: `${top}%`, width: "100%", textAlign: "center", fontFamily: FONT.caption, fontWeight: 900,
-          fontSize: 35 * S, letterSpacing: 0.5, color: "white", WebkitTextStroke: `${3.4 * S}px #000`, paintOrder: "stroke fill",
+          fontSize: 35 * S * size, letterSpacing: 0.5, color: "white", WebkitTextStroke: `${3.4 * S * size}px #000`, paintOrder: "stroke fill",
           textShadow: "0 4px 10px rgba(0,0,0,0.6)", padding: "0 40px", lineHeight: 1.15,
         }}
       >

@@ -33,6 +33,16 @@ export interface Look {
   flatCap?: string; // flat cap color (Walt)
   hearingAid?: boolean;
   hood?: string; // hoodie hood color (rim behind the head)
+  // Proportions and outfit (cartoon style)
+  limbW?: number; // limb thickness (default 25). Thin cartoon limbs: ~12-14
+  headScale?: number; // head size multiplier (default 1). Big cartoon heads: ~1.5-1.7
+  legs?: string; // leg color if different from body (e.g. skin under a tunic)
+  outfit?: string; // draws a tunic / shirt shape over the torso in this color
+  outfitTrim?: string; // darker hem band on the outfit
+  outfitLength?: number; // how far the outfit covers the thighs, 0..1 (default 0.35)
+  // Face
+  mouth?: "flat" | "smile" | "frown" | "open";
+  brows?: number; // -1 angry, 0 neutral, 1 worried. Leave undefined for no brows.
 }
 
 
@@ -156,8 +166,9 @@ export const Stick: React.FC<StickProps> = ({
   const aF = reach.handF ? ik(shoulder, local(reach.handF), L.upper, L.fore, f) : armPts(pose.armF);
   const aB = reach.handB ? ik(shoulder, local(reach.handB), L.upper, L.fore, f) : armPts(pose.armB);
   const tilt = pose.headTilt ?? 0;
-  const head: P = [neck[0] + Math.sin(pose.lean + tilt) * (L.neck + L.head) * f, neck[1] - Math.cos(pose.lean + tilt) * (L.neck + L.head)];
-  const r = L.head;
+  const r = L.head * (look.headScale ?? 1);
+  const lw = look.limbW ?? LIMB_W;
+  const head: P = [neck[0] + Math.sin(pose.lean + tilt) * (L.neck + r) * f, neck[1] - Math.cos(pose.lean + tilt) * (L.neck + r)];
   const armColor = look.limbs ?? look.body;
   const d = (pts: P[]) => `M${pts.map((p) => p.join(",")).join("L")}`;
 
@@ -167,9 +178,9 @@ export const Stick: React.FC<StickProps> = ({
     const bandB: P = [b[0] + (c[0] - b[0]) * 0.72, b[1] + (c[1] - b[1]) * 0.72];
     return (
       <g key={key}>
-        <path d={d([a, b, c])} stroke={C.ink} strokeWidth={LIMB_W + INK * 2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        <path d={d([a, b, c])} stroke={color} strokeWidth={LIMB_W} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        {band ? <path d={d([bandA, bandB])} stroke={C.alertRed} strokeWidth={LIMB_W} strokeLinecap="round" /> : null}
+        <path d={d([a, b, c])} stroke={C.ink} strokeWidth={lw + INK * 2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d([a, b, c])} stroke={color} strokeWidth={lw} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        {band ? <path d={d([bandA, bandB])} stroke={C.alertRed} strokeWidth={lw} strokeLinecap="round" /> : null}
       </g>
     );
   };
@@ -189,14 +200,15 @@ export const Stick: React.FC<StickProps> = ({
       ) : null}
       {holdB ? <g transform={`translate(${aB[2][0]},${aB[2][1]})`}>{holdB}</g> : null}
       {limb(aB, armColor, "aB")}
-      {hideLegs ? null : limb(lB, look.body, "lB")}
-      {limb([hip, [(hip[0] + neck[0]) / 2, (hip[1] + neck[1]) / 2], neck], look.body, "torso")}
-      {hideLegs ? null : limb(lF, look.body, "lF")}
+      {hideLegs ? null : limb(lB, look.legs ?? look.body, "lB")}
+      {look.outfit ? null : limb([hip, [(hip[0] + neck[0]) / 2, (hip[1] + neck[1]) / 2], neck], look.body, "torso")}
+      {hideLegs ? null : limb(lF, look.legs ?? look.body, "lF")}
+      {look.outfit ? <Outfit hip={hip} neck={neck} color={look.outfit} trim={look.outfitTrim} length={look.outfitLength ?? 0.35} lw={lw} /> : null}
       {look.tie ? (
         <path d={`M${neck[0]},${neck[1] + 6} L${neck[0] - 9},${neck[1] + 30} L${neck[0] + (hip[0] - neck[0]) * 0.45},${neck[1] + (hip[1] - neck[1]) * 0.55} L${neck[0] + 9},${neck[1] + 30}Z`} fill={look.tie} stroke={C.ink} strokeWidth={3} strokeLinejoin="round" />
       ) : null}
-      <line x1={neck[0]} y1={neck[1]} x2={head[0]} y2={head[1]} stroke={C.ink} strokeWidth={LIMB_W + INK * 2} strokeLinecap="round" />
-      <line x1={neck[0]} y1={neck[1]} x2={head[0]} y2={head[1]} stroke={look.body} strokeWidth={LIMB_W - 4} strokeLinecap="round" />
+      <line x1={neck[0]} y1={neck[1]} x2={head[0]} y2={head[1]} stroke={C.ink} strokeWidth={lw + INK * 2} strokeLinecap="round" />
+      <line x1={neck[0]} y1={neck[1]} x2={head[0]} y2={head[1]} stroke={look.outfit ? armColor : look.body} strokeWidth={Math.max(4, lw - 4)} strokeLinecap="round" />
       {/* head */}
       {look.hood ? (
         <path d={`M${head[0] - r * 1.05 * f},${head[1] + r * 0.2} A${r * 1.12},${r * 1.12} 0 0 1 ${head[0] + r * 0.2 * f},${head[1] - r * 1.1} L${head[0] - r * 0.1 * f},${head[1] + r * 0.9}Z`} fill={look.hood} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
@@ -240,6 +252,25 @@ export const Stick: React.FC<StickProps> = ({
           <line x1={head[0] + eyeDX - r * 0.04} y1={head[1]} x2={head[0] + eyeDX + r * 0.04} y2={head[1]} stroke={C.ink} strokeWidth={4} />
         </g>
       ) : null}
+      {look.mouth ? (
+        look.mouth === "open" ? (
+          <ellipse cx={head[0] + eyeDX} cy={head[1] + r * 0.42} rx={r * 0.12} ry={r * 0.14} fill={C.ink} />
+        ) : (
+          <path
+            d={`M${head[0] + eyeDX - r * 0.16},${head[1] + r * 0.4} Q${head[0] + eyeDX},${head[1] + r * (0.4 + (look.mouth === "smile" ? 0.16 : look.mouth === "frown" ? -0.14 : 0))} ${head[0] + eyeDX + r * 0.16},${head[1] + r * 0.4}`}
+            stroke={C.ink} strokeWidth={Math.max(3, r * 0.06)} fill="none" strokeLinecap="round"
+          />
+        )
+      ) : null}
+      {look.brows != null
+        ? [-1, 1].map((s) => {
+            const bx = head[0] + eyeDX + s * r * 0.24;
+            const by = head[1] - r * 0.24;
+            const k = -look.brows! * r * 0.07; // angry (-1): inner ends down; worried (1): inner ends up
+            const w = r * 0.11;
+            return <line key={`b${s}`} x1={bx - s * w} y1={by + k} x2={bx + s * w} y2={by - k} stroke={C.ink} strokeWidth={Math.max(3, r * 0.06)} strokeLinecap="round" />;
+          })
+        : null}
       {look.headlamp ? (
         <g>
           <path d={`M${head[0] - r * 0.99},${head[1] - r * 0.42} Q${head[0]},${head[1] - r * 0.62} ${head[0] + r * 0.99},${head[1] - r * 0.3}`} stroke="#1d1d1d" strokeWidth={15} fill="none" />
@@ -294,4 +325,23 @@ export const gait = (
   const bob = Math.abs(Math.sin(d * Math.PI * 2)) * 8 * scale;
   const hy = Math.min(ground(a[0]), ground(b[0]), ground(hx)) - hipH * scale + bob;
   return { hip: [hx, hy] as [number, number], footF: a, footB: b, phase: d };
+};
+
+/** Tunic / shirt drawn over the torso: wider at the hem, follows the torso lean. */
+const Outfit: React.FC<{ hip: P; neck: P; color: string; trim?: string; length: number; lw: number }> = ({ hip, neck, color, trim, length, lw }) => {
+  const topY = neck[1] + 6;
+  const botY = hip[1] + L.thigh * length;
+  const at = (y: number) => neck[0] + (hip[0] - neck[0]) * ((y - neck[1]) / (hip[1] - neck[1])); // centre x at height y
+  const wTop = lw * 1.6 + 26;
+  const wBot = lw * 2.2 + 44;
+  const pts: P[] = [[at(topY) - wTop, topY], [at(topY) + wTop, topY], [at(botY) + wBot, botY], [at(botY) - wBot, botY]];
+  const trimH = (botY - topY) * 0.14;
+  const tl: P = [pts[3][0] + (pts[0][0] - pts[3][0]) * (trimH / (botY - topY)), botY - trimH];
+  const tr: P = [pts[2][0] + (pts[1][0] - pts[2][0]) * (trimH / (botY - topY)), botY - trimH];
+  return (
+    <g>
+      <path d={`M${pts.map((p) => p.join(",")).join("L")}Z`} fill={color} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
+      {trim ? <path d={`M${tl.join(",")}L${tr.join(",")}L${pts[2].join(",")}L${pts[3].join(",")}Z`} fill={trim} stroke={C.ink} strokeWidth={INK * 0.6} strokeLinejoin="round" /> : null}
+    </g>
+  );
 };
