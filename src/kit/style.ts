@@ -3,36 +3,22 @@ import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
 import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
 import { loadFont as loadMarker } from "@remotion/google-fonts/PermanentMarker";
 
-/** Series palette (muted, dark, flat, see skills/stickman-shorts/references/STYLE.md). */
+/**
+ * PLACEHOLDER palette. This is NOT the final look of the show.
+ * Replace these values with your own series palette once the art style is decided.
+ * The keys below are the ones the engine itself uses, so keep the names and change the colours.
+ */
 export const C = {
-  ink: "#130f0b",
-  skin: "#ece8d3",
-  skinShade: "#cfcab3",
-  olive: "#83885a",
-  oliveDark: "#5f6440",
-  radioGreen: "#465436",
-  amber: "#e2a748",
-  alertRed: "#db483b",
-  tvRed: "#c8241c",
-  capYellow: "#ffc338",
-  hudRed: "#ec594a",
-  paper: "#e4d4a8",
-  bunkerWall: "#605d52",
-  bunkerLit: "#8d8a7b",
-  nightWall: "#2f2122",
-  nightFloor: "#1c130d",
-  door: "#462f21",
-  doorDark: "#33221a",
-  blanket: "#284966",
-  stairCream: "#efe9d6",
-  tile: "#d3d1bc",
-  signBlue: "#28518b",
-  momPurple: "#8a5bb5",
-  crowd: "#2c3a40",
-  optionGreen: "#3ecf6e",
-  hair: "#5a3a26",
-  steel: "#8f969b",
-  water: "#5d93c9",
+  ink: "#1b1b2f", // outline colour for every character and prop
+  skin: "#ffe0c2", // default head colour
+  hair: "#3b2a1f", // default hair colour
+  alertRed: "#ff4d5e", // accent used by cards (label text, tab)
+  capYellow: "#ffd23f", // highlighted caption words
+  paper: "#fff6e0", // card background
+  oliveDark: "#4f6d3a", // helmet accessory
+  sky: "#6ec6ff", // test background
+  ground: "#58b368", // test ground
+  groundDark: "#3f8f4f",
 } as const;
 
 export const FONT = {
@@ -42,5 +28,3 @@ export const FONT = {
   hand: loadMarker("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily,
 };
 
-export const W = 1080;
-export const H = 1920;

@@ -17,11 +17,12 @@
  *   TTS_MODEL (default tts-1)   TTS_API_KEY (optional, sent as Bearer token)
  *
  * Writes public/audio/voice/<name>.wav (24 kHz mono) and public/captions/<name>.json (@remotion/captions Caption[]).
- * Word timing is estimated: ffmpeg silencedetect finds speech regions, words are split across them by syllables.
+ * Word timing: real Whisper word timestamps when mlx_whisper (or WHISPER_CMD) is installed; otherwise estimated:
+ * ffmpeg silencedetect finds speech regions, words are split across them by syllables.
  * Never time-stretch or silence-squash voice lines: it makes them sound shattered (see the skill's AUDIO.md).
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { trimVoice } from "./voice-trim.mjs";
@@ -106,6 +107,40 @@ if (loudTarget) {
   }
 }
 
+
+// 1b. Real word timings from Whisper when it is installed (mlx_whisper on Apple Silicon).
+//     WHISPER_CMD (default mlx_whisper), WHISPER_MODEL (default mlx-community/whisper-large-v3-turbo), WHISPER=off to skip.
+//     Uses the script's own spelling with Whisper's timings; falls back to the estimate below if word counts differ.
+if (process.env.WHISPER !== "off") {
+  const cmd = process.env.WHISPER_CMD ?? "mlx_whisper";
+  const model = process.env.WHISPER_MODEL ?? "mlx-community/whisper-large-v3-turbo";
+  const outDir = path.join(root, "out", ".whisper");
+  mkdirSync(outDir, { recursive: true });
+  const r = spawnSync(cmd, [wavPath, "--model", model, "--word-timestamps", "True", "--output-format", "json", "--output-dir", outDir], { encoding: "utf8" });
+  const jsonPath = path.join(outDir, `${name}.json`);
+  if (r.status === 0 && existsSync(jsonPath)) {
+    const wjson = JSON.parse(readFileSync(jsonPath, "utf8"));
+    const ww = (wjson.segments ?? []).flatMap((sg) => sg.words ?? []);
+    const sw = text.split(/\s+/).filter(Boolean);
+    if (ww.length === sw.length && ww.length > 0) {
+      const caps = sw.map((w, i) => ({
+        text: (i ? " " : "") + w,
+        startMs: Math.round(ww[i].start * 1000),
+        endMs: Math.round(ww[i].end * 1000),
+        timestampMs: Math.round(((ww[i].start + ww[i].end) / 2) * 1000),
+        confidence: ww[i].probability ?? null,
+        ...(/[.!?]$/.test(w) ? { pageBreakAfter: true } : {}),
+      }));
+      writeFileSync(capPath, JSON.stringify(caps, null, 2) + "\n");
+      const heard = ww.map((x) => x.word.trim()).join(" ");
+      console.log(`audio    ${path.relative(root, wavPath)}`);
+      console.log(`captions ${path.relative(root, capPath)}  (${caps.length} words, whisper timings)`);
+      console.log(`heard    ${heard}`);
+      process.exit(0);
+    }
+    console.error(`whisper heard ${ww.length} words, script has ${sw.length}; using estimated timings`);
+  }
+}
 
 // 2. Speech regions from silencedetect.
 const duration = Number(

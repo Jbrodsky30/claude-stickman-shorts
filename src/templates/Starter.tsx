@@ -2,7 +2,8 @@ import type { Caption } from "@remotion/captions";
 import React from "react";
 import { AbsoluteFill, type CalculateMetadataFunction, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { Cam, Captions, type CapLine, Vignette } from "../kit/Overlays";
-import { STAND, Stick, StickDefs, walk, walkCycle, YOU } from "../kit/Stick";
+import { MILO } from "../cast/cast";
+import { STAND, Stick, StickDefs, walk, walkCycle } from "../kit/Stick";
 import { C, FONT } from "../kit/style";
 
 /**
@@ -68,7 +69,7 @@ const WalkScene: React.FC<{ dur: number }> = ({ dur }) => {
     <Cam dur={dur}>
       <Canvas>
         <rect x={0} y={floor} width={width} height={height - floor} fill="#0e0b08" />
-        <Stick x={x} floor={floor} scale={scale} look={YOU} pose={walk((x - width * 0.2) / walkCycle(0.9, scale), 0.9)} />
+        <Stick x={x} floor={floor} scale={scale} look={MILO} pose={walk((x - width * 0.2) / walkCycle(0.9, scale), 0.9)} />
       </Canvas>
     </Cam>
   );
@@ -92,7 +93,7 @@ const ListScene: React.FC = () => {
       <div style={{ position: "absolute", right: width * 0.08, bottom: height * 0.08 }}>
         <svg width={height * 0.3} height={height * 0.3} viewBox="0 0 400 400">
           <StickDefs />
-          <Stick x={200} floor={390} scale={0.55} look={YOU} pose={{ ...STAND, armF: [2.4, 0.3] }} />
+          <Stick x={200} floor={390} scale={0.55} look={MILO} pose={{ ...STAND, armF: [2.4, 0.3] }} />
         </svg>
       </div>
     </AbsoluteFill>

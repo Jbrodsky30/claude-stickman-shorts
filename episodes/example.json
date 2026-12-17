@@ -1,0 +1,245 @@
+{
+  "id": "example",
+  "title": "Engine example: placeholder cold open",
+  "music": "drone",
+  "voices": {
+    "narrator": "af_heart",
+    "milo": "am_adam"
+  },
+  "midpoint_shot": 3,
+  "shots": [
+    {
+      "set": "village",
+      "camera": {
+        "pan": 1,
+        "push": 1.04
+      },
+      "characters": [
+        {
+          "who": "villager1",
+          "x": 0.15,
+          "mood": "worried"
+        },
+        {
+          "who": "villager2",
+          "x": 0.32
+        },
+        {
+          "who": "villager4",
+          "x": 0.7,
+          "mood": "sad"
+        },
+        {
+          "who": "villager5",
+          "x": 0.86,
+          "mood": "worried"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Twenty years ago, the dungeons opened.",
+          "highlight": [
+            "DUNGEONS"
+          ]
+        }
+      ]
+    },
+    {
+      "set": "village",
+      "camera": {
+        "pan": 0.6
+      },
+      "characters": [
+        {
+          "who": "villager2",
+          "x": 0.2
+        },
+        {
+          "who": "milo",
+          "action": "walk",
+          "from": 0.02,
+          "to": 0.52
+        },
+        {
+          "who": "villager3",
+          "x": 0.8,
+          "mood": "happy"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Milo was seventeen, and he had one job.",
+          "highlight": [
+            "MILO"
+          ]
+        }
+      ]
+    },
+    {
+      "set": "home",
+      "camera": {
+        "push": 1.06
+      },
+      "characters": [
+        {
+          "who": "mom",
+          "x": 0.25,
+          "mood": "worried",
+          "facing": 1
+        },
+        {
+          "who": "theo",
+          "x": 0.38,
+          "mood": "happy",
+          "facing": 1
+        },
+        {
+          "who": "milo",
+          "x": 0.62,
+          "action": "talk",
+          "facing": -1
+        },
+        {
+          "who": "nibs",
+          "x": 0.82,
+          "facing": -1
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "milo",
+          "text": "Feed my family. That's it.",
+          "highlight": [
+            "FAMILY"
+          ]
+        }
+      ]
+    },
+    {
+      "set": "hall",
+      "camera": {
+        "push": 1.05,
+        "pan": 0.5
+      },
+      "timer": {
+        "label": "TORCH TIME",
+        "from": 30
+      },
+      "sfx": [
+        {
+          "name": "footsteps",
+          "at": 0.2,
+          "volume": 0.5
+        }
+      ],
+      "characters": [
+        {
+          "who": "milo",
+          "action": "walk",
+          "from": 0.1,
+          "to": 0.6,
+          "mood": "worried"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tonight, the Hall sent him below.",
+          "highlight": [
+            "BELOW"
+          ]
+        }
+      ]
+    },
+    {
+      "set": "cave",
+      "camera": {
+        "pan": 0.5
+      },
+      "timer": {
+        "label": "TORCH TIME",
+        "from": 27
+      },
+      "sfx": [
+        {
+          "name": "gravel-steps",
+          "at": 0.2,
+          "volume": 0.5
+        }
+      ],
+      "characters": [
+        {
+          "who": "milo",
+          "action": "walk",
+          "from": 0.05,
+          "to": 0.55,
+          "mood": "worried"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Down here, the walls glowed.",
+          "highlight": [
+            "GLOWED"
+          ]
+        }
+      ]
+    },
+    {
+      "set": "cave",
+      "seconds": 4,
+      "camera": {
+        "push": 1.12,
+        "shake": 8
+      },
+      "timer": {
+        "label": "TORCH TIME",
+        "from": 24
+      },
+      "sfx": [
+        {
+          "name": "sparkle",
+          "at": 0.6
+        },
+        {
+          "name": "sub-hit",
+          "at": 0.6,
+          "volume": 0.7
+        }
+      ],
+      "characters": [
+        {
+          "who": "milo",
+          "x": 0.6,
+          "action": "raise",
+          "mood": "surprised",
+          "facing": -1
+        }
+      ],
+      "effects": [
+        {
+          "type": "glow",
+          "who": "milo",
+          "at": 0.6
+        },
+        {
+          "type": "rays",
+          "who": "milo",
+          "at": 0.6
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "And something down there was waiting for him.",
+          "highlight": [
+            "WAITING"
+          ]
+        }
+      ]
+    }
+  ]
+}
