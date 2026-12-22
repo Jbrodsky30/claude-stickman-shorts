@@ -30,7 +30,7 @@ export interface CharacterCue extends Beat {
   from?: number; // walk start, 0..1
   scale?: number; // size multiplier, default 1
   belt?: boolean; // true: wears the belt prop, lose it and the trousers drop. false: already lost
-  tag?: string; // small name plate over the head, e.g. "F RANK"
+  tag?: string; // small name plate over the head, e.g. "F RANK"; on nibs it is a card on his collar
   then?: (Beat & { at: Cue })[]; // later beats, in order
 }
 

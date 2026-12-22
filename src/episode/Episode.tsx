@@ -145,7 +145,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
     if (c.who === "nibs") {
       const gs = s * 2;
       const lit = (shot.effects ?? []).some((e) => e.who === "nibs" && e.color !== undefined && frame >= Number(e.at ?? 0) * FPS);
-      body = <Goat x={x} floor={y - (a.walking ? Math.abs(Math.sin(frame / 3)) * 8 * s : 0)} scale={gs} facing={a.facing} walking={a.walking} phase={x / (260 * gs)} chew={a.action === "eat" ? 0 : 0.3 * (Math.sin(frame / 5) + 1)} mouthOpen={a.mouthOpen || (talking ? 1 : 0)} brow={a.mood === "angry" ? 1 : a.mood === "worried" ? -0.6 : undefined} eyeGlow={lit ? 1 : 0} mouthful={a.hold ? <g transform="scale(0.36)"><PropArt kind={a.hold} frame={frame} /></g> : undefined} />;
+      body = <Goat x={x} floor={y - (a.walking ? Math.abs(Math.sin(frame / 3)) * 8 * s : 0)} scale={gs} facing={a.facing} walking={a.walking} phase={x / (260 * gs)} chew={a.action === "eat" ? 0 : 0.3 * (Math.sin(frame / 5) + 1)} mouthOpen={a.mouthOpen || (talking ? 1 : 0)} brow={a.mood === "angry" ? 1 : a.mood === "worried" ? -0.6 : undefined} eyeGlow={lit ? 1 : 0} badge={c.tag} mouthful={a.hold ? <g transform="scale(0.36)"><PropArt kind={a.hold} frame={frame} /></g> : undefined} />;
     } else if (c.who === "thrum") body = <Thrum x={x} floor={y} scale={s} facing={a.facing} frame={frame} jaw={a.mouthOpen || (talking ? 0.6 : 0.15)} swipe={a.action === "swing" ? Math.max(0, Math.sin(frame / 7)) : a.action === "raise" ? 0.7 : 0} id={`th${i}`} />;
     else if (c.who === "dustrat") body = <Dustrat x={x} floor={y} scale={s} facing={a.facing} frame={frame + i * 9} walking={a.walking} />;
     else {
@@ -178,7 +178,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
               return <path key={k} d={star(24 * s)} transform={`translate(${hx + Math.cos(an) * 105 * s},${hy + Math.sin(an) * 30 * s})`} fill="#ffe27a" stroke={C.ink} strokeWidth={5 * s} strokeLinejoin="round" />;
             })
           : null}
-        {c.tag && !lying && !["fall", "tumble", "land", "slip", "climb"].includes(a.action) ? (
+        {c.tag && c.who !== "nibs" && !lying && !["fall", "tumble", "land", "slip", "climb"].includes(a.action) ? (
           <g transform={`translate(${Math.min(W - 130 * u, Math.max(130 * u, x))},${Math.max(60 * u, headTop - 62 * u)})`}>
             <rect x={-(c.tag.length * 11.5 + 24) * u} y={-27 * u} width={(c.tag.length * 23 + 48) * u} height={54 * u} rx={10 * u} fill="#17131f" stroke={THEME.gold.main} strokeWidth={4 * u} />
             <text y={12 * u} textAnchor="middle" fontFamily={FONT.caption} fontWeight={900} fontSize={33 * u} fill={THEME.gold.main}>{c.tag}</text>

@@ -283,7 +283,7 @@
                 "tag": {
                   "type": "string",
                   "maxLength": 14,
-                  "description": "Small name plate over the head, e.g. F RANK"
+                  "description": "Small name plate over the head, e.g. F RANK. On nibs it is a card on his collar (5 letters or fewer)"
                 },
                 "then": {
                   "type": "array",

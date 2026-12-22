@@ -42,7 +42,7 @@ On failure: `{"ok":false,"error":"..."}` and exit code 1. Everything else (progr
 | `framing` | How close the camera is. `wide` (the whole place), `medium` (default, full bodies, large), `close` (one face), `over` (past someone's shoulder, needs `over`: who). `focus` picks who a close up is on. |
 | `set` | `village`, `hall` (torches), `plain`, `home`, `cave` (dungeon: ruined pillars, hanging lamps, violet crystals), `pit` (bottom of the boss pit), `backend` (hidden service corridor), `ward` (Sleeper ward) |
 | `features` | Big things added to any set: `pit` (hole in the floor), `staff_door` (STAFF ONLY door, `at` opens it, `at: 0` = already open), `red_seal` (locks the exit), `grime` (black crust over a way out, `at` wipes a hole in it), `shaft` (inside of the pit during a fall, use with `tumble`), `bite_door` (the boss's claw reaches for the staff door, `at` jaws snap out and tear it off) |
-| `characters` | `who`, `x` or `from`/`to`, `action`, `mood`, `facing`, `hold`, `hold2`, `belt`, `tag` (name plate), and `then`: a list of what they do next, each with `at` |
+| `characters` | `who`, `x` or `from`/`to`, `action`, `mood`, `facing`, `hold`, `hold2`, `belt`, `tag` (name plate; on nibs a card on his collar, 5 letters or fewer), and `then`: a list of what they do next, each with `at` |
 | `props` | Things standing or lying around: `kind`, `x`, `at`, `state` (whole, dropped, broken) |
 | `outro` | The closing shot of **every** video: the text big, plus LIKE and SUBSCRIBE buttons. Use "Full story in bio" |
 | `hud` | System message panel: `title`, `lines`, `theme`, `at`, `side` |

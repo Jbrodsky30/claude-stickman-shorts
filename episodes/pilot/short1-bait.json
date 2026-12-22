@@ -48,8 +48,10 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "They threw me in because I'm the janitor.",
+     "text": "They threw me in the monster pit because I'm the janitor.",
      "highlight": [
+      "MONSTER",
+      "PIT",
       "JANITOR"
      ],
      "tone": "Breathless, falling, scared."
@@ -118,11 +120,12 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "My captain needed bait.",
+     "text": "My captain needed bait. So, me.",
      "highlight": [
-      "BAIT"
+      "BAIT",
+      "ME"
      ],
-     "tone": "Fast and tense."
+     "tone": "Fast and tense, then flat on the last two words."
     }
    ]
   },
@@ -132,7 +135,7 @@
    "camera": {
     "push": 1.04,
     "shake": 16,
-    "shakeAt": "service"
+    "shakeAt": "appreciate"
    },
    "characters": [
     {
@@ -142,7 +145,7 @@
      "mood": "smug",
      "then": [
       {
-       "at": "service",
+       "at": "appreciate",
        "action": "push"
       }
      ]
@@ -156,7 +159,7 @@
      "hold": "mop",
      "then": [
       {
-       "at": "service",
+       "at": "appreciate",
        "action": "fall",
        "mood": "scared"
       }
@@ -174,21 +177,21 @@
    "sfx": [
     {
      "name": "sub-hit",
-     "at": "service"
+     "at": "appreciate"
     },
     {
      "name": "whoosh",
-     "at": "service"
+     "at": "appreciate"
     }
    ],
    "lines": [
     {
      "speaker": "kane",
-     "text": "Thank you for your service.",
+     "text": "We really appreciate you.",
      "highlight": [
-      "SERVICE"
+      "APPRECIATE"
      ],
-     "tone": "Polite and smooth, no guilt.",
+     "tone": "Warm and polite, like a work email. No guilt.",
      "pause": 0.6
     }
    ]
@@ -215,7 +218,7 @@
        "mood": "surprised"
       },
       {
-       "at": "how",
+       "at": "little",
        "action": "panic",
        "mood": "scared"
       }
@@ -236,7 +239,7 @@
      "highlight": [
       "DEAD"
      ],
-     "tone": "Out of breath, spiralling faster and faster.",
+     "tone": "Out of breath and scared, but at one clear speed.",
      "pause": 0.6
     },
     {
@@ -245,17 +248,17 @@
      "highlight": [
       "WHY"
      ],
-     "tone": "Out of breath, spiralling faster and faster.",
+     "tone": "Out of breath and scared, but at one clear speed.",
      "pause": 0.35
     },
     {
      "speaker": "narrator",
-     "text": "How am I getting home to my little brother?",
+     "text": "Oh no. My little brother's home by himself.",
      "highlight": [
-      "LITTLE",
-      "BROTHER"
+      "BROTHER",
+      "HIMSELF"
      ],
-     "tone": "Slower. The panic drops and he means it.",
+     "tone": "It just hit him. Quiet, not dramatic.",
      "pause": 0.5
     }
    ]
@@ -321,12 +324,12 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "In solid rock. And the sign said, Staff Only.",
+     "text": "Like, in the rock. With a sign on it. Staff Only.",
      "highlight": [
       "STAFF",
       "ONLY"
      ],
-     "tone": "Hushed, a pause before the last two words.",
+     "tone": "Quiet and confused. A pause before the last two words.",
      "pause": 0.4
     }
    ]
@@ -337,7 +340,7 @@
    "camera": {
     "push": 1.06,
     "shake": 22,
-    "shakeAt": "reached"
+    "shakeAt": "grab"
    },
    "characters": [
     {
@@ -347,7 +350,7 @@
      "mood": "surprised",
      "then": [
       {
-       "at": "reached",
+       "at": "grab",
        "mood": "scared"
       }
      ]
@@ -359,7 +362,7 @@
      "x": 0.92,
      "y": 0.5,
      "scale": 1.4,
-     "at": "reached"
+     "at": "grab"
     }
    ],
    "sfx": [
@@ -370,16 +373,16 @@
     },
     {
      "name": "debris",
-     "at": "reached"
+     "at": "grab"
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Then the monster reached for me.",
+     "text": "Then the monster tried to grab me.",
      "highlight": [
       "MONSTER",
-      "REACHED"
+      "GRAB"
      ],
      "tone": "Fast and frightened.",
      "pause": 0.5
@@ -413,12 +416,12 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "And something behind that door bit back.",
+     "text": "And the door bit it.",
      "highlight": [
       "DOOR",
       "BIT"
      ],
-     "tone": "Shocked, thrilled.",
+     "tone": "Shocked. He can't believe he is saying it.",
      "pause": 0.7
     }
    ],
@@ -444,7 +447,7 @@
      "mood": "surprised",
      "then": [
       {
-       "at": "door",
+       "at": "door's",
        "facing": -1,
        "mood": "scared"
       }
@@ -461,19 +464,19 @@
    "sfx": [
     {
      "name": "light-buzz",
-     "at": "door",
+     "at": "door's",
      "volume": 0.6
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "The claw was gone. And the door was open.",
+     "text": "And now the door's just open.",
      "highlight": [
-      "GONE",
+      "DOOR'S",
       "OPEN"
      ],
-     "tone": "Confused, then slow dread.",
+     "tone": "Confused, a small gap before the last word.",
      "pause": 0.7
     }
    ]
@@ -508,12 +511,12 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Then I heard footsteps. Little ones.",
+     "text": "Then I heard these little footsteps.",
      "highlight": [
-      "FOOTSTEPS",
-      "LITTLE"
+      "LITTLE",
+      "FOOTSTEPS"
      ],
-     "tone": "Terrified whisper, slow.",
+     "tone": "Whispering, scared.",
      "pause": 0.7
     }
    ]
@@ -577,9 +580,7 @@
    "set": "pit",
    "framing": "close",
    "camera": {
-    "push": 1.25,
-    "shake": 10,
-    "shakeAt": "hungry"
+    "push": 1.25
    },
    "characters": [
     {
@@ -589,34 +590,35 @@
      "scale": 1.35,
      "then": [
       {
-       "at": "hungry",
+       "at": "wearing",
        "hold": "none"
       }
      ],
-     "hold": "talon"
+     "hold": "talon",
+     "tag": "STAFF"
     }
    ],
    "seconds": 3,
    "sfx": [
     {
      "name": "ending-swell",
-     "at": "still",
+     "at": "staff",
      "volume": 0.7
     },
     {
      "name": "sub-hit",
-     "at": "hungry"
+     "at": "badge"
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "And it was still hungry.",
+     "text": "And he's wearing a staff badge.",
      "highlight": [
-      "STILL",
-      "HUNGRY"
+      "STAFF",
+      "BADGE"
      ],
-     "tone": "Slow, quiet, ominous.",
+     "tone": "Slow. He is reading it off the goat and it makes no sense.",
      "pause": 0.9
     }
    ]
@@ -651,7 +653,7 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Why is it looking at me?",
+     "text": "Why is he looking at me?",
      "highlight": [
       "ME"
      ],
@@ -677,11 +679,12 @@
     {
      "who": "nibs",
      "x": 0.7,
-     "facing": -1
+     "facing": -1,
+     "tag": "STAFF"
     }
    ],
    "outro": "Full story in bio",
-   "seconds": 3.4,
+   "seconds": 3,
    "sfx": [
     {
      "name": "heartbeat",
@@ -689,14 +692,7 @@
      "volume": 0.6
     }
    ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Full story in bio. Like and subscribe.",
-     "tone": "Low and uneasy, still staring at the goat. Not cheerful.",
-     "pause": 0.6
-    }
-   ]
+   "lines": []
   }
  ]
 }

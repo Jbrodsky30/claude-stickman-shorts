@@ -8,8 +8,8 @@ import { C } from "./style";
 export interface GoatLook { coat: string; shade: string; horn: string }
 export const NIBS_LOOK: GoatLook = { coat: "#ece7dc", shade: "#c9c1b2", horn: "#8a7a63" };
 
-export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?: number; phase?: number; walking?: boolean; chew?: number; look?: GoatLook; mouthOpen?: number; brow?: number; eyeGlow?: number; mouthful?: React.ReactNode }> = ({
-  x, floor, facing = 1, scale = 1, phase = 0, walking = false, chew = 0, look = NIBS_LOOK, mouthOpen = 0, brow, eyeGlow = 0, mouthful,
+export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?: number; phase?: number; walking?: boolean; chew?: number; look?: GoatLook; mouthOpen?: number; brow?: number; eyeGlow?: number; mouthful?: React.ReactNode; badge?: string }> = ({
+  x, floor, facing = 1, scale = 1, phase = 0, walking = false, chew = 0, look = NIBS_LOOK, mouthOpen = 0, brow, eyeGlow = 0, mouthful, badge,
 }) => {
   const ink = C.ink;
   const legLen = 62;
@@ -70,7 +70,15 @@ export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?:
       {/* placeholder collar with a brass tag: tells Nibs apart from any other goat */}
       <path d={`M${hx - 28},${hy + 16} L${hx + 2},${hy + 36}`} stroke={ink} strokeWidth={17} strokeLinecap="round" />
       <path d={`M${hx - 28},${hy + 16} L${hx + 2},${hy + 36}`} stroke="#2fb8a6" strokeWidth={8} strokeLinecap="round" />
-      <circle cx={hx - 8} cy={hy + 44} r={9} fill="#c9d3d8" stroke={ink} strokeWidth={4} />
+      {badge ? (
+        // a staff card clipped to the collar; flipped back so the word reads the right way round
+        <g transform={`translate(${hx - 8},${hy + 38}) scale(${facing},1)`}>
+          <rect x={-31} y={0} width={62} height={44} rx={6} fill="#f2f0e6" stroke={ink} strokeWidth={5} />
+          <rect x={-28.5} y={8} width={57} height={20} fill="#c43a3a" />
+          <text y={24} textAnchor="middle" fontFamily="sans-serif" fontWeight={900} fontSize={17} fill="#fff">{badge}</text>
+          <path d="M-20,35 H20" stroke="#9aa3ab" strokeWidth={4} />
+        </g>
+      ) : <circle cx={hx - 8} cy={hy + 44} r={9} fill="#c9d3d8" stroke={ink} strokeWidth={4} />}
     </g>
   );
 };
