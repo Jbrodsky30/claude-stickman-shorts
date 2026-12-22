@@ -287,6 +287,7 @@ export const Episode: React.FC<EpisodeProps> = ({ script }) => {
           ))}
         </Sequence>
       ))}
+      {script.take?.pieces.map((p, i) => <Sequence key={`t${i}`} from={p.start} durationInFrames={p.frames} layout="none"><Audio src={staticFile(script.take!.audio)} trimBefore={p.from} /></Sequence>)}
       {script.music === "drone" ? <Audio src={staticFile("audio/music/drone.wav")} loop volume={(f) => 0.35 * duck(f)} /> : null}
       <Vignette strength={0.3} />
       {/* soft shade behind the captions, so they read on any background */}

@@ -117,3 +117,16 @@ Worked examples: `episodes/samples/sample-a-climb-v2.json` (drama) and `episodes
 - **New sound effect:** add a function to `scripts/audio/decide_sfx.py` and run `npm run sfx`.
 - If you change shot timing rules in `src/episode/layout.ts`, change the copy at the top of the timing section
   in `scripts/render-episode.mjs` too.
+
+## Voice: one take beats many clips
+
+Best pacing: record the whole script in ONE go (any voice tool, or your own microphone), then let the shots follow it.
+
+```bash
+node scripts/render-episode.mjs episodes/pilot/short1-bait.json --format tall --take my-take.wav
+```
+
+The take must say the lines in order. Whisper finds each word and the cuts land just before the next shot's first word.
+No Whisper? Add `--take-words words.json`, a list of `{ "text", "start", "end" }` in seconds. In this mode the `seconds`
+of a shot is ignored (except the outro and shots with no lines), because the recording decides the timing.
+`--voices` still makes one clip per line. It is handy for a quick test, but every line starts cold and sounds more robotic.

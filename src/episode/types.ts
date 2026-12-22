@@ -120,6 +120,7 @@ export interface EpisodeScript {
   music?: "drone" | "none";
   tones?: Record<string, string>; // speaker -> how they always sound, for voice models that take directions
   voices?: Record<string, string>; // speaker -> TTS voice id, e.g. { "narrator": "af_heart", "milo": "am_adam" }
+  take?: { audio: string; pieces: { start: number; from: number; frames: number }[] }; // made by render-episode.mjs --take
   midpoint_shot?: number; // 0 based index of the first shot of Part 2 (Instagram split)
   shots: Shot[];
 }

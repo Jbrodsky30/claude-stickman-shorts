@@ -6,6 +6,8 @@
  *
  *   --format   wide = 1920x1080 (YouTube), tall = 1080x1920 (TikTok, Reels, Shorts), both (default)
  *   --out-dir  where the MP4s go (default out/<id>)
+ *   --take <wav>  use ONE recording of the whole script; shots follow its pauses. Best pacing. See scripts/take.mjs.
+ *              --take-words <json> gives word times ([{text,start,end}] in seconds) when Whisper is not installed.
  *   --voices   make each line's voice with a text to speech server first (see scripts/voiceover.mjs:
  *              TTS_URL, TTS_MODEL, TTS_API_KEY). Voice per speaker comes from the script's "voices" map,
  *              else the VOICE env var. If speech fails, that line is timed silently and a warning is returned.
@@ -25,6 +27,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { hearWords, timeTake } from "./take.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const log = (...a) => console.error("[render-episode]", ...a);
@@ -45,6 +48,9 @@ const has = (flag) => {
 const format = opt("--format", "both");
 let outDir = opt("--out-dir", null);
 const voices = has("--voices");
+const takeFile = opt("--take", null);
+const takeWords = opt("--take-words", null);
+if (voices && takeFile) fail("use --voices (one clip per line) or --take (one recording for the whole video), not both");
 const scriptPath = args.find((a) => !a.startsWith("--"));
 if (!scriptPath) fail("usage: node scripts/render-episode.mjs <episode.json> [--format wide|tall|both] [--out-dir dir] [--voices]");
 if (!["wide", "tall", "both"].includes(format)) fail(`--format must be wide, tall or both (got ${format})`);
@@ -204,6 +210,28 @@ ep.shots.forEach((s, i) => {
 
 if (timingEstimated.length) warnings.push(`estimated caption timing (no Whisper) for ${timingEstimated.length} line(s)`);
 
+// ---- One continuous take: the recording decides the timing
+if (takeFile) {
+  const src = path.resolve(takeFile);
+  if (!existsSync(src)) fail(`no such file: ${takeFile}`);
+  const rel = `audio/voice/${ep.id}-take.wav`;
+  const wav = path.join(root, "public", rel);
+  mkdirSync(path.dirname(wav), { recursive: true });
+  const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-ar", "48000", "-ac", "1", wav], { encoding: "utf8" });
+  if (r.status !== 0) fail(`could not read the take: ${r.stderr.trim()}`);
+  let timed;
+  try {
+    const heard = takeWords ? JSON.parse(readFileSync(path.resolve(takeWords), "utf8")) : hearWords(wav, path.join(root, "out/.whisper"));
+    timed = timeTake(ep, heard, probeSeconds(wav) ?? 0);
+  } catch (e) {
+    fail(`could not time the take: ${e.message}`);
+  }
+  if (timed.matched < 0.8) fail(`the take does not match the script: only ${Math.round(timed.matched * 100)}% of the words are the same`);
+  if (timed.matched < 1) log(`take: ${Math.round(timed.matched * 100)}% of the words matched, the rest are timed from their neighbours`);
+  warnings.push(...timed.warnings);
+  ep.take = { audio: rel, pieces: timed.pieces };
+}
+
 // ---- Shot timing (same rules as src/episode/layout.ts: keep the two in sync)
 const FPS = 30, LEAD = 0.3, GAP = 0.35, TAIL = 0.5, WPS = 2.6;
 const lineSec = (l) => l.durationSec ?? l.text.split(/\s+/).filter(Boolean).length / WPS + 0.2;
@@ -211,6 +239,10 @@ const shotTimes = [];
 {
   let t = 0;
   for (const s of ep.shots) {
+    if (ep.take) {
+      shotTimes.push(+(s.start / FPS).toFixed(3));
+      continue;
+    }
     let cur = Math.round(LEAD * FPS);
     const ls = s.lines ?? [];
     for (const l of ls) cur += Math.max(1, Math.round(lineSec(l) * FPS)) + Math.round(GAP * FPS);
