@@ -44,7 +44,7 @@ On failure: `{"ok":false,"error":"..."}` and exit code 1. Everything else (progr
 | `features` | Big things added to any set: `pit` (hole in the floor), `staff_door` (STAFF ONLY door, `at` opens it, `at: 0` = already open), `red_seal` (locks the exit), `grime` (black crust over a way out, `at` wipes a hole in it), `shaft` (inside of the pit during a fall, use with `tumble`), `bite_door` (the staff door splits into two rows of teeth, the boss's claw reaches in, `at` it snaps shut and tears the claw off), `lights_out` (the lamps die in three steps from `at`; `at: 0` = already dark), `gate` (stone arch with daylight, `at` an iron gate drops) |
 | `characters` | `who`, `x` or `from`/`to`, `action`, `mood`, `facing`, `hold`, `hold2`, `belt`, `tag` (name plate; on nibs a card on his collar, 5 letters or fewer), and `then`: a list of what they do next, each with `at` |
 | `props` | Things standing or lying around: `kind`, `x`, `at`, `state` (whole, dropped, broken) |
-| `outro` | The closing shot of **every** video: the text big, plus LIKE and SUBSCRIBE buttons. Use "Full story in bio" |
+| `outro` | The closing shot of **every** video: the text big, plus LIKE and SUBSCRIBE buttons. Use "Full story in bio". `outro_at: 2` waits two quiet seconds first (make `seconds` that much longer) |
 | `stamp` | Big words at the top for the first two seconds, like TEN MINUTES EARLIER |
 | `message` | A phone text sliding in at the top: `from`, `text`, `at` |
 | `hud` | System message panel: `title`, `lines`, `theme`, `at`, `side` |

@@ -110,6 +110,7 @@ export interface Shot {
   card?: StatCardData;
   stamp?: string; // big words at the top for the first two seconds, e.g. "Ten minutes earlier"
   message?: { from: string; text: string; at?: Cue }; // a phone text sliding in at the top
+  outro_at?: number; // seconds of quiet before the outro text appears
   outro?: string; // closing shot: this line big, plus LIKE and SUBSCRIBE; captions are hidden
   effects?: EffectCue[];
   timer?: { label: string; from: number; color?: string };

@@ -1468,7 +1468,8 @@
     }
    ],
    "outro": "Full story in bio",
-   "seconds": 2.6,
+   "outro_at": 2,
+   "seconds": 4.6,
    "sfx": [
     {
      "name": "heartbeat",

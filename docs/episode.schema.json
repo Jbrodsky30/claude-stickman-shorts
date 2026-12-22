@@ -718,6 +718,12 @@
               "at": { "type": ["number", "string"], "minimum": 0, "description": "When it arrives. Seconds into the shot, or one word from this shot's lines" }
             }
           },
+          "outro_at": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5,
+            "description": "Seconds of quiet picture before the outro text appears. Add them to seconds"
+          },
           "outro": {
             "type": "string",
             "maxLength": 40,
