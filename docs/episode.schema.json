@@ -168,6 +168,8 @@
                     "slip",
                     "faint",
                     "fall",
+                    "tumble",
+                    "panic",
                     "land",
                     "climb",
                     "eat",
@@ -175,7 +177,7 @@
                     "rise"
                   ],
                   "default": "idle",
-                  "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar and rise (out of the pit) = thrum."
+                  "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. tumble = falling through the air the whole shot, use with the shaft feature. panic = both hands on his head. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar and rise (out of the pit) = thrum."
                 },
                 "to": {
                   "type": "number",
@@ -199,6 +201,7 @@
                     "puddle",
                     "lantern",
                     "claw",
+                    "talon",
                     "badge"
                   ],
                   "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
@@ -239,6 +242,7 @@
                     "puddle",
                     "lantern",
                     "claw",
+                    "talon",
                     "badge",
                     "none"
                   ],
@@ -260,6 +264,7 @@
                     "puddle",
                     "lantern",
                     "claw",
+                    "talon",
                     "badge",
                     "none"
                   ],
@@ -315,6 +320,8 @@
                           "slip",
                           "faint",
                           "fall",
+                          "tumble",
+                          "panic",
                           "land",
                           "climb",
                           "eat",
@@ -322,7 +329,7 @@
                           "rise"
                         ],
                         "default": "idle",
-                        "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar and rise (out of the pit) = thrum."
+                        "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. tumble = falling through the air the whole shot, use with the shaft feature. panic = both hands on his head. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar and rise (out of the pit) = thrum."
                       },
                       "to": {
                         "type": "number",
@@ -346,6 +353,7 @@
                           "puddle",
                           "lantern",
                           "claw",
+                          "talon",
                           "badge"
                         ],
                         "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
@@ -386,6 +394,7 @@
                           "puddle",
                           "lantern",
                           "claw",
+                          "talon",
                           "badge",
                           "none"
                         ],
@@ -407,6 +416,7 @@
                           "puddle",
                           "lantern",
                           "claw",
+                          "talon",
                           "badge",
                           "none"
                         ],
@@ -445,6 +455,7 @@
                     "puddle",
                     "lantern",
                     "claw",
+                    "talon",
                     "badge"
                   ]
                 },
@@ -499,7 +510,9 @@
                     "pit",
                     "staff_door",
                     "red_seal",
-                    "grime"
+                    "grime",
+                    "shaft",
+                    "bite_door"
                   ]
                 },
                 "x": {
@@ -514,7 +527,7 @@
                     "string"
                   ],
                   "minimum": 0,
-                  "description": "staff_door: when it opens (leave out = stays shut). red_seal: when it slams on. grime: when it is wiped open. Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
+                  "description": "staff_door: when it opens (leave out = stays shut). red_seal: when it slams on. grime: when it is wiped open. bite_door: when the bite lands. Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
                 },
                 "width": {
                   "type": "number",

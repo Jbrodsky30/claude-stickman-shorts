@@ -5,7 +5,7 @@ import { C } from "./style";
  * Props. Units are character units (a person is about 680 tall). Origin = where the hand grips it.
  * box = [left, top, right, bottom] around the grip, used to stand a prop on the floor and to feed it to Nibs.
  */
-export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern", "claw", "badge"] as const;
+export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern", "claw", "talon", "badge"] as const;
 export type PropName = (typeof PROP_NAMES)[number];
 
 export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
@@ -23,6 +23,7 @@ export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
   puddle: [-230, -26, 230, 26],
   lantern: [-36, 0, 36, 120],
   claw: [-330, -150, 330, 150],
+  talon: [-30, -44, 210, 40],
   badge: [-74, -104, 74, 104],
 };
 
@@ -147,7 +148,15 @@ export const PropArt: React.FC<{ kind: PropName; frame?: number }> = ({ kind, fr
           <path d="M-120,-64 Q60,-112 330,-86 L330,96 Q80,104 -120,70 Q-176,4 -120,-64Z" fill="#5d5868" />
           <path d="M20,-70 Q140,-92 310,-68" stroke="#8a8398" strokeWidth={9} fill="none" />
           <path d="M60,-88 L96,-138 L124,-94 M170,-98 L210,-146 L232,-94" fill="#4a4557" />
-          {[-64, 0, 60].map((y, i) => <path key={y} d={`M-132,${y - 24} Q-262,${y - 40} -326,${y + 22 + i * 6} Q-236,${y + 14} -130,${y + 24}Z`} fill="#eee7d6" />)}
+          {[-64, 0, 60].map((y, i) => <path key={y} d={`M-132,${y - 24} Q-262,${y - 40} -326,${y + 22 + i * 6} Q-236,${y + 14} -130,${y + 24}Z`} fill="#dcc48c" />)}
+        </g>
+      );
+    case "talon":
+      // One claw bitten off the pit boss, with the torn end
+      return (
+        <g {...ink} strokeWidth={12}>
+          <path d="M-20,-34 Q120,-50 200,26 Q110,14 -20,34Z" fill="#dcc48c" />
+          <path d="M-24,-40 L20,-38 L6,-18 L24,-2 L4,14 L18,34 L-24,38Z" fill="#5d5868" />
         </g>
       );
     case "badge":

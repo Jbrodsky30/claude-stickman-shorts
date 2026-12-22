@@ -19,10 +19,10 @@
  "shots": [
   {
    "set": "pit",
-   "framing": "close",
+   "framing": "medium",
    "camera": {
-    "push": 1.2,
-    "shake": 18,
+    "push": 1.12,
+    "shake": 14,
     "shakeAt": 0
    },
    "characters": [
@@ -30,7 +30,9 @@
      "who": "milo",
      "x": 0.5,
      "facing": 1,
-     "mood": "scared"
+     "mood": "scared",
+     "action": "tumble",
+     "scale": 1.25
     }
    ],
    "sfx": [
@@ -52,6 +54,12 @@
      ],
      "tone": "Breathless, falling, scared."
     }
+   ],
+   "features": [
+    {
+     "type": "shaft",
+     "x": 0.66
+    }
    ]
   },
   {
@@ -60,7 +68,7 @@
    "camera": {
     "push": 1.08,
     "shake": 20,
-    "shakeAt": "monster"
+    "shakeAt": "bait"
    },
    "characters": [
     {
@@ -70,7 +78,7 @@
      "action": "rise",
      "then": [
       {
-       "at": "monster",
+       "at": "bait",
        "action": "roar"
       }
      ]
@@ -99,48 +107,22 @@
    "sfx": [
     {
      "name": "debris",
-     "at": 0.4
+     "at": 0.2
     },
     {
      "name": "train-rumble",
-     "at": "monster",
+     "at": "bait",
      "volume": 0.7
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "My captain needed bait. The gate only opens when the monster picks somebody.",
+     "text": "My captain needed bait.",
      "highlight": [
-      "BAIT",
-      "SOMEBODY"
+      "BAIT"
      ],
      "tone": "Fast and tense."
-    }
-   ]
-  },
-  {
-   "set": "cave",
-   "framing": "close",
-   "camera": {
-    "push": 1.15
-   },
-   "characters": [
-    {
-     "who": "kane",
-     "x": 0.5,
-     "facing": 1,
-     "mood": "smug"
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "kane",
-     "text": "Staff are expendable. That's the law.",
-     "highlight": [
-      "EXPENDABLE"
-     ],
-     "tone": "Bored and cold."
     }
    ]
   },
@@ -206,7 +188,8 @@
      "highlight": [
       "SERVICE"
      ],
-     "tone": "Polite and smooth, no guilt."
+     "tone": "Polite and smooth, no guilt.",
+     "pause": 0.6
     }
    ]
   },
@@ -221,50 +204,89 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.6,
+     "x": 0.5,
      "facing": -1,
      "action": "land",
      "mood": "scared",
      "then": [
       {
        "at": "why",
-       "action": "kneel",
-       "mood": "worried"
+       "action": "sit",
+       "mood": "surprised"
       },
       {
-       "at": "hold",
-       "mood": "surprised"
+       "at": "how",
+       "action": "panic",
+       "mood": "scared"
       }
      ]
     }
    ],
-   "features": [
-    {
-     "type": "staff_door",
-     "x": 0.2
-    }
-   ],
+   "features": [],
    "sfx": [
     {
      "name": "debris",
      "at": 0.45
-    },
-    {
-     "name": "light-buzz",
-     "at": "door",
-     "volume": 0.5
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Okay. I'm not dead. Why am I not dead? How am I getting home to my mom?",
+     "text": "Okay. I'm not dead.",
      "highlight": [
-      "DEAD",
+      "DEAD"
+     ],
+     "tone": "Out of breath, spiralling faster and faster.",
+     "pause": 0.6
+    },
+    {
+     "speaker": "narrator",
+     "text": "Why am I not dead?",
+     "highlight": [
+      "WHY"
+     ],
+     "tone": "Out of breath, spiralling faster and faster.",
+     "pause": 0.35
+    },
+    {
+     "speaker": "narrator",
+     "text": "How am I getting home to my mom?",
+     "highlight": [
       "MOM"
      ],
-     "tone": "Out of breath, spiralling faster and faster."
-    },
+     "tone": "Out of breath, spiralling faster and faster.",
+     "pause": 0.35
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "wide",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.72,
+     "facing": -1,
+     "mood": "surprised"
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.36
+    }
+   ],
+   "sfx": [
+    {
+     "name": "light-buzz",
+     "at": 0,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
     {
      "speaker": "narrator",
      "text": "Hold on. Why is there a door?",
@@ -365,26 +387,13 @@
   },
   {
    "set": "pit",
-   "framing": "close",
+   "framing": "medium",
    "camera": {
-    "push": 1.12,
-    "shake": 24,
+    "push": 1.06,
+    "shake": 26,
     "shakeAt": "bit"
    },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.5,
-     "facing": 1,
-     "mood": "scared",
-     "then": [
-      {
-       "at": "bit",
-       "mood": "surprised"
-      }
-     ]
-    }
-   ],
+   "characters": [],
    "sfx": [
     {
      "name": "hatch",
@@ -410,6 +419,13 @@
      ],
      "tone": "Shocked, thrilled.",
      "pause": 0.7
+    }
+   ],
+   "features": [
+    {
+     "type": "bite_door",
+     "x": 0.26,
+     "at": "bit"
     }
    ]
   },
@@ -438,7 +454,7 @@
     {
      "type": "staff_door",
      "x": 0.24,
-     "at": "door"
+     "at": 0
     }
    ],
    "sfx": [
@@ -511,7 +527,8 @@
     {
      "who": "nibs",
      "x": 0.64,
-     "facing": -1
+     "facing": -1,
+     "hold": "talon"
     },
     {
      "who": "milo",
@@ -543,6 +560,15 @@
      ],
      "tone": "A long breath, then completely baffled and flat.",
      "pause": 1.1
+    },
+    {
+     "speaker": "narrator",
+     "text": "Chewing on the claw.",
+     "highlight": [
+      "CLAW"
+     ],
+     "tone": "Flat, like he is reading a receipt.",
+     "pause": 0.5
     }
    ]
   },
@@ -563,9 +589,11 @@
      "then": [
       {
        "at": "hungry",
-       "mood": "angry"
+       "mood": "angry",
+       "hold": "none"
       }
-     ]
+     ],
+     "hold": "talon"
     }
    ],
    "effects": [
@@ -598,6 +626,45 @@
      ],
      "tone": "Slow, quiet, ominous.",
      "pause": 0.9
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.15
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "worried",
+     "then": [
+      {
+       "at": "looking",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Why is it looking at me?",
+     "highlight": [
+      "ME"
+     ],
+     "tone": "Tiny voice, not wanting to know the answer.",
+     "pause": 0.6
     }
    ]
   },

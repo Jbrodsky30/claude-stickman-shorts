@@ -11,7 +11,7 @@ import { EatenProp, HOLD_ANGLE, PlacedProp, PropArt, type PropName } from "../ki
 import { type Look, STAND, Stick, StickDefs } from "../kit/Stick";
 import { C, FONT } from "../kit/style";
 import { Outro } from "../kit/Outro";
-import { Grime, Pit, RedSeal, StaffDoor } from "../sets/Features";
+import { BiteDoor, Grime, Pit, RedSeal, Shaft, StaffDoor } from "../sets/Features";
 import { Cave, Home, PitFloor } from "../sets/Rooms";
 import { BackEnd, Ward } from "../sets/Staff";
 import { hallTorches, TorchHall, Village } from "../sets/Village";
@@ -145,7 +145,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
     if (c.who === "nibs") {
       const gs = s * 2;
       const lit = (shot.effects ?? []).some((e) => e.who === "nibs" && e.color !== undefined && frame >= Number(e.at ?? 0) * FPS);
-      body = <Goat x={x} floor={y - (a.walking ? Math.abs(Math.sin(frame / 3)) * 8 * s : 0)} scale={gs} facing={a.facing} walking={a.walking} phase={x / (260 * gs)} chew={a.action === "eat" ? 0 : 0.3 * (Math.sin(frame / 5) + 1)} mouthOpen={a.mouthOpen || (talking ? 1 : 0)} brow={a.mood === "angry" ? 1 : a.mood === "worried" ? -0.6 : undefined} eyeGlow={lit ? 1 : 0} />;
+      body = <Goat x={x} floor={y - (a.walking ? Math.abs(Math.sin(frame / 3)) * 8 * s : 0)} scale={gs} facing={a.facing} walking={a.walking} phase={x / (260 * gs)} chew={a.action === "eat" ? 0 : 0.3 * (Math.sin(frame / 5) + 1)} mouthOpen={a.mouthOpen || (talking ? 1 : 0)} brow={a.mood === "angry" ? 1 : a.mood === "worried" ? -0.6 : undefined} eyeGlow={lit ? 1 : 0} mouthful={a.hold ? <g transform="scale(0.36)"><PropArt kind={a.hold} frame={frame} /></g> : undefined} />;
     } else if (c.who === "thrum") body = <Thrum x={x} floor={y} scale={s} facing={a.facing} frame={frame} jaw={a.mouthOpen || (talking ? 0.6 : 0.15)} swipe={a.action === "swing" ? Math.max(0, Math.sin(frame / 7)) : a.action === "raise" ? 0.7 : 0} id={`th${i}`} />;
     else if (c.who === "dustrat") body = <Dustrat x={x} floor={y} scale={s} facing={a.facing} frame={frame + i * 9} walking={a.walking} />;
     else {
@@ -168,7 +168,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
     const hy = lying ? y - 210 * s : headTop - 10 * s;
     return (
       <g key={`${c.who}${i}`}>
-        {a.lift >= 0 && !inPit ? <ellipse cx={x} cy={floor + 4 * S} rx={shadowR * (lying ? 2.6 : 1) * Math.max(0.3, 1 - a.lift / (700 * s))} ry={15 * s} fill="#000" opacity={0.34} /> : null}
+        {a.lift >= 0 && !inPit && a.action !== "tumble" ? <ellipse cx={x} cy={floor + 4 * S} rx={shadowR * (lying ? 2.6 : 1) * Math.max(0.3, 1 - a.lift / (700 * s))} ry={15 * s} fill="#000" opacity={0.34} /> : null}
         <g clipPath={inPit ? "url(#pitClip)" : undefined}>{body}</g>
         {a.action === "hit" && a.impact >= 0 && a.impact < 8 ? <path d={star(150 * s * (0.6 + a.impact / 10))} transform={`translate(${x + a.facing * 90 * s},${chest - 60 * s}) rotate(${frame * 9})`} fill="#fff3b0" stroke="#ff8a3c" strokeWidth={14 * s} strokeLinejoin="round" /> : null}
         {a.action !== "hit" ? <Puffs x={x} y={floor} t={a.impact} s={s} /> : null}
@@ -178,7 +178,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
               return <path key={k} d={star(24 * s)} transform={`translate(${hx + Math.cos(an) * 105 * s},${hy + Math.sin(an) * 30 * s})`} fill="#ffe27a" stroke={C.ink} strokeWidth={5 * s} strokeLinejoin="round" />;
             })
           : null}
-        {c.tag && !lying && !["fall", "land", "slip", "climb"].includes(a.action) ? (
+        {c.tag && !lying && !["fall", "tumble", "land", "slip", "climb"].includes(a.action) ? (
           <g transform={`translate(${Math.min(W - 130 * u, Math.max(130 * u, x))},${Math.max(60 * u, headTop - 62 * u)})`}>
             <rect x={-(c.tag.length * 11.5 + 24) * u} y={-27 * u} width={(c.tag.length * 23 + 48) * u} height={54 * u} rx={10 * u} fill="#17131f" stroke={THEME.gold.main} strokeWidth={4 * u} />
             <text y={12 * u} textAnchor="middle" fontFamily={FONT.caption} fontWeight={900} fontSize={33 * u} fill={THEME.gold.main}>{c.tag}</text>
@@ -198,7 +198,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: "absolute", inset: 0, filter: blur ? `blur(${blur}px)` : undefined }}>
         <rect width={W} height={H} fill="#14111c" />
         <g transform={`translate(${tx},${ty}) scale(${z})`}>
-          <SetArt set={shot.set} W={W} H={H} ground={st.setGround} frame={frame} camX={camX / z} ownDoor={!features.some((f) => f.type === "staff_door")} />
+          <SetArt set={shot.set} W={W} H={H} ground={st.setGround} frame={frame} camX={camX / z} ownDoor={!features.some((f) => f.type === "staff_door" || f.type === "bite_door")} />
         </g>
       </svg>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: "absolute", inset: 0 }}>
@@ -208,6 +208,8 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           const at = Number(f.at ?? 0);
           if (f.type === "red_seal") return <RedSeal key={i} x={x} y={H * (st.tall ? 0.24 : 0.27)} r={(st.tall ? 170 : 190) * u} t={frame / FPS - at} />;
           if (f.type === "staff_door") return <StaffDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} open={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
+          if (f.type === "shaft") return <Shaft key={i} x={x} W={W} H={H} u={u} frame={frame} />;
+          if (f.type === "bite_door") return <BiteDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} t={frame - Math.round(at * FPS)} />;
           if (f.type === "grime") return <Grime key={i} x={x} floor={floor} s={S} frame={frame} wiped={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
           return <Pit key={i} x={x} w={pit!.w} top={pitTop} H={H} s={S} frame={frame} />;
         })}

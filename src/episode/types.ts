@@ -5,7 +5,7 @@ import type { PropName } from "../kit/Props";
 export type Mood = "neutral" | "happy" | "sad" | "angry" | "worried" | "surprised" | "smug" | "scared";
 export type Action =
   | "idle" | "walk" | "run" | "wave" | "raise" | "point" | "talk"
-  | "push" | "swing" | "hit" | "kneel" | "sit" | "slip" | "faint" | "fall" | "land" | "climb" | "eat" | "roar" | "rise";
+  | "push" | "swing" | "hit" | "kneel" | "sit" | "slip" | "faint" | "fall" | "tumble" | "panic" | "land" | "climb" | "eat" | "roar" | "rise";
 export type SetName = "village" | "hall" | "plain" | "home" | "cave" | "backend" | "ward" | "pit";
 export type Framing = "wide" | "medium" | "close" | "over";
 export type Theme = "gold" | "teal" | "red";
@@ -51,9 +51,9 @@ export interface PropCue {
 }
 
 export interface FeatureCue {
-  type: "pit" | "staff_door" | "red_seal" | "grime";
+  type: "pit" | "staff_door" | "red_seal" | "grime" | "shaft" | "bite_door";
   x?: number;
-  at?: Cue; // staff_door: when it opens. red_seal: when it slams shut. grime: when it is wiped open.
+  at?: Cue; // staff_door: when it opens. red_seal: when it slams shut. grime: when it is wiped open. bite_door: when it bites.
   width?: number; // pit width in character heights, default 0.8
 }
 

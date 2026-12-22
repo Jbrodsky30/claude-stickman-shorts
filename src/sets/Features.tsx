@@ -1,5 +1,6 @@
 import React from "react";
 import { Glow } from "../kit/Atmos";
+import { PropArt } from "../kit/Props";
 import { C } from "../kit/style";
 
 /** Things added on top of any set. s = character scale, so they always match the people next to them. */
@@ -107,6 +108,96 @@ export const Grime: React.FC<{ x: number; floor: number; s: number; frame: numbe
         ))}
       </g>
       {wiped > 0 ? <path d={`M-150,10 V${-holeH + 120} Q-150,${-holeH} 0,${-holeH} Q150,${-holeH} 150,${-holeH + 120} V10`} fill="none" stroke="#5fe3d0" strokeWidth={16} opacity={wiped} /> : null}
+    </g>
+  );
+};
+
+/** The inside of the pit while someone falls: the opening shrinks overhead with the captain looking down, the walls rush up. */
+export const Shaft: React.FC<{ x: number; W: number; H: number; u: number; frame: number }> = ({ x, W, H, u, frame }) => {
+  const k = 1 / (1 + frame / 26); // the way out gets smaller and smaller
+  const cy = H * 0.15;
+  const rx = 330 * u * k + 70 * u;
+  const ry = rx * 0.42;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="shaftBg" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#3b2f52" />
+          <stop offset="0.55" stopColor="#1b1226" />
+          <stop offset="1" stopColor="#8c2a26" />
+        </linearGradient>
+        <clipPath id="shaftHole"><ellipse cx={x} cy={cy} rx={rx} ry={ry} /></clipPath>
+      </defs>
+      <rect width={W} height={H} fill="url(#shaftBg)" />
+      {[-1, 1].map((d) => (
+        <path key={d} d={`M${x + d * rx},${cy} L${x + d * W * 0.62},${H} H${x + d * W} V${cy - H * 0.2} H${x + d * rx}Z`} fill="#2a1f3c" stroke={C.ink} strokeWidth={8 * u} />
+      ))}
+      {/* rocks on both walls and streaks of air, all rushing up */}
+      {Array.from({ length: 22 }, (_, i) => {
+        const wallSide = i % 2 ? 1 : -1;
+        const rock = i < 10;
+        const len = (rock ? 70 : 230 + ((i * 53) % 190)) * u;
+        const y = H + len - ((frame * (rock ? 62 : 96) * u + i * 397 * u) % (H + 2 * len));
+        const px = rock ? x + wallSide * W * (0.4 + ((i * 31) % 10) / 100) : W * (((i * 0.171) % 0.9) + 0.05);
+        return rock
+          ? <path key={i} d={`M${px - 60 * u},${y} l${40 * u},${-50 * u} l${70 * u},${14 * u} l${20 * u},${54 * u} l${-70 * u},${34 * u}Z`} fill="#4a3d5e" stroke={C.ink} strokeWidth={6 * u} strokeLinejoin="round" />
+          : <path key={i} d={`M${px},${y} v${len}`} stroke="#e9dcff" strokeWidth={(5 + (i % 3) * 3) * u} strokeLinecap="round" opacity={0.34} />;
+      })}
+      <Glow id="shaftLight" x={x} y={cy} r={rx * 1.9} color="#cdb4ff" strength={0.7} />
+      <ellipse cx={x} cy={cy} rx={rx} ry={ry} fill="#cdb4ff" stroke={C.ink} strokeWidth={9 * u} />
+      <g clipPath="url(#shaftHole)">
+        <g transform={`translate(${x},${cy + ry}) scale(${(ry / 150)})`} fill="#1a1322">
+          <path d="M-120,10 Q-110,-96 -34,-104 H34 Q110,-96 120,10Z" />
+          <circle cy={-150} r={62} />
+          <path d="M-66,-150 L-96,-206 L-30,-214 L40,-216 L66,-150Z" />
+        </g>
+      </g>
+      <Glow id="shaftDanger" x={x} y={H} r={W * 0.8} color="#ff4a3d" strength={0.55} />
+    </g>
+  );
+};
+
+/** STAFF ONLY door that bites. The boss's claw reaches for it from the right; at t = 0 jaws snap out, hang on, then tear the claw off. The door stays open. */
+export const BiteDoor: React.FC<{ x: number; floor: number; s: number; frame: number; t: number }> = ({ x, floor, s, frame, t }) => {
+  const ramp = (a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+  const open = ramp(-5, -1);
+  const out = ramp(-3, 1) * (1 - ramp(20, 27)); // how far the jaws are out of the door
+  const gape = t < 1 ? 38 : t < 10 ? 9 + 29 * Math.exp(-(t - 1) * 1.6) : 0;
+  const held = t >= 1 && t < 10; // the jaws hang on for a moment
+  const bitten = t >= 10;
+  const back = ramp(10, 20);
+  const tremble = Math.sin(frame * 1.9) * (held ? 20 : bitten ? 0 : 4);
+  const reach = Math.min(1, frame / 9);
+  const cy = -590;
+  const tooth = (px: number, h: number) => <rect key={px} x={px} y={Math.min(0, h)} width={52} height={Math.abs(h)} rx={9} fill="#f6f1e2" />;
+  const jaw = (up: 1 | -1) => (
+    <g transform={`rotate(${-up * gape})`}>
+      <path d={`M-60,0 V${-up * 118} Q120,${-up * 176} 262,${-up * 92} Q292,${-up * 44} 262,0Z`} fill="#262033" />
+      {[44, 98, 152, 206].map((px) => tooth(px, up * 40))}
+    </g>
+  );
+  return (
+    <g>
+      <StaffDoor x={x} floor={floor} s={s} frame={frame} open={open} />
+      <g transform={`translate(${x},${floor}) scale(${s})`} stroke={C.ink} strokeWidth={9} strokeLinejoin="round">
+        <defs>
+          <clipPath id="clawStump"><path d="M-128,-300 L-96,-60 L-136,-24 L-92,14 L-134,52 L-100,300 H900 V-300Z" /></clipPath>
+          <clipPath id="doorEdge"><rect x={-70} y={-1000} width={1400} height={1200} /></clipPath>
+        </defs>
+        <g transform={`translate(${590 + (1 - reach) * 420 + back * 760 + tremble},${cy}) scale(1.25)`}>
+          <g clipPath={bitten ? "url(#clawStump)" : undefined}><PropArt kind="claw" frame={frame} /></g>
+        </g>
+        {out > 0 ? <g clipPath="url(#doorEdge)"><g transform={`translate(${-250 + out * 270 + (held ? tremble * 0.6 : 0)},${cy}) scale(1.15)`}>{jaw(1)}{jaw(-1)}</g></g> : null}
+        {t >= 10 && t < 20 ? (
+          <g transform={`translate(230,${cy})`} strokeWidth={8}>
+            {Array.from({ length: 9 }, (_, i) => {
+              const a = (i / 9) * Math.PI * 2 + 0.2;
+              const d = 90 + (t - 10) * 24;
+              return <path key={i} d="M-26,-9 L44,0 L-26,9Z" transform={`translate(${Math.cos(a) * d},${Math.sin(a) * d}) rotate(${(a * 180) / Math.PI})`} fill={i % 2 ? "#fff3b0" : "#eee7d6"} />;
+            })}
+          </g>
+        ) : null}
+      </g>
     </g>
   );
 };

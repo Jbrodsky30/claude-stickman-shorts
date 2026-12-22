@@ -8,8 +8,8 @@ import { C } from "./style";
 export interface GoatLook { coat: string; shade: string; horn: string }
 export const NIBS_LOOK: GoatLook = { coat: "#ece7dc", shade: "#c9c1b2", horn: "#8a7a63" };
 
-export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?: number; phase?: number; walking?: boolean; chew?: number; look?: GoatLook; mouthOpen?: number; brow?: number; eyeGlow?: number }> = ({
-  x, floor, facing = 1, scale = 1, phase = 0, walking = false, chew = 0, look = NIBS_LOOK, mouthOpen = 0, brow, eyeGlow = 0,
+export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?: number; phase?: number; walking?: boolean; chew?: number; look?: GoatLook; mouthOpen?: number; brow?: number; eyeGlow?: number; mouthful?: React.ReactNode }> = ({
+  x, floor, facing = 1, scale = 1, phase = 0, walking = false, chew = 0, look = NIBS_LOOK, mouthOpen = 0, brow, eyeGlow = 0, mouthful,
 }) => {
   const ink = C.ink;
   const legLen = 62;
@@ -55,6 +55,8 @@ export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?:
       <path d={`M${hx + 22},${hy - 10} q36,2 42,20 q-6,12 -40,10Z`} fill={look.coat} stroke={ink} strokeWidth={6} strokeLinejoin="round" />
       <path d={`M${hx + 26},${hy + 18} q24,${jaw} 34,${jaw - 4}`} stroke={ink} strokeWidth={6} fill="none" strokeLinecap="round" />
       {gape > 0 ? <path d={`M${hx + 22},${hy + 10} L${hx + 66},${hy + 8} L${hx + 58},${hy + 14 + 34 * gape} L${hx + 24},${hy + 18 + 22 * gape}Z`} fill="#7a2f3a" stroke={ink} strokeWidth={6} strokeLinejoin="round" /> : null}
+      {/* something he is chewing on, sticking out of the front of his mouth */}
+      {mouthful ? <g transform={`translate(${hx + 48},${hy + 16}) rotate(${10 + 9 * chew})`}>{mouthful}</g> : null}
       {/* beard */}
       <path d={`M${hx + 30},${hy + 24} q-2,22 -12,30 q-4,-16 2,-30Z`} fill={look.shade} stroke={ink} strokeWidth={5} strokeLinejoin="round" />
       {/* ear */}

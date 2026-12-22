@@ -150,6 +150,7 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
       const a = p < 0.35 ? 0.6 + (p / 0.35) * 1.9 : p < 0.6 ? 2.5 - ((p - 0.35) / 0.25) * 2.1 : 0.4 + ((p - 0.6) / 0.4) * 0.2;
       r.pose = { ...STAND, armF: [a, 0.15], armB: [a - 0.5, 0.4], lean: p > 0.35 && p < 0.75 ? 0.2 : -0.04, legF: [0.3, 0.2], legB: [-0.3, 0] };
     } else if (action === "kneel") r.pose = { ...base, legF: [1.4, 1.42], legB: [0.02, 1.45], lean: 0.12, armF: [0.55, 0.5], headTilt: 0.12 };
+    else if (action === "panic") r.pose = { ...base, armF: [1.9 + 0.06 * Math.sin(frame / 1.7), 0.95], armB: [-1.9 - 0.06 * Math.cos(frame / 1.9), -0.95], headTilt: 0.13 * Math.sin(frame / 3.2), lean: 0.05 * Math.sin(frame / 5) };
     else if (action === "sit") { r.pose = { ...base, legF: [1.42, 0.05], legB: [1.25, -0.1], lean: -0.12, armB: [-0.6, 0.1], armF: [0.7, 0.5] }; hip = 34; }
     else if (action === "hit") {
       const p = clamp(t / 7);
@@ -178,6 +179,12 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
       hip = LIE;
       r.pose = t < T ? FLAIL(frame) : LYING;
       if (t > T) { r.dizzy = (t - T) / FPS; r.impact = t - T; r.lift = Math.abs(Math.sin(((t - T) / 9) * Math.PI)) * 44 * s * Math.exp(-(t - T) / 5); }
+    } else if (action === "tumble") {
+      // Mid air the whole shot: the frame falls with him, so he turns and drifts instead of dropping out of view.
+      r.pose = FLAIL(frame);
+      r.rot = f0 * (-30 + 20 * Math.sin(t / 10));
+      r.x = x + Math.sin(t / 11) * 26 * s;
+      r.lift = 0.075 * st.H + Math.sin(t / 8) * 34 * s;
     } else if (action === "fall") {
       if (pit) {
         const T = 13;
@@ -218,7 +225,7 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
 
     r.hipH = hip ?? hipHeight(r.pose);
     // Blend out of the previous action so nothing snaps (falling and landing start hard on purpose).
-    if (prev && !["fall", "land", "climb", "rise", "hit"].includes(action)) {
+    if (prev && !["fall", "tumble", "land", "climb", "rise", "hit"].includes(action)) {
       const m = ease(clamp(t / (prev.rot ? 14 : 5)));
       if (m < 1) {
         r.pose = lerpPose(prev.pose, r.pose, m);
