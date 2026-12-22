@@ -87,6 +87,8 @@ export interface Line {
   speaker?: string; // "narrator" or a cast id (that character's mouth moves)
   text: string;
   highlight?: string[]; // words shown in yellow
+  tone?: string; // how this line is said
+  take?: number; // another number gives another reading
   audio?: string; // path under public/, e.g. "audio/voice/ep001-03.wav"
   // Filled in by scripts/render-episode.mjs, never written by hand:
   durationSec?: number;
@@ -115,6 +117,7 @@ export interface EpisodeScript {
   id: string;
   title?: string;
   music?: "drone" | "none";
+  tones?: Record<string, string>; // speaker -> how they always sound, for voice models that take directions
   voices?: Record<string, string>; // speaker -> TTS voice id, e.g. { "narrator": "af_heart", "milo": "am_adam" }
   midpoint_shot?: number; // 0 based index of the first shot of Part 2 (Instagram split)
   shots: Shot[];

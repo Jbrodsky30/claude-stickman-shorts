@@ -3,15 +3,18 @@
  "title": "They Used the Janitor as Monster Bait",
  "music": "drone",
  "voices": {
-  "narrator": "am_adam",
-  "milo": "am_adam",
-  "kane": "bm_george",
-  "fighter": "am_onyx",
-  "villager1": "am_echo",
-  "villager2": "bf_emma",
-  "villager3": "am_liam",
-  "villager4": "af_nova",
-  "villager5": "bm_daniel"
+  "narrator": "aiden",
+  "milo": "aiden",
+  "kane": "aiden",
+  "fighter": "aiden",
+  "villager2": "aiden"
+ },
+ "tones": {
+  "narrator": "A young man telling a true story to a friend. Natural, dry humour, clear and close to the microphone. Medium fast.",
+  "milo": "A nervous teenage boy talking out loud in the scene. Slightly higher and quicker than the storyteller.",
+  "kane": "A powerful older captain. Deep, slow, smooth and cold. Never raises his voice.",
+  "fighter": "A big, loud, proud warrior. Rough and booming.",
+  "villager2": "A frightened young student. Higher, breathless, pleading."
  },
  "midpoint_shot": 32,
  "shots": [
@@ -55,7 +58,8 @@
      "highlight": [
       "FEED",
       "MONSTER"
-     ]
+     ],
+     "tone": "Quiet and tense, a slow start."
     }
    ]
   },
@@ -129,7 +133,8 @@
      "highlight": [
       "FIVE",
       "ME"
-     ]
+     ],
+     "tone": "Tense, a small pause before the last sentence."
     }
    ]
   },
@@ -160,7 +165,8 @@
      "text": "The janitor. Throw him in.",
      "highlight": [
       "JANITOR"
-     ]
+     ],
+     "tone": "Bored, like ordering lunch."
     }
    ]
   },
@@ -201,7 +207,8 @@
      "highlight": [
       "MILO",
       "MOP"
-     ]
+     ],
+     "tone": "Sudden change to dry and embarrassed."
     }
    ]
   },
@@ -268,7 +275,8 @@
      "highlight": [
       "MONSTERS",
       "KILL"
-     ]
+     ],
+     "tone": "Brisk and cheerful, like an advert."
     }
    ]
   },
@@ -328,7 +336,8 @@
      "text": "Then somebody has to clean up what's left.",
      "highlight": [
       "CLEAN"
-     ]
+     ],
+     "tone": "Flat and tired."
     }
    ]
   },
@@ -386,7 +395,8 @@
      "highlight": [
       "RICH",
       "BUS"
-     ]
+     ],
+     "tone": "Big and impressed, then flat on the last words."
     }
    ]
   },
@@ -439,7 +449,8 @@
      "highlight": [
       "ONE",
       "LIFE"
-     ]
+     ],
+     "tone": "Hopeful, a little magical."
     }
    ]
   },
@@ -507,7 +518,8 @@
      "highlight": [
       "KNIGHT",
       "JANITOR"
-     ]
+     ],
+     "tone": "Excited, then the air goes out on the last sentence."
     }
    ]
   },
@@ -532,7 +544,8 @@
      "highlight": [
       "F",
       "RANK"
-     ]
+     ],
+     "tone": "Deadpan."
     }
    ]
   },
@@ -566,7 +579,8 @@
      "highlight": [
       "MOM",
       "ASLEEP"
-     ]
+     ],
+     "tone": "Soft and honest. Slow down."
     }
    ]
   },
@@ -619,7 +633,8 @@
      "highlight": [
       "FRIDAY",
       "SIXTY"
-     ]
+     ],
+     "tone": "Soft, worried."
     }
    ]
   },
@@ -652,7 +667,8 @@
      "highlight": [
       "SUNDAY",
       "BETTER"
-     ]
+     ],
+     "tone": "Warm and quiet, a sad smile."
     }
    ]
   },
@@ -677,7 +693,8 @@
      "highlight": [
       "SIXTY",
       "DOLLARS"
-     ]
+     ],
+     "tone": "Quiet, matter of fact."
     }
    ]
   },
@@ -741,7 +758,8 @@
      "text": "Captain, the gate won't open!",
      "highlight": [
       "GATE"
-     ]
+     ],
+     "tone": "Shouting in panic."
     }
    ]
   },
@@ -803,7 +821,8 @@
      "highlight": [
       "PICKS",
       "OPENS"
-     ]
+     ],
+     "tone": "Calm, almost amused."
     }
    ]
   },
@@ -829,7 +848,8 @@
      "text": "But you're the strongest fighter in the city. Just kill it!",
      "highlight": [
       "STRONGEST"
-     ]
+     ],
+     "tone": "Desperate, raising the voice."
     }
    ]
   },
@@ -860,7 +880,8 @@
      "highlight": [
       "ONE",
       "GAMBLE"
-     ]
+     ],
+     "tone": "Very calm, reasonable, chilling."
     }
    ]
   },
@@ -890,7 +911,8 @@
      "text": "There has to be another way!",
      "highlight": [
       "ANOTHER"
-     ]
+     ],
+     "tone": "Nearly crying."
     }
    ]
   },
@@ -921,7 +943,8 @@
      "text": "There is. Pick one of your friends.",
      "highlight": [
       "FRIENDS"
-     ]
+     ],
+     "tone": "A cruel, quiet smile in the voice."
     }
    ]
   },
@@ -994,7 +1017,8 @@
      "highlight": [
       "NOBODY",
       "KIDS"
-     ]
+     ],
+     "tone": "Hurt, then forgiving."
     }
    ]
   },
@@ -1048,7 +1072,8 @@
      "text": "He's a person, though.",
      "highlight": [
       "PERSON"
-     ]
+     ],
+     "tone": "Small and unsure."
     },
     {
      "speaker": "kane",
@@ -1056,7 +1081,8 @@
      "highlight": [
       "STAFF",
       "EXPENDABLE"
-     ]
+     ],
+     "tone": "Patient, like explaining a rule to a child."
     }
    ]
   },
@@ -1088,7 +1114,8 @@
      "text": "It really is. They print it on the back of my badge.",
      "highlight": [
       "BADGE"
-     ]
+     ],
+     "tone": "Dry, deadpan joke."
     }
    ]
   },
@@ -1114,14 +1141,16 @@
      "text": "Sir, I have to be somewhere Friday.",
      "highlight": [
       "FRIDAY"
-     ]
+     ],
+     "tone": "Polite but terrified."
     },
     {
      "speaker": "kane",
      "text": "What's your name?",
      "highlight": [
       "NAME"
-     ]
+     ],
+     "tone": "Suddenly gentle, which makes it worse."
     }
    ]
   },
@@ -1145,7 +1174,8 @@
      "text": "Milo.",
      "highlight": [
       "MILO"
-     ]
+     ],
+     "tone": "Small and scared."
     }
    ]
   },
@@ -1186,7 +1216,8 @@
      "text": "And he pulled his glove tight.",
      "highlight": [
       "GLOVE"
-     ]
+     ],
+     "tone": "Hushed, dread building."
     }
    ]
   },
@@ -1251,7 +1282,8 @@
      "text": "Thank you, Milo.",
      "highlight": [
       "THANK"
-     ]
+     ],
+     "tone": "Warm and polite, no guilt at all."
     }
    ]
   },
@@ -1295,7 +1327,8 @@
      "highlight": [
       "LIFE",
       "BILL"
-     ]
+     ],
+     "tone": "Fast and breathless, falling, then deadpan on the last sentence."
     }
    ]
   },
@@ -1344,7 +1377,8 @@
      "highlight": [
       "NOBODY",
       "FRIDAY"
-     ]
+     ],
+     "tone": "Quiet, exhausted, in pain."
     }
    ]
   },
@@ -1433,7 +1467,8 @@
      "highlight": [
       "OPEN",
       "OUT"
-     ]
+     ],
+     "tone": "Quiet and bitter."
     }
    ]
   },
@@ -1484,7 +1519,8 @@
      "highlight": [
       "DOOR",
       "BORING"
-     ]
+     ],
+     "tone": "Hushed wonder, building."
     }
    ]
   },
@@ -1520,7 +1556,8 @@
      "highlight": [
       "STAFF",
       "ONLY"
-     ]
+     ],
+     "tone": "Whispered awe, a pause before the last two words."
     }
    ]
   },
@@ -1578,7 +1615,8 @@
      "highlight": [
       "THOUSAND",
       "WORK"
-     ]
+     ],
+     "tone": "Finding courage, a small grin."
     }
    ]
   },
@@ -1619,7 +1657,8 @@
      "highlight": [
       "PIPES",
       "FOREVER"
-     ]
+     ],
+     "tone": "Whispered, amazed."
     }
    ]
   },
@@ -1650,7 +1689,8 @@
      "text": "I've cleaned forty dungeons. I know what's behind the walls. It's rock. It's always rock.",
      "highlight": [
       "ROCK"
-     ]
+     ],
+     "tone": "Confused, thinking out loud."
     }
    ]
   },
@@ -1691,14 +1731,16 @@
      "highlight": [
       "CLEAN",
       "MOPPING"
-     ]
+     ],
+     "tone": "Whispered, creeped out."
     },
     {
      "speaker": "narrator",
      "text": "And whoever it was, they were eating.",
      "highlight": [
       "EATING"
-     ]
+     ],
+     "tone": "Whispered, frightened."
     }
    ]
   },
@@ -1753,7 +1795,8 @@
      "text": "Is that a goat?",
      "highlight": [
       "GOAT"
-     ]
+     ],
+     "tone": "Whispered disbelief."
     }
    ]
   },
@@ -1798,7 +1841,8 @@
      "text": "That is not a goat.",
      "highlight": [
       "NOT"
-     ]
+     ],
+     "tone": "Slow, horrified whisper."
     }
    ]
   },
@@ -1859,7 +1903,8 @@
      "highlight": [
       "LUNCH",
       "RAN"
-     ]
+     ],
+     "tone": "Fast and urgent."
     }
    ]
   },
@@ -1899,7 +1944,8 @@
      "highlight": [
       "ONE",
       "GUNK"
-     ]
+     ],
+     "tone": "Fast, out of breath."
     }
    ]
   },
@@ -1935,7 +1981,8 @@
      "highlight": [
       "DAY",
       "TEN"
-     ]
+     ],
+     "tone": "Fast, panic under control."
     }
    ]
   },
@@ -1989,7 +2036,8 @@
      "text": "Hey. Little guy. Move!",
      "highlight": [
       "MOVE"
-     ]
+     ],
+     "tone": "Urgent loud whisper, then a shout on the last word."
     }
    ]
   },
@@ -2026,7 +2074,8 @@
      "text": "Nobody had stood in front of me that day.",
      "highlight": [
       "NOBODY"
-     ]
+     ],
+     "tone": "Very quiet and sad."
     }
    ]
   },
@@ -2088,14 +2137,16 @@
      "highlight": [
       "BACK",
       "GOAT"
-     ]
+     ],
+     "tone": "Low and determined."
     },
     {
      "speaker": "narrator",
      "text": "It was a bad plan. I had a mop.",
      "highlight": [
       "MOP"
-     ]
+     ],
+     "tone": "Dry, self mocking."
     }
    ]
   },
@@ -2190,7 +2241,8 @@
      "text": "Did you just eat that?",
      "highlight": [
       "EAT"
-     ]
+     ],
+     "tone": "Shocked, voice cracking."
     }
    ]
   },
@@ -2263,7 +2315,8 @@
      "highlight": [
       "ONE",
       "SCOUR"
-     ]
+     ],
+     "tone": "Building wonder, the last word slow and important."
     }
    ]
   },
@@ -2287,7 +2340,8 @@
      "text": "Scour? Like, scrubbing?",
      "highlight": [
       "SCRUBBING"
-     ]
+     ],
+     "tone": "Let down and confused."
     }
    ]
   },
@@ -2358,7 +2412,8 @@
      "highlight": [
       "ONE",
       "WIPE"
-     ]
+     ],
+     "tone": "Slow, then sharp and triumphant."
     }
    ]
   },
@@ -2389,7 +2444,8 @@
      "highlight": [
       "NOT",
       "FREE"
-     ]
+     ],
+     "tone": "Deadpan."
     }
    ]
   },
@@ -2458,7 +2514,8 @@
      "text": "Okay. Okay. Come on, goat!",
      "highlight": [
       "GOAT"
-     ]
+     ],
+     "tone": "Panicked, shouting on the last word."
     }
    ]
   },
@@ -2500,7 +2557,8 @@
      "text": "The goat followed me up, nibbling my sleeve the whole way. I called it Nibs.",
      "highlight": [
       "NIBS"
-     ]
+     ],
+     "tone": "Warm and fond, a small laugh."
     }
    ]
   },
@@ -2536,14 +2594,16 @@
      "text": "At the top I turned around to say thank you.",
      "highlight": [
       "THANK"
-     ]
+     ],
+     "tone": "Gentle."
     },
     {
      "speaker": "narrator",
      "text": "Nobody there.",
      "highlight": [
       "NOBODY"
-     ]
+     ],
+     "tone": "Lonely, quiet."
     }
    ]
   },
@@ -2605,7 +2665,8 @@
      "highlight": [
       "RAN",
       "SAVE"
-     ]
+     ],
+     "tone": "Fake sadness for a crowd, slow and noble."
     }
    ]
   },
@@ -2650,7 +2711,8 @@
      "text": "They clapped. For him.",
      "highlight": [
       "HIM"
-     ]
+     ],
+     "tone": "Quiet disbelief, then bitter."
     }
    ]
   },
@@ -2681,7 +2743,8 @@
      "highlight": [
       "WALKED",
       "SIXTY"
-     ]
+     ],
+     "tone": "Tired and angry underneath."
     }
    ]
   },
@@ -2728,7 +2791,8 @@
      "text": "But my boots were wet.",
      "highlight": [
       "WET"
-     ]
+     ],
+     "tone": "Hushed, uh oh."
     }
    ]
   },
@@ -2761,7 +2825,8 @@
      "highlight": [
       "SAW",
       "MOP"
-     ]
+     ],
+     "tone": "Tense, heart pounding, slowing down."
     }
    ]
   },
@@ -2804,7 +2869,8 @@
      "highlight": [
       "RIGHT",
       "ME"
-     ]
+     ],
+     "tone": "Hushed dread."
     }
    ]
   },
@@ -2854,14 +2920,16 @@
      "text": "And very slowly, he pulled his glove tight.",
      "highlight": [
       "GLOVE"
-     ]
+     ],
+     "tone": "Very slow whisper."
     },
     {
      "speaker": "narrator",
      "text": "I'd seen him do that once before. Right before he pushed me.",
      "highlight": [
       "PUSHED"
-     ]
+     ],
+     "tone": "Whispered, scared, the last sentence slow."
     }
    ]
   },

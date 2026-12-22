@@ -3,15 +3,18 @@
  "title": "If You See This Door, Follow 3 Rules",
  "music": "drone",
  "voices": {
-  "narrator": "am_adam",
-  "milo": "am_adam",
-  "kane": "bm_george",
-  "fighter": "am_onyx",
-  "villager1": "am_echo",
-  "villager2": "bf_emma",
-  "villager3": "am_liam",
-  "villager4": "af_nova",
-  "villager5": "bm_daniel"
+  "narrator": "aiden",
+  "milo": "aiden",
+  "kane": "aiden",
+  "fighter": "aiden",
+  "villager2": "aiden"
+ },
+ "tones": {
+  "narrator": "A young man telling a true story to a friend. Natural, dry humour, clear and close to the microphone. Medium fast.",
+  "milo": "A nervous teenage boy talking out loud in the scene. Slightly higher and quicker than the storyteller.",
+  "kane": "A powerful older captain. Deep, slow, smooth and cold. Never raises his voice.",
+  "fighter": "A big, loud, proud warrior. Rough and booming.",
+  "villager2": "A frightened young student. Higher, breathless, pleading."
  },
  "shots": [
   {
@@ -52,7 +55,8 @@
      "highlight": [
       "DOOR",
       "THREE"
-     ]
+     ],
+     "tone": "Serious warning, low and slow."
     }
    ]
   },
@@ -108,7 +112,8 @@
      "highlight": [
       "ONE",
       "JANITORS"
-     ]
+     ],
+     "tone": "Confident, a little smug."
     }
    ]
   },
@@ -154,7 +159,8 @@
      "text": "That's a wall. You're pointing at a wall.",
      "highlight": [
       "WALL"
-     ]
+     ],
+     "tone": "Annoyed, as if talking to a fool."
     }
    ]
   },
@@ -230,7 +236,8 @@
      "highlight": [
       "TWO",
       "EATING"
-     ]
+     ],
+     "tone": "Careful and serious."
     }
    ]
   },
@@ -293,7 +300,8 @@
      "highlight": [
       "THREE",
       "NEVER"
-     ]
+     ],
+     "tone": "Slow and grave."
     }
    ]
   },
@@ -331,7 +339,8 @@
      "text": "Last night, it knocked.",
      "highlight": [
       "KNOCKED"
-     ]
+     ],
+     "tone": "Frightened whisper."
     }
    ]
   },
@@ -391,7 +400,8 @@
      "highlight": [
       "GOAT",
       "BACK"
-     ]
+     ],
+     "tone": "Horrified, very fast."
     }
    ]
   },
@@ -451,7 +461,8 @@
      "highlight": [
       "HANDLE",
       "TURNED"
-     ]
+     ],
+     "tone": "Slow whisper, nearly silent."
     }
    ]
   }

@@ -3,15 +3,18 @@
  "title": "He Challenged a Janitor on a Wet Floor",
  "music": "drone",
  "voices": {
-  "narrator": "am_adam",
-  "milo": "am_adam",
-  "kane": "bm_george",
-  "fighter": "am_onyx",
-  "villager1": "am_echo",
-  "villager2": "bf_emma",
-  "villager3": "am_liam",
-  "villager4": "af_nova",
-  "villager5": "bm_daniel"
+  "narrator": "aiden",
+  "milo": "aiden",
+  "kane": "aiden",
+  "fighter": "aiden",
+  "villager2": "aiden"
+ },
+ "tones": {
+  "narrator": "A young man telling a true story to a friend. Natural, dry humour, clear and close to the microphone. Medium fast.",
+  "milo": "A nervous teenage boy talking out loud in the scene. Slightly higher and quicker than the storyteller.",
+  "kane": "A powerful older captain. Deep, slow, smooth and cold. Never raises his voice.",
+  "fighter": "A big, loud, proud warrior. Rough and booming.",
+  "villager2": "A frightened young student. Higher, breathless, pleading."
  },
  "shots": [
   {
@@ -75,7 +78,8 @@
      "highlight": [
       "JANITOR",
       "WET"
-     ]
+     ],
+     "tone": "Like a sports commentator who can't believe it."
     }
    ]
   },
@@ -123,7 +127,8 @@
      "highlight": [
       "BACK",
       "MOPS"
-     ]
+     ],
+     "tone": "Casual and friendly."
     }
    ]
   },
@@ -147,7 +152,8 @@
      "text": "Pick up a real weapon, janitor.",
      "highlight": [
       "REAL"
-     ]
+     ],
+     "tone": "Sneering."
     }
    ]
   },
@@ -197,7 +203,8 @@
      "highlight": [
       "FINISH",
       "MOPPED"
-     ]
+     ],
+     "tone": "Calm and unbothered."
     }
    ]
   },
@@ -243,7 +250,8 @@
      "text": "I even put out the sign.",
      "highlight": [
       "SIGN"
-     ]
+     ],
+     "tone": "Reasonable, a bit proud."
     }
    ]
   },
@@ -269,7 +277,8 @@
      "text": "Stand still and fight me!",
      "highlight": [
       "FIGHT"
-     ]
+     ],
+     "tone": "Roaring with anger."
     }
    ]
   },
@@ -338,7 +347,8 @@
      "text": "He did not stand still.",
      "highlight": [
       "NOT"
-     ]
+     ],
+     "tone": "Deadpan, a pause before the last two words."
     }
    ]
   },
@@ -386,14 +396,16 @@
      "text": "Sir. There's a sign.",
      "highlight": [
       "SIGN"
-     ]
+     ],
+     "tone": "Polite customer service voice."
     },
     {
      "speaker": "fighter",
      "text": "I hate this dungeon.",
      "highlight": [
       "HATE"
-     ]
+     ],
+     "tone": "Defeated groan."
     }
    ]
   },
@@ -426,7 +438,8 @@
      "highlight": [
       "ONE",
       "ZERO"
-     ]
+     ],
+     "tone": "Quiet, very pleased with himself."
     }
    ]
   }

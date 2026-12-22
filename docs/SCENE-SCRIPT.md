@@ -55,6 +55,11 @@ land (falls in from above), climb (out of a pit). Nibs only: eat. Thrum: roar, r
 
 **Props:** mop, broom, bucket, keys, sword, shield, belt, phone, caution_sign, core, pipe, puddle, lantern, claw (one arm of the boss, reaching in from the right; use scale 1.5 or more), badge (STAFF, EXPENDABLE).
 
+**One voice, many characters.** Give every speaker the same id in `voices`, then describe how each one sounds in
+`tones`. Add `tone` to a line for how that moment is said ("Whispered, scared."). `take`: another number gives another
+reading of that line. Needs Qwen3-TTS CustomVoice 1.7B; Kokoro ignores all three. Lines that did not change keep their
+recording, so a fix to one line leaves the rest alone.
+
 **Cues.** Every `at` takes seconds or, better, **a word that is said in that shot**. `"at": "sword"` happens when the
 voice says "sword", so actions stay in time when real voices replace the silent timing. If the word comes twice, the
 first one counts.

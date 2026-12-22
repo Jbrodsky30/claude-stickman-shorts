@@ -3,15 +3,18 @@
  "title": "They Threw the Janitor to the Monster",
  "music": "drone",
  "voices": {
-  "narrator": "am_adam",
-  "milo": "am_adam",
-  "kane": "bm_george",
-  "fighter": "am_onyx",
-  "villager1": "am_echo",
-  "villager2": "bf_emma",
-  "villager3": "am_liam",
-  "villager4": "af_nova",
-  "villager5": "bm_daniel"
+  "narrator": "aiden",
+  "milo": "aiden",
+  "kane": "aiden",
+  "fighter": "aiden",
+  "villager2": "aiden"
+ },
+ "tones": {
+  "narrator": "A young man telling a true story to a friend. Natural, dry humour, clear and close to the microphone. Medium fast.",
+  "milo": "A nervous teenage boy talking out loud in the scene. Slightly higher and quicker than the storyteller.",
+  "kane": "A powerful older captain. Deep, slow, smooth and cold. Never raises his voice.",
+  "fighter": "A big, loud, proud warrior. Rough and booming.",
+  "villager2": "A frightened young student. Higher, breathless, pleading."
  },
  "shots": [
   {
@@ -46,7 +49,8 @@
      "text": "They threw me in because I'm the janitor.",
      "highlight": [
       "JANITOR"
-     ]
+     ],
+     "tone": "Breathless, falling, scared."
     }
    ]
   },
@@ -110,7 +114,8 @@
      "highlight": [
       "BAIT",
       "SOMEBODY"
-     ]
+     ],
+     "tone": "Fast and tense."
     }
    ]
   },
@@ -134,7 +139,8 @@
      "text": "Staff are expendable. That's the law.",
      "highlight": [
       "EXPENDABLE"
-     ]
+     ],
+     "tone": "Bored and cold."
     }
    ]
   },
@@ -199,7 +205,8 @@
      "text": "Thank you for your service.",
      "highlight": [
       "SERVICE"
-     ]
+     ],
+     "tone": "Polite and smooth, no guilt."
     }
    ]
   },
@@ -251,7 +258,8 @@
      "highlight": [
       "DEAD",
       "DOOR"
-     ]
+     ],
+     "tone": "Dazed, then curious."
     }
    ]
   },
@@ -281,7 +289,8 @@
      "highlight": [
       "STAFF",
       "ONLY"
-     ]
+     ],
+     "tone": "Hushed, a pause before the last two words."
     }
    ]
   },
@@ -327,7 +336,8 @@
      "text": "Well. I'm staff.",
      "highlight": [
       "STAFF"
-     ]
+     ],
+     "tone": "A shrug, a small brave grin."
     }
    ]
   },
@@ -381,7 +391,8 @@
      "text": "And something back there was already eating.",
      "highlight": [
       "EATING"
-     ]
+     ],
+     "tone": "Whispered, creeping."
     }
    ]
   },
@@ -431,7 +442,8 @@
      "text": "Then it looked at me.",
      "highlight": [
       "ME"
-     ]
+     ],
+     "tone": "Terrified whisper, slow."
     }
    ]
   }

@@ -3,15 +3,18 @@
  "title": "My Goat Ate His Magic Sword",
  "music": "drone",
  "voices": {
-  "narrator": "am_adam",
-  "milo": "am_adam",
-  "kane": "bm_george",
-  "fighter": "am_onyx",
-  "villager1": "am_echo",
-  "villager2": "bf_emma",
-  "villager3": "am_liam",
-  "villager4": "af_nova",
-  "villager5": "bm_daniel"
+  "narrator": "aiden",
+  "milo": "aiden",
+  "kane": "aiden",
+  "fighter": "aiden",
+  "villager2": "aiden"
+ },
+ "tones": {
+  "narrator": "A young man telling a true story to a friend. Natural, dry humour, clear and close to the microphone. Medium fast.",
+  "milo": "A nervous teenage boy talking out loud in the scene. Slightly higher and quicker than the storyteller.",
+  "kane": "A powerful older captain. Deep, slow, smooth and cold. Never raises his voice.",
+  "fighter": "A big, loud, proud warrior. Rough and booming.",
+  "villager2": "A frightened young student. Higher, breathless, pleading."
  },
  "shots": [
   {
@@ -70,7 +73,8 @@
      "highlight": [
       "ATE",
       "SWORD"
-     ]
+     ],
+     "tone": "Proud and deadpan."
     }
    ]
   },
@@ -102,7 +106,8 @@
      "text": "Tell your pet to back off!",
      "highlight": [
       "PET"
-     ]
+     ],
+     "tone": "Furious shout."
     }
    ]
   },
@@ -135,7 +140,8 @@
      "highlight": [
       "NOT",
       "HUNGRY"
-     ]
+     ],
+     "tone": "Calm and serious, like a warning."
     }
    ]
   },
@@ -190,7 +196,8 @@
      "highlight": [
       "SHIELD",
       "BELT"
-     ]
+     ],
+     "tone": "Playful, slowing down with menace."
     }
    ]
   },
@@ -221,7 +228,8 @@
      "text": "No. No, no, no.",
      "highlight": [
       "NO"
-     ]
+     ],
+     "tone": "Tiny scared voice, begging."
     }
    ]
   },
@@ -278,7 +286,8 @@
      "text": "Yes.",
      "highlight": [
       "YES"
-     ]
+     ],
+     "tone": "Deadpan and pleased."
     }
    ]
   },
@@ -334,14 +343,16 @@
      "text": "That sword cost more than your house!",
      "highlight": [
       "HOUSE"
-     ]
+     ],
+     "tone": "Outraged, voice cracking."
     },
     {
      "speaker": "milo",
      "text": "He says it needed salt.",
      "highlight": [
       "SALT"
-     ]
+     ],
+     "tone": "Innocent and polite."
     }
    ]
   },
@@ -388,7 +399,8 @@
      "text": "Nibs is still hungry.",
      "highlight": [
       "HUNGRY"
-     ]
+     ],
+     "tone": "Ominous, amused."
     }
    ]
   }

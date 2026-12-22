@@ -30,7 +30,14 @@
       "additionalProperties": {
         "type": "string"
       },
-      "description": "Speaker to TTS voice id, e.g. {\"narrator\":\"af_heart\",\"milo\":\"am_adam\"}"
+      "description": "Speaker to TTS voice id, e.g. {\"narrator\":\"aiden\",\"milo\":\"aiden\"}. Give everyone the same voice for one storyteller who acts every part"
+    },
+    "tones": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Speaker to how that character always sounds, in plain words, e.g. {\"kane\":\"Low, slow and cold.\"}. Needs a voice model that takes directions (Qwen3-TTS CustomVoice 1.7B); others ignore it"
     },
     "midpoint_shot": {
       "type": "integer",
@@ -761,6 +768,15 @@
                 "audio": {
                   "type": "string",
                   "description": "Optional existing voice file under public/, e.g. audio/voice/ep001-03.wav"
+                },
+                "tone": {
+                  "type": "string",
+                  "description": "How this one line is said, added to the speaker's entry in tones, e.g. \"Whispered, scared.\""
+                },
+                "take": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Change the number to get a different reading of this line. The same number gives the same reading"
                 }
               }
             }

@@ -64,11 +64,13 @@ TTS_URL=http://localhost:8880 TTS_MODEL=mlx-community/Kokoro-82M-bf16 \
 ### The pilot videos in one command
 
 ```bash
+bash scripts/make-pilot.sh audition        # voice only: hear two voices act the same four lines, then pick one
 bash scripts/make-pilot.sh                 # four Shorts and Episode 1, with voices, into out/pilot
 bash scripts/make-pilot.sh short3-goat     # just one of them
 ```
 
-It starts the voice server for you if it is not running, and says so if any line ends up without a voice.
+These use Qwen3-TTS instead of Kokoro, because it can act: one voice, a different tone per character and line.
+The first run downloads it (a few GB). The command starts the voice server for you if it is not running, and says so if any line ends up without a voice.
 
 ## 5. Preview and edit by hand
 

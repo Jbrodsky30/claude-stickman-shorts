@@ -22,7 +22,7 @@
  *   {"ok":false,"error":"..."}   (exit code 1)
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -153,14 +153,27 @@ ep.shots.forEach((s, i) => {
       const voice = ep.voices?.[l.speaker ?? "narrator"] ?? ep.voices?.narrator ?? process.env.VOICE;
       if (!voice) warnings.push(`no voice for speaker "${l.speaker ?? "narrator"}" (set "voices" in the script or VOICE); line timed silently`);
       else {
-        const r = spawnSync("node", [path.join(root, "scripts/voiceover.mjs"), name, l.text, "--voice", voice, "--trim", "--loud", "-16"], { cwd: root, encoding: "utf8" });
+        const who = l.speaker ?? "narrator";
+        const tone = [ep.tones?.[who], l.tone].filter(Boolean).join(" ");
+        const extra = [...(tone ? ["--tone", tone] : []), "--take", String(l.take ?? 1)];
+        // An unchanged line keeps its recording, so fixing one line never changes the others.
+        const wav = path.join(root, "public/audio/voice", `${name}.wav`);
+        const keyFile = `${wav}.key`;
+        const key = JSON.stringify([l.text, voice, tone, l.take ?? 1, process.env.TTS_MODEL ?? "", process.env.TTS_URL ?? ""]);
+        if (existsSync(wav) && existsSync(path.join(root, "public/captions", `${name}.json`)) && existsSync(keyFile) && readFileSync(keyFile, "utf8") === key) {
+          l.audio = `audio/voice/${name}.wav`;
+        } else {
+        rmSync(keyFile, { force: true });
+        const r = spawnSync("node", [path.join(root, "scripts/voiceover.mjs"), name, l.text, "--voice", voice, "--trim", "--loud", "-16", ...extra], { cwd: root, encoding: "utf8" });
         if (r.status === 0) {
           l.audio = `audio/voice/${name}.wav`;
+          writeFileSync(keyFile, key);
           const capLine = (r.stdout || "").split("\n").find((x) => x.startsWith("captions"));
           if (capLine) log(`${name}: ${capLine.replace(/^captions\s+\S+\s*/, "")}`);
           if (/estimated|speech regions/.test(capLine ?? "")) timingEstimated.push(name);
         }
         else warnings.push(`voice failed for ${name}: ${(r.stderr || r.stdout || "").trim().split("\n").pop()}`);
+        }
       }
     }
     if (l.audio) {

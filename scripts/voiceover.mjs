@@ -8,6 +8,9 @@
  * Options:
  *   --voice <id>      voice / profile id on the TTS server (or env VOICE)
  *   --from <wav>      skip synthesis, use this audio file
+ *   --tone <text>     how to say it, in plain words. Used by Qwen3-TTS CustomVoice 1.7B (same voice, different acting)
+ *                     and by OpenAI style models that accept "instructions"
+ *   --take <n>        another number gives another reading; the same number repeats the same one (Qwen only)
  *   --engine <id>     VoiceStudio only: use its native /generate endpoint with this engine (e.g. omnivoice, mlx-audio)
  *   --trim            cut edge silence (keeps 40 ms lead, 80 ms tail)
  *   --loud <LUFS>     de-click + ONE linear gain to this loudness (use -16), peak capped at -1 dBFS
@@ -39,6 +42,8 @@ const has = (flag) => {
 };
 const voice = opt("--voice") ?? process.env.VOICE;
 const engine = opt("--engine");
+const tone = opt("--tone");
+const take = Number(opt("--take") ?? 1);
 const loudArg = opt("--loud");
 const loudTarget = loudArg ? Number(loudArg) : null;
 const fromWav = opt("--from");
@@ -70,12 +75,15 @@ if (fromWav) {
       form.append("language", "English");
       res = await fetch(`${API}/generate`, { method: "POST", body: form });
     } else {
+      const model = process.env.TTS_MODEL ?? "tts-1";
+      // mlx-audio calls the direction "instruct" and takes a seed; OpenAI calls it "instructions".
+      const acting = /qwen/i.test(model) ? { seed: 1000 + take, lang_code: "english", ...(tone ? { instruct: tone } : {}) } : tone ? { instructions: tone } : {};
       const headers = { "Content-Type": "application/json" };
       if (process.env.TTS_API_KEY) headers.Authorization = `Bearer ${process.env.TTS_API_KEY}`;
       res = await fetch(`${API}/v1/audio/speech`, {
         method: "POST",
         headers,
-        body: JSON.stringify({ model: process.env.TTS_MODEL ?? "tts-1", voice, input: text, response_format: "wav" }),
+        body: JSON.stringify({ model, voice, input: text, response_format: "wav", ...acting }),
       });
     }
   } catch (err) {
