@@ -63,11 +63,56 @@ export const alignWords = (script, heard) => {
   return { times, matched: matched / n };
 };
 
+/** Reads a 16 bit WAV: { channels, rate, block (bytes per sample), total (samples), data }. */
+export const readWav = (file) => {
+  const wav = readFileSync(file);
+  if (wav.toString("latin1", 0, 4) !== "RIFF") throw new Error(`${file} is not a WAV file`);
+  const chunks = {};
+  for (let at = 12; at + 8 <= wav.length; ) {
+    const size = wav.readUInt32LE(at + 4);
+    chunks[wav.toString("latin1", at, at + 4)] ??= wav.subarray(at + 8, Math.min(wav.length, at + 8 + size));
+    at += 8 + size + (size % 2);
+  }
+  const fmt = chunks["fmt "], data = chunks.data;
+  if (!fmt || !data || fmt.readUInt16LE(14) !== 16) throw new Error(`${file} is not a 16 bit WAV file`);
+  const channels = fmt.readUInt16LE(2), block = channels * 2;
+  return { channels, rate: fmt.readUInt32LE(4), block, total: Math.floor(data.length / block), data };
+};
+
+/**
+ * Finds where to cut between two words. Whisper's times are a little off, so a cut placed by them alone can clip the
+ * end of a word. This looks at the sound near `target` for the quietest frame, and measures the silence around it.
+ */
+export const quietFinder = ({ rate, block, total, data }, FPS = 30) => {
+  const STEP = 0.01, n = Math.round(rate * STEP);
+  const level = Array.from({ length: Math.ceil(total / n) }, (_, i) => {
+    let top = 0;
+    for (let s = i * n; s < Math.min(total, (i + 1) * n); s++) top = Math.max(top, Math.abs(data.readInt16LE(s * block)));
+    return top;
+  });
+  const loudest = level.reduce((a, b) => Math.max(a, b), 1);
+  const at = (sec) => (level[Math.floor(sec / STEP + 1e-6)] ?? 0) / loudest;
+  return (target) => {
+    let best = null;
+    for (let f = Math.max(0, Math.ceil((target - 0.2) * FPS)); f <= (target + 0.3) * FPS; f++) {
+      const sec = f / FPS;
+      const score = Math.max(0.01, at(sec - STEP), at(sec), at(sec + STEP)) + Math.abs(sec - target) * 0.02;
+      if (!best || score < best.score) best = { cut: sec, score };
+    }
+    const quiet = 0.03;
+    let from = best.cut, to = best.cut;
+    while (from > 0 && at(from - STEP) < quiet) from -= STEP;
+    while (to < total / rate && at(to) < quiet) to += STEP;
+    return { cut: best.cut, silence: to - from };
+  };
+};
+
 /**
  * Puts exact frames on every shot and line (`start`, `frames`) and returns the pieces of the take to play.
  * A cut lands just before the next shot's first word, so each pause belongs to the shot that earned it.
+ * `findQuiet` (from quietFinder) moves the cuts to real silence. Without it they follow the word times.
  */
-export const timeTake = (ep, heard, takeSec, FPS = 30) => {
+export const timeTake = (ep, heard, takeSec, FPS = 30, findQuiet = null) => {
   const EARLY = 0.12; // cut this long before the next word
   const all = ep.shots.flatMap((s) => (s.lines ?? []).flatMap((l) => split(l.text)));
   const { times, matched } = alignWords(all, heard);
@@ -80,8 +125,20 @@ export const timeTake = (ep, heard, takeSec, FPS = 30) => {
       at += ws.length;
       return { l, ws, t };
     });
-    return lines.length ? { lines, from: lines[0].t[0].start } : null;
+    return lines.length ? { lines } : null;
   });
+  // The gap in front of every line: where to cut, and how much silence is already there.
+  let before = null;
+  for (const line of spoken.flatMap((s) => s?.lines ?? [])) {
+    const first = line.t[0];
+    line.gap = { cut: first.start - EARLY, silence: before ? first.start - before.end : 0 };
+    if (before && findQuiet) {
+      line.gap = findQuiet(line.gap.cut);
+      first.start = Math.max(first.start, line.gap.cut);
+      first.end = Math.max(first.end, first.start + 0.05);
+    }
+    before = line.t.at(-1);
+  }
   const last = spoken.reduce((a, s, i) => (s ? i : a), 0);
   const pieces = [];
   let frame = 0; // where we are in the video
@@ -98,8 +155,8 @@ export const timeTake = (ep, heard, takeSec, FPS = 30) => {
       return;
     }
     const next = spoken.slice(i + 1).find(Boolean);
-    const nextLine = ep.shots.slice(i + 1).find((x) => (x.lines ?? []).length)?.lines[0];
-    const end = next ? Math.round(Math.max(sp.from + 0.2, next.from - EARLY) * FPS) : Math.round(takeSec * FPS);
+    const nextLine = next?.lines[0];
+    const end = next ? Math.round(Math.max(sp.lines[0].t[0].start + 0.2, nextLine.gap.cut) * FPS) : Math.round(takeSec * FPS);
     const base = head;
     let waited = 0; // frames added inside this shot
     const play = (to) => {
@@ -110,12 +167,13 @@ export const timeTake = (ep, heard, takeSec, FPS = 30) => {
       head = to;
     };
     // A line can ask for more silence than the storyteller left ("pause"). The picture holds and the take waits.
-    const missing = (line, startsAt, before) => Math.max(0, Math.round(((line?.pause ?? 0) - (startsAt - before)) * FPS));
-    sp.lines.forEach(({ l, ws, t }, k) => {
+    const missing = ({ l, gap }) => Math.max(0, Math.round(((l.pause ?? 0) - gap.silence) * FPS));
+    sp.lines.forEach((line, k) => {
+      const { l, ws, t } = line;
       const a = t[0].start, b = Math.max(a + 0.1, t.at(-1).end);
-      const hold = k ? missing(l, a, sp.lines[k - 1].t.at(-1).end) : 0;
+      const hold = k ? missing(line) : 0;
       if (hold) {
-        play(Math.round((a - EARLY) * FPS));
+        play(Math.round(line.gap.cut * FPS));
         waited += hold;
         piece = null;
       }
@@ -130,7 +188,7 @@ export const timeTake = (ep, heard, takeSec, FPS = 30) => {
     });
     play(end);
     const used = end - base + waited;
-    const after = next ? missing(nextLine, next.from, sp.lines.at(-1).t.at(-1).end) : 0;
+    const after = next ? missing(nextLine) : 0;
     if (after) piece = null;
     const tail = sp.lines.at(-1).l;
     s.frames = i === last ? Math.max(used, tail.start + tail.frames + Math.round(1.2 * FPS), Math.round((s.outro ? s.seconds ?? 0 : 0) * FPS)) : Math.max(1, used + after);

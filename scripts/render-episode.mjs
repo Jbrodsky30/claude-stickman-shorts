@@ -27,7 +27,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { hearWords, timeTake } from "./take.mjs";
+import { hearWords, quietFinder, readWav, timeTake } from "./take.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const log = (...a) => console.error("[render-episode]", ...a);
@@ -222,7 +222,7 @@ if (takeFile) {
   let timed;
   try {
     const heard = takeWords ? JSON.parse(readFileSync(path.resolve(takeWords), "utf8")) : hearWords(wav, path.join(root, "out/.whisper"));
-    timed = timeTake(ep, heard, probeSeconds(wav) ?? 0);
+    timed = timeTake(ep, heard, probeSeconds(wav) ?? 0, 30, quietFinder(readWav(wav)));
   } catch (e) {
     fail(`could not time the take: ${e.message}`);
   }

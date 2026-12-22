@@ -7,7 +7,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { hearWords, timeTake } from "./take.mjs";
+import { hearWords, quietFinder, readWav, timeTake } from "./take.mjs";
 
 const [script, take, out, words] = process.argv.slice(2);
 if (!out) {
@@ -15,22 +15,12 @@ if (!out) {
   process.exit(1);
 }
 const FPS = 30;
-const wav = readFileSync(take);
-if (wav.toString("latin1", 0, 4) !== "RIFF") throw new Error(`${take} is not a WAV file`);
-const chunks = {};
-for (let at = 12; at + 8 <= wav.length; ) {
-  const size = wav.readUInt32LE(at + 4);
-  chunks[wav.toString("latin1", at, at + 4)] ??= wav.subarray(at + 8, Math.min(wav.length, at + 8 + size));
-  at += 8 + size + (size % 2);
-}
-const fmt = chunks["fmt "], data = chunks.data;
-if (!fmt || !data || fmt.readUInt16LE(14) !== 16) throw new Error(`${take} is not a 16 bit WAV file`);
-const channels = fmt.readUInt16LE(2), rate = fmt.readUInt32LE(4), block = channels * 2;
-const total = Math.floor(data.length / block);
+const wav = readWav(take);
+const { channels, rate, block, total, data } = wav;
 
 const ep = JSON.parse(readFileSync(script, "utf8"));
 const heard = words ? JSON.parse(readFileSync(words, "utf8")) : hearWords(path.resolve(take), "out/.whisper");
-const { pieces, matched } = timeTake(ep, heard, total / rate, FPS);
+const { pieces, matched } = timeTake(ep, heard, total / rate, FPS, quietFinder(wav));
 if (matched < 0.8) throw new Error(`the take does not match the script: only ${Math.round(matched * 100)}% of the words are the same`);
 
 const sample = (frames) => Math.round((frames / FPS) * rate);
