@@ -403,6 +403,55 @@
      "tone": "Ominous, amused."
     }
    ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "happy",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "like",
+       "action": "wave",
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.68,
+     "facing": -1
+    }
+   ],
+   "outro": "Full story in bio",
+   "seconds": 3.4,
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.75,
+     "volume": 0.5
+    },
+    {
+     "name": "ding",
+     "at": 1.15,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Full story in bio. Like and subscribe.",
+     "tone": "Friendly and quick, a smile in the voice."
+    }
+   ]
   }
  ]
 }

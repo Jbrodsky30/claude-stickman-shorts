@@ -16,35 +16,29 @@
   "fighter": "A big, loud, proud warrior. Rough and booming.",
   "villager2": "A frightened young student. Higher, breathless, pleading."
  },
- "midpoint_shot": 32,
+ "midpoint_shot": 35,
  "shots": [
   {
-   "set": "cave",
+   "set": "pit",
    "framing": "close",
    "camera": {
-    "push": 1.12,
-    "shake": 14,
-    "shakeAt": "monster"
+    "push": 1.18,
+    "shake": 20,
+    "shakeAt": 0
    },
    "characters": [
     {
      "who": "milo",
      "x": 0.5,
-     "facing": -1,
-     "mood": "scared",
-     "then": [
-      {
-       "at": "monster",
-       "mood": "surprised"
-      }
-     ]
+     "facing": 1,
+     "mood": "scared"
     }
    ],
    "sfx": [
     {
-     "name": "seal-boom",
-     "at": 0.1,
-     "volume": 0.7
+     "name": "door-pound",
+     "at": 0,
+     "volume": 0.9
     },
     {
      "name": "sub-hit",
@@ -54,161 +48,157 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "The captain needed somebody to feed to the monster.",
+     "text": "I was left for the monster.",
      "highlight": [
-      "FEED",
+      "LEFT",
       "MONSTER"
      ],
-     "tone": "Quiet and tense, a slow start."
+     "tone": "Breathless and scared, straight into the listener's ear."
     }
    ]
   },
   {
-   "set": "cave",
-   "framing": "wide",
+   "set": "pit",
+   "framing": "medium",
    "camera": {
-    "push": 1.06
+    "push": 1.08,
+    "shake": 20,
+    "shakeAt": 0.1
    },
    "characters": [
     {
-     "who": "villager1",
-     "x": 0.08,
-     "facing": 1,
-     "mood": "scared"
-    },
-    {
-     "who": "villager2",
-     "x": 0.22,
-     "facing": 1,
-     "mood": "worried"
-    },
-    {
-     "who": "kane",
-     "x": 0.42,
-     "facing": -1,
-     "then": [
-      {
-       "at": "only",
-       "facing": 1,
-       "mood": "smug"
-      }
-     ]
-    },
-    {
-     "who": "villager3",
-     "x": 0.62,
-     "facing": -1,
-     "mood": "scared"
-    },
-    {
-     "who": "villager4",
-     "x": 0.75,
-     "facing": -1,
-     "mood": "worried"
-    },
-    {
      "who": "milo",
-     "x": 0.92,
-     "facing": -1,
-     "mood": "worried",
+     "x": 0.42,
+     "facing": 1,
+     "mood": "scared",
      "hold": "mop",
      "then": [
       {
-       "at": "me",
+       "at": "mop",
+       "action": "raise"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.94,
+     "y": 0.5,
+     "scale": 1.7,
+     "at": 0.1
+    }
+   ],
+   "timer": {
+    "label": "CLAW IN",
+    "from": 10
+   },
+   "sfx": [
+    {
+     "name": "debris",
+     "at": 0.1,
+     "volume": 0.7
+    },
+    {
+     "name": "tick",
+     "at": "ten",
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I had a mop, and about ten seconds to live.",
+     "highlight": [
+      "MOP",
+      "TEN"
+     ],
+     "tone": "Fast, shaky, a tiny joke in it."
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.22
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": "behind",
+       "facing": -1,
        "mood": "surprised"
       }
      ]
     }
    ],
-   "features": [
+   "sfx": [
     {
-     "type": "red_seal",
-     "x": 0.3
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.8
+    },
+    {
+     "name": "crank",
+     "at": "chewing"
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "He had five people to pick from. He only looked at me.",
+     "text": "Then something behind me started chewing.",
      "highlight": [
-      "FIVE",
-      "ME"
+      "BEHIND",
+      "CHEWING"
      ],
-     "tone": "Tense, a small pause before the last sentence."
+     "tone": "Frozen whisper, slow."
     }
    ]
   },
   {
-   "set": "cave",
-   "framing": "close",
+   "set": "village",
+   "framing": "wide",
    "camera": {
-    "push": 1.14
+    "push": 1.06,
+    "pan": 0.2
    },
    "characters": [
     {
-     "who": "kane",
-     "x": 0.5,
+     "who": "milo",
+     "x": 0.12,
+     "action": "walk",
+     "to": 0.5,
      "facing": 1,
-     "mood": "smug"
+     "hold": "mop"
     }
    ],
    "sfx": [
     {
-     "name": "card-slam",
-     "at": 0.3,
+     "name": "whoosh",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "name": "footsteps",
+     "at": 0.4,
      "volume": 0.4
     }
    ],
    "lines": [
     {
-     "speaker": "kane",
-     "text": "The janitor. Throw him in.",
-     "highlight": [
-      "JANITOR"
-     ],
-     "tone": "Bored, like ordering lunch."
-    }
-   ]
-  },
-  {
-   "set": "cave",
-   "framing": "medium",
-   "camera": {
-    "push": 1.08
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.5,
-     "facing": -1,
-     "mood": "surprised",
-     "tag": "MILO",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "mop",
-       "action": "raise",
-       "mood": "worried"
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "tinnitus",
-     "at": 0,
-     "volume": 0.3
-    }
-   ],
-   "lines": [
-    {
      "speaker": "narrator",
-     "text": "That's me. Milo. I'm the one holding the mop.",
+     "text": "Let me back up. In the land of Tallow, there's a dungeon under every town.",
      "highlight": [
-      "MILO",
-      "MOP"
+      "TALLOW",
+      "DUNGEON"
      ],
-     "tone": "Sudden change to dry and embarrassed."
+     "tone": "Relaxed and warm, like opening a storybook."
     }
    ]
   },
@@ -271,7 +261,7 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Here's how it works. Monsters live in dungeons. Fighters go in and kill them.",
+     "text": "Monsters live down there. Fighters go in and kill them.",
      "highlight": [
       "MONSTERS",
       "KILL"
@@ -338,6 +328,41 @@
       "CLEAN"
      ],
      "tone": "Flat and tired."
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "neutral",
+     "tag": "MILO",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "mop",
+       "action": "raise",
+       "mood": "worried"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "That's me. Milo. I'm the one holding the mop.",
+     "highlight": [
+      "MILO",
+      "MOP"
+     ],
+     "tone": "Sudden change to dry and embarrassed."
     }
    ]
   },
@@ -1024,6 +1049,44 @@
   },
   {
    "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.14
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": "janitor",
+       "mood": "smug"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "card-slam",
+     "at": "janitor",
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Then I'll pick. The janitor.",
+     "highlight": [
+      "JANITOR"
+     ],
+     "tone": "Bored, like ordering lunch."
+    }
+   ]
+  },
+  {
+   "set": "cave",
    "framing": "medium",
    "camera": {
     "push": 1.05
@@ -1474,21 +1537,84 @@
   },
   {
    "set": "pit",
-   "framing": "wide",
+   "framing": "medium",
    "camera": {
-    "push": 1.14
+    "push": 1.06,
+    "shake": 22,
+    "shakeAt": "monster"
    },
    "characters": [
     {
      "who": "milo",
-     "x": 0.3,
+     "x": 0.44,
      "facing": 1,
      "action": "sit",
      "mood": "sad",
      "then": [
       {
-       "at": "saw",
+       "at": "monster",
        "action": "idle",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.96,
+     "y": 0.5,
+     "scale": 1.7,
+     "at": "monster"
+    },
+    {
+     "kind": "mop",
+     "x": 0.3,
+     "state": "dropped"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "train-rumble",
+     "at": 0,
+     "volume": 0.5
+    },
+    {
+     "name": "debris",
+     "at": "monster"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Then the monster came down for its lunch.",
+     "highlight": [
+      "MONSTER",
+      "LUNCH"
+     ],
+     "tone": "Low dread, dry on the last word."
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "wide",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.62,
+     "action": "walk",
+     "to": 0.34,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "cold",
+       "facing": -1,
        "mood": "surprised"
       }
      ]
@@ -1497,13 +1623,18 @@
    "features": [
     {
      "type": "staff_door",
-     "x": 0.72
+     "x": 0.2
     }
    ],
    "sfx": [
     {
+     "name": "footsteps",
+     "at": 0,
+     "volume": 0.4
+    },
+    {
      "name": "light-buzz",
-     "at": "saw",
+     "at": "cold",
      "volume": 0.5
     },
     {
@@ -1515,12 +1646,12 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "And then I saw it. At the bottom of the pit, in solid rock. A door. A normal, boring, grey door.",
+     "text": "I backed away until I hit something cold. A door, in solid rock. A normal, boring, grey door.",
      "highlight": [
       "DOOR",
       "BORING"
      ],
-     "tone": "Hushed wonder, building."
+     "tone": "Hushed, scared, then puzzled."
     }
    ]
   },
@@ -1566,57 +1697,444 @@
    "framing": "medium",
    "camera": {
     "push": 1.06,
-    "shake": 14,
-    "shakeAt": "work"
+    "shake": 16,
+    "shakeAt": "locked"
    },
    "characters": [
     {
      "who": "milo",
-     "x": 0.24,
-     "facing": 1,
-     "mood": "surprised",
+     "x": 0.4,
+     "facing": -1,
+     "mood": "happy",
+     "action": "push",
+     "hold": "mop",
      "then": [
       {
-       "at": "grabbed",
-       "hold": "mop",
-       "mood": "angry"
-      },
-      {
-       "at": "turned",
-       "action": "walk",
-       "to": 0.62
+       "at": "locked",
+       "mood": "scared"
       }
      ]
     }
    ],
-   "props": [],
    "features": [
     {
      "type": "staff_door",
-     "x": 0.74,
-     "at": "turned"
+     "x": 0.17
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 1.0,
+     "y": 0.5,
+     "scale": 1.7,
+     "at": "locked"
     }
    ],
    "sfx": [
     {
-     "name": "train-rumble",
-     "at": 0,
+     "name": "keypad",
+     "at": "doors",
      "volume": 0.5
     },
     {
-     "name": "hatch",
-     "at": "turned"
+     "name": "door-pound",
+     "at": "locked",
+     "volume": 0.9
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "I've opened a thousand doors like that. So I grabbed my mop, turned the handle, and went to work.",
+     "text": "I've opened a thousand doors like that. This one was locked.",
      "highlight": [
       "THOUSAND",
-      "WORK"
+      "LOCKED"
      ],
-     "tone": "Finding courage, a small grin."
+     "tone": "A small brave grin, then it drops on the last word."
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08,
+    "shake": 14,
+    "shakeAt": "closed"
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.4,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "held",
+       "action": "raise"
+      },
+      {
+       "at": "closed",
+       "action": "raise",
+       "mood": "sad"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.17
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.94,
+     "y": 0.5,
+     "scale": 1.7
+    }
+   ],
+   "timer": {
+    "label": "CLAW IN",
+    "from": 4
+   },
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.9
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "So I held up my mop, and I closed my eyes.",
+     "highlight": [
+      "MOP",
+      "CLOSED"
+     ],
+     "tone": "Small, giving up."
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.22
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": "behind",
+       "facing": -1,
+       "mood": "surprised"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crank",
+     "at": "chewing"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Then something behind me started chewing.",
+     "highlight": [
+      "BEHIND",
+      "CHEWING"
+     ],
+     "tone": "Frozen whisper, slow."
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 20,
+    "shakeAt": "claw"
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.36,
+     "facing": -1,
+     "mood": "scared",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "then",
+       "facing": 1,
+       "mood": "surprised"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.17,
+     "facing": 1,
+     "then": [
+      {
+       "at": "lock",
+       "action": "run",
+       "to": 0.58
+      },
+      {
+       "at": "claw",
+       "action": "eat",
+       "target": "claw",
+       "mood": "angry"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.17,
+     "at": 0.15
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.96,
+     "y": 0.45,
+     "scale": 1.6
+    }
+   ],
+   "seconds": 5,
+   "sfx": [
+    {
+     "name": "hatch",
+     "at": 0.15
+    },
+    {
+     "name": "crank",
+     "at": "lock",
+     "volume": 0.8
+    },
+    {
+     "name": "crank",
+     "at": "claw"
+    },
+    {
+     "name": "alert-chorus",
+     "at": "claw",
+     "volume": 0.3
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "It ate the lock. Then it ate the claw.",
+     "highlight": [
+      "LOCK",
+      "CLAW"
+     ],
+     "tone": "Stunned, picking up speed."
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "surprised",
+     "hold": "mop"
+    },
+    {
+     "who": "nibs",
+     "x": 0.66,
+     "facing": -1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Is that a goat?",
+     "highlight": [
+      "GOAT"
+     ],
+     "tone": "Whispered disbelief."
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.16
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.45,
+     "facing": -1,
+     "scale": 1.35,
+     "then": [
+      {
+       "at": 0.8,
+       "facing": 1
+      }
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "type": "glow",
+     "who": "nibs",
+     "at": "not",
+     "color": "#5fe3d0"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "not",
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "That is not a goat.",
+     "highlight": [
+      "NOT"
+     ],
+     "tone": "Slow, horrified whisper."
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.14
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "sad",
+     "then": [
+      {
+       "at": "goat",
+       "mood": "happy"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ending-swell",
+     "at": 0,
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Nobody had stood up for me all day. Then a goat did.",
+     "highlight": [
+      "NOBODY",
+      "GOAT"
+     ],
+     "tone": "Very quiet and sad, then warm on the last sentence."
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.62,
+     "facing": 1,
+     "then": [
+      {
+       "at": "turned",
+       "facing": -1
+      },
+      {
+       "at": "walked",
+       "action": "walk",
+       "to": 0.24
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.42,
+     "facing": 1,
+     "mood": "surprised",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "turned",
+       "facing": -1
+      },
+      {
+       "at": "followed",
+       "action": "walk",
+       "to": 0.2
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.17,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "receiver",
+     "at": "burped",
+     "volume": 0.6
+    },
+    {
+     "name": "footsteps",
+     "at": "walked",
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "It burped, turned around, and walked back inside. So I followed it.",
+     "highlight": [
+      "BURPED",
+      "FOLLOWED"
+     ],
+     "tone": "Dry and puzzled."
     }
    ]
   },
@@ -1630,12 +2148,19 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.1,
+     "x": 0.06,
      "action": "walk",
      "to": 0.36,
      "facing": 1,
      "mood": "surprised",
      "hold": "mop"
+    },
+    {
+     "who": "nibs",
+     "x": 0.3,
+     "action": "walk",
+     "to": 0.62,
+     "facing": 1
     }
    ],
    "sfx": [
@@ -1710,18 +2235,8 @@
       {
        "at": "scared",
        "mood": "scared"
-      },
-      {
-       "at": "eating",
-       "facing": 1
       }
      ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "crank",
-     "at": "eating"
     }
    ],
    "lines": [
@@ -1733,485 +2248,6 @@
       "MOPPING"
      ],
      "tone": "Whispered, creeped out."
-    },
-    {
-     "speaker": "narrator",
-     "text": "And whoever it was, they were eating.",
-     "highlight": [
-      "EATING"
-     ],
-     "tone": "Whispered, frightened."
-    }
-   ]
-  },
-  {
-   "set": "backend",
-   "framing": "medium",
-   "camera": {
-    "push": 1.05
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.2,
-     "facing": 1,
-     "mood": "surprised",
-     "hold": "mop"
-    },
-    {
-     "who": "nibs",
-     "x": 0.56,
-     "facing": 1,
-     "then": [
-      {
-       "at": 0.4,
-       "action": "eat",
-       "target": "pipe"
-      }
-     ]
-    }
-   ],
-   "props": [
-    {
-     "kind": "pipe",
-     "x": 0.86
-    }
-   ],
-   "seconds": 3.2,
-   "sfx": [
-    {
-     "name": "crank",
-     "at": 0.6
-    },
-    {
-     "name": "sparks",
-     "at": 1,
-     "volume": 0.5
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "milo",
-     "text": "Is that a goat?",
-     "highlight": [
-      "GOAT"
-     ],
-     "tone": "Whispered disbelief."
-    }
-   ]
-  },
-  {
-   "set": "backend",
-   "framing": "close",
-   "camera": {
-    "push": 1.16
-   },
-   "characters": [
-    {
-     "who": "nibs",
-     "x": 0.45,
-     "facing": -1,
-     "scale": 1.35,
-     "then": [
-      {
-       "at": 0.8,
-       "facing": 1
-      }
-     ]
-    }
-   ],
-   "effects": [
-    {
-     "type": "glow",
-     "who": "nibs",
-     "at": "not",
-     "color": "#5fe3d0"
-    }
-   ],
-   "sfx": [
-    {
-     "name": "ding",
-     "at": "not",
-     "volume": 0.6
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "milo",
-     "text": "That is not a goat.",
-     "highlight": [
-      "NOT"
-     ],
-     "tone": "Slow, horrified whisper."
-    }
-   ]
-  },
-  {
-   "set": "backend",
-   "framing": "medium",
-   "camera": {
-    "push": 1.05,
-    "shake": 24,
-    "shakeAt": "monster"
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.55,
-     "facing": 1,
-     "mood": "surprised",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "lunch",
-       "facing": 1,
-       "mood": "scared"
-      },
-      {
-       "at": "ran",
-       "action": "run",
-       "to": -0.15
-      }
-     ]
-    }
-   ],
-   "props": [
-    {
-     "kind": "claw",
-     "x": 0.98,
-     "y": 0.5,
-     "scale": 1.6,
-     "at": "monster"
-    }
-   ],
-   "sfx": [
-    {
-     "name": "door-pound",
-     "at": "monster",
-     "volume": 0.9
-    },
-    {
-     "name": "debris",
-     "at": "lunch",
-     "volume": 0.6
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "The monster still wanted lunch. So I ran.",
-     "highlight": [
-      "LUNCH",
-      "RAN"
-     ],
-     "tone": "Fast and urgent."
-    }
-   ]
-  },
-  {
-   "set": "backend",
-   "framing": "medium",
-   "camera": {
-    "push": 1.05
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.95,
-     "action": "run",
-     "to": 0.68,
-     "facing": -1,
-     "mood": "scared",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "buried",
-       "mood": "scared"
-      }
-     ]
-    }
-   ],
-   "features": [
-    {
-     "type": "grime",
-     "x": 0.3
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "There was one way out, and it was buried in black gunk. Monsters leave it on everything.",
-     "highlight": [
-      "ONE",
-      "GUNK"
-     ],
-     "tone": "Fast, out of breath."
-    }
-   ]
-  },
-  {
-   "set": "backend",
-   "framing": "over",
-   "camera": {
-    "push": 1.05
-   },
-   "characters": [
-    {
-     "who": "nibs",
-     "x": 0.68,
-     "facing": -1
-    }
-   ],
-   "over": "milo",
-   "timer": {
-    "label": "CLAW IN",
-    "from": 10
-   },
-   "sfx": [
-    {
-     "name": "tick",
-     "at": "ten",
-     "volume": 0.7
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "I've scrubbed that stuff for three years. That much takes all day. I had about ten seconds.",
-     "highlight": [
-      "DAY",
-      "TEN"
-     ],
-     "tone": "Fast, panic under control."
-    }
-   ]
-  },
-  {
-   "set": "backend",
-   "framing": "medium",
-   "camera": {
-    "push": 1.05,
-    "shake": 12,
-    "shakeAt": 0.3
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.18,
-     "facing": 1,
-     "mood": "scared",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "move",
-       "action": "wave"
-      }
-     ]
-    },
-    {
-     "who": "nibs",
-     "x": 0.56,
-     "facing": -1
-    }
-   ],
-   "props": [
-    {
-     "kind": "claw",
-     "x": 1.0,
-     "y": 0.45,
-     "scale": 1.6,
-     "at": 0.3
-    }
-   ],
-   "sfx": [
-    {
-     "name": "door-pound",
-     "at": 0.3,
-     "volume": 0.7
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "milo",
-     "text": "Hey. Little guy. Move!",
-     "highlight": [
-      "MOVE"
-     ],
-     "tone": "Urgent loud whisper, then a shout on the last word."
-    }
-   ]
-  },
-  {
-   "set": "backend",
-   "framing": "close",
-   "camera": {
-    "push": 1.16
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.5,
-     "facing": 1,
-     "mood": "sad",
-     "then": [
-      {
-       "at": "me",
-       "mood": "angry"
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "heartbeat",
-     "at": 0.2,
-     "volume": 0.7
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Nobody had stood in front of me that day.",
-     "highlight": [
-      "NOBODY"
-     ],
-     "tone": "Very quiet and sad."
-    }
-   ]
-  },
-  {
-   "set": "backend",
-   "framing": "medium",
-   "camera": {
-    "push": 1.07,
-    "shake": 12,
-    "shakeAt": "stood"
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.02,
-     "action": "run",
-     "to": 0.52,
-     "facing": 1,
-     "mood": "angry",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "mop",
-       "action": "raise"
-      }
-     ]
-    },
-    {
-     "who": "nibs",
-     "x": 0.26,
-     "facing": 1
-    }
-   ],
-   "props": [
-    {
-     "kind": "claw",
-     "x": 0.96,
-     "y": 0.5,
-     "scale": 1.6,
-     "at": "stood"
-    }
-   ],
-   "sfx": [
-    {
-     "name": "footsteps",
-     "at": 0,
-     "volume": 0.6
-    },
-    {
-     "name": "sub-hit",
-     "at": "mop",
-     "volume": 0.6
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "So I went back, and I stood in front of the goat.",
-     "highlight": [
-      "BACK",
-      "GOAT"
-     ],
-     "tone": "Low and determined."
-    },
-    {
-     "speaker": "narrator",
-     "text": "It was a bad plan. I had a mop.",
-     "highlight": [
-      "MOP"
-     ],
-     "tone": "Dry, self mocking."
-    }
-   ]
-  },
-  {
-   "set": "backend",
-   "framing": "medium",
-   "camera": {
-    "push": 1.06,
-    "shake": 20,
-    "shakeAt": 0.8
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.16,
-     "facing": 1,
-     "mood": "scared",
-     "hold": "mop",
-     "then": [
-      {
-       "at": 0.9,
-       "mood": "surprised"
-      }
-     ]
-    },
-    {
-     "who": "nibs",
-     "x": 0.44,
-     "facing": 1,
-     "mood": "angry",
-     "then": [
-      {
-       "at": 0.5,
-       "action": "eat",
-       "target": "claw"
-      }
-     ]
-    }
-   ],
-   "props": [
-    {
-     "kind": "claw",
-     "x": 0.92,
-     "y": 0.4,
-     "scale": 1.5
-    }
-   ],
-   "seconds": 3,
-   "sfx": [
-    {
-     "name": "crank",
-     "at": 0.7
-    },
-    {
-     "name": "crank",
-     "at": 1.1
-    },
-    {
-     "name": "crank",
-     "at": 1.5
-    },
-    {
-     "name": "alert-chorus",
-     "at": 1.7,
-     "volume": 0.3
     }
    ]
   },
@@ -2226,8 +2262,15 @@
      "who": "milo",
      "x": 0.3,
      "facing": 1,
-     "mood": "surprised",
-     "hold": "mop"
+     "mood": "worried",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "lit",
+       "mood": "surprised",
+       "action": "raise"
+      }
+     ]
     },
     {
      "who": "nibs",
@@ -2235,14 +2278,40 @@
      "facing": -1
     }
    ],
+   "effects": [
+    {
+     "type": "glow",
+     "who": "nibs",
+     "at": "swallowed",
+     "color": "#5fe3d0"
+    },
+    {
+     "type": "glow",
+     "who": "milo",
+     "at": "mop",
+     "color": "#5fe3d0"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "receiver",
+     "at": "swallowed",
+     "volume": 0.7
+    },
+    {
+     "name": "sparkle",
+     "at": "mop"
+    }
+   ],
    "lines": [
     {
-     "speaker": "milo",
-     "text": "Did you just eat that?",
+     "speaker": "narrator",
+     "text": "The goat swallowed the last bit of claw. And my mop lit up.",
      "highlight": [
-      "EAT"
+      "SWALLOWED",
+      "MOP"
      ],
-     "tone": "Shocked, voice cracking."
+     "tone": "Building wonder."
     }
    ]
   },
@@ -2342,6 +2411,240 @@
       "SCRUBBING"
      ],
      "tone": "Let down and confused."
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 24,
+    "shakeAt": "two"
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.3,
+     "facing": -1,
+     "mood": "surprised",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "two",
+       "mood": "scared"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.62,
+     "facing": -1,
+     "then": [
+      {
+       "at": "two",
+       "facing": 1
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.98,
+     "y": 0.5,
+     "scale": 1.6,
+     "at": "two"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "door-pound",
+     "at": "two",
+     "volume": 0.9
+    },
+    {
+     "name": "debris",
+     "at": "two",
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Then I remembered. The monster has two arms.",
+     "highlight": [
+      "TWO"
+     ],
+     "tone": "Slow, then sudden fear."
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.95,
+     "action": "run",
+     "to": 0.68,
+     "facing": -1,
+     "mood": "scared",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "buried",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "grime",
+     "x": 0.3
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "There was one way out, and it was buried in black gunk. Monsters leave it on everything.",
+     "highlight": [
+      "ONE",
+      "GUNK"
+     ],
+     "tone": "Fast, out of breath."
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "over",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.68,
+     "facing": -1
+    }
+   ],
+   "over": "milo",
+   "sfx": [
+    {
+     "name": "tick",
+     "at": "takes",
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I've scrubbed that stuff for three years. That much takes all day.",
+     "highlight": [
+      "THREE",
+      "DAY"
+     ],
+     "tone": "Fast, panic under control."
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 12,
+    "shakeAt": 0.3
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.18,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "move",
+       "action": "wave"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.56,
+     "facing": -1
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 1.0,
+     "y": 0.45,
+     "scale": 1.6,
+     "at": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "door-pound",
+     "at": 0.3,
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Hey. Little guy. Move!",
+     "highlight": [
+      "MOVE"
+     ],
+     "tone": "Urgent loud whisper, then a shout on the last word."
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "camera": {
+    "push": 1.16
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "sad",
+     "then": [
+      {
+       "at": "lunch",
+       "mood": "angry"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.2,
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "It saved my life. I wasn't going to let it become lunch.",
+     "highlight": [
+      "SAVED",
+      "LUNCH"
+     ],
+     "tone": "Low and determined."
     }
    ]
   },
@@ -2964,6 +3267,55 @@
      "name": "card-slam",
      "at": 0.1,
      "volume": 0.6
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "happy",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "like",
+       "action": "wave",
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.68,
+     "facing": -1
+    }
+   ],
+   "outro": "Full story in bio",
+   "seconds": 3.4,
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.75,
+     "volume": 0.5
+    },
+    {
+     "name": "ding",
+     "at": 1.15,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Full story in bio. Like and subscribe.",
+     "tone": "Friendly and quick, a smile in the voice."
     }
    ]
   }

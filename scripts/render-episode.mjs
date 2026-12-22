@@ -144,6 +144,8 @@ const evenWords = (text, sec) => {
   });
 };
 
+if (!ep.shots.at(-1).outro) warnings.push('the last shot has no "outro" (Full story in bio, like and subscribe)');
+
 // ---- Voices + audio facts
 const timingEstimated = [];
 ep.shots.forEach((s, i) => {

@@ -107,6 +107,7 @@ export interface Shot {
   features?: FeatureCue[];
   hud?: HudCue[];
   card?: StatCardData;
+  outro?: string; // closing shot: this line big, plus LIKE and SUBSCRIBE; captions are hidden
   effects?: EffectCue[];
   timer?: { label: string; from: number; color?: string };
   sfx?: { name: string; at?: Cue; volume?: number }[];

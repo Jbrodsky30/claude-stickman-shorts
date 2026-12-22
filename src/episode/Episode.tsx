@@ -10,6 +10,7 @@ import { Captions, type CapLine, Vignette } from "../kit/Overlays";
 import { EatenProp, HOLD_ANGLE, PlacedProp, PropArt, type PropName } from "../kit/Props";
 import { type Look, STAND, Stick, StickDefs } from "../kit/Stick";
 import { C, FONT } from "../kit/style";
+import { Outro } from "../kit/Outro";
 import { Grime, Pit, RedSeal, StaffDoor } from "../sets/Features";
 import { Cave, Home, PitFloor } from "../sets/Rooms";
 import { BackEnd, Ward } from "../sets/Staff";
@@ -268,7 +269,7 @@ export const Episode: React.FC<EpisodeProps> = ({ script }) => {
       const start = s.start + l.start;
       const next = s.lines[i + 1];
       const end = next ? s.start + next.start : Math.min(s.start + s.frames, start + l.frames + 12);
-      caps.push({ start, end, words: l.words, yellow: (l.highlight ?? []).map((w) => w.toUpperCase()) });
+      if (!s.outro) caps.push({ start, end, words: l.words, yellow: (l.highlight ?? []).map((w) => w.toUpperCase()) });
       spans.push([start, start + l.frames]);
     });
   }
@@ -291,6 +292,7 @@ export const Episode: React.FC<EpisodeProps> = ({ script }) => {
       {/* soft shade behind the captions, so they read on any background */}
       <AbsoluteFill style={{ background: `linear-gradient(180deg, transparent ${(st.capTop / H) * 100 - 9}%, rgba(8,6,14,${st.tall ? 0.45 : 0.6}) ${(st.capTop / H) * 100 + 3}%, rgba(8,6,14,${st.tall ? 0.35 : 0.78}) 100%)` }} />
       {shots.map((s, i) => (s.hud?.length ? <Sequence key={`h${i}`} from={s.start} durationInFrames={s.frames}>{s.hud.map((h, j) => <Hud key={j} cue={h} />)}</Sequence> : null))}
+      {shots.map((s, i) => (s.outro ? <Sequence key={`o${i}`} from={s.start} durationInFrames={s.frames}><Outro title={s.outro} tall={st.tall} buttonsTop={st.capTop} /></Sequence> : null))}
       <Captions lines={caps} size={st.tall ? 1.55 : 1.7} box={{ top: st.capTop, height: st.capHeight, side: st.capSide }} maxChars={st.tall ? 22 : 26} />
       <Grain />
     </AbsoluteFill>

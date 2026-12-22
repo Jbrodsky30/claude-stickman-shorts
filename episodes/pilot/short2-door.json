@@ -19,6 +19,51 @@
  "shots": [
   {
    "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.2,
+    "shake": 22,
+    "shakeAt": 0.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": "not",
+       "mood": "surprised"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "door-pound",
+     "at": 0.05
+    },
+    {
+     "name": "heartbeat",
+     "at": 0.8,
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Something is knocking on this door. Do not knock back.",
+     "highlight": [
+      "KNOCKING",
+      "NOT"
+     ],
+     "tone": "Urgent whisper, right up close."
+    }
+   ]
+  },
+  {
+   "set": "pit",
    "framing": "medium",
    "camera": {
     "push": 1.2,
@@ -463,6 +508,55 @@
       "TURNED"
      ],
      "tone": "Slow whisper, nearly silent."
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "happy",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "like",
+       "action": "wave",
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.68,
+     "facing": -1
+    }
+   ],
+   "outro": "Full story in bio",
+   "seconds": 3.4,
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.75,
+     "volume": 0.5
+    },
+    {
+     "name": "ding",
+     "at": 1.15,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Full story in bio. Like and subscribe.",
+     "tone": "Friendly and quick, a smile in the voice."
     }
    ]
   }

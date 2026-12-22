@@ -44,6 +44,7 @@ On failure: `{"ok":false,"error":"..."}` and exit code 1. Everything else (progr
 | `features` | Big things added to any set: `pit` (hole in the floor), `staff_door` (STAFF ONLY door, `at` opens it), `red_seal` (locks the exit), `grime` (black crust over a way out, `at` wipes a hole in it) |
 | `characters` | `who`, `x` or `from`/`to`, `action`, `mood`, `facing`, `hold`, `hold2`, `belt`, `tag` (name plate), and `then`: a list of what they do next, each with `at` |
 | `props` | Things standing or lying around: `kind`, `x`, `at`, `state` (whole, dropped, broken) |
+| `outro` | The closing shot of **every** video: the text big, plus LIKE and SUBSCRIBE buttons. Use "Full story in bio" |
 | `hud` | System message panel: `title`, `lines`, `theme`, `at`, `side` |
 | `card` | Character sheet over the whole shot. Rows you leave out show as LOCKED. |
 | `camera` | `push` slow zoom, `pan` sideways drift, `shake` with `shakeAt` |

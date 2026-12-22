@@ -221,15 +221,16 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.44,
-     "facing": 1,
+     "x": 0.6,
+     "facing": -1,
      "action": "land",
      "mood": "scared",
      "then": [
       {
        "at": "bottom",
        "action": "kneel",
-       "mood": "surprised"
+       "mood": "surprised",
+       "facing": -1
       }
      ]
     }
@@ -237,7 +238,7 @@
    "features": [
     {
      "type": "staff_door",
-     "x": 0.8
+     "x": 0.2
     }
    ],
    "sfx": [
@@ -298,20 +299,92 @@
    "set": "pit",
    "framing": "medium",
    "camera": {
-    "push": 1.05
+    "push": 1.06,
+    "shake": 22,
+    "shakeAt": "reached"
    },
    "characters": [
     {
      "who": "milo",
-     "x": 0.26,
+     "x": 0.36,
      "facing": 1,
      "mood": "surprised",
      "then": [
       {
-       "at": "staff",
-       "action": "walk",
-       "to": 0.6,
-       "mood": "happy"
+       "at": "reached",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.92,
+     "y": 0.5,
+     "scale": 1.4,
+     "at": "reached"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "train-rumble",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "name": "debris",
+     "at": "reached"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Then the monster reached for me.",
+     "highlight": [
+      "MONSTER",
+      "REACHED"
+     ],
+     "tone": "Fast and frightened."
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 20,
+    "shakeAt": "bit"
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": "bit",
+       "mood": "surprised"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.14,
+     "facing": 1,
+     "mood": "angry",
+     "then": [
+      {
+       "at": "behind",
+       "action": "run",
+       "to": 0.6
+      },
+      {
+       "at": "bit",
+       "action": "eat",
+       "target": "claw"
       }
      ]
     }
@@ -319,85 +392,48 @@
    "features": [
     {
      "type": "staff_door",
-     "x": 0.74,
-     "at": "staff"
-    }
-   ],
-   "seconds": 3.2,
-   "sfx": [
-    {
-     "name": "hatch",
-     "at": "staff"
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "milo",
-     "text": "Well. I'm staff.",
-     "highlight": [
-      "STAFF"
-     ],
-     "tone": "A shrug, a small brave grin."
-    }
-   ]
-  },
-  {
-   "set": "backend",
-   "framing": "medium",
-   "camera": {
-    "push": 1.05
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.14,
-     "facing": 1,
-     "mood": "surprised"
-    },
-    {
-     "who": "nibs",
-     "x": 0.54,
-     "facing": 1,
-     "then": [
-      {
-       "at": "already",
-       "action": "eat",
-       "target": "pipe"
-      }
-     ]
+     "x": 0.16,
+     "at": 0.1
     }
    ],
    "props": [
     {
-     "kind": "pipe",
-     "x": 0.86
+     "kind": "claw",
+     "x": 0.94,
+     "y": 0.45,
+     "scale": 1.4
     }
    ],
-   "seconds": 4,
+   "seconds": 4.4,
    "sfx": [
     {
-     "name": "crank",
-     "at": "already"
+     "name": "hatch",
+     "at": 0.1
     },
     {
-     "name": "sparks",
-     "at": "eating",
-     "volume": 0.5
+     "name": "crank",
+     "at": "bit"
+    },
+    {
+     "name": "alert-chorus",
+     "at": "back",
+     "volume": 0.3
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "And something back there was already eating.",
+     "text": "And something behind that door bit back.",
      "highlight": [
-      "EATING"
+      "DOOR",
+      "BIT"
      ],
-     "tone": "Whispered, creeping."
+     "tone": "Shocked, thrilled."
     }
    ]
   },
   {
-   "set": "backend",
+   "set": "pit",
    "framing": "close",
    "camera": {
     "push": 1.18
@@ -444,6 +480,55 @@
       "ME"
      ],
      "tone": "Terrified whisper, slow."
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "happy",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "like",
+       "action": "wave",
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.68,
+     "facing": -1
+    }
+   ],
+   "outro": "Full story in bio",
+   "seconds": 3.4,
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.75,
+     "volume": 0.5
+    },
+    {
+     "name": "ding",
+     "at": 1.15,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Full story in bio. Like and subscribe.",
+     "tone": "Friendly and quick, a smile in the voice."
     }
    ]
   }

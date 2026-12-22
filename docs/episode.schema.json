@@ -657,6 +657,11 @@
               }
             }
           },
+          "outro": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Closing shot of every video: this text big on screen with LIKE and SUBSCRIBE buttons, e.g. \"Full story in bio\". Captions are hidden in this shot"
+          },
           "effects": {
             "type": "array",
             "items": {
