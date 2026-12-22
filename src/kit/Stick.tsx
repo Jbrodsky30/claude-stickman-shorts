@@ -344,13 +344,11 @@ export const Stick: React.FC<StickProps> = ({
         ? [-1, 1].map((s) => {
             const bx = head[0] + eyeDX + s * r * 0.24;
             const lift = look.browLift ?? 0;
-            const by = head[1] - r * (0.24 + 0.56 * lift);
+            // Lifted brows float clear above the hair or cap, so the lie is easy to see.
+            const by = head[1] - r * (0.24 + (look.cap || look.workCap ? 1.42 : 1.02) * lift);
             const d = `M${bx - r * 0.18},${by + r * 0.08} Q${bx},${by - r * 0.18} ${bx + r * 0.18},${by + r * 0.08}`;
             if (lift > 0) return (
-              <g key={`b${s}`} fill="none" strokeLinecap="round">
-                <path d={d} stroke={look.skin ?? C.skin} strokeWidth={r * 0.3} />
-                <path d={d} stroke={C.ink} strokeWidth={r * 0.12} />
-              </g>
+              <path key={`b${s}`} d={d} fill="none" strokeLinecap="round" stroke={C.ink} strokeWidth={r * 0.14} />
             );
             const k = -look.brows! * r * 0.07; // angry (-1): inner ends down; worried (1): inner ends up
             const w = r * 0.11;
