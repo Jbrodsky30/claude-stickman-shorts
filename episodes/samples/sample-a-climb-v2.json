@@ -1,0 +1,690 @@
+{
+ "id": "sample-a-climb-v2",
+ "title": "Sample A v2, Underdog Climb: They Used the Janitor as Bait",
+ "music": "drone",
+ "voices": {
+  "narrator": "am_adam",
+  "milo": "am_adam",
+  "kane": "bm_george",
+  "fighter": "bm_lewis",
+  "theo": "am_michael",
+  "keeper": "bm_lewis"
+ },
+ "midpoint_shot": 5,
+ "shots": [
+  {
+   "set": "cave",
+   "framing": "wide",
+   "camera": {
+    "push": 1.05,
+    "shake": 16,
+    "shakeAt": "sealed"
+   },
+   "features": [
+    {
+     "type": "red_seal",
+     "x": 0.5,
+     "at": "sealed"
+    }
+   ],
+   "characters": [
+    {
+     "who": "villager1",
+     "x": 0.12,
+     "mood": "worried",
+     "then": [
+      {
+       "at": "sealed",
+       "mood": "scared"
+      }
+     ]
+    },
+    {
+     "who": "kane",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "smug"
+    },
+    {
+     "who": "villager3",
+     "x": 0.68,
+     "facing": -1,
+     "mood": "scared"
+    },
+    {
+     "who": "milo",
+     "x": 0.86,
+     "facing": -1,
+     "hold": "mop",
+     "hold2": "bucket",
+     "mood": "worried",
+     "tag": "JANITOR"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "seal-boom",
+     "at": "sealed"
+    },
+    {
+     "name": "tinnitus",
+     "at": 1.2,
+     "volume": 0.3
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "The dungeon sealed. A red seal.",
+     "highlight": [
+      "RED",
+      "SEAL"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "wide",
+   "camera": {
+    "push": 1.08,
+    "shake": 22,
+    "shakeAt": "boss"
+   },
+   "features": [
+    {
+     "type": "pit",
+     "x": 0.6,
+     "width": 1.75
+    }
+   ],
+   "hud": [
+    {
+     "at": "way",
+     "theme": "red",
+     "title": "Boss: Thrum",
+     "lines": [
+      "Danger: far above party level"
+     ],
+     "side": "left"
+    }
+   ],
+   "characters": [
+    {
+     "who": "thrum",
+     "x": 0.6,
+     "facing": -1,
+     "action": "rise",
+     "then": [
+      {
+       "at": "way",
+       "action": "roar"
+      }
+     ]
+    },
+    {
+     "who": "kane",
+     "x": 0.09,
+     "facing": 1,
+     "mood": "angry"
+    },
+    {
+     "who": "milo",
+     "x": 0.24,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "boss"
+    },
+    {
+     "name": "debris",
+     "at": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "The boss was way above our level.",
+     "highlight": [
+      "BOSS"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "focus": "kane",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "smug"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "card-slam",
+     "at": 0.3,
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Drop the janitor.",
+     "highlight": [
+      "JANITOR"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "over",
+   "over": "kane",
+   "focus": "milo",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.6,
+     "facing": -1,
+     "mood": "scared",
+     "hold": "mop"
+    }
+   ],
+   "effects": [
+    {
+     "type": "heartbeat",
+     "who": "milo",
+     "at": "closest"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.4,
+     "volume": 0.9
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "It goes for the closest heartbeat.",
+     "highlight": [
+      "HEARTBEAT"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.03,
+    "shake": 10,
+    "shakeAt": "expendable"
+   },
+   "features": [
+    {
+     "type": "pit",
+     "x": 0.76,
+     "width": 0.85
+    }
+   ],
+   "characters": [
+    {
+     "who": "villager2",
+     "x": 0.09,
+     "facing": 1,
+     "mood": "sad"
+    },
+    {
+     "who": "kane",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "smug",
+     "then": [
+      {
+       "at": "staff",
+       "action": "walk",
+       "to": 0.4
+      },
+      {
+       "at": "expendable",
+       "action": "push"
+      },
+      {
+       "at": "nobody",
+       "action": "idle",
+       "facing": 1
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.55,
+     "facing": -1,
+     "hold": "mop",
+     "mood": "worried",
+     "tag": "STAFF",
+     "then": [
+      {
+       "at": "expendable",
+       "action": "fall",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "expendable",
+     "volume": 0.7
+    },
+    {
+     "name": "whoosh",
+     "at": "expendable"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "The law says Staff are expendable. So nobody stopped him.",
+     "highlight": [
+      "EXPENDABLE",
+      "NOBODY"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 18,
+    "shakeAt": 0.45
+   },
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.76,
+     "at": "see"
+    }
+   ],
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.42,
+     "facing": 1,
+     "action": "land",
+     "mood": "scared",
+     "then": [
+      {
+       "at": "door",
+       "action": "kneel",
+       "mood": "surprised"
+      },
+      {
+       "at": "nobody",
+       "action": "idle"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "mop",
+     "x": 0.13,
+     "at": 0.7,
+     "state": "broken"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "debris",
+     "at": 0.45
+    },
+    {
+     "name": "light-buzz",
+     "at": "door",
+     "volume": 0.4
+    },
+    {
+     "name": "hatch",
+     "at": "see",
+     "volume": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "At the bottom of the pit was a door nobody else could see.",
+     "highlight": [
+      "DOOR"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "from": -0.05,
+     "action": "walk",
+     "to": 0.2,
+     "facing": 1,
+     "mood": "surprised"
+    },
+    {
+     "who": "nibs",
+     "x": 0.52,
+     "facing": 1,
+     "then": [
+      {
+       "at": "eating",
+       "action": "eat",
+       "target": "pipe"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "pipe",
+     "x": 0.82
+    }
+   ],
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0,
+     "volume": 0.5
+    },
+    {
+     "name": "crank",
+     "at": "eating",
+     "volume": 0.8
+    },
+    {
+     "name": "sparks",
+     "at": "steel",
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Behind it, something tiny was eating a steel pipe.",
+     "highlight": [
+      "EATING"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "focus": "nibs",
+   "camera": {
+    "push": 1.14
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.45,
+     "facing": -1,
+     "scale": 1.35,
+     "then": [
+      {
+       "at": "me",
+       "facing": 1
+      }
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "type": "glow",
+     "who": "nibs",
+     "at": "me",
+     "color": "#5fe3d0"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "me",
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "It looked at me.",
+     "highlight": [
+      "ME"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "hud": [
+    {
+     "at": "lit",
+     "theme": "teal",
+     "title": "New skill",
+     "lines": [
+      "Scour, Mastery 1",
+      "Source: ???"
+     ],
+     "side": "right"
+    }
+   ],
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.32,
+     "facing": 1,
+     "mood": "surprised",
+     "then": [
+      {
+       "at": "lit",
+       "action": "raise"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.72,
+     "facing": -1
+    }
+   ],
+   "effects": [
+    {
+     "type": "glow",
+     "who": "milo",
+     "at": "lit",
+     "color": "#5fe3d0"
+    },
+    {
+     "type": "rays",
+     "who": "milo",
+     "at": "lit",
+     "color": "#5fe3d0"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "lit"
+    },
+    {
+     "name": "sparkle",
+     "at": "lit"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And my screen lit up.",
+     "highlight": [
+      "LIT",
+      "UP"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04
+   },
+   "features": [
+    {
+     "type": "pit",
+     "x": 0.3,
+     "width": 0.75
+    }
+   ],
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.3,
+     "facing": 1,
+     "action": "climb",
+     "to": 0.5,
+     "mood": "angry"
+    },
+    {
+     "who": "kane",
+     "x": 0.8,
+     "facing": 1,
+     "mood": "smug",
+     "then": [
+      {
+       "at": "captain",
+       "facing": -1
+      },
+      {
+       "at": "stopped",
+       "mood": "surprised"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "gravel-steps",
+     "at": 0.2,
+     "volume": 0.6
+    },
+    {
+     "name": "ending-swell",
+     "at": "captain"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "When I climbed out, the captain stopped smiling.",
+     "highlight": [
+      "STOPPED",
+      "SMILING"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "focus": "kane",
+   "seconds": 1.4,
+   "camera": {
+    "push": 1.15,
+    "shake": 6
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "scared"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "seconds": 3.6,
+   "characters": [],
+   "card": {
+    "who": "milo",
+    "name": "Milo",
+    "class": "Janitor",
+    "rank": "F",
+    "theme": "teal",
+    "skills": [
+     "Scour M1"
+    ],
+    "gear": [
+     "Work cap",
+     "Mop (broken)",
+     "Key ring"
+    ],
+    "highlight": [
+     "Scour M1"
+    ],
+    "note": "One skill. No stats yet. For now."
+   },
+   "sfx": [
+    {
+     "name": "card-slam",
+     "at": 0.1,
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "F rank. One skill. For now.",
+     "highlight": [
+      "ONE",
+      "SKILL"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -8,8 +8,8 @@ import { C } from "./style";
 export interface GoatLook { coat: string; shade: string; horn: string }
 export const NIBS_LOOK: GoatLook = { coat: "#ece7dc", shade: "#c9c1b2", horn: "#8a7a63" };
 
-export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?: number; phase?: number; walking?: boolean; chew?: number; look?: GoatLook; mouthOpen?: number }> = ({
-  x, floor, facing = 1, scale = 1, phase = 0, walking = false, chew = 0, look = NIBS_LOOK, mouthOpen = 0,
+export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?: number; phase?: number; walking?: boolean; chew?: number; look?: GoatLook; mouthOpen?: number; brow?: number; eyeGlow?: number }> = ({
+  x, floor, facing = 1, scale = 1, phase = 0, walking = false, chew = 0, look = NIBS_LOOK, mouthOpen = 0, brow, eyeGlow = 0,
 }) => {
   const ink = C.ink;
   const legLen = 62;
@@ -29,7 +29,8 @@ export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?:
   };
   const hx = 70;
   const hy = bodyY - 44;
-  const jaw = 6 + 10 * Math.max(chew, mouthOpen);
+  const jaw = 6 + 10 * Math.max(chew, Math.min(1, mouthOpen));
+  const gape = Math.max(0, mouthOpen - 1); // above 1 = mouth wide open for a bite
   return (
     <g transform={`translate(${x},${floor}) scale(${scale * facing},${scale})`}>
       {leg(-40, 0.5, look.shade)}
@@ -53,6 +54,7 @@ export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?:
       <ellipse cx={hx + 6} cy={hy} rx={34} ry={30} fill={look.coat} stroke={ink} strokeWidth={7} />
       <path d={`M${hx + 22},${hy - 10} q36,2 42,20 q-6,12 -40,10Z`} fill={look.coat} stroke={ink} strokeWidth={6} strokeLinejoin="round" />
       <path d={`M${hx + 26},${hy + 18} q24,${jaw} 34,${jaw - 4}`} stroke={ink} strokeWidth={6} fill="none" strokeLinecap="round" />
+      {gape > 0 ? <path d={`M${hx + 22},${hy + 10} L${hx + 66},${hy + 8} L${hx + 58},${hy + 14 + 34 * gape} L${hx + 24},${hy + 18 + 22 * gape}Z`} fill="#7a2f3a" stroke={ink} strokeWidth={6} strokeLinejoin="round" /> : null}
       {/* beard */}
       <path d={`M${hx + 30},${hy + 24} q-2,22 -12,30 q-4,-16 2,-30Z`} fill={look.shade} stroke={ink} strokeWidth={5} strokeLinejoin="round" />
       {/* ear */}
@@ -61,6 +63,12 @@ export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?:
       <circle cx={hx + 14} cy={hy - 6} r={9} fill="#f6e7a8" stroke={ink} strokeWidth={3} />
       <rect x={hx + 9} y={hy - 8} width={10} height={4} rx={2} fill={ink} />
       <circle cx={hx + 58} cy={hy + 4} r={4} fill={ink} />
+      {eyeGlow > 0 ? <circle cx={hx + 14} cy={hy - 6} r={9} fill="#5fe3d0" opacity={eyeGlow} stroke={ink} strokeWidth={3} /> : null}
+      {brow != null ? <line x1={hx + 0} y1={hy - 17 + brow * 5} x2={hx + 28} y2={hy - 17 - brow * 6} stroke={ink} strokeWidth={7} strokeLinecap="round" /> : null}
+      {/* placeholder collar with a brass tag: tells Nibs apart from any other goat */}
+      <path d={`M${hx - 28},${hy + 16} L${hx + 2},${hy + 36}`} stroke={ink} strokeWidth={17} strokeLinecap="round" />
+      <path d={`M${hx - 28},${hy + 16} L${hx + 2},${hy + 36}`} stroke="#2fb8a6" strokeWidth={8} strokeLinecap="round" />
+      <circle cx={hx - 8} cy={hy + 44} r={9} fill="#c9d3d8" stroke={ink} strokeWidth={4} />
     </g>
   );
 };

@@ -3,31 +3,119 @@
   "title": "Episode scene script",
   "description": "What Claude writes so scripts/render-episode.mjs can turn a script into video. Positions are 0 to 1 across the frame width.",
   "type": "object",
-  "required": ["id", "shots"],
+  "required": [
+    "id",
+    "shots"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$", "description": "File safe id, e.g. ep001" },
-    "title": { "type": "string" },
-    "music": { "enum": ["drone", "none"], "default": "drone", "description": "Background bed, ducked under speech" },
-    "voices": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Speaker to TTS voice id, e.g. {\"narrator\":\"af_heart\",\"milo\":\"am_adam\"}" },
-    "midpoint_shot": { "type": "integer", "minimum": 1, "description": "0 based index of the first shot of Part 2. The tall video is also cut here into part1 and part2." },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "description": "File safe id, e.g. ep001"
+    },
+    "title": {
+      "type": "string"
+    },
+    "music": {
+      "enum": [
+        "drone",
+        "none"
+      ],
+      "default": "drone",
+      "description": "Background bed, ducked under speech"
+    },
+    "voices": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Speaker to TTS voice id, e.g. {\"narrator\":\"af_heart\",\"milo\":\"am_adam\"}"
+    },
+    "midpoint_shot": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "0 based index of the first shot of Part 2. The tall video is also cut here into part1 and part2."
+    },
     "shots": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["set"],
+        "required": [
+          "set"
+        ],
         "additionalProperties": false,
         "properties": {
-          "set": { "enum": ["village", "hall", "plain", "home", "cave", "backend", "ward"], "description": "village = golden hour village, hall = dark torch hall, plain = soft backdrop for close dialogue, home = family home at night, cave = dungeon cave with glowing crystals, backend = hidden service corridor with pipes and a STAFF ONLY door, ward = Sleeper ward with beds and heart monitors" },
-          "seconds": { "type": "number", "minimum": 0, "description": "Minimum length. The shot always grows to fit its lines." },
+          "set": {
+            "enum": [
+              "village",
+              "hall",
+              "plain",
+              "home",
+              "cave",
+              "backend",
+              "ward",
+              "pit"
+            ],
+            "description": "village = golden hour village, hall = dark torch hall, plain = soft backdrop for close dialogue, home = family home at night, cave = dungeon cave with glowing crystals, backend = hidden service corridor with pipes and a STAFF ONLY door, ward = Sleeper ward with beds and heart monitors, pit = bottom of the boss pit"
+          },
+          "framing": {
+            "enum": [
+              "wide",
+              "medium",
+              "close",
+              "over"
+            ],
+            "default": "medium",
+            "description": "wide = whole place, small people. medium = full bodies, large. close = one face. over = past the shoulder of the character named in over. Change it at every cut."
+          },
+          "focus": {
+            "type": "string",
+            "description": "close and over: cast id the camera is on (default the first character)"
+          },
+          "over": {
+            "type": "string",
+            "description": "framing over: cast id of the person seen from behind in front. Do not list them in characters."
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Minimum length. The shot always grows to fit its lines."
+          },
           "camera": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "push": { "type": "number", "minimum": 1, "maximum": 1.3, "default": 1.04, "description": "Slow zoom in over the shot" },
-              "pan": { "type": "number", "minimum": -1, "maximum": 1, "default": 0, "description": "Sideways drift. In the village it moves the layers at different speeds." },
-              "shake": { "type": "number", "minimum": 0, "maximum": 30, "default": 0, "description": "Impact shake at the start of the shot" }
+              "push": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 1.3,
+                "default": 1.04,
+                "description": "Slow zoom in over the shot"
+              },
+              "pan": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1,
+                "default": 0,
+                "description": "Sideways drift. In the village it moves the layers at different speeds."
+              },
+              "shake": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30,
+                "default": 0,
+                "description": "Impact shake, starts at shakeAt"
+              },
+              "shakeAt": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "minimum": 0,
+                "description": "When the shake starts (default the start of the shot). Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
+              }
             }
           },
           "characters": {
@@ -35,17 +123,515 @@
             "maxItems": 8,
             "items": {
               "type": "object",
-              "required": ["who"],
+              "required": [
+                "who"
+              ],
               "additionalProperties": false,
               "properties": {
-                "who": { "type": "string", "description": "Cast id from src/cast/cast.ts: milo, mom, theo, kane, keeper, nibs (the goat), villager1 to villager5. Unknown ids get a villager look." },
-                "action": { "enum": ["idle", "walk", "wave", "raise", "point", "talk"], "default": "idle" },
-                "x": { "type": "number", "minimum": 0, "maximum": 1, "description": "Standing position" },
-                "from": { "type": "number", "minimum": -0.2, "maximum": 1.2, "description": "Walk start (action walk)" },
-                "to": { "type": "number", "minimum": -0.2, "maximum": 1.2, "description": "Walk end (action walk)" },
-                "facing": { "enum": [1, -1], "description": "1 = facing right, -1 = facing left" },
-                "mood": { "enum": ["neutral", "happy", "sad", "angry", "worried", "surprised"], "default": "neutral" },
-                "scale": { "type": "number", "minimum": 0.4, "maximum": 2, "default": 1 }
+                "who": {
+                  "type": "string",
+                  "description": "Cast id: milo, mom, theo, kane, fighter (C rank comedy rival), keeper, villager1 to villager5, nibs (the goat), thrum (pit boss), dustrat (small monster). Unknown ids get a villager look."
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Position in the finished frame, whatever the framing"
+                },
+                "from": {
+                  "type": "number",
+                  "minimum": -0.2,
+                  "maximum": 1.2,
+                  "description": "Walk or run start"
+                },
+                "action": {
+                  "enum": [
+                    "idle",
+                    "walk",
+                    "run",
+                    "wave",
+                    "raise",
+                    "point",
+                    "talk",
+                    "push",
+                    "swing",
+                    "hit",
+                    "kneel",
+                    "sit",
+                    "slip",
+                    "faint",
+                    "fall",
+                    "land",
+                    "climb",
+                    "eat",
+                    "roar",
+                    "rise"
+                  ],
+                  "default": "idle",
+                  "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar and rise (out of the pit) = thrum."
+                },
+                "to": {
+                  "type": "number",
+                  "minimum": -0.2,
+                  "maximum": 1.2,
+                  "description": "Where walk, run or climb ends"
+                },
+                "target": {
+                  "enum": [
+                    "mop",
+                    "broom",
+                    "bucket",
+                    "keys",
+                    "sword",
+                    "shield",
+                    "belt",
+                    "phone",
+                    "caution_sign",
+                    "core",
+                    "pipe",
+                    "puddle",
+                    "lantern"
+                  ],
+                  "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
+                },
+                "facing": {
+                  "enum": [
+                    1,
+                    -1
+                  ],
+                  "description": "1 = facing right, -1 = facing left"
+                },
+                "mood": {
+                  "enum": [
+                    "neutral",
+                    "happy",
+                    "sad",
+                    "angry",
+                    "worried",
+                    "surprised",
+                    "smug",
+                    "scared"
+                  ],
+                  "default": "neutral"
+                },
+                "hold": {
+                  "enum": [
+                    "mop",
+                    "broom",
+                    "bucket",
+                    "keys",
+                    "sword",
+                    "shield",
+                    "belt",
+                    "phone",
+                    "caution_sign",
+                    "core",
+                    "pipe",
+                    "puddle",
+                    "lantern",
+                    "none"
+                  ],
+                  "description": "In the front hand"
+                },
+                "hold2": {
+                  "enum": [
+                    "mop",
+                    "broom",
+                    "bucket",
+                    "keys",
+                    "sword",
+                    "shield",
+                    "belt",
+                    "phone",
+                    "caution_sign",
+                    "core",
+                    "pipe",
+                    "puddle",
+                    "lantern",
+                    "none"
+                  ],
+                  "description": "In the other hand"
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0.4,
+                  "maximum": 2,
+                  "default": 1
+                },
+                "belt": {
+                  "type": "boolean",
+                  "description": "Wears the belt prop. If Nibs eats it, the trousers drop. false = lost it earlier, trousers already down."
+                },
+                "tag": {
+                  "type": "string",
+                  "maxLength": 14,
+                  "description": "Small name plate over the head, e.g. F RANK"
+                },
+                "then": {
+                  "type": "array",
+                  "description": "What this character does next, in order",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "at"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "at": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "minimum": 0,
+                        "description": "When this starts. Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
+                      },
+                      "action": {
+                        "enum": [
+                          "idle",
+                          "walk",
+                          "run",
+                          "wave",
+                          "raise",
+                          "point",
+                          "talk",
+                          "push",
+                          "swing",
+                          "hit",
+                          "kneel",
+                          "sit",
+                          "slip",
+                          "faint",
+                          "fall",
+                          "land",
+                          "climb",
+                          "eat",
+                          "roar",
+                          "rise"
+                        ],
+                        "default": "idle",
+                        "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar and rise (out of the pit) = thrum."
+                      },
+                      "to": {
+                        "type": "number",
+                        "minimum": -0.2,
+                        "maximum": 1.2,
+                        "description": "Where walk, run or climb ends"
+                      },
+                      "target": {
+                        "enum": [
+                          "mop",
+                          "broom",
+                          "bucket",
+                          "keys",
+                          "sword",
+                          "shield",
+                          "belt",
+                          "phone",
+                          "caution_sign",
+                          "core",
+                          "pipe",
+                          "puddle",
+                          "lantern"
+                        ],
+                        "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
+                      },
+                      "facing": {
+                        "enum": [
+                          1,
+                          -1
+                        ],
+                        "description": "1 = facing right, -1 = facing left"
+                      },
+                      "mood": {
+                        "enum": [
+                          "neutral",
+                          "happy",
+                          "sad",
+                          "angry",
+                          "worried",
+                          "surprised",
+                          "smug",
+                          "scared"
+                        ],
+                        "default": "neutral"
+                      },
+                      "hold": {
+                        "enum": [
+                          "mop",
+                          "broom",
+                          "bucket",
+                          "keys",
+                          "sword",
+                          "shield",
+                          "belt",
+                          "phone",
+                          "caution_sign",
+                          "core",
+                          "pipe",
+                          "puddle",
+                          "lantern",
+                          "none"
+                        ],
+                        "description": "In the front hand"
+                      },
+                      "hold2": {
+                        "enum": [
+                          "mop",
+                          "broom",
+                          "bucket",
+                          "keys",
+                          "sword",
+                          "shield",
+                          "belt",
+                          "phone",
+                          "caution_sign",
+                          "core",
+                          "pipe",
+                          "puddle",
+                          "lantern",
+                          "none"
+                        ],
+                        "description": "In the other hand"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "props": {
+            "type": "array",
+            "description": "Things standing or lying in the shot",
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "x"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "mop",
+                    "broom",
+                    "bucket",
+                    "keys",
+                    "sword",
+                    "shield",
+                    "belt",
+                    "phone",
+                    "caution_sign",
+                    "core",
+                    "pipe",
+                    "puddle",
+                    "lantern"
+                  ]
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "at": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "minimum": 0,
+                  "description": "When it appears (default: from the start). Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2,
+                  "description": "Height over the floor, 1 = one person"
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0.2,
+                  "maximum": 4,
+                  "default": 1
+                },
+                "state": {
+                  "enum": [
+                    "whole",
+                    "dropped",
+                    "broken"
+                  ],
+                  "default": "whole"
+                }
+              }
+            }
+          },
+          "features": {
+            "type": "array",
+            "description": "Big things added to any set",
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "enum": [
+                    "pit",
+                    "staff_door",
+                    "red_seal"
+                  ]
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0.5
+                },
+                "at": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "minimum": 0,
+                  "description": "staff_door: when it opens (leave out = stays shut). red_seal: when it slams on. Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0.3,
+                  "maximum": 3,
+                  "default": 0.8,
+                  "description": "pit only, 1 = one person height"
+                }
+              }
+            }
+          },
+          "hud": {
+            "type": "array",
+            "maxItems": 2,
+            "description": "System message panel. Only for things this episode has unlocked.",
+            "items": {
+              "type": "object",
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 22
+                },
+                "lines": {
+                  "type": "array",
+                  "maxItems": 3,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 34
+                  }
+                },
+                "theme": {
+                  "enum": [
+                    "teal",
+                    "gold",
+                    "red"
+                  ],
+                  "description": "teal = Nibs and the back end, gold = Crown and the System, red = danger"
+                },
+                "at": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "minimum": 0,
+                  "description": "When it pops up. Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
+                },
+                "side": {
+                  "enum": [
+                    "left",
+                    "right"
+                  ],
+                  "default": "right",
+                  "description": "Wide video only: the side away from the faces"
+                }
+              }
+            }
+          },
+          "card": {
+            "type": "object",
+            "description": "Character sheet over the whole shot, best as the last shot. Leave out rows that are not unlocked yet: they show as LOCKED.",
+            "required": [
+              "name",
+              "class",
+              "rank"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "who": {
+                "type": "string",
+                "description": "Cast id for the portrait"
+              },
+              "name": {
+                "type": "string"
+              },
+              "class": {
+                "type": "string"
+              },
+              "rank": {
+                "type": "string",
+                "maxLength": 3
+              },
+              "theme": {
+                "enum": [
+                  "teal",
+                  "gold",
+                  "red"
+                ],
+                "description": "teal = Nibs and the back end, gold = Crown and the System, red = danger"
+              },
+              "level": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "hp": {
+                "type": "number"
+              },
+              "armor": {
+                "type": "number"
+              },
+              "stats": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "description": "Up to 6, 0 to 20: might, speed, grit, wits, instinct, nerve"
+              },
+              "skills": {
+                "type": "array",
+                "maxItems": 4,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "gear": {
+                "type": "array",
+                "maxItems": 4,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "gear_label": {
+                "type": "string"
+              },
+              "highlight": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Stat names, skills or gear that changed this episode"
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 60
               }
             }
           },
@@ -53,32 +639,82 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["type", "who"],
+              "required": [
+                "type",
+                "who"
+              ],
               "additionalProperties": false,
               "properties": {
-                "type": { "enum": ["glow", "rays"] },
-                "who": { "type": "string" },
-                "at": { "type": "number", "minimum": 0, "description": "Seconds into the shot" },
-                "color": { "type": "string" }
+                "type": {
+                  "enum": [
+                    "glow",
+                    "rays",
+                    "heartbeat"
+                  ]
+                },
+                "who": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "minimum": 0,
+                  "description": "When it starts. Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
+                },
+                "color": {
+                  "type": "string"
+                }
               }
             }
           },
           "timer": {
             "type": "object",
-            "required": ["label", "from"],
+            "required": [
+              "label",
+              "from"
+            ],
             "additionalProperties": false,
-            "properties": { "label": { "type": "string" }, "from": { "type": "number", "minimum": 0 }, "color": { "type": "string" } }
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "from": {
+                "type": "number",
+                "minimum": 0
+              },
+              "color": {
+                "type": "string"
+              }
+            }
           },
           "sfx": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["name"],
+              "required": [
+                "name"
+              ],
               "additionalProperties": false,
               "properties": {
-                "name": { "type": "string", "description": "File name in public/audio/sfx without .wav, e.g. whoosh, ding, sparkle, heartbeat, footsteps, card-slam, sub-hit, tick" },
-                "at": { "type": "number", "minimum": 0 },
-                "volume": { "type": "number", "minimum": 0, "maximum": 1 }
+                "name": {
+                  "type": "string",
+                  "description": "File name in public/audio/sfx without .wav, e.g. whoosh, ding, sparkle, heartbeat, footsteps, card-slam, sub-hit, tick"
+                },
+                "at": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "minimum": 0,
+                  "description": "When it plays. Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
+                },
+                "volume": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
               }
             }
           },
@@ -86,13 +722,31 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["text"],
+              "required": [
+                "text"
+              ],
               "additionalProperties": false,
               "properties": {
-                "speaker": { "type": "string", "default": "narrator", "description": "narrator or a cast id (that character's mouth moves)" },
-                "text": { "type": "string", "minLength": 1 },
-                "highlight": { "type": "array", "items": { "type": "string" }, "description": "Words shown in yellow" },
-                "audio": { "type": "string", "description": "Optional existing voice file under public/, e.g. audio/voice/ep001-03.wav" }
+                "speaker": {
+                  "type": "string",
+                  "default": "narrator",
+                  "description": "narrator or a cast id (that character's mouth moves)"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "highlight": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Words shown in yellow"
+                },
+                "audio": {
+                  "type": "string",
+                  "description": "Optional existing voice file under public/, e.g. audio/voice/ep001-03.wav"
+                }
               }
             }
           }

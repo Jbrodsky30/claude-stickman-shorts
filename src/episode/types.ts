@@ -1,26 +1,86 @@
 import type { Caption } from "@remotion/captions";
+import type { PropName } from "../kit/Props";
 
 /** The scene script Claude writes. See docs/SCENE-SCRIPT.md and docs/episode.schema.json. */
-export type Mood = "neutral" | "happy" | "sad" | "angry" | "worried" | "surprised";
-export type Action = "idle" | "walk" | "wave" | "raise" | "point" | "talk";
-export type SetName = "village" | "hall" | "plain" | "home" | "cave" | "backend" | "ward";
+export type Mood = "neutral" | "happy" | "sad" | "angry" | "worried" | "surprised" | "smug" | "scared";
+export type Action =
+  | "idle" | "walk" | "run" | "wave" | "raise" | "point" | "talk"
+  | "push" | "swing" | "hit" | "kneel" | "sit" | "slip" | "faint" | "fall" | "land" | "climb" | "eat" | "roar" | "rise";
+export type SetName = "village" | "hall" | "plain" | "home" | "cave" | "backend" | "ward" | "pit";
+export type Framing = "wide" | "medium" | "close" | "over";
+export type Theme = "gold" | "teal" | "red";
 
-export interface CharacterCue {
-  who: string; // cast id, e.g. "milo" (see src/cast/cast.ts)
+/** Seconds into the shot, or a word from one of the shot's lines ("sword" = when "sword" is spoken). */
+export type Cue = number | string;
+
+/** What a character does from a moment on. */
+export interface Beat {
   action?: Action;
-  x?: number; // 0..1 of frame width (standing position)
-  from?: number; // walk start, 0..1
-  to?: number; // walk end, 0..1
+  to?: number; // walk or run end, or where a climb ends, 0..1
+  target?: PropName; // eat: the prop Nibs eats
   facing?: 1 | -1;
   mood?: Mood;
+  hold?: PropName | "none"; // front hand
+  hold2?: PropName | "none"; // other hand
+}
+
+export interface CharacterCue extends Beat {
+  who: string; // cast id, e.g. "milo" (see src/cast/cast.ts)
+  x?: number; // 0..1 of frame width (standing position)
+  from?: number; // walk start, 0..1
   scale?: number; // size multiplier, default 1
+  belt?: boolean; // true: wears the belt prop, lose it and the trousers drop. false: already lost
+  tag?: string; // small name plate over the head, e.g. "F RANK"
+  then?: (Beat & { at: Cue })[]; // later beats, in order
 }
 
 export interface EffectCue {
-  type: "glow" | "rays";
+  type: "glow" | "rays" | "heartbeat";
   who: string;
-  at?: number; // seconds into the shot
+  at?: Cue;
   color?: string;
+}
+
+export interface PropCue {
+  kind: PropName;
+  x: number; // 0..1
+  at?: Cue; // appears at this moment (default: there from the start)
+  y?: number; // height over the floor in character heights
+  scale?: number;
+  state?: "whole" | "dropped" | "broken";
+}
+
+export interface FeatureCue {
+  type: "pit" | "staff_door" | "red_seal";
+  x?: number;
+  at?: Cue; // staff_door: when it opens. red_seal: when it slams shut.
+  width?: number; // pit width in character heights, default 0.8
+}
+
+export interface HudCue {
+  title: string;
+  lines?: string[];
+  theme?: Theme; // teal = Nibs and the back end, gold = Crown / System, red = danger
+  at?: Cue;
+  side?: "left" | "right";
+}
+
+/** Stat card (end screen). Give only the rows the story has unlocked; the rest show as locked. */
+export interface StatCardData {
+  who?: string; // cast id for the portrait
+  name: string;
+  class: string;
+  rank: string;
+  theme?: Theme;
+  level?: string | number;
+  hp?: number;
+  armor?: number;
+  stats?: Record<string, number>; // up to 6, 0 to 20
+  skills?: string[];
+  gear?: string[];
+  gear_label?: string; // heading over the gear row, default "Gear"
+  highlight?: string[]; // stat keys, skills or gear that changed this episode
+  note?: string; // one line at the bottom
 }
 
 export interface Line {
@@ -35,12 +95,19 @@ export interface Line {
 
 export interface Shot {
   set: SetName;
+  framing?: Framing; // default medium
+  focus?: string; // close / over: who the camera looks at (default first character)
+  over?: string; // over: whose shoulder we look past (cast id, drawn big from behind)
   seconds?: number; // minimum length; the shot grows to fit its lines
-  camera?: { push?: number; pan?: number; shake?: number };
+  camera?: { push?: number; pan?: number; shake?: number; shakeAt?: Cue };
   characters?: CharacterCue[];
+  props?: PropCue[];
+  features?: FeatureCue[];
+  hud?: HudCue[];
+  card?: StatCardData;
   effects?: EffectCue[];
   timer?: { label: string; from: number; color?: string };
-  sfx?: { name: string; at?: number; volume?: number }[];
+  sfx?: { name: string; at?: Cue; volume?: number }[];
   lines?: Line[];
 }
 

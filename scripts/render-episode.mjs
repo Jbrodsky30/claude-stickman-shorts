@@ -2,7 +2,7 @@
 /**
  * Render a scene script (episode JSON) to video.
  *
- *   node scripts/render-episode.mjs episodes/example.json [--format wide|tall|both] [--out-dir out/<id>] [--voices]
+ *   node scripts/render-episode.mjs episodes/example.json [--format wide|tall|both] [--out-dir out/<id>] [--voices] [--check]
  *
  *   --format   wide = 1920x1080 (YouTube), tall = 1080x1920 (TikTok, Reels, Shorts), both (default)
  *   --out-dir  where the MP4s go (default out/<id>)
@@ -10,10 +10,12 @@
  *              TTS_URL, TTS_MODEL, TTS_API_KEY). Voice per speaker comes from the script's "voices" map,
  *              else the VOICE env var. If speech fails, that line is timed silently and a warning is returned.
  *
+ *   --check    only validate the script, render nothing (fast, no browser needed)
+ *
  * Env: BROWSER_EXECUTABLE (optional path to Chrome), CONCURRENCY (default 4).
  * Progress goes to stderr. The LAST line on stdout is JSON:
  *   {"ok":true,"id":"ep001","files":["out/ep001/ep001-wide.mp4",...],"durationSec":42.1,
- *    "shotTimes":[0,3.2,...],"splitAt":20.4,"warnings":[]}
+ *    "shotTimes":[0,3.2,...],"splitAt":20.4,"loudness":{"ep001-wide.mp4":-17.0},"warnings":[]}
  *   With "midpoint_shot": N in the script, the tall video is also cut into <id>-tall-part1.mp4 and
  *   <id>-tall-part2.mp4 at the start of shot N (0 based), for Instagram Part 1 / Part 2.
  *   {"ok":false,"error":"..."}   (exit code 1)
@@ -42,7 +44,7 @@ const has = (flag) => {
 const format = opt("--format", "both");
 let outDir = opt("--out-dir", null);
 const voices = has("--voices");
-const scriptPath = args[0];
+const scriptPath = args.find((a) => !a.startsWith("--"));
 if (!scriptPath) fail("usage: node scripts/render-episode.mjs <episode.json> [--format wide|tall|both] [--out-dir dir] [--voices]");
 if (!["wide", "tall", "both"].includes(format)) fail(`--format must be wide, tall or both (got ${format})`);
 
@@ -53,28 +55,77 @@ try {
   fail(`could not read ${scriptPath}: ${e.message}`);
 }
 
-// ---- Validate (kept simple and readable; full schema in docs/episode.schema.json)
-const SETS = ["village", "hall", "plain", "home", "cave", "backend", "ward"];
-const ACTIONS = ["idle", "walk", "wave", "raise", "point", "talk"];
-const MOODS = ["neutral", "happy", "sad", "angry", "worried", "surprised"];
-const errors = [];
-if (!ep || typeof ep.id !== "string" || !/^[a-zA-Z0-9_-]+$/.test(ep.id)) errors.push('"id" must be letters, numbers, - or _');
-if (!Array.isArray(ep?.shots) || ep.shots.length === 0) errors.push('"shots" must be a non-empty list');
-(ep?.shots ?? []).forEach((s, i) => {
-  const at = `shots[${i}]`;
-  if (!SETS.includes(s.set)) errors.push(`${at}.set must be one of ${SETS.join(", ")}`);
-  (s.characters ?? []).forEach((c, j) => {
-    if (typeof c.who !== "string") errors.push(`${at}.characters[${j}].who is required`);
-    if (c.action && !ACTIONS.includes(c.action)) errors.push(`${at}.characters[${j}].action must be one of ${ACTIONS.join(", ")}`);
-    if (c.mood && !MOODS.includes(c.mood)) errors.push(`${at}.characters[${j}].mood must be one of ${MOODS.join(", ")}`);
-  });
-  (s.lines ?? []).forEach((l, j) => {
-    if (typeof l.text !== "string" || !l.text.trim()) errors.push(`${at}.lines[${j}].text is required`);
-  });
-});
-if (errors.length) fail(`script problems: ${errors.join("; ")}`);
-
+// ---- Validate against docs/episode.schema.json (the one source of truth), then a few checks a schema can't do.
+// Wrong values stop the render. Unknown keys are only a warning, so a stray note never kills a run.
 const warnings = [];
+const errors = [];
+const typeOf = (v) => (Array.isArray(v) ? "array" : v === null ? "null" : Number.isInteger(v) ? "integer" : typeof v);
+const check = (v, sc, at) => {
+  const t = typeOf(v);
+  if (sc.enum && !sc.enum.includes(v)) return void errors.push(`${at} must be one of ${sc.enum.join(", ")} (got ${JSON.stringify(v)})`);
+  if (sc.type && ![sc.type].flat().some((k) => k === t || (k === "number" && t === "integer"))) return void errors.push(`${at} must be ${[sc.type].flat().join(" or ")}`);
+  if (typeof v === "number") {
+    if (sc.minimum != null && v < sc.minimum) errors.push(`${at} must be at least ${sc.minimum}`);
+    if (sc.maximum != null && v > sc.maximum) errors.push(`${at} must be at most ${sc.maximum}`);
+  }
+  if (typeof v === "string") {
+    if (sc.pattern && !new RegExp(sc.pattern).test(v)) errors.push(`${at} must match ${sc.pattern}`);
+    if (sc.minLength && !v.trim()) errors.push(`${at} is required`);
+    if (sc.maxLength && v.length > sc.maxLength) warnings.push(`${at} is longer than ${sc.maxLength} letters and may not fit`);
+  }
+  if (t === "array") {
+    if (sc.minItems && v.length < sc.minItems) errors.push(`${at} must not be empty`);
+    if (sc.maxItems && v.length > sc.maxItems) errors.push(`${at} can have at most ${sc.maxItems}`);
+    if (sc.items) v.forEach((x, i) => check(x, sc.items, `${at}[${i}]`));
+  }
+  if (t === "object") {
+    for (const k of sc.required ?? []) if (v[k] === undefined) errors.push(`${at}.${k} is required`);
+    for (const [k, x] of Object.entries(v)) {
+      if (sc.properties?.[k]) check(x, sc.properties[k], at === "script" ? k : `${at}.${k}`);
+      else if (sc.additionalProperties === false) warnings.push(`${at}.${k} is not a known field (ignored)`);
+      else if (typeof sc.additionalProperties === "object") check(x, sc.additionalProperties, `${at}.${k}`);
+    }
+  }
+};
+check(ep, JSON.parse(readFileSync(path.join(root, "docs/episode.schema.json"), "utf8")), "script");
+if (!errors.length) {
+  const bare = (w) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
+  ep.shots.forEach((s, i) => {
+    const at = `shots[${i}]`;
+    const chars = s.characters ?? [];
+    const said = new Set((s.lines ?? []).flatMap((l) => l.text.split(/\s+/).map(bare)));
+    const cue = (v, where) => {
+      if (typeof v === "string" && !said.has(bare(v))) errors.push(`${where} is the word "${v}", but nobody says it in this shot`);
+    };
+    cue(s.camera?.shakeAt, `${at}.camera.shakeAt`);
+    for (const list of ["props", "features", "hud", "effects", "sfx"]) (s[list] ?? []).forEach((e, j) => cue(e.at, `${at}.${list}[${j}].at`));
+    const pit = (s.features ?? []).some((f) => f.type === "pit");
+    chars.forEach((c, j) => {
+      [c, ...(c.then ?? [])].forEach((b, k) => {
+        const where = k ? `${at}.characters[${j}].then[${k - 1}]` : `${at}.characters[${j}]`;
+        if (k) cue(b.at, `${where}.at`);
+        if (b.action === "eat") {
+          const has = (o) => [o, ...(o.then ?? [])].some((h) => h.hold === b.target || h.hold2 === b.target) || (b.target === "belt" && o.belt);
+          if (c.who !== "nibs") errors.push(`${where}: only nibs can eat`);
+          if (!b.target) errors.push(`${where}: eat needs a target`);
+          else if (!chars.some((o) => o !== c && has(o)) && !(s.props ?? []).some((p) => p.kind === b.target)) errors.push(`${where}: nobody holds "${b.target}" and it is not in props, so Nibs has nothing to eat`);
+        }
+        if (["fall", "climb", "rise"].includes(b.action) && !pit) warnings.push(`${where}: "${b.action}" looks right only with a pit in features`);
+      });
+    });
+    if (s.framing === "over" && !s.over) errors.push(`${at}: framing over needs "over" (whose shoulder)`);
+    if (s.focus && !chars.some((c) => c.who === s.focus)) errors.push(`${at}.focus "${s.focus}" is not in characters`);
+    (s.effects ?? []).forEach((e, j) => { if (!chars.some((c) => c.who === e.who)) warnings.push(`${at}.effects[${j}]: "${e.who}" is not in the shot`); });
+    const next = ep.shots[i + 1];
+    if (next && s.framing && s.framing === next.framing && s.set === next.set && ep.shots[i + 2]?.framing === s.framing) warnings.push(`${at} to shots[${i + 2}] all use framing ${s.framing} in the same set; vary it`);
+  });
+}
+if (errors.length) fail(`script problems: ${errors.join("; ")}`);
+if (args.includes("--check")) {
+  console.log(JSON.stringify({ ok: true, id: ep.id, checked: true, warnings }));
+  process.exit(0);
+}
+
 outDir = path.resolve(outDir ?? path.join(root, "out", ep.id));
 mkdirSync(outDir, { recursive: true });
 
@@ -159,6 +210,40 @@ if (mid != null && !(Number.isInteger(mid) && mid > 0 && mid < ep.shots.length))
 }
 const splitAt = Number.isInteger(mid) && mid > 0 && mid < ep.shots.length ? shotTimes[mid] : null;
 
+// ---- Loudness: measure, correct, then measure again. Video is copied, not re-encoded.
+const TARGET = -17, PEAK = -1.5;
+const measure = (file) => {
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", file, "-vn", "-af", `loudnorm=I=${TARGET}:TP=${PEAK}:LRA=11:print_format=json`, "-f", "null", "-"], { encoding: "utf8", maxBuffer: 1 << 26 });
+  try {
+    return JSON.parse(r.stderr.slice(r.stderr.lastIndexOf("{"), r.stderr.lastIndexOf("}") + 1));
+  } catch {
+    return null;
+  }
+};
+const loudness = {};
+/** Two pass loudnorm. If the peak limit held it off target, a gain plus limiter pass closes the gap. */
+const normalize = (input, output) => {
+  const m = measure(input);
+  const I = Number(m?.input_i);
+  if (!Number.isFinite(I) || I < -60) {
+    warnings.push(`${path.basename(output)}: audio is silent, loudness not changed`);
+    return spawnSync("ffmpeg", ["-v", "error", "-y", "-i", input, "-c", "copy", output], { stdio: ["ignore", "ignore", process.stderr] }).status === 0;
+  }
+  const enc = ["-ar", "48000", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", output];
+  const run = (af) => spawnSync("ffmpeg", ["-v", "error", "-y", "-i", input, "-af", af, ...enc], { stdio: ["ignore", "ignore", process.stderr] }).status === 0;
+  if (!run(`loudnorm=I=${TARGET}:TP=${PEAK}:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`)) return false;
+  let got = Number(measure(output)?.input_i);
+  let gain = TARGET - I;
+  for (let i = 0; i < 3 && Math.abs(got - TARGET) > 0.5; i++) {
+    if (i) gain += TARGET - got;
+    if (!run(`volume=${gain.toFixed(2)}dB,alimiter=limit=${(10 ** (PEAK / 20)).toFixed(4)}:level=disabled:attack=2:release=60`)) return false;
+    got = Number(measure(output)?.input_i);
+  }
+  loudness[path.basename(output)] = got;
+  if (Math.abs(got - TARGET) > 1) warnings.push(`${path.basename(output)} is ${got} LUFS, target ${TARGET}`);
+  return true;
+};
+
 // ---- Render
 const formats = format === "both" ? ["wide", "tall"] : [format];
 const files = [];
@@ -174,13 +259,9 @@ for (const f of formats) {
   } catch (e) {
     fail(`render failed for ${f}: ${e.message}`);
   }
-  // Final loudness to -17 LUFS (platform friendly). Video stream is copied, not re-encoded.
   const hasAudio = spawnSync("ffprobe", ["-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", raw], { encoding: "utf8" }).stdout.trim() !== "";
-  const ff = hasAudio
-    ? ["-v", "error", "-y", "-i", raw, "-af", "loudnorm=I=-17:TP=-1.5:LRA=11", "-ar", "48000", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", final]
-    : ["-v", "error", "-y", "-i", raw, "-c", "copy", final];
-  const r = spawnSync("ffmpeg", ff, { stdio: ["ignore", "ignore", process.stderr] });
-  if (r.status !== 0) fail(`ffmpeg loudness pass failed for ${f}`);
+  const okAudio = hasAudio ? normalize(raw, final) : spawnSync("ffmpeg", ["-v", "error", "-y", "-i", raw, "-c", "copy", final], { stdio: ["ignore", "ignore", process.stderr] }).status === 0;
+  if (!okAudio) fail(`ffmpeg loudness pass failed for ${f}`);
   spawnSync("rm", ["-f", raw]);
   files.push(path.relative(process.cwd(), final));
   // Instagram style Part 1 / Part 2 of the tall video, cut at the start of the midpoint shot.
@@ -196,4 +277,4 @@ for (const f of formats) {
 }
 
 const durationSec = probeSeconds(path.resolve(files[0])) ?? 0;
-console.log(JSON.stringify({ ok: true, id: ep.id, files, durationSec, shotTimes, splitAt, warnings }));
+console.log(JSON.stringify({ ok: true, id: ep.id, files, durationSec, shotTimes, splitAt, loudness, warnings }));

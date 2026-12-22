@@ -1,0 +1,458 @@
+{
+ "id": "sample-d-comedy-v2",
+ "title": "Sample D v2, Workplace Comedy Short: My Goat Ate His Sword",
+ "music": "drone",
+ "voices": {
+  "narrator": "am_adam",
+  "milo": "am_adam",
+  "kane": "bm_george",
+  "fighter": "bm_lewis",
+  "theo": "am_michael",
+  "keeper": "bm_lewis"
+ },
+ "midpoint_shot": 4,
+ "shots": [
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "hold": "sword",
+     "hold2": "shield",
+     "belt": true,
+     "x": 0.2,
+     "facing": 1,
+     "mood": "angry",
+     "tag": "C RANK",
+     "action": "talk"
+    },
+    {
+     "who": "milo",
+     "x": 0.62,
+     "facing": -1,
+     "hold": "mop",
+     "tag": "F RANK",
+     "then": [
+      {
+       "at": "janitors",
+       "action": "swing"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.88,
+     "facing": -1,
+     "scale": 0.85
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "A C rank fighter told me janitors can't fight.",
+     "highlight": [
+      "C",
+      "RANK"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "focus": "fighter",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.45,
+     "facing": 1,
+     "mood": "angry",
+     "action": "point"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "card-slam",
+     "at": 0.2,
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "fighter",
+     "text": "Go mop something, F rank.",
+     "highlight": [
+      "F",
+      "RANK"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "focus": "nibs",
+   "camera": {
+    "push": 1.2
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.42,
+     "facing": -1,
+     "scale": 1.35,
+     "mood": "angry"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": 0.3,
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Nibs disagreed.",
+     "highlight": [
+      "NIBS"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04,
+    "shake": 7,
+    "shakeAt": "belt"
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "hold": "sword",
+     "hold2": "shield",
+     "belt": true,
+     "x": 0.3,
+     "facing": 1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": "sword",
+       "mood": "surprised"
+      },
+      {
+       "at": "belt",
+       "mood": "scared",
+       "action": "idle"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.9,
+     "facing": -1,
+     "mood": "angry",
+     "action": "run",
+     "to": 0.66,
+     "then": [
+      {
+       "at": "sword",
+       "action": "eat",
+       "target": "sword"
+      },
+      {
+       "at": "shield",
+       "action": "eat",
+       "target": "shield"
+      },
+      {
+       "at": "belt",
+       "action": "eat",
+       "target": "belt"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crank",
+     "at": "sword"
+    },
+    {
+     "name": "crank",
+     "at": "shield"
+    },
+    {
+     "name": "debris",
+     "at": "shield",
+     "volume": 0.5
+    },
+    {
+     "name": "whoosh",
+     "at": "belt"
+    }
+   ],
+   "seconds": 5.6,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Nibs ate his sword. Then his shield. Then his belt.",
+     "highlight": [
+      "SWORD",
+      "SHIELD",
+      "BELT"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "hud": [
+    {
+     "at": "skill",
+     "theme": "teal",
+     "title": "New skill",
+     "lines": [
+      "Wet Floor, Mastery 1"
+     ],
+     "side": "left"
+    }
+   ],
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.66,
+     "facing": -1,
+     "action": "swing",
+     "hold": "mop",
+     "mood": "happy",
+     "then": [
+      {
+       "at": "wet",
+       "action": "raise"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "puddle",
+     "x": 0.36,
+     "at": "wet"
+    },
+    {
+     "kind": "bucket",
+     "x": 0.88
+    }
+   ],
+   "effects": [
+    {
+     "type": "glow",
+     "who": "milo",
+     "at": "skill",
+     "color": "#5fe3d0"
+    },
+    {
+     "type": "rays",
+     "who": "milo",
+     "at": "skill",
+     "color": "#5fe3d0"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sparkle",
+     "at": "skill"
+    },
+    {
+     "name": "ding",
+     "at": "wet"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And I learned a new skill. Wet Floor.",
+     "highlight": [
+      "WET",
+      "FLOOR"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "wide",
+   "camera": {
+    "push": 1.05,
+    "shake": 20,
+    "shakeAt": "standing"
+   },
+   "props": [
+    {
+     "kind": "puddle",
+     "x": 0.45
+    },
+    {
+     "kind": "caution_sign",
+     "x": 0.1,
+     "scale": 0.9
+    }
+   ],
+   "characters": [
+    {
+     "who": "fighter",
+     "belt": false,
+     "from": 0.0,
+     "action": "run",
+     "to": 0.43,
+     "mood": "angry",
+     "facing": 1,
+     "then": [
+      {
+       "at": "not",
+       "action": "slip",
+       "mood": "scared"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.84,
+     "facing": -1,
+     "hold": "mop",
+     "mood": "neutral"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "brake-screech",
+     "at": "not",
+     "volume": 0.5
+    },
+    {
+     "name": "sub-hit",
+     "at": "standing"
+    }
+   ],
+   "seconds": 3.2,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "He did not stay standing.",
+     "highlight": [
+      "NOT"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "props": [
+    {
+     "kind": "puddle",
+     "x": 0.44
+    },
+    {
+     "kind": "caution_sign",
+     "x": 0.15
+    }
+   ],
+   "characters": [
+    {
+     "who": "fighter",
+     "belt": false,
+     "x": 0.42,
+     "facing": 1,
+     "action": "sit",
+     "mood": "sad",
+     "tag": "C RANK"
+    },
+    {
+     "who": "milo",
+     "x": 0.8,
+     "facing": -1,
+     "hold": "mop",
+     "mood": "happy",
+     "then": [
+      {
+       "at": "caution",
+       "action": "point"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Sorry. The caution sign was right behind you.",
+     "highlight": [
+      "CAUTION"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "seconds": 3.4,
+   "characters": [],
+   "card": {
+    "who": "nibs",
+    "name": "Nibs",
+    "class": "Goat",
+    "rank": "?",
+    "theme": "teal",
+    "skills": [
+     "Eats anything"
+    ],
+    "gear_label": "Eaten today",
+    "gear": [
+     "Sword",
+     "Shield",
+     "Belt"
+    ],
+    "highlight": [
+     "Sword",
+     "Shield",
+     "Belt"
+    ],
+    "note": "Do not leave him near your trousers."
+   },
+   "sfx": [
+    {
+     "name": "card-slam",
+     "at": 0.1,
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Nibs is still hungry.",
+     "highlight": [
+      "HUNGRY"
+     ]
+    }
+   ]
+  }
+ ]
+}
