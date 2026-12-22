@@ -58,7 +58,7 @@ land (falls in from above), climb (out of a pit). Nibs only: eat. Thrum: roar, r
 
 **One voice, many characters.** Give every speaker the same id in `voices`, then describe how each one sounds in
 `tones`. Add `tone` to a line for how that moment is said ("Whispered, scared."). `take`: another number gives another
-reading of that line. Needs Qwen3-TTS CustomVoice 1.7B; Kokoro ignores all three. Lines that did not change keep their
+reading of that line. Only `--voices` with Qwen3-TTS CustomVoice 1.7B uses these; one continuous take (below) does not. Lines that did not change keep their
 recording, so a fix to one line leaves the rest alone.
 
 **Cues.** Every `at` takes seconds or, better, **a word that is said in that shot**. `"at": "sword"` happens when the

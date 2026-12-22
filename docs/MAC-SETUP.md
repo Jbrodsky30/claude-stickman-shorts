@@ -64,13 +64,15 @@ TTS_URL=http://localhost:8880 TTS_MODEL=mlx-community/Kokoro-82M-bf16 \
 ### The pilot videos in one command
 
 ```bash
-bash scripts/make-pilot.sh audition        # voice only: hear two voices act the same four lines, then pick one
-bash scripts/make-pilot.sh                 # four Shorts and Episode 1, with voices, into out/pilot
+bash scripts/make-pilot.sh audition        # voice only: the storyteller reads all of Short 1
+bash scripts/make-pilot.sh                 # four Shorts and Episode 1, with the voice, into out/pilot
 bash scripts/make-pilot.sh short3-goat     # just one of them
 ```
 
-These use Qwen3-TTS instead of Kokoro, because it can act: one voice, a different tone per character and line.
-The first run downloads it (a few GB). The command starts the voice server for you if it is not running, and says so if any line ends up without a voice.
+The voice is Ming 3.0 TTS (free, MIT licence, runs on the Mac, about 8 GB of memory). The first run downloads it. It
+speaks the whole script in one go and the shots follow it. Needs a recent mlx-audio (`uv tool upgrade mlx-audio`) and
+Whisper for the word times (`uv tool install mlx-whisper`). `VOICE_MODEL=chatterbox` tries the other free voice.
+`TAKE=2` gives another performance.
 
 ## 5. Preview and edit by hand
 
