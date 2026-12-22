@@ -171,9 +171,13 @@
      "hold": "mop",
      "then": [
       {
-       "at": "mopped",
+       "at": "scared",
+       "mood": "worried"
+      },
+      {
+       "at": "think",
        "action": "swing",
-       "mood": "happy"
+       "mood": "neutral"
       }
      ]
     }
@@ -186,25 +190,25 @@
     {
      "kind": "puddle",
      "x": 0.34,
-     "at": "mopped"
+     "at": "think"
     }
    ],
    "sfx": [
     {
      "name": "ding",
-     "at": "mopped",
-     "volume": 0.6
+     "at": "floor",
+     "volume": 0.5
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "I didn't. I had a floor to finish. So I mopped.",
+     "text": "And I should have been scared, right? He fights monsters. But all I could think was, I just did this floor.",
      "highlight": [
-      "FINISH",
-      "MOPPED"
+      "SCARED",
+      "FLOOR"
      ],
-     "tone": "Calm and unbothered."
+     "tone": "Casual, confiding, a bit offended at the end."
     }
    ]
   },
@@ -247,11 +251,12 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "I even put out the sign.",
+     "text": "So I put out the sign.",
      "highlight": [
       "SIGN"
      ],
-     "tone": "Reasonable, a bit proud."
+     "tone": "Reasonable, a bit proud.",
+     "pause": 0.4
     }
    ]
   },
@@ -421,7 +426,13 @@
      "who": "milo",
      "x": 0.5,
      "facing": -1,
-     "mood": "happy"
+     "mood": "happy",
+     "then": [
+      {
+       "at": "great",
+       "mood": "worried"
+      }
+     ]
     }
    ],
    "seconds": 3,
@@ -441,6 +452,15 @@
       "ZERO"
      ],
      "tone": "Quiet, very pleased with himself."
+    },
+    {
+     "speaker": "narrator",
+     "text": "Great. Now I have to do it again.",
+     "highlight": [
+      "AGAIN"
+     ],
+     "tone": "Tired sigh, deadpan.",
+     "pause": 0.8
     }
    ]
   },

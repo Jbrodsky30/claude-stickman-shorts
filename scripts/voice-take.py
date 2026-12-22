@@ -4,7 +4,8 @@
     scripts/voice-take.sh episodes/pilot/short1-bait.json out/pilot/take.wav [--model ming|chatterbox]
                           [--voice US_James] [--ref me.wav --ref-text "words said in me.wav"] [--take 2]
 
-Lines are joined into passages of about 20 seconds, so the voice hears its own context and pauses like a person.
+Lines are joined into passages of up to 20 seconds, so the voice hears its own context. A new passage starts where the
+script has a "pause", so separate thoughts stay separate instead of running together.
 Every passage after the first copies the first one (or your --ref recording), so it stays the same storyteller.
 Then: node scripts/render-episode.mjs <script> --take out/pilot/take.wav
 """
@@ -21,18 +22,21 @@ MODELS = {
     "chatterbox": "mlx-community/chatterbox-multilingual-v3",  # MIT licence
 }
 LIMIT = 300  # letters per passage, about 20 seconds
+ENOUGH = 90  # shorter passages than this sound cut off, so they wait for the next pause
 
 
 def passages(script):
-    """Whole lines only, split where a passage is full. A sentence is never cut in half."""
-    out = [""]
-    for shot in script["shots"]:
-        for line in shot.get("lines", []):
-            text = line["text"].strip()
-            if out[-1] and len(out[-1]) + len(text) + 1 > LIMIT:
-                out.append("")
-            out[-1] = f"{out[-1]} {text}".strip()
-    return [p for p in out if p]
+    """[(silence before it, text)]. A new passage starts where the script asks for a real pause, or where one is full.
+    Whole lines only: a sentence is never cut in half."""
+    out = []
+    for line in (l for s in script["shots"] for l in s.get("lines", [])):
+        text, pause = line["text"].strip(), line.get("pause", 0)
+        size = len(out[-1][1]) if out else 0
+        if out and not (size + len(text) >= LIMIT or (pause >= 0.6 and size >= ENOUGH)):
+            out[-1][1] += " " + text
+        else:
+            out.append([max(0.3, pause), text])
+    return out
 
 
 def trim(audio, rate):
@@ -74,7 +78,7 @@ def main():
     model = load_model(MODELS[a.model])
     ref, ref_text = a.ref, a.ref_text
     pieces, rate = [], None
-    for i, text in enumerate(parts):
+    for i, (pause, text) in enumerate(parts):
         print(f"passage {i + 1} of {len(parts)}: {text[:60]}", flush=True)
         seed = 1000 * a.take + i
         mx.random.seed(seed)
@@ -93,7 +97,7 @@ def main():
             sys.exit("The voice model returned nothing. Try again with --take 2")
         audio = trim(np.concatenate(chunks), rate)
         if i:
-            pieces.append(np.zeros(int(rate * 0.3), dtype=np.float32))
+            pieces.append(np.zeros(int(rate * pause), dtype=np.float32))
         pieces.append(audio)
         if i == 0 and a.model == "ming" and not ref and len(parts) > 1:
             # Hold on to this storyteller: later passages copy the first one.

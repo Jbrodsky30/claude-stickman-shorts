@@ -98,30 +98,44 @@ export const timeTake = (ep, heard, takeSec, FPS = 30) => {
       return;
     }
     const next = spoken.slice(i + 1).find(Boolean);
+    const nextLine = ep.shots.slice(i + 1).find((x) => (x.lines ?? []).length)?.lines[0];
     const end = next ? Math.round(Math.max(sp.from + 0.2, next.from - EARLY) * FPS) : Math.round(takeSec * FPS);
-    const used = Math.max(1, end - head);
-    // A reveal can ask for a longer silence than the storyteller left ("pause" on the next shot's first line).
-    const nextShot = ep.shots.slice(i + 1).find((x) => (x.lines ?? []).length);
-    const natural = next ? next.from - sp.lines.at(-1).t.at(-1).end : 0;
-    const hold = next ? Math.max(0, Math.round(((nextShot.lines[0].pause ?? 0) - natural) * FPS)) : 0;
-    if (!piece) pieces.push((piece = { start: frame, from: head, frames: 0 }));
-    piece.frames += used;
-    for (const { l, ws, t } of sp.lines) {
+    const base = head;
+    let waited = 0; // frames added inside this shot
+    const play = (to) => {
+      const frames = to - head;
+      if (frames <= 0) return;
+      if (!piece) pieces.push((piece = { start: s.start + (head - base) + waited, from: head, frames: 0 }));
+      piece.frames += frames;
+      head = to;
+    };
+    // A line can ask for more silence than the storyteller left ("pause"). The picture holds and the take waits.
+    const missing = (line, startsAt, before) => Math.max(0, Math.round(((line?.pause ?? 0) - (startsAt - before)) * FPS));
+    sp.lines.forEach(({ l, ws, t }, k) => {
       const a = t[0].start, b = Math.max(a + 0.1, t.at(-1).end);
-      l.start = Math.max(0, Math.round(a * FPS) - head);
+      const hold = k ? missing(l, a, sp.lines[k - 1].t.at(-1).end) : 0;
+      if (hold) {
+        play(Math.round((a - EARLY) * FPS));
+        waited += hold;
+        piece = null;
+      }
+      l.start = Math.max(0, Math.round(a * FPS) - base + waited);
       l.frames = Math.max(1, Math.round((b - a) * FPS));
       l.durationSec = l.frames / FPS;
-      l.words = ws.map((w, k) => {
-        const startMs = Math.round((t[k].start - a) * 1000), endMs = Math.round((t[k].end - a) * 1000);
-        return { text: (k ? " " : "") + w, startMs, endMs, timestampMs: Math.round((startMs + endMs) / 2), confidence: null, ...(/[.!?]$/.test(w) ? { pageBreakAfter: true } : {}) };
+      l.words = ws.map((w, n) => {
+        const startMs = Math.round((t[n].start - a) * 1000), endMs = Math.round((t[n].end - a) * 1000);
+        return { text: (n ? " " : "") + w, startMs, endMs, timestampMs: Math.round((startMs + endMs) / 2), confidence: null, ...(/[.!?]$/.test(w) ? { pageBreakAfter: true } : {}) };
       });
       delete l.audio;
-    }
-    s.frames = i === last ? Math.max(used, sp.lines.at(-1).l.start + sp.lines.at(-1).l.frames + Math.round(1.2 * FPS), Math.round((s.outro ? s.seconds ?? 0 : 0) * FPS)) : used + hold;
+    });
+    play(end);
+    const used = end - base + waited;
+    const after = next ? missing(nextLine, next.from, sp.lines.at(-1).t.at(-1).end) : 0;
+    if (after) piece = null;
+    const tail = sp.lines.at(-1).l;
+    s.frames = i === last ? Math.max(used, tail.start + tail.frames + Math.round(1.2 * FPS), Math.round((s.outro ? s.seconds ?? 0 : 0) * FPS)) : Math.max(1, used + after);
     if (s.frames < 1.1 * FPS) warnings.push(`shots[${i}] is only ${(s.frames / FPS).toFixed(1)} s in this take`);
     frame += s.frames;
-    head = end;
-    if (hold) piece = null; // the take waits, then goes on
   });
   return { pieces, matched, warnings };
 };

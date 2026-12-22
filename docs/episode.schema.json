@@ -787,7 +787,7 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 3,
-                  "description": "With --take: at least this many seconds of silence before this line, for a reveal. First line of a shot only"
+                  "description": "With --take: at least this many seconds of silence before this line, for a reveal or a change of thought"
                 }
               }
             }

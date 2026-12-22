@@ -245,7 +245,7 @@ const shotTimes = [];
     }
     let cur = Math.round(LEAD * FPS);
     const ls = s.lines ?? [];
-    for (const l of ls) cur += Math.max(1, Math.round(lineSec(l) * FPS)) + Math.round(GAP * FPS);
+    for (const [j, l] of ls.entries()) cur += (j ? Math.max(0, Math.round(((l.pause ?? 0) - GAP) * FPS)) : 0) + Math.max(1, Math.round(lineSec(l) * FPS)) + Math.round(GAP * FPS);
     const need = ls.length ? cur - Math.round(GAP * FPS) + Math.round(TAIL * FPS) : Math.round(2 * FPS);
     const frames = Math.max(need, Math.round((s.seconds ?? 0) * FPS));
     shotTimes.push(+(t / FPS).toFixed(3));

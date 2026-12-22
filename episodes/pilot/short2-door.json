@@ -277,7 +277,7 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Rule two. Something in there is always eating. Do not interrupt it.",
+     "text": "Rule two. Something in there is always eating. Do not interrupt it. Ask me how I know.",
      "highlight": [
       "TWO",
       "EATING"
@@ -368,6 +368,10 @@
       {
        "at": "knocked",
        "mood": "scared"
+      },
+      {
+       "at": "proud",
+       "mood": "smug"
       }
      ]
     }
@@ -381,9 +385,10 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Last night, it knocked.",
+     "text": "Last night, it knocked. And I was so good. I did nothing. I was actually proud of myself.",
      "highlight": [
-      "KNOCKED"
+      "KNOCKED",
+      "PROUD"
      ],
      "tone": "Frightened whisper."
     }
@@ -447,7 +452,7 @@
       "BACK"
      ],
      "tone": "Horrified, very fast.",
-     "pause": 0.9
+     "pause": 1.0
     }
    ]
   },

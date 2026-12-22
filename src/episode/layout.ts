@@ -19,6 +19,9 @@ export interface LaidShot extends Omit<Shot, "lines"> {
   lines: LaidLine[];
 }
 
+/** Frames to add to the normal gap when a line inside a shot asks for a longer pause. */
+const extraPause = (l: Line) => Math.max(0, Math.round(((l.pause ?? 0) - GAP) * FPS));
+
 export const lineSeconds = (l: Line) => l.durationSec ?? l.text.split(/\s+/).filter(Boolean).length / WPS + 0.2;
 
 const bare = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -51,6 +54,7 @@ export const layout = (ep: EpisodeScript): { shots: LaidShot[]; total: number } 
     const lines = (s.lines ?? []).map((l, j) => {
       if (timed) return timed[i].lines[j];
       const frames = Math.max(1, Math.round(lineSeconds(l) * FPS));
+      if (j) cur += extraPause(l);
       const laid: LaidLine = { ...l, start: cur, frames, words: l.words ?? textCaptions(l.text, WPS) };
       cur += frames + Math.round(GAP * FPS);
       return laid;

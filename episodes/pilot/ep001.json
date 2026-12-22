@@ -16,7 +16,7 @@
   "fighter": "A big, loud, proud warrior. Rough and booming.",
   "villager2": "A frightened young student. Higher, breathless, pleading."
  },
- "midpoint_shot": 35,
+ "midpoint_shot": 33,
  "shots": [
   {
    "set": "pit",
@@ -121,7 +121,7 @@
    "set": "pit",
    "framing": "close",
    "camera": {
-    "push": 1.22
+    "push": 1.16
    },
    "characters": [
     {
@@ -131,9 +131,8 @@
      "mood": "scared",
      "then": [
       {
-       "at": "behind",
-       "facing": -1,
-       "mood": "surprised"
+       "at": "how",
+       "mood": "sad"
       }
      ]
     }
@@ -143,7 +142,43 @@
      "name": "heartbeat",
      "at": 0,
      "volume": 0.8
-    },
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "What was I going to do? How was I going to make it home to my mom?",
+     "highlight": [
+      "HOME",
+      "MOM"
+     ],
+     "tone": "Spiralling, faster and faster, voice cracking on mom.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.3
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "surprised",
+     "then": [
+      {
+       "at": "something",
+       "facing": -1,
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "sfx": [
     {
      "name": "crank",
      "at": "chewing"
@@ -152,12 +187,22 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Then something behind me started chewing.",
+     "text": "Wait. Strike that.",
+     "highlight": [
+      "STRIKE"
+     ],
+     "tone": "Stops dead. Sharp whisper.",
+     "pause": 0.9
+    },
+    {
+     "speaker": "narrator",
+     "text": "Something behind me is chewing.",
      "highlight": [
       "BEHIND",
       "CHEWING"
      ],
-     "tone": "Frozen whisper, slow."
+     "tone": "Frozen whisper, slow.",
+     "pause": 0.6
     }
    ]
   },
@@ -193,13 +238,13 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Let me back up. In the land of Tallow, there's a dungeon under every town.",
+     "text": "Okay. Let me back up. In the land of Tallow, there's a dungeon under every town.",
      "highlight": [
       "TALLOW",
       "DUNGEON"
      ],
-     "tone": "Relaxed and warm, like opening a storybook.",
-     "pause": 0.8
+     "tone": "Lets out a breath, then relaxed and warm, like opening a storybook.",
+     "pause": 0.9
     }
    ]
   },
@@ -358,7 +403,7 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "That's me. Milo. I'm the one holding the mop.",
+     "text": "That's me. Hi. Milo. I'm the one holding the mop.",
      "highlight": [
       "MILO",
       "MOP"
@@ -417,10 +462,11 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Fighters get rich. The somebody gets a bus pass.",
+     "text": "Fighters get rich. I get a bus pass. It doesn't work on Sundays.",
      "highlight": [
       "RICH",
-      "BUS"
+      "BUS",
+      "SUNDAYS"
      ],
      "tone": "Big and impressed, then flat on the last words."
     }
@@ -540,12 +586,21 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "The kid before me got Knight. I got Janitor.",
+     "text": "The kid before me got Knight. So I'm thinking, this is it. This is my whole life changing.",
      "highlight": [
       "KNIGHT",
+      "LIFE"
+     ],
+     "tone": "Getting more and more excited."
+    },
+    {
+     "speaker": "narrator",
+     "text": "Janitor.",
+     "highlight": [
       "JANITOR"
      ],
-     "tone": "Excited, then the air goes out on the last sentence."
+     "tone": "All the air goes out. Flat.",
+     "pause": 0.8
     }
    ]
   },
@@ -566,7 +621,7 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "F rank. There is no G.",
+     "text": "F rank. There is no G. I asked.",
      "highlight": [
       "F",
       "RANK"
@@ -679,7 +734,7 @@
      "mood": "happy",
      "then": [
       {
-       "at": "usually",
+       "at": "make",
        "action": "sit",
        "mood": "sad"
       }
@@ -689,38 +744,12 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Every Sunday I sit with her and tell her about my week. I usually make it sound better than it was.",
+     "text": "Every Sunday I walk over there and tell her about my week. I make it sound better than it was.",
      "highlight": [
       "SUNDAY",
       "BETTER"
      ],
      "tone": "Warm and quiet, a sad smile."
-    }
-   ]
-  },
-  {
-   "set": "ward",
-   "framing": "close",
-   "camera": {
-    "push": 1.12
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.5,
-     "facing": 1,
-     "mood": "worried"
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "So, sixty dollars. That's the only reason I was in that cave.",
-     "highlight": [
-      "SIXTY",
-      "DOLLARS"
-     ],
-     "tone": "Quiet, matter of fact."
     }
    ]
   },
@@ -893,67 +922,10 @@
      "mood": "neutral",
      "then": [
       {
-       "at": "gamble",
+       "at": "pick",
        "mood": "smug"
       }
      ]
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "kane",
-     "text": "I could. But not before it kills one of you. And I don't gamble with students.",
-     "highlight": [
-      "ONE",
-      "GAMBLE"
-     ],
-     "tone": "Very calm, reasonable, chilling."
-    }
-   ]
-  },
-  {
-   "set": "cave",
-   "framing": "medium",
-   "camera": {
-    "push": 1.05
-   },
-   "characters": [
-    {
-     "who": "villager2",
-     "x": 0.34,
-     "facing": 1,
-     "mood": "scared",
-     "action": "wave"
-    },
-    {
-     "who": "kane",
-     "x": 0.7,
-     "facing": -1
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "villager2",
-     "text": "There has to be another way!",
-     "highlight": [
-      "ANOTHER"
-     ],
-     "tone": "Nearly crying."
-    }
-   ]
-  },
-  {
-   "set": "cave",
-   "framing": "close",
-   "camera": {
-    "push": 1.16
-   },
-   "characters": [
-    {
-     "who": "kane",
-     "x": 0.5,
-     "facing": -1,
-     "mood": "smug"
     }
    ],
    "sfx": [
@@ -966,11 +938,12 @@
    "lines": [
     {
      "speaker": "kane",
-     "text": "There is. Pick one of your friends.",
+     "text": "I could. But not before it kills one of you. So pick one of your friends.",
      "highlight": [
+      "KILLS",
       "FRIENDS"
      ],
-     "tone": "A cruel, quiet smile in the voice."
+     "tone": "Very calm, reasonable, chilling."
     }
    ]
   },
@@ -1025,12 +998,8 @@
      "hold": "mop",
      "then": [
       {
-       "at": "hate",
-       "mood": "angry"
-      },
-      {
-       "at": "kids",
-       "mood": "sad"
+       "at": "thinking",
+       "mood": "scared"
       }
      ]
     }
@@ -1039,10 +1008,10 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Nobody picked. I wanted to hate them for it. But they were just kids.",
+     "text": "Nobody picked. And I'm just standing there thinking, please don't look at the janitor. Please don't look at the...",
      "highlight": [
       "NOBODY",
-      "KIDS"
+      "JANITOR"
      ],
      "tone": "Hurt, then forgiving."
     }
@@ -1413,9 +1382,14 @@
      "mood": "scared",
      "then": [
       {
-       "at": "nobody",
+       "at": "pay",
        "action": "sit",
        "mood": "sad"
+      },
+      {
+       "at": "get",
+       "action": "idle",
+       "mood": "worried"
       }
      ]
     }
@@ -1437,12 +1411,21 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "If I died down there, nobody would show up on Friday. And I had no idea how to make this week sound good.",
+     "text": "Who was going to pay on Friday? Who was going to sit with her on Sunday?",
      "highlight": [
-      "NOBODY",
-      "FRIDAY"
+      "FRIDAY",
+      "SUNDAY"
      ],
-     "tone": "Quiet, exhausted, in pain."
+     "tone": "Quiet, spiralling, in pain."
+    },
+    {
+     "speaker": "narrator",
+     "text": "No. Stop it, Milo. Get up.",
+     "highlight": [
+      "UP"
+     ],
+     "tone": "Telling himself off through his teeth.",
+     "pause": 0.9
     }
    ]
   },
@@ -1460,7 +1443,7 @@
      "mood": "smug",
      "then": [
       {
-       "at": "right",
+       "at": "they",
        "action": "walk",
        "to": 0.02
       }
@@ -1473,7 +1456,7 @@
      "mood": "worried",
      "then": [
       {
-       "at": "right",
+       "at": "they",
        "action": "run",
        "to": 0.1
       }
@@ -1499,7 +1482,7 @@
      "mood": "worried",
      "then": [
       {
-       "at": "right",
+       "at": "they",
        "action": "run",
        "to": 0.2
       }
@@ -1520,17 +1503,17 @@
     },
     {
      "name": "gravel-steps",
-     "at": "right",
+     "at": "they",
      "volume": 0.5
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Way up top, I heard the gate open. He was right about that. They all got out.",
+     "text": "Way up top, I heard the gate open. They all got out. He was right. I hate that he was right.",
      "highlight": [
       "OPEN",
-      "OUT"
+      "RIGHT"
      ],
      "tone": "Quiet and bitter."
     }
@@ -1747,12 +1730,20 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "I've opened a thousand doors like that. This one was locked.",
+     "text": "Okay. Doors. I know doors. I'm great at doors.",
      "highlight": [
-      "THOUSAND",
+      "GREAT"
+     ],
+     "tone": "Nervous babble, talking himself into being calm."
+    },
+    {
+     "speaker": "narrator",
+     "text": "It was locked.",
+     "highlight": [
       "LOCKED"
      ],
-     "tone": "A small brave grin, then it drops on the last word."
+     "tone": "Flat. Hope gone.",
+     "pause": 0.7
     }
    ]
   },
@@ -1818,6 +1809,15 @@
       "CLOSED"
      ],
      "tone": "Small, giving up."
+    },
+    {
+     "speaker": "milo",
+     "text": "Sorry, Mom.",
+     "highlight": [
+      "MOM"
+     ],
+     "tone": "Tiny whisper.",
+     "pause": 0.7
     }
    ]
   },
@@ -1835,7 +1835,7 @@
      "mood": "scared",
      "then": [
       {
-       "at": "behind",
+       "at": "heard",
        "facing": -1,
        "mood": "surprised"
       }
@@ -1851,12 +1851,12 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Then something behind me started chewing.",
+     "text": "And that's when I heard the chewing.",
      "highlight": [
-      "BEHIND",
       "CHEWING"
      ],
-     "tone": "Frozen whisper, slow."
+     "tone": "Hushed, not sure he heard it.",
+     "pause": 1.0
     }
    ]
   },
@@ -2131,7 +2131,7 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "It burped, turned around, and walked back inside. So I followed it.",
+     "text": "It burped, turned around, and walked back inside. So I followed it. What else was I going to do?",
      "highlight": [
       "BURPED",
       "FOLLOWED"
@@ -2382,7 +2382,7 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Fighters get skills. Janitors don't. Not once, not ever. But there it was. My name, and one word. Scour.",
+     "text": "Janitors don't get skills. Not once. Not ever. But there it was. My name, and one word. Scour.",
      "highlight": [
       "ONE",
       "SCOUR"
@@ -2475,11 +2475,20 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Then I remembered. The monster has two arms.",
+     "text": "And I was so busy being disappointed, I forgot something.",
+     "highlight": [
+      "FORGOT"
+     ],
+     "tone": "Chatty and annoyed."
+    },
+    {
+     "speaker": "narrator",
+     "text": "The monster has two arms.",
      "highlight": [
       "TWO"
      ],
-     "tone": "Slow, then sudden fear."
+     "tone": "Sudden dread, slow.",
+     "pause": 0.8
     }
    ]
   },
@@ -2548,10 +2557,10 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "I've scrubbed that stuff for three years. That much takes all day.",
+     "text": "I've scrubbed that stuff for three years. That much takes all day. I had, what, five seconds?",
      "highlight": [
-      "THREE",
-      "DAY"
+      "DAY",
+      "FIVE"
      ],
      "tone": "Fast, panic under control."
     }
@@ -2746,12 +2755,21 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Then both my arms stopped working. So, not free.",
+     "text": "Then both my arms stopped working.",
+     "highlight": [
+      "ARMS"
+     ],
+     "tone": "Deadpan."
+    },
+    {
+     "speaker": "narrator",
+     "text": "So. Not free. Good to know.",
      "highlight": [
       "NOT",
       "FREE"
      ],
-     "tone": "Deadpan."
+     "tone": "Deadpan.",
+     "pause": 0.5
     }
    ]
   },
@@ -2860,7 +2878,7 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "The goat followed me up, nibbling my sleeve the whole way. I called it Nibs.",
+     "text": "The goat followed me up, nibbling my sleeve the whole way. I called it Nibs. I don't know. It looked like a Nibs.",
      "highlight": [
       "NIBS"
      ],
@@ -3036,8 +3054,12 @@
      "mood": "sad",
      "then": [
       {
-       "at": "nobody",
+       "at": "believe",
        "mood": "angry"
+      },
+      {
+       "at": "just",
+       "mood": "sad"
       }
      ]
     }
@@ -3045,12 +3067,12 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "I should have walked away. I still had sixty dollars to find, and nobody was going to believe me anyway.",
+     "text": "Walk away, Milo. You still need sixty dollars. And nobody's going to believe you. Just walk away.",
      "highlight": [
-      "WALKED",
+      "WALK",
       "SIXTY"
      ],
-     "tone": "Tired and angry underneath."
+     "tone": "Muttering to himself, talking himself out of it."
     }
    ]
   },
@@ -3071,7 +3093,7 @@
      "hold": "mop",
      "then": [
       {
-       "at": "wet",
+       "at": "squeaked",
        "mood": "scared"
       }
      ]
@@ -3080,25 +3102,25 @@
    "props": [
     {
      "kind": "puddle",
-     "x": 0.4,
-     "at": "wet"
+     "x": 0.4
     }
    ],
    "sfx": [
     {
      "name": "brake-screech",
-     "at": "wet",
+     "at": "squeaked",
      "volume": 0.35
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "But my boots were wet.",
+     "text": "Then my boot squeaked.",
      "highlight": [
-      "WET"
+      "SQUEAKED"
      ],
-     "tone": "Hushed, uh oh."
+     "tone": "Hushed, uh oh.",
+     "pause": 0.8
     }
    ]
   },
@@ -3236,7 +3258,8 @@
      "highlight": [
       "PUSHED"
      ],
-     "tone": "Whispered, scared, the last sentence slow."
+     "tone": "Whispered, scared, the last sentence slow.",
+     "pause": 0.5
     }
    ]
   },

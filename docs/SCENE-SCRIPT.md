@@ -118,6 +118,18 @@ Worked examples: `episodes/samples/sample-a-climb-v2.json` (drama) and `episodes
 - If you change shot timing rules in `src/episode/layout.ts`, change the copy at the top of the timing section
   in `scripts/render-episode.mjs` too.
 
+## Make him sound like a person
+
+Every script needs a few moments where the storyteller thinks out loud. Four that work:
+
+- **Spiral:** a worry gets bigger. "What was I going to do? How was I going to make it home to my mom?"
+- **Cut himself off:** right after it, with a pause. "Wait. Strike that. Something behind me is chewing."
+- **Pep talk or telling off:** "No. Stop it, Milo. Get up."
+- **Aside:** three to six words after a fact. "F rank. There is no G. I asked."
+
+A spiral must raise the stakes and something must interrupt it. One in a Short, one every minute or so in an episode, and
+cut a plain line somewhere else to pay for it. Put each thought on its own line so it gets its own `pause`.
+
 ## Voice: one take beats many clips
 
 Best pacing: record the whole script in ONE go (any voice tool, or your own microphone), then let the shots follow it.
@@ -129,5 +141,5 @@ node scripts/render-episode.mjs episodes/pilot/short1-bait.json --format tall --
 The take must say the lines in order. Whisper finds each word and the cuts land just before the next shot's first word.
 No Whisper? Add `--take-words words.json`, a list of `{ "text", "start", "end" }` in seconds. In this mode the `seconds`
 of a shot is ignored (except the outro and shots with no lines), because the recording decides the timing.
-For a reveal, put `"pause": 0.9` on the first line of the shot: the picture holds until at least that much silence has passed.
+For a reveal, or when he cuts himself off, put `"pause": 0.9` on the line: the picture holds until at least that much silence has passed.
 `--voices` still makes one clip per line. It is handy for a quick test, but every line starts cold and sounds more robotic.

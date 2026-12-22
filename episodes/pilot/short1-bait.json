@@ -227,10 +227,13 @@
      "mood": "scared",
      "then": [
       {
-       "at": "bottom",
+       "at": "why",
        "action": "kneel",
-       "mood": "surprised",
-       "facing": -1
+       "mood": "worried"
+      },
+      {
+       "at": "hold",
+       "mood": "surprised"
       }
      ]
     }
@@ -255,12 +258,21 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "I should be dead. But at the bottom, in solid rock, was a door.",
+     "text": "Okay. I'm not dead. Why am I not dead? How am I getting home to my mom?",
      "highlight": [
       "DEAD",
+      "MOM"
+     ],
+     "tone": "Out of breath, spiralling faster and faster."
+    },
+    {
+     "speaker": "narrator",
+     "text": "Hold on. Why is there a door?",
+     "highlight": [
       "DOOR"
      ],
-     "tone": "Dazed, then curious."
+     "tone": "Stops himself. Baffled.",
+     "pause": 0.7
     }
    ]
   },
@@ -286,13 +298,13 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "The sign said, Staff Only.",
+     "text": "In solid rock. And the sign said, Staff Only.",
      "highlight": [
       "STAFF",
       "ONLY"
      ],
      "tone": "Hushed, a pause before the last two words.",
-     "pause": 0.6
+     "pause": 0.4
     }
    ]
   },
@@ -479,9 +491,10 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Then I heard footsteps.",
+     "text": "Then I heard footsteps. Little ones.",
      "highlight": [
-      "FOOTSTEPS"
+      "FOOTSTEPS",
+      "LITTLE"
      ],
      "tone": "Terrified whisper, slow.",
      "pause": 0.7

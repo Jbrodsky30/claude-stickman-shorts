@@ -192,12 +192,21 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "So he ate the shield. Then he looked at the belt.",
+     "text": "So he ate the shield. And I'm thinking, okay, it's fine, he's full now.",
      "highlight": [
       "SHIELD",
-      "BELT"
+      "FULL"
      ],
      "tone": "Playful, slowing down with menace."
+    },
+    {
+     "speaker": "narrator",
+     "text": "Then he looked at the belt.",
+     "highlight": [
+      "BELT"
+     ],
+     "tone": "Slowing down with menace.",
+     "pause": 0.7
     }
    ]
   },
@@ -361,6 +370,56 @@
    "set": "cave",
    "framing": "close",
    "camera": {
+    "push": 1.14
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "worried",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "oh",
+       "mood": "scared",
+       "facing": -1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "receiver",
+     "at": "oh",
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "How was I going to pay for that? I was already sixty dollars short.",
+     "highlight": [
+      "PAY",
+      "SIXTY"
+     ],
+     "tone": "Panicked mental maths."
+    },
+    {
+     "speaker": "narrator",
+     "text": "Oh no. I know that look.",
+     "highlight": [
+      "LOOK"
+     ],
+     "tone": "Stops dead, small voice.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
     "push": 1.05
    },
    "characters": [],
@@ -397,11 +456,12 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Nibs is still hungry.",
+     "text": "He's still hungry.",
      "highlight": [
       "HUNGRY"
      ],
-     "tone": "Ominous, amused."
+     "tone": "Ominous, amused.",
+     "pause": 0.6
     }
    ]
   },
