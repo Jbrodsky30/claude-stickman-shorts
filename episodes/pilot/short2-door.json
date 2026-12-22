@@ -1,352 +1,61 @@
 {
  "id": "short2-door",
- "title": "If You See This Door, Follow 3 Rules",
+ "title": "If This Door Knocks, Don't Knock Back",
  "music": "drone",
- "voices": {
-  "narrator": "aiden",
-  "milo": "aiden",
-  "kane": "aiden",
-  "fighter": "aiden",
-  "villager2": "aiden"
- },
- "tones": {
-  "narrator": "A young man telling a true story to a friend. Natural, dry humour, clear and close to the microphone. Medium fast.",
-  "milo": "A nervous teenage boy talking out loud in the scene. Slightly higher and quicker than the storyteller.",
-  "kane": "A powerful older captain. Deep, slow, smooth and cold. Never raises his voice.",
-  "fighter": "A big, loud, proud warrior. Rough and booming.",
-  "villager2": "A frightened young student. Higher, breathless, pleading."
- },
  "shots": [
   {
    "set": "pit",
-   "framing": "close",
+   "framing": "medium",
    "camera": {
-    "push": 1.2,
-    "shake": 22,
-    "shakeAt": 0.1
+    "push": 1.12,
+    "shake": 14,
+    "shakeAt": 0
    },
    "characters": [
     {
      "who": "milo",
-     "x": 0.5,
+     "x": 0.3,
      "facing": 1,
      "mood": "scared",
-     "then": [
-      {
-       "at": "not",
-       "mood": "surprised"
-      }
-     ]
+     "hold": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "sign_door",
+     "x": 0.7,
+     "text": "STAFF ONLY"
+    }
+   ],
+   "bangs": [
+    {
+     "text": "KNOCK KNOCK",
+     "x": 0.55,
+     "y": 0.2,
+     "at": 0
     }
    ],
    "sfx": [
     {
      "name": "door-pound",
-     "at": 0.05
+     "at": 0.0,
+     "volume": 0.9
     },
     {
-     "name": "heartbeat",
-     "at": 0.8,
-     "volume": 0.7
+     "name": "door-pound",
+     "at": 0.5,
+     "volume": 0.8
     }
    ],
    "lines": [
     {
-     "speaker": "narrator",
+     "speaker": "milo",
      "text": "Something is knocking on this door. Do not knock back.",
      "highlight": [
       "KNOCKING",
       "NOT"
      ],
-     "tone": "Urgent whisper, right up close."
-    }
-   ]
-  },
-  {
-   "set": "pit",
-   "framing": "medium",
-   "camera": {
-    "push": 1.2,
-    "shake": 18,
-    "shakeAt": 0.1
-   },
-   "characters": [],
-   "features": [
-    {
-     "type": "staff_door",
-     "x": 0.5
-    }
-   ],
-   "sfx": [
-    {
-     "name": "door-pound",
-     "at": 0.1
-    },
-    {
-     "name": "light-buzz",
-     "at": 0.6,
-     "volume": 0.5
-    },
-    {
-     "name": "sub-hit",
-     "at": "door",
-     "volume": 0.6
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "If you see this door, follow three rules.",
-     "highlight": [
-      "DOOR",
-      "THREE"
-     ],
-     "tone": "Serious warning, low and slow."
-    }
-   ]
-  },
-  {
-   "set": "pit",
-   "framing": "medium",
-   "camera": {
-    "push": 1.05
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.26,
-     "facing": 1,
-     "mood": "happy",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "see",
-       "action": "point"
-      }
-     ]
-    }
-   ],
-   "features": [
-    {
-     "type": "staff_door",
-     "x": 0.74
-    }
-   ],
-   "hud": [
-    {
-     "at": 0.2,
-     "theme": "teal",
-     "title": "Rule 1",
-     "lines": [
-      "Only janitors see it"
-     ],
-     "side": "left"
-    }
-   ],
-   "sfx": [
-    {
-     "name": "ding",
-     "at": 0.2,
-     "volume": 0.5
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Rule one. Only janitors can see it.",
-     "highlight": [
-      "ONE",
-      "JANITORS"
-     ],
-     "tone": "Confident, a little smug."
-    }
-   ]
-  },
-  {
-   "set": "pit",
-   "framing": "medium",
-   "camera": {
-    "push": 1.05
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.24,
-     "facing": 1,
-     "action": "point",
-     "mood": "worried",
-     "hold": "mop"
-    },
-    {
-     "who": "fighter",
-     "x": 0.66,
-     "facing": 1,
-     "mood": "angry",
-     "tag": "FIGHTER",
-     "then": [
-      {
-       "at": "pointing",
-       "facing": -1
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "receiver",
-     "at": 0.1,
-     "volume": 0.4
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "fighter",
-     "text": "That's a wall. You're pointing at a wall.",
-     "highlight": [
-      "WALL"
-     ],
-     "tone": "Annoyed, as if talking to a fool."
-    }
-   ]
-  },
-  {
-   "set": "backend",
-   "framing": "medium",
-   "camera": {
-    "push": 1.05
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.14,
-     "facing": 1,
-     "mood": "worried",
-     "then": [
-      {
-       "at": "not",
-       "mood": "scared"
-      }
-     ]
-    },
-    {
-     "who": "nibs",
-     "x": 0.54,
-     "facing": 1,
-     "then": [
-      {
-       "at": "always",
-       "action": "eat",
-       "target": "pipe"
-      }
-     ]
-    }
-   ],
-   "props": [
-    {
-     "kind": "pipe",
-     "x": 0.86
-    }
-   ],
-   "hud": [
-    {
-     "at": 0.2,
-     "theme": "teal",
-     "title": "Rule 2",
-     "lines": [
-      "Let it eat"
-     ],
-     "side": "left"
-    }
-   ],
-   "sfx": [
-    {
-     "name": "ding",
-     "at": 0.2,
-     "volume": 0.5
-    },
-    {
-     "name": "crank",
-     "at": "always"
-    },
-    {
-     "name": "sparks",
-     "at": "eating",
-     "volume": 0.5
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Rule two. Something in there is always eating. Do not interrupt it. Ask me how I know.",
-     "highlight": [
-      "TWO",
-      "EATING"
-     ],
-     "tone": "Careful and serious."
-    }
-   ]
-  },
-  {
-   "set": "pit",
-   "framing": "medium",
-   "camera": {
-    "push": 1.06,
-    "shake": 16,
-    "shakeAt": "knocks"
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.26,
-     "facing": 1,
-     "mood": "worried",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "knocks",
-       "mood": "scared"
-      }
-     ]
-    }
-   ],
-   "features": [
-    {
-     "type": "staff_door",
-     "x": 0.74
-    }
-   ],
-   "hud": [
-    {
-     "at": 0.2,
-     "theme": "red",
-     "title": "Rule 3",
-     "lines": [
-      "Never knock back"
-     ],
-     "side": "left"
-    }
-   ],
-   "sfx": [
-    {
-     "name": "ding",
-     "at": 0.2,
-     "volume": 0.5
-    },
-    {
-     "name": "door-pound",
-     "at": "knocks",
-     "volume": 0.9
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Rule three. If something knocks, never knock back.",
-     "highlight": [
-      "THREE",
-      "NEVER"
-     ],
-     "tone": "Slow and grave."
+     "pause": 0.1
     }
    ]
   },
@@ -354,43 +63,23 @@
    "set": "pit",
    "framing": "close",
    "camera": {
-    "push": 1.16,
-    "shake": 14,
-    "shakeAt": "knocked"
+    "push": 1.08
    },
    "characters": [
     {
      "who": "milo",
      "x": 0.5,
      "facing": 1,
-     "mood": "worried",
-     "then": [
-      {
-       "at": "knocked",
-       "mood": "scared"
-      },
-      {
-       "at": "proud",
-       "mood": "smug"
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "door-pound",
-     "at": "knocked"
+     "mood": "worried"
     }
    ],
    "lines": [
     {
-     "speaker": "narrator",
-     "text": "Last night, it knocked. And I was so good. I did nothing. I was actually proud of myself.",
+     "speaker": "milo",
+     "text": "I tried to tell somebody.",
      "highlight": [
-      "KNOCKED",
-      "PROUD"
-     ],
-     "tone": "Frightened whisper."
+      "TELL"
+     ]
     }
    ]
   },
@@ -398,61 +87,137 @@
    "set": "pit",
    "framing": "medium",
    "camera": {
-    "push": 1.05,
-    "shake": 14,
-    "shakeAt": "back"
+    "push": 1.05
    },
    "characters": [
     {
-     "who": "nibs",
-     "x": 0.5,
+     "who": "fighter",
+     "x": 0.66,
      "facing": 1,
-     "mood": "angry",
+     "mood": "neutral"
+    },
+    {
+     "who": "milo",
+     "x": 0.28,
+     "facing": 1,
+     "mood": "worried",
+     "action": "point"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "receiver",
+     "at": 0.0,
+     "volume": 0.3
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "fighter",
+     "text": "What door?",
+     "highlight": [
+      "DOOR"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.72,
+     "facing": -1,
+     "mood": "neutral",
      "then": [
       {
-       "at": "knocked",
-       "action": "run",
-       "to": 0.62
+       "at": "nobody",
+       "action": "walk",
+       "to": 1.15,
+       "facing": 1
       }
      ]
     },
     {
      "who": "milo",
-     "x": 0.18,
+     "x": 0.22,
      "facing": 1,
-     "mood": "worried",
-     "then": [
-      {
-       "at": "knocked",
-       "action": "wave",
-       "mood": "scared"
-      }
-     ]
+     "mood": "sad",
+     "hold": "mop"
     }
    ],
    "features": [
     {
-     "type": "staff_door",
-     "x": 0.84
+     "type": "sign_door",
+     "x": 0.5,
+     "text": "STAFF ONLY"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Nobody else can see it.",
+     "highlight": [
+      "NOBODY"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08,
+    "shake": 12,
+    "shakeAt": "knocks"
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "scared",
+     "action": "walk",
+     "to": 0.5,
+     "hold": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "sign_door",
+     "x": 0.74,
+     "text": "STAFF ONLY"
+    }
+   ],
+   "bangs": [
+    {
+     "text": "KNOCK KNOCK",
+     "x": 0.62,
+     "y": 0.2,
+     "at": "knocks"
     }
    ],
    "sfx": [
     {
      "name": "door-pound",
-     "at": "back",
+     "at": "knocks",
      "volume": 0.8
     }
    ],
    "lines": [
     {
-     "speaker": "narrator",
-     "text": "And my goat knocked back.",
+     "speaker": "milo",
+     "text": "So every night, it knocks. And every night, I keep mopping.",
      "highlight": [
-      "GOAT",
-      "BACK"
+      "KNOCKS",
+      "MOPPING"
      ],
-     "tone": "Horrified, very fast.",
-     "pause": 1.0
+     "pause": 0.2
     }
    ]
   },
@@ -460,112 +225,288 @@
    "set": "pit",
    "framing": "medium",
    "camera": {
-    "push": 1.14
+    "push": 1.05
    },
    "characters": [
     {
-     "who": "milo",
-     "x": 0.16,
+     "who": "nibs",
+     "x": 0,
      "facing": 1,
-     "mood": "scared",
-     "then": [
-      {
-       "at": "turned",
-       "mood": "surprised"
-      }
-     ]
+     "mood": "neutral",
+     "action": "walk",
+     "to": 0.45
     },
     {
-     "who": "nibs",
-     "x": 0.46,
-     "facing": 1
+     "who": "milo",
+     "x": 0.12,
+     "facing": 1,
+     "mood": "neutral",
+     "hold": "mop"
     }
    ],
    "features": [
     {
-     "type": "staff_door",
-     "x": 0.78,
-     "at": "turned"
+     "type": "sign_door",
+     "x": 0.76,
+     "text": "STAFF ONLY"
     }
    ],
-   "seconds": 3.4,
+   "seconds": 2,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Then I brought my goat.",
+     "highlight": [
+      "GOAT"
+     ],
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1,
+    "shake": 18,
+    "shakeAt": 0.4
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": 0.2,
+       "to": 0.6,
+       "action": "run"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.14,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "sign_door",
+     "x": 0.76,
+     "text": "STAFF ONLY"
+    }
+   ],
+   "bangs": [
+    {
+     "text": "BONK BONK",
+     "x": 0.6,
+     "y": 0.22,
+     "at": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "door-pound",
+     "at": 0.4,
+     "volume": 1.0
+    },
+    {
+     "name": "door-pound",
+     "at": 0.75,
+     "volume": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "He knocked back.",
+     "highlight": [
+      "BACK"
+     ],
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.16
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared"
+    }
+   ],
    "sfx": [
     {
      "name": "heartbeat",
-     "at": 0,
-     "volume": 0.8
+     "at": 0.0,
+     "volume": 0.7
     },
     {
      "name": "hatch",
-     "at": "turned"
-    },
-    {
-     "name": "ending-swell",
      "at": "handle",
-     "volume": 0.7
+     "volume": 0.8
     }
    ],
    "lines": [
     {
-     "speaker": "narrator",
-     "text": "Then the handle turned.",
+     "speaker": "milo",
+     "text": "And the handle turned.",
      "highlight": [
-      "HANDLE",
-      "TURNED"
+      "HANDLE"
      ],
-     "tone": "Slow whisper, nearly silent.",
-     "pause": 1.0
+     "pause": 0.9
     }
    ]
   },
   {
-   "set": "backend",
+   "set": "pit",
    "framing": "medium",
    "camera": {
-    "push": 1.04
+    "push": 1.12
    },
    "characters": [
     {
      "who": "milo",
-     "x": 0.36,
+     "x": 0.12,
      "facing": 1,
-     "mood": "happy",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "like",
-       "action": "wave",
-       "mood": "happy"
-      }
-     ]
+     "mood": "scared"
     },
     {
      "who": "nibs",
-     "x": 0.68,
-     "facing": -1
+     "x": 0.34,
+     "facing": 1,
+     "mood": "neutral"
     }
    ],
-   "outro": "Full story in bio",
-   "seconds": 3.4,
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "mop_shadow",
+     "x": 0.74,
+     "at": 0
+    }
+   ],
    "sfx": [
     {
-     "name": "ding",
-     "at": 0.75,
-     "volume": 0.5
+     "name": "ending-swell",
+     "at": 0.0,
+     "volume": 0.6
+    }
+   ],
+   "seconds": 2.4,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Somebody was standing there.",
+     "highlight": [
+      "SOMEBODY"
+     ],
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.2
+   },
+   "characters": [],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "mop_shadow",
+     "x": 0.5,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "mop",
+     "volume": 0.9
+    }
+   ],
+   "seconds": 2,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "With a mop.",
+     "highlight": [
+      "MOP"
+     ],
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.12,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop"
+    },
+    {
+     "who": "nibs",
+     "x": 0.34,
+     "facing": 1,
+     "mood": "neutral"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "mop_shadow",
+     "x": 0.74,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.0,
+     "volume": 0.6
     },
     {
      "name": "ding",
-     "at": 1.15,
-     "volume": 0.5
+     "at": 2.75,
+     "volume": 0.4
+    },
+    {
+     "name": "ding",
+     "at": 3.15,
+     "volume": 0.4
     }
    ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Full story in bio. Like and subscribe.",
-     "tone": "Friendly and quick, a smile in the voice."
-    }
-   ]
+   "outro": "Full story in bio",
+   "outro_at": 2,
+   "seconds": 5.5
   }
  ]
 }

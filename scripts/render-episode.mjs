@@ -105,7 +105,10 @@ if (!errors.length) {
       if (typeof v === "string" && !said.has(bare(v))) errors.push(`${where} is the word "${v}", but nobody says it in this shot`);
     };
     cue(s.camera?.shakeAt, `${at}.camera.shakeAt`);
-    for (const list of ["props", "features", "hud", "effects", "sfx"]) (s[list] ?? []).forEach((e, j) => cue(e.at, `${at}.${list}[${j}].at`));
+    for (const list of ["props", "features", "placards", "bangs", "hud", "effects", "sfx"]) (s[list] ?? []).forEach((e, j) => cue(e.at, `${at}.${list}[${j}].at`));
+    (s.features ?? []).forEach((f, j) => cue(f.off, `${at}.features[${j}].off`));
+    (s.props ?? []).forEach((p, j) => cue(p.until, `${at}.props[${j}].until`));
+    (s.placards ?? []).forEach((p, j) => cue(p.stamp_at, `${at}.placards[${j}].stamp_at`));
     cue(s.message?.at, `${at}.message.at`);
     const pit = (s.features ?? []).some((f) => f.type === "pit");
     chars.forEach((c, j) => {

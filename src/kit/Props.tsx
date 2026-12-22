@@ -6,7 +6,7 @@ import { C } from "./style";
  * Props. Units are character units (a person is about 680 tall). Origin = where the hand grips it.
  * box = [left, top, right, bottom] around the grip, used to stand a prop on the floor and to feed it to Nibs.
  */
-export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern", "claw", "talon", "badge", "name_badge", "watch", "boot", "dead_rat"] as const;
+export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern", "claw", "talon", "badge", "name_badge", "watch", "boot", "dead_rat", "table", "plate_full", "plate_half", "plate_empty", "plate_covered", "coffee", "coins", "book", "cap", "pen", "dragon", "mic", "portrait", "glove", "sandwich"] as const;
 export type PropName = (typeof PROP_NAMES)[number];
 
 export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
@@ -30,6 +30,21 @@ export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
   watch: [-34, -10, 34, 92],
   boot: [-60, -120, 76, 0],
   dead_rat: [-190, -150, 190, 0],
+  table: [-250, -230, 250, 0],
+  plate_full: [-84, -70, 84, 14],
+  plate_half: [-84, -54, 84, 14],
+  plate_empty: [-84, -14, 84, 14],
+  plate_covered: [-84, -84, 84, 14],
+  coffee: [-44, -110, 60, 44],
+  coins: [-90, -60, 90, 12],
+  book: [-70, -50, 70, 50],
+  cap: [-80, -50, 100, 24],
+  pen: [-90, -12, 90, 12],
+  dragon: [-90, -150, 100, 0],
+  mic: [-60, -430, 60, 0],
+  portrait: [-190, -560, 190, 0],
+  glove: [-150, -230, 170, 230],
+  sandwich: [-80, -60, 80, 24],
 };
 
 const ink = { stroke: C.ink, strokeWidth: 7, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -187,6 +202,81 @@ export const PropArt: React.FC<{ kind: PropName; frame?: number }> = ({ kind, fr
           <text x={0} y={140} textAnchor="middle" fontFamily="sans-serif" fontWeight={900} fontSize={54} fill={C.ink} stroke="none">MILO</text>
         </g>
       );
+    case "table":
+      return (
+        <g {...ink}>
+          <path d="M-206,-200 V0 M206,-200 V0" strokeWidth={34} /><path d="M-206,-200 V-6 M206,-200 V-6" stroke="#6e4e38" strokeWidth={20} />
+          <rect x={-250} y={-230} width={500} height={34} rx={6} fill="#9a7250" />
+        </g>
+      );
+    case "plate_full":
+    case "plate_half":
+    case "plate_empty":
+    case "plate_covered":
+      return (
+        <g {...ink}>
+          {kind === "plate_full" ? <><path d="M-56,-4 Q-62,-62 -14,-62 Q4,-74 26,-58 Q62,-54 56,-4Z" fill="#e2a24a" /><circle cx={-26} cy={-28} r={13} fill="#c4503c" strokeWidth={5} /><path d="M10,-50 Q34,-40 30,-14" fill="none" stroke="#6f9a4a" strokeWidth={13} /></> : null}
+          {kind === "plate_half" ? <><path d="M0,-4 L-6,-54 Q32,-68 56,-4Z" fill="#e2a24a" /><circle cx={24} cy={-26} r={11} fill="#c4503c" strokeWidth={5} /></> : null}
+          <path d="M-84,-8 H84 Q66,14 40,14 H-40 Q-66,14 -84,-8Z" fill="#f4f1e6" />
+          {kind === "plate_covered" ? <path d="M-64,-8 Q-60,-70 -22,-70 V-84 H22 V-70 Q60,-70 64,-8Z" fill="#8fb0c4" /> : null}
+        </g>
+      );
+    case "coffee":
+      return (
+        <g {...ink}>
+          {[-14, 12].map((x, i) => <path key={x} d={`M${x},-52 q${14 * Math.sin(frame / 9 + i)},-20 0,-36 q${-14 * Math.sin(frame / 9 + i)},-14 0,-26`} fill="none" stroke="#ffffff" strokeWidth={9} opacity={0.75} />)}
+          <path d="M38,-20 q34,0 22,30 q-8,14 -26,10" fill="none" strokeWidth={13} />
+          <path d="M-42,-36 H42 L34,44 H-34Z" fill="#f4f1e6" /><ellipse cy={-36} rx={42} ry={10} fill="#5a3a22" />
+        </g>
+      );
+    case "coins":
+      return <g {...ink} strokeWidth={5}>{[[-58, 0], [-10, 0], [-10, -14], [42, 0], [42, -14], [42, -28]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx={30} ry={12} fill="#e2b84a" />)}</g>;
+    case "book":
+      return <g {...ink}><path d="M0,-34 Q-36,-54 -70,-40 V40 Q-36,28 0,46 Q36,28 70,40 V-40 Q36,-54 0,-34Z" fill="#f6f1e2" /><path d="M0,-34 V46" /><path d="M-54,-18 h36 M-54,0 h36 M20,-18 h34 M20,0 h34" strokeWidth={4} stroke="#8a8398" /></g>;
+    case "cap":
+      return <g {...ink}><path d="M-70,6 Q-74,-56 0,-56 Q66,-56 66,6Z" fill="#35516b" /><path d="M-72,4 H60 Q104,6 100,24 H-50Z" fill="#28405a" /><circle cx={0} cy={-24} r={15} fill="#f2f0e6" strokeWidth={5} /></g>;
+    case "pen":
+      return <g {...ink}><path d="M-60,-10 H80 V10 H-60 L-92,0Z" fill="#2f6fd6" /><path d="M-60,-10 L-92,0 L-60,10Z" fill="#f4f1e6" /></g>;
+    case "dragon": {
+      const f = 14 * Math.sin(frame / 3);
+      return (
+        <g {...ink}>
+          <path d="M-60,-20 Q-120,-30 -100,-70" fill="none" strokeWidth={22} /><path d="M-60,-20 Q-120,-30 -100,-70" fill="none" stroke="#7fc06a" strokeWidth={10} />
+          <path d={`M-20,-70 Q-60,${-150 - f} -96,${-128 - f} Q-70,-90 -40,-50Z`} fill="#e2a24a" />
+          <ellipse cx={-16} cy={-36} rx={58} ry={36} fill="#7fc06a" /><ellipse cx={-10} cy={-22} rx={34} ry={18} fill="#f3e3a4" strokeWidth={4} />
+          <circle cx={46} cy={-86} r={44} fill="#7fc06a" /><path d="M26,-124 l-6,-26 l24,16 M54,-128 l10,-24 l12,28" fill="#f3e3a4" strokeWidth={5} />
+          <circle cx={56} cy={-94} r={11} fill={C.ink} /><path d="M44,-66 q20,12 40,-2" fill="none" />
+        </g>
+      );
+    }
+    case "mic":
+      return <g {...ink}><path d="M0,-370 V-10" strokeWidth={14} /><ellipse cy={-6} rx={58} ry={12} fill="#4b4f58" /><circle cy={-392} r={34} fill="#8895a1" /><path d="M-30,-398 H30 M-26,-380 H26" strokeWidth={4} /></g>;
+    case "portrait":
+      // The wrong janitor, on an easel, with flowers
+      return (
+        <g {...ink}>
+          <path d="M-110,-180 L-150,0 M110,-180 L150,0" strokeWidth={16} />
+          <rect x={-170} y={-560} width={340} height={400} fill="#c9a24a" /><rect x={-138} y={-528} width={276} height={336} fill="#a9c4cf" />
+          <path d="M-110,-192 Q-100,-290 0,-290 Q100,-290 110,-192Z" fill="#4c6f8f" /><circle cy={-370} r={84} fill="#e8b48c" />
+          <path d="M-88,-396 Q-80,-476 0,-476 Q80,-476 88,-396 H128 V-380 H-88Z" fill="#35516b" />
+          <path d="M-46,-336 q22,-26 46,0 q24,-26 46,0 q-20,26 -46,12 q-26,14 -46,-12Z" fill="#8d8a86" /><circle cx={-30} cy={-376} r={8} fill={C.ink} /><circle cx={34} cy={-376} r={8} fill={C.ink} />
+          {[-150, -92, -34, 30, 92, 150].map((x, i) => <g key={x}><path d={`M${x},-20 V-76`} stroke="#5f8a4a" strokeWidth={9} /><circle cx={x} cy={-92 - (i % 2) * 22} r={28} fill={["#f3a8b4", "#fff3b0", "#ffffff"][i % 3]} /><circle cx={x} cy={-92 - (i % 2) * 22} r={9} fill="#e2b84a" strokeWidth={4} /></g>)}
+        </g>
+      );
+    case "glove": {
+      const tug = Math.min(1, frame / 22);
+      return (
+        <g {...ink} strokeWidth={10}>
+          <path d="M-70,230 V60 H78 V230Z" fill="#332c40" />
+          <g transform={`translate(0,${26 - 40 * tug})`}>
+            <path d="M-86,150 V20 Q-140,-20 -150,-84 Q-136,-112 -110,-90 L-74,-34 V-180 Q-58,-206 -38,-180 V-70 V-212 Q-18,-236 4,-212 V-70 V-200 Q24,-222 44,-200 V-64 V-160 Q62,-180 82,-160 V60 L92,150Z" fill="#5a5370" />
+            <path d="M-86,116 H90" stroke="#e2b84a" strokeWidth={14} /><path d="M-52,-20 Q0,6 60,-18" fill="none" strokeWidth={6} />
+          </g>
+        </g>
+      );
+    }
+    case "sandwich":
+      return <g {...ink}><path d="M-76,-40 Q0,-70 44,-44 q-22,16 0,30 q-20,14 -4,30 H-70Z" fill="#e0b070" /><path d="M-74,-14 H40" stroke="#6f9a4a" strokeWidth={14} /><path d="M-74,2 H34" stroke="#c4503c" strokeWidth={9} /></g>;
     case "watch":
       return (
         <g {...ink} strokeWidth={6}>

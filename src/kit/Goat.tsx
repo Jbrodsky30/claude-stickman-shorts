@@ -8,8 +8,8 @@ import { C } from "./style";
 export interface GoatLook { coat: string; shade: string; horn: string }
 export const NIBS_LOOK: GoatLook = { coat: "#ece7dc", shade: "#c9c1b2", horn: "#8a7a63" };
 
-export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?: number; phase?: number; walking?: boolean; chew?: number; look?: GoatLook; mouthOpen?: number; brow?: number; eyeGlow?: number; mouthful?: React.ReactNode; badge?: string }> = ({
-  x, floor, facing = 1, scale = 1, phase = 0, walking = false, chew = 0, look = NIBS_LOOK, mouthOpen = 0, brow, eyeGlow = 0, mouthful, badge,
+export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?: number; phase?: number; walking?: boolean; chew?: number; look?: GoatLook; mouthOpen?: number; brow?: number; eyeGlow?: number; asleep?: boolean; mouthful?: React.ReactNode; badge?: string }> = ({
+  x, floor, facing = 1, scale = 1, phase = 0, walking = false, chew = 0, look = NIBS_LOOK, mouthOpen = 0, brow, eyeGlow = 0, asleep, mouthful, badge,
 }) => {
   const ink = C.ink;
   const legLen = 62;
@@ -62,8 +62,10 @@ export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?:
       {/* ear */}
       <path d={`M${hx - 18},${hy - 4} q-34,-2 -40,14 q22,4 40,-4Z`} fill={look.shade} stroke={ink} strokeWidth={5} strokeLinejoin="round" />
       {/* eye (horizontal goat pupil) + nostril */}
-      <circle cx={hx + 14} cy={hy - 6} r={9} fill="#f6e7a8" stroke={ink} strokeWidth={3} />
-      <rect x={hx + 9} y={hy - 8} width={10} height={4} rx={2} fill={ink} />
+      {asleep ? <path d={`M${hx + 2},${hy - 8} q12,12 24,0`} stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" /> : <>
+        <circle cx={hx + 14} cy={hy - 6} r={9} fill="#f6e7a8" stroke={ink} strokeWidth={3} />
+        <rect x={hx + 9} y={hy - 8} width={10} height={4} rx={2} fill={ink} />
+      </>}
       <circle cx={hx + 58} cy={hy + 4} r={4} fill={ink} />
       {eyeGlow > 0 ? <circle cx={hx + 14} cy={hy - 6} r={9} fill="#5fe3d0" opacity={eyeGlow} stroke={ink} strokeWidth={3} /> : null}
       {brow != null ? <line x1={hx + 0} y1={hy - 17 + brow * 5} x2={hx + 28} y2={hy - 17 - brow * 6} stroke={ink} strokeWidth={7} strokeLinecap="round" /> : null}

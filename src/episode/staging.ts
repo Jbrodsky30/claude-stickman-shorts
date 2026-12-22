@@ -224,7 +224,19 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
       // only the top of the head shows over the edge, slowly breathing
       r.lift = -(900 - 570 * ease(clamp(t / 45)) + 22 * Math.sin(t / 14)) * s;
       r.mouthOpen = 0.25 + 0.2 * Math.sin(t / 14);
-    } else if (action === "roar") r.mouthOpen = clamp(t / 6);
+    } else if (action === "limp") {
+      const w = Math.sin(t / 3.2) * 0.5 * Math.exp(-t / 26);
+      r.pose = { ...base, armF: [0.12 + w + 0.05 * Math.sin(frame / 9), 0.05 - w * 0.6], armB: [-0.1 + w * 0.8, -0.04 - w * 0.5], lean: 0.12, headTilt: 0.16 };
+    } else if (action === "jump") {
+      const p = clamp(t / 16);
+      const x1 = (b.to ?? x / W) * W;
+      r.x = x + (x1 - x) * p;
+      r.lift = Math.sin(Math.PI * p) * 210 * s;
+      r.pose = p < 1 ? { ...FLAIL(frame), lean: 0.2 } : base;
+    } else if (action === "flinch") {
+      r.pose = { ...base, lean: -0.05, headTilt: 0.2, armF: [0.2, 0.1], armB: [-0.2, -0.05] };
+    } else if (action === "grabbed") r.lift = (150 + 14 * Math.sin(t / 6)) * s;
+    else if (action === "roar") r.mouthOpen = clamp(t / 6);
     else if (action === "eat") r.mouthOpen = t < 8 ? 2 : t < EAT_FRAMES ? 1.2 + 0.8 * Math.sin(t / 1.6) : 0.5 + 0.5 * Math.sin(t / 2.4);
 
     r.hipH = hip ?? hipHeight(r.pose);

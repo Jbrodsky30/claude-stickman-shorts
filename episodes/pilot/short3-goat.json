@@ -2,79 +2,73 @@
  "id": "short3-goat",
  "title": "My Goat Ate His Magic Sword",
  "music": "drone",
- "voices": {
-  "narrator": "aiden",
-  "milo": "aiden",
-  "kane": "aiden",
-  "fighter": "aiden",
-  "villager2": "aiden"
- },
- "tones": {
-  "narrator": "A young man telling a true story to a friend. Natural, dry humour, clear and close to the microphone. Medium fast.",
-  "milo": "A nervous teenage boy talking out loud in the scene. Slightly higher and quicker than the storyteller.",
-  "kane": "A powerful older captain. Deep, slow, smooth and cold. Never raises his voice.",
-  "fighter": "A big, loud, proud warrior. Rough and booming.",
-  "villager2": "A frightened young student. Higher, breathless, pleading."
- },
  "shots": [
   {
    "set": "cave",
    "framing": "medium",
    "camera": {
-    "push": 1.06,
-    "shake": 8,
-    "shakeAt": 0.5
+    "push": 1.12,
+    "shake": 16,
+    "shakeAt": "ate"
    },
    "characters": [
     {
      "who": "fighter",
-     "x": 0.24,
-     "facing": 1,
-     "mood": "angry",
+     "x": 0.66,
+     "facing": -1,
+     "mood": "smug",
+     "action": "raise",
      "hold": "sword",
-     "hold2": "shield",
-     "belt": true,
      "then": [
       {
        "at": "ate",
+       "hold": "none",
        "mood": "surprised"
       }
      ]
     },
     {
      "who": "nibs",
-     "x": 0.68,
-     "facing": -1,
-     "mood": "angry",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "neutral",
      "then": [
       {
-       "at": 0.35,
-       "action": "eat",
-       "target": "sword"
+       "at": "ate",
+       "hold": "sword"
       }
      ]
+    }
+   ],
+   "bangs": [
+    {
+     "text": "CRUNCH",
+     "x": 0.5,
+     "y": 0.22,
+     "at": "ate"
     }
    ],
    "sfx": [
     {
      "name": "crank",
-     "at": 0.5
+     "at": "ate",
+     "volume": 0.9
     },
     {
-     "name": "debris",
-     "at": 0.9,
-     "volume": 0.5
+     "name": "sub-hit",
+     "at": "ate",
+     "volume": 0.6
     }
    ],
    "lines": [
     {
-     "speaker": "narrator",
+     "speaker": "milo",
      "text": "My goat ate his magic sword.",
      "highlight": [
       "ATE",
       "SWORD"
      ],
-     "tone": "Proud and deadpan."
+     "pause": 0.1
     }
    ]
   },
@@ -82,32 +76,78 @@
    "set": "cave",
    "framing": "close",
    "camera": {
-    "push": 1.12
+    "push": 1.08
    },
    "characters": [
     {
      "who": "fighter",
      "x": 0.5,
-     "facing": 1,
-     "mood": "angry",
-     "action": "point"
-    }
-   ],
-   "sfx": [
-    {
-     "name": "card-slam",
-     "at": 0.2,
-     "volume": 0.4
+     "facing": -1,
+     "mood": "angry"
     }
    ],
    "lines": [
     {
      "speaker": "fighter",
-     "text": "Tell your pet to back off!",
+     "text": "That sword cost more than your house!",
      "highlight": [
-      "PET"
-     ],
-     "tone": "Furious shout."
+      "SWORD",
+      "HOUSE"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "surprised",
+     "hold": "mop"
+    },
+    {
+     "who": "nibs",
+     "x": 0.62,
+     "facing": -1,
+     "mood": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bucket",
+     "x": 0.44,
+     "until": "bucket"
+    }
+   ],
+   "bangs": [
+    {
+     "text": "CRUNCH",
+     "x": 0.6,
+     "y": 0.24,
+     "at": "bucket"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crank",
+     "at": "bucket",
+     "volume": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Then he ate my bucket, and looked at me like it was my fault.",
+     "highlight": [
+      "BUCKET",
+      "FAULT"
+     ]
     }
    ]
   },
@@ -115,33 +155,25 @@
    "set": "cave",
    "framing": "close",
    "camera": {
-    "push": 1.2
+    "push": 1.06,
+    "shake": 10,
+    "shakeAt": 0
    },
    "characters": [
     {
-     "who": "nibs",
-     "x": 0.42,
+     "who": "fighter",
+     "x": 0.5,
      "facing": -1,
-     "scale": 1.35,
-     "mood": "angry"
-    }
-   ],
-   "sfx": [
-    {
-     "name": "sub-hit",
-     "at": "hungry",
-     "volume": 0.7
+     "mood": "scared"
     }
    ],
    "lines": [
     {
-     "speaker": "narrator",
-     "text": "Nibs is not a pet. Nibs is hungry.",
+     "speaker": "fighter",
+     "text": "Make it stop!",
      "highlight": [
-      "NOT",
-      "HUNGRY"
-     ],
-     "tone": "Calm and serious, like a warning."
+      "STOP"
+     ]
     }
    ]
   },
@@ -153,60 +185,47 @@
    },
    "characters": [
     {
-     "who": "fighter",
-     "x": 0.26,
+     "who": "milo",
+     "x": 0.2,
      "facing": 1,
-     "mood": "angry",
-     "hold2": "shield",
-     "belt": true,
-     "then": [
-      {
-       "at": "shield",
-       "mood": "scared"
-      }
-     ]
+     "mood": "neutral",
+     "hold": "mop"
     },
     {
      "who": "nibs",
-     "x": 0.7,
+     "x": 0.62,
      "facing": -1,
-     "then": [
-      {
-       "at": "shield",
-       "action": "eat",
-       "target": "shield"
-      },
-      {
-       "at": "belt",
-       "mood": "angry"
-      }
-     ]
+     "mood": "neutral"
+    }
+   ],
+   "bangs": [
+    {
+     "text": "crunch crunch",
+     "x": 0.62,
+     "y": 0.26,
+     "at": 0.1
     }
    ],
    "sfx": [
     {
      "name": "crank",
-     "at": "shield"
+     "at": 0.1,
+     "volume": 0.6
+    },
+    {
+     "name": "crank",
+     "at": "never",
+     "volume": 0.6
     }
    ],
    "lines": [
     {
-     "speaker": "narrator",
-     "text": "So he ate the shield. And I'm thinking, okay, it's fine, he's full now.",
+     "speaker": "milo",
+     "text": "He doesn't stop. He never stops chewing.",
      "highlight": [
-      "SHIELD",
-      "FULL"
-     ],
-     "tone": "Playful, slowing down with menace."
-    },
-    {
-     "speaker": "narrator",
-     "text": "Then he looked at the belt.",
-     "highlight": [
-      "BELT"
-     ],
-     "tone": "Slowing down with menace.",
-     "pause": 0.7
+      "NEVER",
+      "CHEWING"
+     ]
     }
    ]
   },
@@ -214,7 +233,103 @@
    "set": "cave",
    "framing": "close",
    "camera": {
-    "push": 1.16
+    "push": 1.18
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "neutral",
+     "scale": 1.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "stopped",
+     "volume": 0.7
+    }
+   ],
+   "seconds": 2,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Then he stopped.",
+     "highlight": [
+      "STOPPED"
+     ],
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "behind",
+       "facing": -1
+      }
+     ]
+    },
+    {
+     "who": "fighter",
+     "x": 0.44,
+     "facing": -1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": "behind",
+       "facing": 1
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "claw_shadow",
+     "x": 0.74,
+     "at": "big"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "train-rumble",
+     "at": "big",
+     "volume": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Something big was behind us.",
+     "highlight": [
+      "BEHIND"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.1
    },
    "characters": [
     {
@@ -227,18 +342,17 @@
    "sfx": [
     {
      "name": "heartbeat",
-     "at": 0,
-     "volume": 0.8
+     "at": 0.0,
+     "volume": 0.7
     }
    ],
    "lines": [
     {
      "speaker": "fighter",
-     "text": "No. No, no, no.",
+     "text": "What is that?",
      "highlight": [
-      "NO"
-     ],
-     "tone": "Tiny scared voice, begging."
+      "THAT"
+     ]
     }
    ]
   },
@@ -246,58 +360,59 @@
    "set": "cave",
    "framing": "medium",
    "camera": {
-    "push": 1.05,
-    "shake": 12,
-    "shakeAt": 1
+    "push": 1.08
    },
    "characters": [
     {
-     "who": "fighter",
-     "x": 0.26,
+     "who": "milo",
+     "x": 0.12,
      "facing": 1,
      "mood": "scared",
-     "belt": true,
-     "then": [
-      {
-       "at": 1,
-       "mood": "surprised"
-      }
-     ]
+     "hold": "mop"
     },
     {
      "who": "nibs",
-     "x": 0.7,
-     "facing": -1,
-     "mood": "angry",
-     "then": [
-      {
-       "at": "yes",
-       "action": "eat",
-       "target": "belt"
-      }
-     ]
+     "x": 0.2,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "walk",
+     "to": 0.5
     }
    ],
-   "seconds": 3,
-   "sfx": [
+   "features": [
     {
-     "name": "whoosh",
-     "at": "yes"
+     "type": "lights_out",
+     "at": 0
     },
     {
-     "name": "crank",
-     "at": 0.8
+     "type": "claw_shadow",
+     "x": 0.78,
+     "at": 0,
+     "off": "scared"
     }
    ],
+   "sfx": [
+    {
+     "name": "train-rumble",
+     "at": 0.0,
+     "volume": 0.5
+    },
+    {
+     "name": "whoosh",
+     "at": "scared",
+     "volume": 0.7
+    }
+   ],
+   "seconds": 3.6,
    "lines": [
     {
-     "speaker": "narrator",
-     "text": "Yes.",
+     "speaker": "milo",
+     "text": "I don't know. But it was scared of my goat.",
      "highlight": [
-      "YES"
+      "SCARED",
+      "GOAT"
      ],
-     "tone": "Deadpan and pleased.",
-     "pause": 0.8
+     "pause": 0.9
     }
    ]
   },
@@ -305,214 +420,49 @@
    "set": "cave",
    "framing": "medium",
    "camera": {
-    "push": 1.05
+    "push": 1.08
    },
    "characters": [
     {
-     "who": "fighter",
-     "x": 0.24,
-     "belt": false,
-     "facing": 1,
-     "mood": "angry",
-     "then": [
-      {
-       "at": "house",
-       "action": "point"
-      }
-     ]
-    },
-    {
      "who": "milo",
-     "x": 0.58,
-     "facing": -1,
-     "mood": "worried",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "salt",
-       "mood": "happy"
-      }
-     ]
+     "x": 0.16,
+     "facing": 1,
+     "mood": "surprised",
+     "hold": "mop"
     },
     {
      "who": "nibs",
-     "x": 0.86,
+     "x": 0.55,
      "facing": -1,
-     "scale": 0.85
+     "mood": "neutral"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
     }
    ],
    "sfx": [
     {
-     "name": "ding",
-     "at": "salt"
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "fighter",
-     "text": "That sword cost more than your house!",
-     "highlight": [
-      "HOUSE"
-     ],
-     "tone": "Outraged, voice cracking."
+     "name": "crank",
+     "at": 0.8,
+     "volume": 0.5
     },
     {
-     "speaker": "milo",
-     "text": "He says it needed salt.",
-     "highlight": [
-      "SALT"
-     ],
-     "tone": "Innocent and polite."
-    }
-   ]
-  },
-  {
-   "set": "cave",
-   "framing": "close",
-   "camera": {
-    "push": 1.14
-   },
-   "characters": [
+     "name": "ding",
+     "at": 2.75,
+     "volume": 0.4
+    },
     {
-     "who": "milo",
-     "x": 0.5,
-     "facing": 1,
-     "mood": "worried",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "oh",
-       "mood": "scared",
-       "facing": -1
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "receiver",
-     "at": "oh",
+     "name": "ding",
+     "at": 3.15,
      "volume": 0.4
     }
    ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "How was I going to pay for that? I was already sixty dollars short.",
-     "highlight": [
-      "PAY",
-      "SIXTY"
-     ],
-     "tone": "Panicked mental maths."
-    },
-    {
-     "speaker": "narrator",
-     "text": "Oh no. I know that look.",
-     "highlight": [
-      "LOOK"
-     ],
-     "tone": "Stops dead, small voice.",
-     "pause": 0.7
-    }
-   ]
-  },
-  {
-   "set": "cave",
-   "framing": "close",
-   "camera": {
-    "push": 1.05
-   },
-   "characters": [],
-   "card": {
-    "who": "nibs",
-    "name": "Nibs",
-    "class": "Goat",
-    "rank": "?",
-    "theme": "teal",
-    "skills": [
-     "Eats anything"
-    ],
-    "gear_label": "Eaten today",
-    "gear": [
-     "Sword",
-     "Shield",
-     "Belt"
-    ],
-    "highlight": [
-     "Sword",
-     "Shield",
-     "Belt"
-    ],
-    "note": "Hide your trousers."
-   },
-   "seconds": 3.4,
-   "sfx": [
-    {
-     "name": "card-slam",
-     "at": 0.1,
-     "volume": 0.6
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "He's still hungry.",
-     "highlight": [
-      "HUNGRY"
-     ],
-     "tone": "Ominous, amused.",
-     "pause": 0.6
-    }
-   ]
-  },
-  {
-   "set": "backend",
-   "framing": "medium",
-   "camera": {
-    "push": 1.04
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.36,
-     "facing": 1,
-     "mood": "happy",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "like",
-       "action": "wave",
-       "mood": "happy"
-      }
-     ]
-    },
-    {
-     "who": "nibs",
-     "x": 0.68,
-     "facing": -1
-    }
-   ],
    "outro": "Full story in bio",
-   "seconds": 3.4,
-   "sfx": [
-    {
-     "name": "ding",
-     "at": 0.75,
-     "volume": 0.5
-    },
-    {
-     "name": "ding",
-     "at": 1.15,
-     "volume": 0.5
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Full story in bio. Like and subscribe.",
-     "tone": "Friendly and quick, a smile in the voice."
-    }
-   ]
+   "outro_at": 2,
+   "seconds": 5.5
   }
  ]
 }

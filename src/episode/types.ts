@@ -1,12 +1,13 @@
 import type { Caption } from "@remotion/captions";
+import type { PlacardData } from "../kit/Placard";
 import type { PropName } from "../kit/Props";
 
 /** The scene script Claude writes. See docs/SCENE-SCRIPT.md and docs/episode.schema.json. */
-export type Mood = "neutral" | "happy" | "sad" | "angry" | "worried" | "surprised" | "smug" | "scared";
+export type Mood = "neutral" | "happy" | "sad" | "angry" | "worried" | "surprised" | "smug" | "scared" | "lying";
 export type Action =
   | "idle" | "walk" | "run" | "wave" | "raise" | "point" | "talk"
-  | "push" | "swing" | "hit" | "kneel" | "sit" | "slip" | "faint" | "fall" | "tumble" | "panic" | "land" | "climb" | "eat" | "roar" | "rise" | "lurk";
-export type SetName = "village" | "hall" | "plain" | "home" | "cave" | "backend" | "ward" | "pit";
+  | "push" | "swing" | "hit" | "kneel" | "sit" | "slip" | "faint" | "fall" | "tumble" | "panic" | "land" | "climb" | "eat" | "roar" | "rise" | "lurk" | "limp" | "jump" | "sleep" | "grabbed" | "flinch";
+export type SetName = "village" | "hall" | "plain" | "home" | "cave" | "backend" | "ward" | "pit" | "closet" | "office";
 export type Framing = "wide" | "medium" | "close" | "over";
 export type Theme = "gold" | "teal" | "red";
 
@@ -29,6 +30,7 @@ export interface CharacterCue extends Beat {
   x?: number; // 0..1 of frame width (standing position)
   from?: number; // walk start, 0..1
   scale?: number; // size multiplier, default 1
+  sleeve?: boolean; // false: front sleeve bitten off and slime on him
   belt?: boolean; // true: wears the belt prop, lose it and the trousers drop. false: already lost
   tag?: string; // small name plate over the head, e.g. "F RANK"; on nibs it is a card on his collar
   then?: (Beat & { at: Cue })[]; // later beats, in order
@@ -45,16 +47,21 @@ export interface PropCue {
   kind: PropName;
   x: number; // 0..1
   at?: Cue; // appears at this moment (default: there from the start)
+  until?: Cue; // gone from this moment on
   y?: number; // height over the floor in character heights
   scale?: number;
   state?: "whole" | "dropped" | "broken";
 }
 
 export interface FeatureCue {
-  type: "pit" | "staff_door" | "red_seal" | "grime" | "shaft" | "bite_door" | "lights_out" | "gate";
+  type: "pit" | "staff_door" | "red_seal" | "grime" | "shaft" | "bite_door" | "lights_out" | "gate"
+    | "job_light" | "gunk_wall" | "memories" | "sign_door" | "break_room" | "time_rack" | "mop_shadow" | "claw_shadow" | "footprints" | "pay_window" | "painted_door" | "closet_door" | "crowd";
   x?: number;
   at?: Cue; // staff_door: when it opens. red_seal: when it slams shut. grime: when it is wiped open. bite_door: when it bites. lights_out: when the lamps start going out (0 = already dark). gate: when it drops.
   width?: number; // pit width in character heights, default 0.8
+  to?: number; // footprints: where they end, 0..1. mop_shadow: 1 = keeps coming closer
+  text?: string; // sign_door: what the sign says, | for a new line
+  off?: Cue; // closet_door: when it flies off. claw_shadow: when it backs away
 }
 
 export interface HudCue {
@@ -106,6 +113,8 @@ export interface Shot {
   characters?: CharacterCue[];
   props?: PropCue[];
   features?: FeatureCue[];
+  placards?: (PlacardData & { at?: Cue; stamp_at?: Cue })[]; // things with writing on them
+  bangs?: { text: string; x?: number; y?: number; at?: Cue }[]; // comic sound words
   hud?: HudCue[];
   card?: StatCardData;
   stamp?: string; // big words at the top for the first two seconds, e.g. "Ten minutes earlier"

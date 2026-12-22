@@ -2,84 +2,56 @@
  "id": "short4-wetfloor",
  "title": "He Challenged a Janitor on a Wet Floor",
  "music": "drone",
- "voices": {
-  "narrator": "aiden",
-  "milo": "aiden",
-  "kane": "aiden",
-  "fighter": "aiden",
-  "villager2": "aiden"
- },
- "tones": {
-  "narrator": "A young man telling a true story to a friend. Natural, dry humour, clear and close to the microphone. Medium fast.",
-  "milo": "A nervous teenage boy talking out loud in the scene. Slightly higher and quicker than the storyteller.",
-  "kane": "A powerful older captain. Deep, slow, smooth and cold. Never raises his voice.",
-  "fighter": "A big, loud, proud warrior. Rough and booming.",
-  "villager2": "A frightened young student. Higher, breathless, pleading."
- },
  "shots": [
   {
    "set": "cave",
-   "framing": "wide",
+   "framing": "medium",
    "camera": {
-    "push": 1.06,
-    "shake": 18,
-    "shakeAt": 1.05
+    "push": 1.08
    },
    "characters": [
     {
-     "who": "fighter",
-     "x": 0.3,
-     "action": "run",
-     "to": 0.46,
-     "facing": 1,
-     "mood": "angry",
-     "hold": "sword",
-     "then": [
-      {
-       "at": 0.25,
-       "action": "slip",
-       "mood": "scared"
-      }
-     ]
-    },
-    {
      "who": "milo",
-     "x": 0.84,
-     "facing": -1,
+     "x": 0.2,
+     "facing": 1,
+     "mood": "surprised",
      "hold": "mop"
     }
    ],
-   "props": [
+   "features": [
     {
-     "kind": "puddle",
-     "x": 0.46
-    },
-    {
-     "kind": "caution_sign",
-     "x": 0.14
+     "type": "footprints",
+     "x": 0.95,
+     "to": 0.4,
+     "at": 0.1
     }
    ],
-   "seconds": 3.6,
    "sfx": [
     {
-     "name": "brake-screech",
+     "name": "receiver",
      "at": 0.2,
      "volume": 0.5
     },
     {
-     "name": "sub-hit",
-     "at": 1.05
+     "name": "receiver",
+     "at": 0.8,
+     "volume": 0.5
+    },
+    {
+     "name": "receiver",
+     "at": 1.4,
+     "volume": 0.5
     }
    ],
    "lines": [
     {
-     "speaker": "narrator",
-     "text": "This man challenged a janitor. On a wet floor.",
+     "speaker": "milo",
+     "text": "I just mopped this floor. So whose footprints are those?",
      "highlight": [
-      "JANITOR",
-      "WET"
+      "MOPPED",
+      "FOOTPRINTS"
      ],
-     "tone": "Like a sports commentator who can't believe it."
+     "pause": 0.1
     }
    ]
   },
@@ -92,171 +64,48 @@
    "characters": [
     {
      "who": "fighter",
-     "x": 0.28,
-     "facing": 1,
+     "x": 0.68,
+     "facing": -1,
      "mood": "smug",
-     "tag": "FIGHTER",
-     "hold2": "shield",
+     "hold": "sword",
      "then": [
       {
-       "at": "said",
+       "at": "picked",
        "action": "point"
       }
      ]
     },
     {
      "who": "milo",
-     "x": 0.72,
-     "facing": -1,
+     "x": 0.24,
+     "facing": 1,
      "mood": "worried",
-     "tag": "JANITOR",
      "hold": "mop"
+    }
+   ],
+   "bangs": [
+    {
+     "text": "10 MINUTES EARLIER",
+     "x": 0.5,
+     "y": 0.16,
+     "at": 0
     }
    ],
    "sfx": [
     {
      "name": "whoosh",
-     "at": 0.2,
-     "volume": 0.5
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Let me back up. He said mops don't win fights.",
-     "highlight": [
-      "BACK",
-      "MOPS"
-     ],
-     "tone": "Casual and friendly."
-    }
-   ]
-  },
-  {
-   "set": "cave",
-   "framing": "close",
-   "camera": {
-    "push": 1.14
-   },
-   "characters": [
-    {
-     "who": "fighter",
-     "x": 0.5,
-     "facing": 1,
-     "mood": "angry"
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "fighter",
-     "text": "Pick up a real weapon, janitor.",
-     "highlight": [
-      "REAL"
-     ],
-     "tone": "Sneering."
-    }
-   ]
-  },
-  {
-   "set": "cave",
-   "framing": "medium",
-   "camera": {
-    "push": 1.05
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.62,
-     "facing": -1,
-     "hold": "mop",
-     "then": [
-      {
-       "at": "scared",
-       "mood": "worried"
-      },
-      {
-       "at": "think",
-       "action": "swing",
-       "mood": "neutral"
-      }
-     ]
-    }
-   ],
-   "props": [
-    {
-     "kind": "bucket",
-     "x": 0.86
-    },
-    {
-     "kind": "puddle",
-     "x": 0.34,
-     "at": "think"
-    }
-   ],
-   "sfx": [
-    {
-     "name": "ding",
-     "at": "floor",
-     "volume": 0.5
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "And I should have been scared, right? He fights monsters. But all I could think was, I just did this floor.",
-     "highlight": [
-      "SCARED",
-      "FLOOR"
-     ],
-     "tone": "Casual, confiding, a bit offended at the end."
-    }
-   ]
-  },
-  {
-   "set": "cave",
-   "framing": "medium",
-   "camera": {
-    "push": 1.05
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.66,
-     "facing": -1,
-     "hold": "mop",
-     "then": [
-      {
-       "at": "sign",
-       "action": "point",
-       "mood": "happy"
-      }
-     ]
-    }
-   ],
-   "props": [
-    {
-     "kind": "caution_sign",
-     "x": 0.3,
-     "at": "sign",
-     "scale": 1.3
-    }
-   ],
-   "sfx": [
-    {
-     "name": "card-slam",
-     "at": "sign",
+     "at": 0.0,
      "volume": 0.6
     }
    ],
    "lines": [
     {
-     "speaker": "narrator",
-     "text": "So I put out the sign.",
+     "speaker": "milo",
+     "text": "It started with this guy. He picked a fight with me.",
      "highlight": [
-      "SIGN"
-     ],
-     "tone": "Reasonable, a bit proud.",
-     "pause": 0.4
+      "GUY",
+      "FIGHT"
+     ]
     }
    ]
   },
@@ -264,16 +113,111 @@
    "set": "cave",
    "framing": "close",
    "camera": {
-    "push": 1.18,
-    "shake": 8,
-    "shakeAt": "fight"
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "neutral"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "On a wet floor.",
+     "highlight": [
+      "WET"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
    },
    "characters": [
     {
      "who": "fighter",
-     "x": 0.5,
+     "x": 0.68,
+     "facing": -1,
+     "mood": "smug",
+     "action": "raise",
+     "hold": "sword"
+    },
+    {
+     "who": "milo",
+     "x": 0.24,
      "facing": 1,
-     "mood": "angry"
+     "mood": "sad",
+     "hold": "mop"
+    }
+   ],
+   "props": [
+    {
+     "kind": "puddle",
+     "x": 0.47
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "monsters",
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "He fights monsters. All I could think was, I just did this floor.",
+     "highlight": [
+      "MONSTERS",
+      "FLOOR"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 12,
+    "shakeAt": 0.2
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.9,
+     "facing": -1,
+     "mood": "angry",
+     "action": "run",
+     "to": 0.62,
+     "hold": "sword"
+    },
+    {
+     "who": "milo",
+     "x": 0.18,
+     "facing": 1,
+     "mood": "worried",
+     "hold": "mop"
+    }
+   ],
+   "props": [
+    {
+     "kind": "caution_sign",
+     "x": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "name": "gravel-steps",
+     "at": 0.0,
+     "volume": 0.8
     }
    ],
    "lines": [
@@ -282,79 +226,7 @@
      "text": "Stand still and fight me!",
      "highlight": [
       "FIGHT"
-     ],
-     "tone": "Roaring with anger."
-    }
-   ]
-  },
-  {
-   "set": "cave",
-   "framing": "wide",
-   "camera": {
-    "push": 1.05,
-    "shake": 20,
-    "shakeAt": "still"
-   },
-   "characters": [
-    {
-     "who": "fighter",
-     "x": 0.0,
-     "action": "run",
-     "to": 0.46,
-     "facing": 1,
-     "mood": "angry",
-     "hold": "sword",
-     "then": [
-      {
-       "at": "not",
-       "action": "slip",
-       "mood": "scared"
-      }
      ]
-    },
-    {
-     "who": "milo",
-     "x": 0.84,
-     "facing": -1,
-     "hold": "mop"
-    }
-   ],
-   "props": [
-    {
-     "kind": "puddle",
-     "x": 0.48
-    },
-    {
-     "kind": "caution_sign",
-     "x": 0.14
-    }
-   ],
-   "seconds": 3.4,
-   "sfx": [
-    {
-     "name": "brake-screech",
-     "at": "not",
-     "volume": 0.5
-    },
-    {
-     "name": "sub-hit",
-     "at": "still"
-    },
-    {
-     "name": "debris",
-     "at": "still",
-     "volume": 0.6
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "He did not stand still.",
-     "highlight": [
-      "NOT"
-     ],
-     "tone": "Deadpan, a pause before the last two words.",
-     "pause": 0.8
     }
    ]
   },
@@ -362,38 +234,101 @@
    "set": "cave",
    "framing": "medium",
    "camera": {
-    "push": 1.05
+    "push": 1.05,
+    "shake": 22,
+    "shakeAt": 0.3
    },
    "characters": [
     {
      "who": "fighter",
-     "x": 0.42,
-     "action": "sit",
-     "facing": 1,
-     "mood": "sad"
+     "x": 0.6,
+     "facing": -1,
+     "mood": "surprised",
+     "action": "fall",
+     "then": [
+      {
+       "at": 0.5,
+       "to": 0.05
+      }
+     ]
     },
     {
      "who": "milo",
-     "x": 0.8,
+     "x": 0.86,
      "facing": -1,
-     "mood": "happy",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "sign",
-       "action": "point"
-      }
-     ]
+     "mood": "surprised",
+     "hold": "mop"
     }
    ],
    "props": [
     {
-     "kind": "puddle",
-     "x": 0.44
+     "kind": "caution_sign",
+     "x": 0.72
+    }
+   ],
+   "bangs": [
+    {
+     "text": "WHUMP",
+     "x": 0.36,
+     "y": 0.24,
+     "at": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.0,
+     "volume": 0.8
     },
     {
+     "name": "sub-hit",
+     "at": 0.5,
+     "volume": 0.9
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "He got about two steps.",
+     "highlight": [
+      "TWO"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.66,
+     "facing": -1,
+     "mood": "sad",
+     "action": "sit"
+    },
+    {
+     "who": "milo",
+     "x": 0.18,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "point"
+    }
+   ],
+   "props": [
+    {
      "kind": "caution_sign",
-     "x": 0.13
+     "x": 0.42
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "sign",
+     "volume": 0.5
     }
    ],
    "lines": [
@@ -403,15 +338,123 @@
      "highlight": [
       "SIGN"
      ],
-     "tone": "Polite customer service voice."
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.66,
+     "facing": 1,
+     "mood": "sad",
+     "action": "limp",
+     "to": 1.15
     },
     {
-     "speaker": "fighter",
-     "text": "I hate this dungeon.",
+     "who": "milo",
+     "x": 0.26,
+     "facing": 1,
+     "mood": "sad",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "mopped",
+       "action": "swing"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "puddle",
+     "x": 0.46,
+     "until": "again"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0.0,
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "So he left. And I mopped it all again.",
      "highlight": [
-      "HATE"
+      "LEFT",
+      "AGAIN"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0.1
+    },
+    {
+     "type": "footprints",
+     "x": 0.95,
+     "to": 0.34,
+     "at": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "receiver",
+     "at": 0.3,
+     "volume": 0.6
+    },
+    {
+     "name": "receiver",
+     "at": 0.9,
+     "volume": 0.6
+    },
+    {
+     "name": "receiver",
+     "at": 1.5,
+     "volume": 0.6
+    },
+    {
+     "name": "heartbeat",
+     "at": "walked",
+     "volume": 0.6
+    }
+   ],
+   "seconds": 4,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "And then the footprints. They walked right up to me.",
+     "highlight": [
+      "FOOTPRINTS",
+      "ME"
      ],
-     "tone": "Defeated groan."
+     "pause": 0.8
     }
    ]
   },
@@ -419,99 +462,82 @@
    "set": "cave",
    "framing": "close",
    "camera": {
-    "push": 1.1
+    "push": 1.2
    },
    "characters": [
     {
      "who": "milo",
      "x": 0.5,
-     "facing": -1,
-     "mood": "happy",
-     "then": [
-      {
-       "at": "great",
-       "mood": "worried"
-      }
-     ]
+     "facing": 1,
+     "mood": "scared"
     }
    ],
-   "seconds": 3,
    "sfx": [
     {
-     "name": "ending-swell",
-     "at": 0,
-     "volume": 0.6
+     "name": "sub-hit",
+     "at": "stopped",
+     "volume": 0.9
     }
    ],
+   "seconds": 2,
    "lines": [
     {
-     "speaker": "narrator",
-     "text": "Janitor, one. Fighter, zero.",
+     "speaker": "milo",
+     "text": "And stopped.",
      "highlight": [
-      "ONE",
-      "ZERO"
+      "STOPPED"
      ],
-     "tone": "Quiet, very pleased with himself."
-    },
-    {
-     "speaker": "narrator",
-     "text": "Great. Now I have to do it again.",
-     "highlight": [
-      "AGAIN"
-     ],
-     "tone": "Tired sigh, deadpan.",
-     "pause": 0.8
+     "pause": 0.9
     }
    ]
   },
   {
-   "set": "backend",
+   "set": "cave",
    "framing": "medium",
    "camera": {
-    "push": 1.04
+    "push": 1.12
    },
    "characters": [
     {
      "who": "milo",
-     "x": 0.36,
+     "x": 0.2,
      "facing": 1,
-     "mood": "happy",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "like",
-       "action": "wave",
-       "mood": "happy"
-      }
-     ]
+     "mood": "scared",
+     "hold": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
     },
     {
-     "who": "nibs",
-     "x": 0.68,
-     "facing": -1
+     "type": "footprints",
+     "x": 0.95,
+     "to": 0.34,
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.0,
+     "volume": 0.7
+    },
+    {
+     "name": "ding",
+     "at": 2.75,
+     "volume": 0.4
+    },
+    {
+     "name": "ding",
+     "at": 3.15,
+     "volume": 0.4
     }
    ],
    "outro": "Full story in bio",
-   "seconds": 3.4,
-   "sfx": [
-    {
-     "name": "ding",
-     "at": 0.75,
-     "volume": 0.5
-    },
-    {
-     "name": "ding",
-     "at": 1.15,
-     "volume": 0.5
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Full story in bio. Like and subscribe.",
-     "tone": "Friendly and quick, a smile in the voice."
-    }
-   ]
+   "outro_at": 2,
+   "seconds": 5.5
   }
  ]
 }

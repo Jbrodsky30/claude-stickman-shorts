@@ -55,6 +55,8 @@ export interface Look {
   goatee?: string;
   moustache?: string;
   shorts?: string; // boxer shorts colour, seen when pantsDown
+  browLift?: number; // 1 = brows shot way up over the hairline or cap (caught lying)
+  torn?: boolean; // after the pit: front sleeve bitten off, slime on him
   brows?: number; // -1 angry, 0 neutral, 1 worried. Leave undefined for no brows.
 }
 
@@ -341,7 +343,15 @@ export const Stick: React.FC<StickProps> = ({
       {look.brows != null
         ? [-1, 1].map((s) => {
             const bx = head[0] + eyeDX + s * r * 0.24;
-            const by = head[1] - r * 0.24;
+            const lift = look.browLift ?? 0;
+            const by = head[1] - r * (0.24 + 0.56 * lift);
+            const d = `M${bx - r * 0.18},${by + r * 0.08} Q${bx},${by - r * 0.18} ${bx + r * 0.18},${by + r * 0.08}`;
+            if (lift > 0) return (
+              <g key={`b${s}`} fill="none" strokeLinecap="round">
+                <path d={d} stroke={look.skin ?? C.skin} strokeWidth={r * 0.3} />
+                <path d={d} stroke={C.ink} strokeWidth={r * 0.12} />
+              </g>
+            );
             const k = -look.brows! * r * 0.07; // angry (-1): inner ends down; worried (1): inner ends up
             const w = r * 0.11;
             return <line key={`b${s}`} x1={bx - s * w} y1={by + k} x2={bx + s * w} y2={by - k} stroke={C.ink} strokeWidth={Math.max(3, r * 0.06)} strokeLinecap="round" />;
@@ -357,7 +367,13 @@ export const Stick: React.FC<StickProps> = ({
         </g>
       ) : null}
       {holdF ? <g transform={`translate(${aF[2][0]},${aF[2][1]})`}>{holdF}</g> : null}
-      {limb(aF, armColor, "aF", look.band)}
+      {look.torn ? (
+        <g fill="#8fce5a" stroke={C.ink} strokeWidth={4} strokeLinejoin="round">
+          <path d={`M${shoulder[0] - 34},${shoulder[1] + 2} q34,-20 66,0 q4,34 -8,34 q-10,0 -10,-16 q-4,40 -16,40 q-12,0 -10,-40 q-8,22 -16,20 q-10,-2 -6,-38Z`} />
+          <circle cx={shoulder[0] + 16 * f} cy={shoulder[1] + 86} r={9} />
+        </g>
+      ) : null}
+      {limb(aF, look.torn ? look.skin ?? C.skin : armColor, "aF", look.band)}
       {look.gloves ? <Glove p={aF[2]} color={look.gloves} w={lw} /> : null}
     </g>
   );
