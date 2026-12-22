@@ -51,9 +51,9 @@ export interface PropCue {
 }
 
 export interface FeatureCue {
-  type: "pit" | "staff_door" | "red_seal" | "grime" | "shaft" | "bite_door" | "lights_out";
+  type: "pit" | "staff_door" | "red_seal" | "grime" | "shaft" | "bite_door" | "lights_out" | "gate";
   x?: number;
-  at?: Cue; // staff_door: when it opens. red_seal: when it slams shut. grime: when it is wiped open. bite_door: when it bites. lights_out: when the lamps start going out (0 = already dark).
+  at?: Cue; // staff_door: when it opens. red_seal: when it slams shut. grime: when it is wiped open. bite_door: when it bites. lights_out: when the lamps start going out (0 = already dark). gate: when it drops.
   width?: number; // pit width in character heights, default 0.8
 }
 

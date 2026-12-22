@@ -12,7 +12,7 @@ import { type Look, STAND, Stick, StickDefs } from "../kit/Stick";
 import { C, FONT } from "../kit/style";
 import { Outro } from "../kit/Outro";
 import { PhoneMessage, Stamp } from "../kit/Cards";
-import { BiteDoor, Grime, LightsOut, Pit, RedSeal, Shaft, StaffDoor } from "../sets/Features";
+import { BiteDoor, Gate, Grime, LightsOut, Pit, RedSeal, Shaft, StaffDoor } from "../sets/Features";
 import { Cave, Home, PitFloor } from "../sets/Rooms";
 import { BackEnd, Ward } from "../sets/Staff";
 import { hallTorches, TorchHall, Village } from "../sets/Village";
@@ -150,7 +150,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
       const gs = s * 2;
       const lit = (shot.effects ?? []).some((e) => e.who === "nibs" && e.color !== undefined && frame >= Number(e.at ?? 0) * FPS);
       body = <Goat x={x} floor={y - (a.walking ? Math.abs(Math.sin(frame / 3)) * 8 * s : 0)} scale={gs} facing={a.facing} walking={a.walking} phase={x / (260 * gs)} chew={a.action === "eat" ? 0 : 0.3 * (Math.sin(frame / 5) + 1)} mouthOpen={a.mouthOpen || (talking ? 1 : 0)} brow={a.mood === "angry" ? 1 : a.mood === "worried" ? -0.6 : undefined} eyeGlow={lit ? 1 : 0} badge={c.tag} mouthful={a.hold ? <g transform={a.hold === "name_badge" ? `translate(26,0) scale(${0.55 * a.facing},0.55)` : "scale(0.36)"}><PropArt kind={a.hold} frame={frame} /></g> : undefined} />;
-    } else if (c.who === "thrum") body = <Thrum x={x} floor={y} scale={s} facing={a.facing} frame={frame} jaw={a.mouthOpen || (talking ? 0.6 : 0.15)} swipe={a.action === "swing" ? Math.max(0, Math.sin(frame / 7)) : a.action === "raise" ? 0.7 : 0} id={`th${i}`} />;
+    } else if (c.who === "thrum") body = <Thrum sunk={a.action === "lurk"} x={x} floor={y} scale={s} facing={a.facing} frame={frame} jaw={a.mouthOpen || (talking ? 0.6 : 0.15)} swipe={a.action === "swing" ? Math.max(0, Math.sin(frame / 7)) : a.action === "raise" ? 0.7 : 0} id={`th${i}`} />;
     else if (c.who === "dustrat") body = <Dustrat x={x} floor={y} scale={s} facing={a.facing} frame={frame + i * 9} walking={a.walking} />;
     else {
       const face = FACE[a.mood];
@@ -214,6 +214,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           if (f.type === "staff_door") return <StaffDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} open={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
           if (f.type === "shaft") return <Shaft key={i} x={x} W={W} H={H} u={u} frame={frame} />;
           if (f.type === "bite_door") return <BiteDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} t={frame - Math.round(at * FPS)} />;
+          if (f.type === "gate") return <Gate key={i} x={x} floor={floor - 6 * S} s={S} t={f.at === undefined ? -1 : f.at === 0 ? 9 : frame / FPS - at} />;
           if (f.type === "lights_out") return <LightsOut key={i} W={W} H={H} t={f.at === 0 ? 99 : frame / FPS - at} />;
           if (f.type === "grime") return <Grime key={i} x={x} floor={floor} s={S} frame={frame} wiped={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
           return <Pit key={i} x={x} w={pit!.w} top={pitTop} H={H} s={S} frame={frame} />;

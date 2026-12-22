@@ -7,7 +7,7 @@ import { C } from "./style";
  * Thrum: an eyeless pit boss. It hunts by sound: big ear fans, and a furnace in its chest that
  * beats in time with the heart it is hunting.
  */
-export const Thrum: React.FC<{ x: number; floor: number; scale?: number; facing?: 1 | -1; frame: number; jaw?: number; swipe?: number; id?: string }> = ({ x, floor, scale = 1, facing = 1, frame, jaw = 0.2, swipe = 0, id = "th" }) => {
+export const Thrum: React.FC<{ x: number; floor: number; scale?: number; facing?: 1 | -1; frame: number; jaw?: number; swipe?: number; sunk?: boolean; id?: string }> = ({ x, floor, scale = 1, facing = 1, frame, jaw = 0.2, swipe = 0, sunk = false, id = "th" }) => {
   const beatT = frame % 24;
   const beat = beatT < 5 ? 1 - beatT / 5 : beatT > 7 && beatT < 12 ? 0.7 * (1 - (beatT - 7) / 5) : 0;
   const br = Math.sin(frame / 16) * 6;
@@ -33,6 +33,7 @@ export const Thrum: React.FC<{ x: number; floor: number; scale?: number; facing?
   };
   return (
     <g transform={`translate(${x},${floor}) scale(${scale * facing},${scale})`}>
+      {sunk ? <path d="M-250,-20 L-230,1400 H230 L250,-20Z" fill={dark} {...st} /> : null}
       {arm(-1)}
       {/* back plates */}
       {[-210, -110, 0, 110, 210].map((px, i) => <path key={i} d={`M${px - 62},${-520 + Math.abs(px) * 0.35 + br} L${px * 1.12},${-700 + Math.abs(px) * 0.5 + br} L${px + 62},${-520 + Math.abs(px) * 0.35 + br}Z`} fill={dark} {...st} />)}

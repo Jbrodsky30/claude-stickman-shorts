@@ -173,60 +173,44 @@
   },
   {
    "set": "cave",
-   "framing": "wide",
+   "framing": "medium",
    "camera": {
-    "push": 1.06
+    "push": 1.1
    },
    "characters": [
     {
-     "who": "kane",
-     "x": 0.84,
+     "who": "villager4",
+     "x": 0.8,
      "facing": -1,
-     "mood": "smug",
-     "tag": "CAPTAIN KANE"
+     "mood": "worried",
+     "scale": 0.72
     },
     {
      "who": "villager2",
-     "x": 0.66,
-     "facing": 1,
+     "x": 0.62,
+     "facing": -1,
      "mood": "happy",
-     "scale": 0.85,
-     "from": 0.3,
-     "action": "walk",
-     "to": 0.66
-    },
-    {
-     "who": "villager4",
-     "x": 0.52,
-     "facing": 1,
-     "mood": "happy",
-     "scale": 0.85,
-     "from": 0.16,
-     "action": "walk",
-     "to": 0.52
-    },
-    {
-     "who": "villager3",
-     "x": 0.38,
-     "facing": 1,
-     "mood": "neutral",
-     "scale": 0.85,
-     "from": 0.02,
-     "action": "walk",
-     "to": 0.38
-    },
-    {
-     "who": "milo",
-     "x": 0.0,
-     "facing": 1,
-     "mood": "neutral",
-     "hold": "mop",
-     "from": -0.15,
+     "scale": 0.84,
      "then": [
       {
-       "at": "mopping",
-       "action": "walk",
-       "to": 0.17,
+       "at": "students",
+       "action": "wave"
+      }
+     ]
+    },
+    {
+     "who": "kane",
+     "x": 0.27,
+     "facing": 1,
+     "mood": "smug",
+     "tag": "CAPTAIN KANE",
+     "action": "walk",
+     "from": -0.15,
+     "to": 0.27,
+     "then": [
+      {
+       "at": "captain",
+       "action": "talk",
        "facing": 1
       }
      ]
@@ -250,7 +234,59 @@
      ],
      "tone": "Relaxed.",
      "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "wide",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.86,
+     "facing": 1,
+     "mood": "smug"
     },
+    {
+     "who": "villager4",
+     "x": 0.68,
+     "facing": 1,
+     "mood": "happy",
+     "scale": 0.75
+    },
+    {
+     "who": "villager2",
+     "x": 0.54,
+     "facing": 1,
+     "mood": "happy",
+     "scale": 0.88
+    },
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "neutral",
+     "hold": "mop",
+     "action": "swing",
+     "scale": 1.15
+    }
+   ],
+   "features": [
+    {
+     "type": "gate",
+     "x": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "puddle",
+     "x": 0.32
+    }
+   ],
+   "lines": [
     {
      "speaker": "narrator",
      "text": "And I'm mopping behind them.",
@@ -263,35 +299,22 @@
   },
   {
    "set": "cave",
-   "framing": "wide",
+   "framing": "medium",
    "camera": {
     "push": 1.05,
-    "shake": 18,
+    "shake": 20,
     "shakeAt": "slams"
    },
    "characters": [
     {
      "who": "villager2",
-     "x": 0.3,
+     "x": 0.24,
      "facing": 1,
      "mood": "neutral",
      "scale": 0.85,
      "then": [
       {
-       "at": "shut",
-       "mood": "scared"
-      }
-     ]
-    },
-    {
-     "who": "villager4",
-     "x": 0.5,
-     "facing": 1,
-     "mood": "neutral",
-     "scale": 0.85,
-     "then": [
-      {
-       "at": "shut",
+       "at": "slams",
        "mood": "scared",
        "action": "panic"
       }
@@ -299,13 +322,13 @@
     },
     {
      "who": "milo",
-     "x": 0.72,
+     "x": 0.8,
      "facing": -1,
      "mood": "neutral",
      "hold": "mop",
      "then": [
       {
-       "at": "shut",
+       "at": "slams",
        "mood": "scared"
       }
      ]
@@ -317,7 +340,8 @@
      "at": "shut"
     },
     {
-     "type": "red_seal",
+     "type": "gate",
+     "x": 0.5,
      "at": "slams"
     }
    ],
@@ -345,7 +369,7 @@
      "pause": 0.4
     }
    ],
-   "seconds": 2.4
+   "seconds": 2
   },
   {
    "set": "cave",
@@ -356,11 +380,11 @@
    "characters": [
     {
      "who": "thrum",
-     "x": 0.64,
+     "x": 0.6,
      "facing": -1,
      "mood": "neutral",
      "action": "idle",
-     "scale": 0.72,
+     "scale": 0.6,
      "then": [
       {
        "at": 0,
@@ -370,7 +394,7 @@
     },
     {
      "who": "milo",
-     "x": 0.16,
+     "x": 0.14,
      "facing": 1,
      "mood": "scared",
      "hold": "mop"
@@ -383,8 +407,8 @@
     },
     {
      "type": "pit",
-     "x": 0.64,
-     "width": 1.0
+     "x": 0.6,
+     "width": 0.95
     }
    ],
    "sfx": [
@@ -1110,7 +1134,7 @@
    "camera": {
     "push": 1.08,
     "shake": 22,
-    "shakeAt": "here"
+    "shakeAt": "huge"
    },
    "characters": [
     {
@@ -1120,7 +1144,7 @@
      "mood": "surprised",
      "then": [
       {
-       "at": "here",
+       "at": "huge",
        "mood": "scared",
        "action": "panic"
       }
@@ -1132,8 +1156,8 @@
      "kind": "claw",
      "x": 0.88,
      "y": 0.5,
-     "scale": 1.4,
-     "at": "here"
+     "scale": 1.7,
+     "at": "huge"
     }
    ],
    "sfx": [
@@ -1144,16 +1168,16 @@
     },
     {
      "name": "debris",
-     "at": "here",
+     "at": "huge",
      "volume": 0.7
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "And then here comes the monster's claw.",
+     "text": "And then this huge claw comes down at me.",
      "highlight": [
-      "MONSTER'S",
+      "HUGE",
       "CLAW"
      ],
      "tone": "Fast and frightened.",
@@ -1188,7 +1212,7 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "And the door bit the monster. Took its claw right off.",
+     "text": "And the door bit it. Took the whole claw off.",
      "highlight": [
       "DOOR",
       "BIT",
@@ -1210,40 +1234,25 @@
    "set": "pit",
    "framing": "medium",
    "camera": {
-    "push": 1.28
+    "push": 1.12
    },
    "characters": [],
    "features": [
     {
      "type": "staff_door",
      "x": 0.5,
-     "at": 0
+     "at": 0.1
     }
    ],
    "sfx": [
     {
-     "name": "heartbeat",
-     "at": 0,
-     "volume": 0.7
-    },
-    {
      "name": "footsteps",
-     "at": "little",
-     "volume": 0.35
+     "at": 0.2,
+     "volume": 0.5
     }
    ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "And then I hear these little footsteps.",
-     "highlight": [
-      "LITTLE",
-      "FOOTSTEPS"
-     ],
-     "tone": "Whispering, scared.",
-     "pause": 0.4
-    }
-   ]
+   "lines": [],
+   "seconds": 1.2
   },
   {
    "set": "pit",
@@ -1287,7 +1296,7 @@
       "GOAT"
      ],
      "tone": "A long breath, then completely baffled and flat.",
-     "pause": 1.0
+     "pause": 0.3
     },
     {
      "speaker": "narrator",
@@ -1403,7 +1412,7 @@
      "mood": "worried",
      "then": [
       {
-       "at": "late",
+       "at": "waiting",
        "mood": "scared"
       }
      ]
@@ -1419,9 +1428,9 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "I'm gonna be late for dinner.",
+     "text": "Oh no. My brother's still waiting on dinner.",
      "highlight": [
-      "LATE",
+      "BROTHER'S",
       "DINNER"
      ],
      "tone": "Tiny voice.",

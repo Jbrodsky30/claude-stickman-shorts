@@ -543,7 +543,8 @@
                     "grime",
                     "shaft",
                     "bite_door",
-                    "lights_out"
+                    "lights_out",
+                    "gate"
                   ]
                 },
                 "x": {
@@ -558,7 +559,7 @@
                     "string"
                   ],
                   "minimum": 0,
-                  "description": "staff_door: when it opens (leave out = stays shut). red_seal: when it slams on. grime: when it is wiped open. bite_door: when the bite lands. lights_out: when the lamps start going out (0 = already dark). Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
+                  "description": "staff_door: when it opens (leave out = stays shut). red_seal: when it slams on. grime: when it is wiped open. bite_door: when the bite lands. lights_out: when the lamps start going out (0 = already dark). gate: when it drops. Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
                 },
                 "width": {
                   "type": "number",

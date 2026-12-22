@@ -157,46 +157,89 @@ export const Shaft: React.FC<{ x: number; W: number; H: number; u: number; frame
   );
 };
 
-/** STAFF ONLY door that bites. The boss's claw reaches for it from the right; at t = 0 jaws snap out, hang on, then tear the claw off. The door stays open. */
+/**
+ * STAFF ONLY door that bites. The door splits across the middle into two rows of teeth, the boss's claw reaches in,
+ * and at t = 0 the halves snap shut, hang on, then tear the claw off and chew.
+ */
 export const BiteDoor: React.FC<{ x: number; floor: number; s: number; frame: number; t: number }> = ({ x, floor, s, frame, t }) => {
   const ramp = (a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
-  const open = ramp(-5, -1);
-  const out = ramp(-3, 1) * (1 - ramp(20, 27)); // how far the jaws are out of the door
-  const gape = t < 1 ? 38 : t < 10 ? 9 + 29 * Math.exp(-(t - 1) * 1.6) : 0;
-  const held = t >= 1 && t < 10; // the jaws hang on for a moment
-  const bitten = t >= 10;
-  const back = ramp(10, 20);
-  const tremble = Math.sin(frame * 1.9) * (held ? 20 : bitten ? 0 : 4);
-  const reach = Math.min(1, frame / 9);
-  const cy = -590;
-  const tooth = (px: number, h: number) => <rect key={px} x={px} y={Math.min(0, h)} width={52} height={Math.abs(h)} rx={9} fill="#f6f1e2" />;
-  const jaw = (up: 1 | -1) => (
-    <g transform={`rotate(${-up * gape})`}>
-      <path d={`M-60,0 V${-up * 118} Q120,${-up * 176} 262,${-up * 92} Q292,${-up * 44} 262,0Z`} fill="#262033" />
-      {[44, 98, 152, 206].map((px) => tooth(px, up * 40))}
-    </g>
-  );
+  const w = 330, h = 800, split = -430;
+  const bitten = t >= 13;
+  const held = t >= 0 && t < 13;
+  const tremble = held ? Math.sin(frame * 1.9) * 16 : 0;
+  const chew = bitten ? 26 * Math.abs(Math.sin((t - 13) / 4)) * Math.max(0, 1 - (t - 13) / 45) : 0;
+  const gap = t < 0 ? 215 * ramp(-14, -5) : t < 13 ? 215 * Math.max(0.16, 1 - t / 2) : chew;
+  const reach = 1 - ramp(-9, -1);
+  const back = ramp(13, 24);
+  const pulse = 0.55 + 0.12 * Math.sin(frame / 10);
+  const n = 5, tw = (w + 20) / n;
+  const teeth = (up: 1 | -1) => t < -14 ? null : Array.from({ length: n }, (_, i) => {
+    const a = -w / 2 - 10 + i * tw;
+    return <path key={i} d={`M${a + 3},0 H${a + tw - 3} L${a + tw - 14},${up * 66} Q${a + tw / 2},${up * 88} ${a + 14},${up * 66}Z`} fill="#fbf7ea" strokeWidth={7} />;
+  });
   return (
     <g>
-      <StaffDoor x={x} floor={floor} s={s} frame={frame} open={open} />
-      <g transform={`translate(${x},${floor}) scale(${s})`} stroke={C.ink} strokeWidth={9} strokeLinejoin="round">
+      <Glow id="bdGlow" x={x} y={floor - (h * s) / 2} r={h * s} color="#5fe3d0" strength={pulse} />
+      <g transform={`translate(${x + tremble * 0.4 * s},${floor}) scale(${s})`} stroke={C.ink} strokeWidth={9} strokeLinejoin="round">
         <defs>
           <clipPath id="clawStump"><path d="M-128,-300 L-96,-60 L-136,-24 L-92,14 L-134,52 L-100,300 H900 V-300Z" /></clipPath>
-          <clipPath id="doorEdge"><rect x={-70} y={-1000} width={1400} height={1200} /></clipPath>
+          <clipPath id="doorHole"><rect x={-w / 2 - 14} y={-h} width={w + 28} height={h} /></clipPath>
         </defs>
-        <g transform={`translate(${590 + (1 - reach) * 420 + back * 760 + tremble},${cy}) scale(1.25)`}>
+        <rect x={-w / 2 - 28} y={-h - 28} width={w + 56} height={h + 28} fill="#4a5557" />
+        {/* the throat */}
+        <rect x={-w / 2} y={-h} width={w} height={h} fill="#7a1626" />
+        <path d={`M-110,${split + 190} Q0,${split + 60} 110,${split + 190} V0 H-110Z`} fill="#d8596a" clipPath="url(#doorHole)" />
+        <g transform={`translate(${285 + reach * 620 + back * 900 + tremble},${split}) scale(1.2)`}>
+          <path d="M300,-86 H1400 V96 H300Z" fill="#5d5868" />
           <g clipPath={bitten ? "url(#clawStump)" : undefined}><PropArt kind="claw" frame={frame} /></g>
         </g>
-        {out > 0 ? <g clipPath="url(#doorEdge)"><g transform={`translate(${-250 + out * 270 + (held ? tremble * 0.6 : 0)},${cy}) scale(1.15)`}>{jaw(1)}{jaw(-1)}</g></g> : null}
-        {t >= 10 && t < 20 ? (
-          <g transform={`translate(230,${cy})`} strokeWidth={8}>
+        <g clipPath="url(#doorHole)">
+          <g transform={`translate(0,${split - gap})`}>
+            {teeth(1)}
+            <rect x={-w / 2 - 10} y={-h} width={w + 20} height={h} fill="#87959a" />
+            <rect x={-w / 2 + 28} y={-h - split + 110} width={w - 56} height={96} fill="#f2f0e6" />
+            <text y={-h - split + 174} textAnchor="middle" fontFamily="sans-serif" fontWeight={900} fontSize={42} fill={C.ink} stroke="none">STAFF ONLY</text>
+          </g>
+          <g transform={`translate(0,${split + gap})`}>
+            {teeth(-1)}
+            <rect x={-w / 2 - 10} y={0} width={w + 20} height={h} fill="#87959a" />
+            <circle cx={w / 2 - 44} cy={62} r={20} fill="#c4ccd3" />
+            <rect x={-w / 2 + 34} y={-split - 250} width={w - 68} height={170} fill="none" strokeWidth={6} />
+          </g>
+        </g>
+        {t >= 13 && t < 24 ? (
+          <g transform={`translate(${w / 2 + 30},${split})`} strokeWidth={8}>
             {Array.from({ length: 9 }, (_, i) => {
               const a = (i / 9) * Math.PI * 2 + 0.2;
-              const d = 90 + (t - 10) * 24;
+              const d = 70 + (t - 13) * 24;
               return <path key={i} d="M-26,-9 L44,0 L-26,9Z" transform={`translate(${Math.cos(a) * d},${Math.sin(a) * d}) rotate(${(a * 180) / Math.PI})`} fill={i % 2 ? "#fff3b0" : "#eee7d6"} />;
             })}
           </g>
         ) : null}
+      </g>
+    </g>
+  );
+};
+
+/** Way out of the dungeon: a stone arch with daylight behind it. An iron gate drops at t = 0 (seconds). */
+export const Gate: React.FC<{ x: number; floor: number; s: number; t: number }> = ({ x, floor, s, t }) => {
+  const w = 760, h = 980;
+  const p = t < 0 ? 0 : t < 0.16 ? (t / 0.16) ** 2 : 1 - 0.03 * Math.abs(Math.sin((t - 0.16) * 22)) * Math.exp(-(t - 0.16) * 8);
+  const arch = `M${-w / 2},0 V${-h + 300} Q${-w / 2},${-h} 0,${-h} Q${w / 2},${-h} ${w / 2},${-h + 300} V0Z`;
+  return (
+    <g>
+      <Glow id="gateLight" x={x} y={floor - (h * s) / 2} r={h * s * 0.95} color="#ffdf9e" strength={0.6 * (1 - 0.75 * p)} />
+      <g transform={`translate(${x},${floor}) scale(${s})`} stroke={C.ink} strokeWidth={10} strokeLinejoin="round">
+        <path d={`M${-w / 2 - 90},0 V${-h + 280} Q${-w / 2 - 90},${-h - 100} 0,${-h - 100} Q${w / 2 + 90},${-h - 100} ${w / 2 + 90},${-h + 280} V0Z`} fill="#5b4d70" />
+        <clipPath id="gateArch"><path d={arch} /></clipPath>
+        <path d={arch} fill={p > 0.5 ? "#c79a5f" : "#ffe3a8"} />
+        <g clipPath="url(#gateArch)">
+          <g transform={`translate(0,${-(1 - p) * (h - 90)})`}>
+            {[-300, -180, -60, 60, 180, 300].map((bx) => <path key={bx} d={`M${bx - 20},${-h - 40} V-44 L${bx},-4 L${bx + 20},-44 V${-h - 40}Z`} fill="#6b7783" />)}
+            {[-820, -600, -380, -160].map((by) => <rect key={by} x={-w / 2 - 10} y={by} width={w + 20} height={34} fill="#8895a1" />)}
+          </g>
+        </g>
+        <path d={arch} fill="none" />
       </g>
     </g>
   );
