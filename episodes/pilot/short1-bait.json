@@ -351,16 +351,16 @@
   },
   {
    "set": "pit",
-   "framing": "medium",
+   "framing": "close",
    "camera": {
-    "push": 1.05,
-    "shake": 20,
+    "push": 1.12,
+    "shake": 24,
     "shakeAt": "bit"
    },
    "characters": [
     {
      "who": "milo",
-     "x": 0.36,
+     "x": 0.5,
      "facing": 1,
      "mood": "scared",
      "then": [
@@ -369,42 +369,8 @@
        "mood": "surprised"
       }
      ]
-    },
-    {
-     "who": "nibs",
-     "x": 0.14,
-     "facing": 1,
-     "mood": "angry",
-     "then": [
-      {
-       "at": "behind",
-       "action": "run",
-       "to": 0.6
-      },
-      {
-       "at": "bit",
-       "action": "eat",
-       "target": "claw"
-      }
-     ]
     }
    ],
-   "features": [
-    {
-     "type": "staff_door",
-     "x": 0.16,
-     "at": 0.1
-    }
-   ],
-   "props": [
-    {
-     "kind": "claw",
-     "x": 0.94,
-     "y": 0.45,
-     "scale": 1.4
-    }
-   ],
-   "seconds": 4.4,
    "sfx": [
     {
      "name": "hatch",
@@ -415,9 +381,9 @@
      "at": "bit"
     },
     {
-     "name": "alert-chorus",
-     "at": "back",
-     "volume": 0.3
+     "name": "debris",
+     "at": "bit",
+     "volume": 0.8
     }
    ],
    "lines": [
@@ -434,9 +400,140 @@
   },
   {
    "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.66,
+     "facing": 1,
+     "mood": "surprised",
+     "then": [
+      {
+       "at": "door",
+       "facing": -1,
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.24,
+     "at": "door"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "light-buzz",
+     "at": "door",
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "The claw was gone. And the door was open.",
+     "highlight": [
+      "GONE",
+      "OPEN"
+     ],
+     "tone": "Confused, then slow dread."
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.3
+   },
+   "characters": [],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.5,
+     "at": 0
+    }
+   ],
+   "seconds": 3.2,
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.8
+    },
+    {
+     "name": "door-pound",
+     "at": "footsteps",
+     "volume": 0.25
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Then I heard footsteps.",
+     "highlight": [
+      "FOOTSTEPS"
+     ],
+     "tone": "Terrified whisper, slow."
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.64,
+     "facing": -1
+    },
+    {
+     "who": "milo",
+     "x": 0.17,
+     "facing": 1,
+     "mood": "surprised"
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.74,
+     "at": 0
+    }
+   ],
+   "seconds": 2.4,
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "goat"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "It was a goat.",
+     "highlight": [
+      "GOAT"
+     ],
+     "tone": "A long breath, then completely baffled and flat."
+    }
+   ]
+  },
+  {
+   "set": "pit",
    "framing": "close",
    "camera": {
-    "push": 1.18
+    "push": 1.25,
+    "shake": 10,
+    "shakeAt": "hungry"
    },
    "characters": [
     {
@@ -446,8 +543,8 @@
      "scale": 1.35,
      "then": [
       {
-       "at": "me",
-       "facing": 1
+       "at": "hungry",
+       "mood": "angry"
       }
      ]
     }
@@ -456,30 +553,31 @@
     {
      "type": "glow",
      "who": "nibs",
-     "at": "me",
+     "at": "still",
      "color": "#5fe3d0"
     }
    ],
    "seconds": 3,
    "sfx": [
     {
-     "name": "ding",
-     "at": "me"
+     "name": "ending-swell",
+     "at": "still",
+     "volume": 0.7
     },
     {
-     "name": "ending-swell",
-     "at": "looked",
-     "volume": 0.7
+     "name": "sub-hit",
+     "at": "hungry"
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Then it looked at me.",
+     "text": "And it was still hungry.",
      "highlight": [
-      "ME"
+      "STILL",
+      "HUNGRY"
      ],
-     "tone": "Terrified whisper, slow."
+     "tone": "Slow, quiet, ominous."
     }
    ]
   },
