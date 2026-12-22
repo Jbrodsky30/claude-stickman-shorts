@@ -46,7 +46,7 @@ export const LightRays: React.FC<{ x: number; y: number; len: number; color: str
 );
 
 /** Corner timer card: label + live countdown (seconds). */
-export const TimerCard: React.FC<{ label: string; from: number; accent?: string }> = ({ label, from, accent = C.alertRed }) => {
+export const TimerCard: React.FC<{ label: string; from: number; accent?: string; right?: number; top?: number }> = ({ label, from, accent = C.alertRed, right, top }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const left = Math.max(0, from - frame / fps);
@@ -58,7 +58,7 @@ export const TimerCard: React.FC<{ label: string; from: number; accent?: string 
   return (
     <div
       style={{
-        position: "absolute", right: 36 * u, top: 36 * u, padding: `${14 * u}px ${34 * u}px`, borderRadius: 18 * u,
+        position: "absolute", right: right ?? 36 * u, top: top ?? 36 * u, padding: `${14 * u}px ${34 * u}px`, borderRadius: 18 * u,
         background: "rgba(14,14,24,0.86)", border: `${4 * u}px solid ${accent}`, textAlign: "center", transform: `scale(${pop * pulse})`, transformOrigin: "top right",
       }}
     >

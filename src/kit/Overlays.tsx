@@ -14,43 +14,67 @@ export interface CapLine {
 
 const clean = (w: string) => w.trim().toUpperCase().replace(/[^A-Z0-9'-]/g, "");
 
-/** Word-by-word captions: pages of ≤4 words, break on punctuation. */
-export const Captions: React.FC<{ lines: CapLine[]; lowFrom?: number; size?: number }> = ({ lines, lowFrom = Infinity, size = 1 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const line = lines.find((l) => frame >= l.start && frame < l.end);
-  if (!line) return null;
-  const top = frame >= lowFrom ? 86 : 74;
-  const words = line.words.map((w) => ({ text: w.text.trim(), at: line.start + Math.round((w.startMs / 1000) * fps) }));
-  const pages: (typeof words)[] = [];
-  let cur: typeof words = [];
+export interface CapWord { text: string; at: number }
+
+/**
+ * Caption pages: up to 4 words, breaking on punctuation, and never a single word on its own page when the line
+ * has a neighbour to share with. A whole page shows at once, so nothing flashes by.
+ */
+export const captionPages = (words: CapWord[], maxChars = 18): CapWord[][] => {
+  const len = (p: CapWord[]) => p.map((c) => c.text).join(" ").length;
+  const pages: CapWord[][] = [];
+  let cur: CapWord[] = [];
   for (const w of words) {
+    if (cur.length >= 2 && len([...cur, w]) > maxChars) {
+      pages.push(cur);
+      cur = [];
+    }
     cur.push(w);
-    const chars = cur.map((c) => c.text).join(" ").length;
-    if (/[.,?!:]$/.test(w.text) || cur.length >= 4 || chars > 17) {
+    if ((/[.,?!:]$/.test(w.text) && cur.length >= 2) || cur.length >= 4) {
       pages.push(cur);
       cur = [];
     }
   }
   if (cur.length) pages.push(cur);
-  const page = [...pages].reverse().find((p) => frame >= p[0].at);
+  for (let i = 1; i < pages.length; i++) {
+    if (pages[i].length > 1) continue;
+    const before = pages[i - 1];
+    if (before.length >= 3 && !/[.?!]$/.test(before[before.length - 1].text)) pages[i].unshift(before.pop()!);
+    else pages.splice(i - 1, 2, [...before, ...pages[i]]), i--;
+  }
+  return pages;
+};
+
+/** Captions. Give `box` (px) to pin them to a safe area, else they sit at 74 or 86 percent like before. */
+export const Captions: React.FC<{ lines: CapLine[]; lowFrom?: number; size?: number; box?: { top: number; height: number; side: number }; maxChars?: number }> = ({ lines, lowFrom = Infinity, size = 1, box, maxChars }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const line = lines.find((l) => frame >= l.start && frame < l.end);
+  if (!line) return null;
+  const top = frame >= lowFrom ? 86 : 74;
+  const words = line.words.map((w) => ({ text: w.text.trim(), at: line.start + Math.round((w.startMs / 1000) * fps) })).filter((w) => w.text);
+  const page = [...captionPages(words, maxChars)].reverse().find((p) => frame >= p[0].at);
   if (!page) return null;
+  const pop = interpolate(frame - page[0].at, [0, 4], [0.9, 1], { extrapolateRight: "clamp" });
+  const place: React.CSSProperties = box
+    ? { top: box.top, height: box.height, left: box.side, right: box.side, display: "flex", alignItems: "center", justifyContent: "center" }
+    : { top: `${top}%`, width: "100%", padding: "0 40px" };
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <div
         style={{
-          position: "absolute", top: `${top}%`, width: "100%", textAlign: "center", fontFamily: FONT.caption, fontWeight: 900,
+          position: "absolute", ...place, textAlign: "center", fontFamily: FONT.caption, fontWeight: 900,
           fontSize: 35 * S * size, letterSpacing: 0.5, color: "white", WebkitTextStroke: `${3.4 * S * size}px #000`, paintOrder: "stroke fill",
-          textShadow: "0 4px 10px rgba(0,0,0,0.6)", padding: "0 40px", lineHeight: 1.15,
+          textShadow: "0 4px 10px rgba(0,0,0,0.6)", lineHeight: 1.12,
         }}
       >
-        {page.filter((w) => frame >= w.at).map((w, i) => {
-          return (
+        <div style={{ transform: `scale(${pop})`, textWrap: "balance" }}>
+          {page.map((w, i) => (
             <span key={i} style={{ display: "inline-block", margin: "0 0.16em", color: line.yellow.includes(clean(w.text)) ? C.capYellow : "white" }}>
               {w.text.toUpperCase()}
             </span>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </AbsoluteFill>
   );

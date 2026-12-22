@@ -41,7 +41,20 @@ export interface Look {
   outfitTrim?: string; // darker hem band on the outfit
   outfitLength?: number; // how far the outfit covers the thighs, 0..1 (default 0.35)
   // Face
-  mouth?: "flat" | "smile" | "frown" | "open";
+  mouth?: "flat" | "smile" | "frown" | "open" | "smirk" | "shock";
+  // Costume parts (series characters)
+  workCap?: string; // soft janitor cap with a visor and badge
+  coverall?: string; // reflective stripe colour: draws a one piece work suit (pair with limbs / legs in the suit colour)
+  legW?: number; // leg thickness if different from limbW (baggy trousers, heavy boots)
+  gloves?: string;
+  boots?: string;
+  cape?: { color: string; lining: string };
+  armor?: { plate: string; trim: string }; // breastplate and big shoulder plates
+  sweptHair?: { color: string; streak: string }; // tall swept back hair
+  topknot?: string;
+  goatee?: string;
+  moustache?: string;
+  shorts?: string; // boxer shorts colour, seen when pantsDown
   brows?: number; // -1 angry, 0 neutral, 1 worried. Leave undefined for no brows.
 }
 
@@ -115,6 +128,12 @@ const ik = (o: P, t: P, a: number, b: number, bend: number): P[] => {
 /** Distance-driven walk phase so feet don't slide: one cycle ≈ 2 strides. */
 export const strideCycles = (distancePx: number, scale = 1, amp = 1) => distancePx / (430 * scale * amp);
 
+/** How far the lowest foot hangs under the hip for a pose (character units). */
+export const hipHeight = (p: Pose) => {
+  const leg = (l: Limb) => Math.cos(l[0]) * L.thigh + Math.cos(l[0] - l[1]) * L.shin;
+  return Math.max(leg(p.legF), leg(p.legB));
+};
+
 /** World-space contact targets (same coords as x/floor). */
 export interface Reach {
   handF?: P;
@@ -138,10 +157,14 @@ interface StickProps {
   lookAt?: number; // -1..1 eye shift
   lampAngle?: number; // headlamp cone direction (0 = horizontal forward, + = down)
   hideLegs?: boolean;
+  rot?: number; // degrees, turns the whole body around the hip (falls, slips). Use with hip.
+  back?: boolean; // seen from behind (over the shoulder shots): no face
+  belt?: React.ReactNode; // drawn at the waist (local px, belt centre at 0,0)
+  pantsDown?: boolean;
 }
 
 export const Stick: React.FC<StickProps> = ({
-  x, floor, hip: hipWorld, scale = 1, facing = 1, pose = STAND, reach = {}, holdF, holdB, look, eyesClosed, lookAt = 0.5, lampAngle = 0.12, hideLegs,
+  x, floor, hip: hipWorld, scale = 1, facing = 1, pose = STAND, reach = {}, holdF, holdB, look, eyesClosed, lookAt = 0.5, lampAngle = 0.12, hideLegs, rot = 0, back, belt, pantsDown,
 }) => {
   const f = facing;
   // Hip at origin; compute feet, then lift so the lowest foot touches the floor (unless hip is pinned).
@@ -172,7 +195,7 @@ export const Stick: React.FC<StickProps> = ({
   const armColor = look.limbs ?? look.body;
   const d = (pts: P[]) => `M${pts.map((p) => p.join(",")).join("L")}`;
 
-  const limb = (pts: P[], color: string, key: string, band = false) => {
+  const limb = (pts: P[], color: string, key: string, band = false, lw = look.limbW ?? LIMB_W) => {
     const [a, b, c] = pts;
     const bandA: P = [b[0] + (c[0] - b[0]) * 0.3, b[1] + (c[1] - b[1]) * 0.3];
     const bandB: P = [b[0] + (c[0] - b[0]) * 0.72, b[1] + (c[1] - b[1]) * 0.72];
@@ -185,12 +208,28 @@ export const Stick: React.FC<StickProps> = ({
     );
   };
 
+  const leg = (pts: P[], key: string) => {
+    const w = look.legW ?? lw;
+    const foot = pts[2];
+    const shin = pts[1];
+    const ang = Math.atan2(foot[0] - shin[0], foot[1] - shin[1]); // 0 = straight down
+    const deg = (-ang * 180) / Math.PI;
+    return (
+      <g key={`g${key}`}>
+        {limb(pts, pantsDown ? C.skin : look.legs ?? look.body, key, false, pantsDown ? 14 : w)}
+        {pantsDown ? <path d={`M-30,-44 Q0,-58 30,-44 L36,-6 L-36,-6Z`} transform={`translate(${foot[0]},${foot[1]}) rotate(${deg})`} fill={look.legs ?? look.body} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" /> : null}
+        {look.boots ? <path d={`M${-w * 0.75},-34 L${w * 0.75},-34 L${w * 0.8},-14 Q${w * 0.8 + 26 * f},-12 ${w * 0.8 + 26 * f},10 L${-w * 0.8 + (f < 0 ? -26 : 0)},10 Q${-w * 0.8 + (f < 0 ? -26 : 0)},-12 ${-w * 0.8},-14Z`} transform={`translate(${foot[0]},${foot[1]}) rotate(${deg})`} fill={look.boots} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" /> : null}
+      </g>
+    );
+  };
+
   const eyeDX = (lookAt * 0.22) * r * f;
   const lampDir = { x: Math.cos(lampAngle) * f, y: Math.sin(lampAngle) };
   const lampP: P = [head[0] + r * 0.82 * f, head[1] - r * 0.28];
 
   return (
-    <g transform={`translate(${origin[0]},${origin[1]}) scale(${scale})`}>
+    <g transform={`translate(${origin[0]},${origin[1]}) rotate(${rot}) scale(${scale})`}>
+      {look.cape ? <Cape neck={neck} f={f} sway={pose.lean * 60 + (pose.legF[0] - pose.legB[0]) * 14} cape={look.cape} /> : null}
       {look.headlamp ? (
         <polygon
           points={`${lampP[0]},${lampP[1] - 6} ${lampP[0] + (lampDir.x * 900 - lampDir.y * 260 * f)},${lampP[1] + lampDir.y * 900 - 260 * Math.cos(lampAngle)} ${lampP[0] + (lampDir.x * 900 + lampDir.y * 260 * f)},${lampP[1] + lampDir.y * 900 + 260 * Math.cos(lampAngle)} ${lampP[0]},${lampP[1] + 6}`}
@@ -200,16 +239,27 @@ export const Stick: React.FC<StickProps> = ({
       ) : null}
       {holdB ? <g transform={`translate(${aB[2][0]},${aB[2][1]})`}>{holdB}</g> : null}
       {limb(aB, armColor, "aB")}
-      {hideLegs ? null : limb(lB, look.legs ?? look.body, "lB")}
+      {look.gloves ? <Glove p={aB[2]} color={look.gloves} w={lw} /> : null}
+      {hideLegs ? null : leg(lB, "lB")}
       {look.outfit ? null : limb([hip, [(hip[0] + neck[0]) / 2, (hip[1] + neck[1]) / 2], neck], look.body, "torso")}
-      {hideLegs ? null : limb(lF, look.legs ?? look.body, "lF")}
-      {look.outfit ? <Outfit hip={hip} neck={neck} color={look.outfit} trim={look.outfitTrim} length={look.outfitLength ?? 0.35} lw={lw} /> : null}
+      {hideLegs ? null : leg(lF, "lF")}
+      {pantsDown ? <path d={`M-58,-10 L58,-10 L66,66 L6,66 L0,34 L-6,66 L-66,66Z`} fill={look.shorts ?? "#f4f1e8"} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" /> : null}
+      {pantsDown ? [[-36, 34], [36, 22], [-14, 12], [30, 50]].map(([a, b], i) => <circle key={`dot${i}`} cx={a} cy={b} r={7} fill="#e2574c" />) : null}
+      {look.outfit ? <Outfit hip={hip} neck={neck} color={look.outfit} trim={look.outfitTrim} length={pantsDown ? -0.1 : look.outfitLength ?? 0.35} lw={lw} /> : null}
+      {look.coverall ? <CoverallTrim hip={hip} neck={neck} color={look.coverall} f={f} back={back} /> : null}
+      {look.armor ? <Armor neck={neck} hip={hip} {...look.armor} back={back} /> : null}
+      {belt ? <g transform="translate(0,2)">{belt}</g> : null}
       {look.tie ? (
         <path d={`M${neck[0]},${neck[1] + 6} L${neck[0] - 9},${neck[1] + 30} L${neck[0] + (hip[0] - neck[0]) * 0.45},${neck[1] + (hip[1] - neck[1]) * 0.55} L${neck[0] + 9},${neck[1] + 30}Z`} fill={look.tie} stroke={C.ink} strokeWidth={3} strokeLinejoin="round" />
       ) : null}
       <line x1={neck[0]} y1={neck[1]} x2={head[0]} y2={head[1]} stroke={C.ink} strokeWidth={lw + INK * 2} strokeLinecap="round" />
       <line x1={neck[0]} y1={neck[1]} x2={head[0]} y2={head[1]} stroke={look.outfit ? armColor : look.body} strokeWidth={Math.max(4, lw - 4)} strokeLinecap="round" />
+      {back && look.cape ? <Cape neck={neck} f={f} sway={0} cape={{ color: look.cape.color, lining: look.cape.color }} /> : null}
       {/* head */}
+      {look.sweptHair ? (
+        <path d={`M${head[0] + r * 0.8 * f},${head[1] - r * 0.75} Q${head[0] + r * 0.1 * f},${head[1] - r * 1.75} ${head[0] - r * 1.35 * f},${head[1] - r * 1.05} Q${head[0] - r * 1.0 * f},${head[1] - r * 0.85} ${head[0] - r * 1.5 * f},${head[1] - r * 0.35} Q${head[0] - r * 1.0 * f},${head[1] - r * 0.2} ${head[0] - r * 1.12 * f},${head[1] + r * 0.45} L${head[0]},${head[1]}Z`} fill={look.sweptHair.color} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
+      ) : null}
+      {look.topknot ? <path d={`M${head[0] - r * 0.3},${head[1] - r * 0.85} Q${head[0] - r * 0.75 * f},${head[1] - r * 1.75} ${head[0] + r * 0.05 * f},${head[1] - r * 1.45} Q${head[0] + r * 0.6 * f},${head[1] - r * 1.6} ${head[0] + r * 0.3},${head[1] - r * 0.85}Z`} fill={look.topknot} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" /> : null}
       {look.hood ? (
         <path d={`M${head[0] - r * 1.05 * f},${head[1] + r * 0.2} A${r * 1.12},${r * 1.12} 0 0 1 ${head[0] + r * 0.2 * f},${head[1] - r * 1.1} L${head[0] - r * 0.1 * f},${head[1] + r * 0.9}Z`} fill={look.hood} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
       ) : null}
@@ -218,6 +268,15 @@ export const Stick: React.FC<StickProps> = ({
       {look.bun ? (
         <path d={`M${head[0] - r * 0.98},${head[1] - r * 0.05} A${r},${r} 0 0 1 ${head[0] + r * 0.98},${head[1] - r * 0.12} Q${head[0] + r * 0.2},${head[1] - r * 0.62} ${head[0] - r * 0.98},${head[1] - r * 0.05}Z`} fill={look.hair ?? C.hair} stroke={C.ink} strokeWidth={INK * 0.7} />
       ) : null}
+      {back ? <circle cx={head[0]} cy={head[1]} r={r} fill={look.sweptHair?.color ?? look.topknot ?? look.shortHair ?? look.hood ?? look.hair ?? C.hair} stroke={C.ink} strokeWidth={INK} /> : null}
+      {back && look.sweptHair ? <path d={`M${head[0] - r * 0.1},${head[1] - r * 0.95} Q${head[0] - r * 0.45 * f},${head[1]} ${head[0] - r * 0.2 * f},${head[1] + r * 0.8} M${head[0] + r * 0.5 * f},${head[1] - r * 0.6} Q${head[0] + r * 0.3 * f},${head[1]} ${head[0] + r * 0.4 * f},${head[1] + r * 0.6}`} fill="none" stroke={look.sweptHair.streak} strokeWidth={r * 0.08} strokeLinecap="round" opacity={0.7} /> : null}
+      {look.sweptHair && !back ? (
+        <g>
+          <path d={`M${head[0] - r * 1.02 * f},${head[1] + r * 0.2} Q${head[0] - r * 1.0 * f},${head[1] - r * 1.05} ${head[0] + r * 0.1 * f},${head[1] - r * 1.04} Q${head[0] + r * 0.75 * f},${head[1] - r * 0.95} ${head[0] + r * 0.86 * f},${head[1] - r * 0.52} Q${head[0] + r * 0.2 * f},${head[1] - r * 0.85} ${head[0] - r * 0.35 * f},${head[1] - r * 0.45} Q${head[0] - r * 0.7 * f},${head[1] - r * 0.25} ${head[0] - r * 0.72 * f},${head[1] + r * 0.22}Z`} fill={look.sweptHair.color} stroke={C.ink} strokeWidth={INK * 0.8} strokeLinejoin="round" />
+          <path d={`M${head[0] + r * 0.55 * f},${head[1] - r * 0.86} Q${head[0] - r * 0.2 * f},${head[1] - r * 1.05} ${head[0] - r * 0.86 * f},${head[1] - r * 0.3}`} fill="none" stroke={look.sweptHair.streak} strokeWidth={r * 0.13} strokeLinecap="round" />
+        </g>
+      ) : null}
+      {look.topknot && !back ? <path d={`M${head[0] - r * 0.98},${head[1] - r * 0.2} A${r},${r} 0 0 1 ${head[0] + r * 0.98},${head[1] - r * 0.2} Q${head[0]},${head[1] - r * 0.78} ${head[0] - r * 0.98},${head[1] - r * 0.2}Z`} fill={look.topknot} stroke={C.ink} strokeWidth={INK * 0.8} strokeLinejoin="round" /> : null}
       {look.cap ? (
         <g>
           <path d={`M${head[0] - r * 0.95},${head[1] - r * 0.38} L${head[0] - r * 0.85},${head[1] - r * 1.08} L${head[0] + r * 0.85},${head[1] - r * 1.08} L${head[0] + r * 0.95},${head[1] - r * 0.38}Z`} fill={look.cap} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
@@ -228,6 +287,18 @@ export const Stick: React.FC<StickProps> = ({
       {look.shortHair ? (
         <path d={`M${head[0] - r * 1.02},${head[1] + r * 0.05} A${r * 1.03},${r * 1.03} 0 0 1 ${head[0] + r * 1.02},${head[1] - r * 0.05} Q${head[0] + r * 0.55 * f},${head[1] - r * 0.55} ${head[0] - r * 0.2 * f},${head[1] - r * 0.45} Q${head[0] - r * 0.8 * f},${head[1] - r * 0.35} ${head[0] - r * 1.02},${head[1] + r * 0.05}Z`} fill={look.shortHair} stroke={C.ink} strokeWidth={INK * 0.8} strokeLinejoin="round" />
       ) : null}
+      {look.workCap ? (
+        <g>
+          <path d={`M${head[0] - r * 1.06},${head[1] - r * 0.28} Q${head[0] - r * 1.1},${head[1] - r * 1.22} ${head[0]},${head[1] - r * 1.24} Q${head[0] + r * 1.1},${head[1] - r * 1.22} ${head[0] + r * 1.06},${head[1] - r * 0.28} Q${head[0]},${head[1] - r * 0.52} ${head[0] - r * 1.06},${head[1] - r * 0.28}Z`} fill={look.workCap} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
+          {back ? null : (
+            <g>
+              <path d={`M${head[0] - r * 0.1 * f},${head[1] - r * 0.44} Q${head[0] + r * 0.9 * f},${head[1] - r * 0.62} ${head[0] + r * 1.62 * f},${head[1] - r * 0.2} Q${head[0] + r * 0.9 * f},${head[1] - r * 0.2} ${head[0] + r * 0.0 * f},${head[1] - r * 0.28}Z`} fill={look.workCap} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
+              <circle cx={head[0] + r * 0.32 * f} cy={head[1] - r * 0.82} r={r * 0.23} fill="#f4f1e8" stroke={C.ink} strokeWidth={4} />
+              <text x={head[0] + r * 0.32 * f} y={head[1] - r * 0.7} textAnchor="middle" fontFamily="sans-serif" fontWeight={900} fontSize={r * 0.34} fill={C.ink}>F</text>
+            </g>
+          )}
+        </g>
+      ) : null}
       {look.flatCap ? (
         <g>
           <path d={`M${head[0] - r * 0.98},${head[1] - r * 0.3} Q${head[0] - r * 0.6},${head[1] - r * 1.18} ${head[0] + r * 0.7 * f},${head[1] - r * 0.9} L${head[0] + r * 1.3 * f},${head[1] - r * 0.45} L${head[0] + r * 0.9 * f},${head[1] - r * 0.35}Z`} fill={look.flatCap} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
@@ -237,6 +308,7 @@ export const Stick: React.FC<StickProps> = ({
       {look.helmet ? (
         <path d={`M${head[0] - r * 1.08},${head[1] - r * 0.08} A${r * 1.08},${r * 1.08} 0 0 1 ${head[0] + r * 1.08},${head[1] - r * 0.08}Z`} fill={C.oliveDark} stroke={C.ink} strokeWidth={INK} />
       ) : null}
+      {back ? null : <g>
       {eyesClosed ? (
         [-1, 1].map((s) => (
           <path key={s} d={`M${head[0] + eyeDX + s * r * 0.26 - 11},${head[1]} q11,10 22,0`} stroke={C.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
@@ -252,7 +324,11 @@ export const Stick: React.FC<StickProps> = ({
           <line x1={head[0] + eyeDX - r * 0.04} y1={head[1]} x2={head[0] + eyeDX + r * 0.04} y2={head[1]} stroke={C.ink} strokeWidth={4} />
         </g>
       ) : null}
-      {look.mouth ? (
+      {look.goatee ? <path d={`M${head[0] + eyeDX - r * 0.2},${head[1] + r * 0.62} Q${head[0] + eyeDX},${head[1] + r * 0.54} ${head[0] + eyeDX + r * 0.2},${head[1] + r * 0.62} L${head[0] + eyeDX + r * 0.04 * f},${head[1] + r * 1.22}Z`} fill={look.goatee} stroke={C.ink} strokeWidth={4} strokeLinejoin="round" /> : null}
+      {look.moustache ? <path d={`M${head[0] + eyeDX},${head[1] + r * 0.2} Q${head[0] + eyeDX + r * 0.5},${head[1] + r * 0.12} ${head[0] + eyeDX + r * 0.62},${head[1] + r * 0.52} Q${head[0] + eyeDX + r * 0.25},${head[1] + r * 0.46} ${head[0] + eyeDX},${head[1] + r * 0.34} Q${head[0] + eyeDX - r * 0.25},${head[1] + r * 0.46} ${head[0] + eyeDX - r * 0.62},${head[1] + r * 0.52} Q${head[0] + eyeDX - r * 0.5},${head[1] + r * 0.12} ${head[0] + eyeDX},${head[1] + r * 0.2}Z`} fill={look.moustache} stroke={C.ink} strokeWidth={5} strokeLinejoin="round" /> : null}
+      {look.mouth === "shock" ? <path d={`M${head[0] + eyeDX - r * 0.2},${head[1] + r * 0.46} Q${head[0] + eyeDX},${head[1] + r * 0.18} ${head[0] + eyeDX + r * 0.2},${head[1] + r * 0.46} Q${head[0] + eyeDX},${head[1] + r * 0.92} ${head[0] + eyeDX - r * 0.2},${head[1] + r * 0.46}Z`} fill="#5b1f2b" stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />
+      : look.mouth === "smirk" ? <path d={`M${head[0] + eyeDX - r * 0.2 * f},${head[1] + r * 0.42} Q${head[0] + eyeDX + r * 0.12 * f},${head[1] + r * 0.52} ${head[0] + eyeDX + r * 0.28 * f},${head[1] + r * 0.28}`} fill="none" stroke={C.ink} strokeWidth={Math.max(4, r * 0.07)} strokeLinecap="round" />
+      : look.mouth ? (
         look.mouth === "open" ? (
           <ellipse cx={head[0] + eyeDX} cy={head[1] + r * 0.42} rx={r * 0.12} ry={r * 0.14} fill={C.ink} />
         ) : (
@@ -271,6 +347,7 @@ export const Stick: React.FC<StickProps> = ({
             return <line key={`b${s}`} x1={bx - s * w} y1={by + k} x2={bx + s * w} y2={by - k} stroke={C.ink} strokeWidth={Math.max(3, r * 0.06)} strokeLinecap="round" />;
           })
         : null}
+      </g>}
       {look.headlamp ? (
         <g>
           <path d={`M${head[0] - r * 0.99},${head[1] - r * 0.42} Q${head[0]},${head[1] - r * 0.62} ${head[0] + r * 0.99},${head[1] - r * 0.3}`} stroke="#1d1d1d" strokeWidth={15} fill="none" />
@@ -281,6 +358,7 @@ export const Stick: React.FC<StickProps> = ({
       ) : null}
       {holdF ? <g transform={`translate(${aF[2][0]},${aF[2][1]})`}>{holdF}</g> : null}
       {limb(aF, armColor, "aF", look.band)}
+      {look.gloves ? <Glove p={aF[2]} color={look.gloves} w={lw} /> : null}
     </g>
   );
 };
@@ -342,6 +420,56 @@ const Outfit: React.FC<{ hip: P; neck: P; color: string; trim?: string; length: 
     <g>
       <path d={`M${pts.map((p) => p.join(",")).join("L")}Z`} fill={color} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
       {trim ? <path d={`M${tl.join(",")}L${tr.join(",")}L${pts[2].join(",")}L${pts[3].join(",")}Z`} fill={trim} stroke={C.ink} strokeWidth={INK * 0.6} strokeLinejoin="round" /> : null}
+    </g>
+  );
+};
+
+const Glove: React.FC<{ p: P; color: string; w: number }> = ({ p, color, w }) => <circle cx={p[0]} cy={p[1]} r={w * 0.95} fill={color} stroke={C.ink} strokeWidth={INK * 0.9} />;
+
+/** Long cape hanging from the shoulders, behind the body. */
+const Cape: React.FC<{ neck: P; f: number; sway: number; cape: { color: string; lining: string } }> = ({ neck, f, sway, cape }) => {
+  const y = neck[1] + 4;
+  const back = -f * (60 + Math.abs(sway));
+  return (
+    <g>
+      <path d={`M${neck[0] - 62},${y} L${neck[0] + 62},${y} Q${neck[0] + 96 + (f < 0 ? 60 : 0)},${y + 230} ${70 + (f < 0 ? -back : 0)},${y + 400} L${30},${y + 384} L${0},${y + 408} L${-34},${y + 386} L${-70 + (f > 0 ? back : 0)},${y + 400} Q${neck[0] - 96 - (f > 0 ? 60 : 0)},${y + 230} ${neck[0] - 62},${y}Z`} fill={cape.color} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
+      <path d={`M${neck[0] - 44},${y + 40} L${neck[0] + 44},${y + 40} L${56},${y + 380} L${30},${y + 370} L0,${y + 392} L${-34},${y + 372} L-56,${y + 380}Z`} fill={cape.lining} />
+    </g>
+  );
+};
+
+/** Breastplate with big shoulder plates and a trim line. */
+const Armor: React.FC<{ neck: P; hip: P; plate: string; trim: string; back?: boolean }> = ({ neck, plate, trim, back }) => {
+  const x = neck[0];
+  const y = neck[1];
+  return (
+    <g strokeLinejoin="round" stroke={C.ink} strokeWidth={INK}>
+      <path d={`M${x - 52},${y + 8} L${x + 52},${y + 8} L${x * 0.5 + 56},${y + 96} L${x * 0.4},${y + 134} L${x * 0.5 - 56},${y + 96}Z`} fill={plate} />
+      {back ? null : <path d={`M${x - 26},${y + 12} L${x * 0.7},${y + 62} L${x + 26},${y + 12}`} fill="none" stroke={trim} strokeWidth={9} />}
+      {[-1, 1].map((k) => (
+        <g key={k}>
+          <path d={`M${x + k * 28},${y + 6} Q${x + k * 62},${y - 34} ${x + k * 100},${y + 18} Q${x + k * 104},${y + 48} ${x + k * 86},${y + 54} Q${x + k * 60},${y + 26} ${x + k * 28},${y + 32}Z`} fill={plate} />
+          <path d={`M${x + k * 94},${y + 44} Q${x + k * 66},${y + 16} ${x + k * 34},${y + 22}`} fill="none" stroke={trim} strokeWidth={8} strokeLinecap="round" />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+/** Collar, zip, pocket patch and reflective stripes of the cleanup crew coverall. */
+const CoverallTrim: React.FC<{ neck: P; hip: P; color: string; f: number; back?: boolean }> = ({ neck, color, f, back }) => {
+  const x = neck[0];
+  const y = neck[1];
+  return (
+    <g strokeLinecap="round">
+      <path d={`M${x * 0.55 - 50},${y + 104} L${x * 0.55 + 50},${y + 104}`} stroke={color} strokeWidth={16} strokeLinecap="butt" />
+      {back ? <text x={x} y={y + 82} textAnchor="middle" fontFamily="sans-serif" fontWeight={900} fontSize={34} fill={color}>STAFF</text> : (
+        <g>
+          <path d={`M${x - 26},${y + 8} L${x + 4 * f},${y + 40} L${x + 26},${y + 8}`} fill="none" stroke={C.ink} strokeWidth={5} />
+          <path d={`M${x + 4 * f},${y + 40} L${8 * f},${-10}`} stroke={C.ink} strokeWidth={4} />
+          <rect x={x - 40 * f - 12} y={y + 48} width={26} height={24} rx={3} fill={color} stroke={C.ink} strokeWidth={4} />
+        </g>
+      )}
     </g>
   );
 };

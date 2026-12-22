@@ -20,7 +20,7 @@ export const BackEnd: React.FC<SetProps & { door?: boolean }> = ({ width: W, hei
   const sw = 4 * u;
   const pulse = 0.35 + 0.15 * Math.sin(frame / 12);
   const panels = Math.ceil(W / (220 * u)) + 1;
-  const doorX = W * 0.68;
+  const doorX = W * 0.72;
   const doorW = 190 * u;
   const doorH = 380 * u;
   return (
@@ -56,11 +56,30 @@ export const BackEnd: React.FC<SetProps & { door?: boolean }> = ({ width: W, hei
           </g>
         );
       })}
+      {/* gauges, valve wheel and a steam leak, so the wall is not empty */}
+      {[0.36, 0.44].map((gx, i) => (
+        <g key={i}>
+          <line x1={W * gx} y1={ground * 0.29} x2={W * gx} y2={ground - 330 * u} stroke={ink} strokeWidth={26 * u} />
+          <line x1={W * gx} y1={ground * 0.29} x2={W * gx} y2={ground - 330 * u} stroke="#5c6a6c" strokeWidth={16 * u} />
+          <circle cx={W * gx} cy={ground - 330 * u} r={48 * u} fill="#d9d4c2" stroke={ink} strokeWidth={sw * 1.5} />
+          <line x1={W * gx} y1={ground - 330 * u} x2={W * gx + Math.cos(-2 + Math.sin(frame / 9 + i * 2) * 0.5 + i) * 34 * u} y2={ground - 330 * u + Math.sin(-2 + Math.sin(frame / 9 + i * 2) * 0.5 + i) * 34 * u} stroke="#c0392b" strokeWidth={6 * u} strokeLinecap="round" />
+        </g>
+      ))}
+      <g transform={`translate(${W * 0.57},${ground - 300 * u}) rotate(${Math.sin(frame / 50) * 20})`} fill="none" stroke={ink}>
+        <circle r={52 * u} strokeWidth={24 * u} /><circle r={52 * u} strokeWidth={12 * u} stroke="#b5533c" />
+        <path d={`M${-52 * u},0 H${52 * u} M0,${-52 * u} V${52 * u}`} strokeWidth={10 * u} stroke="#b5533c" />
+      </g>
+      {[0, 1, 2, 3].map((i) => {
+        const t = ((frame + i * 14) % 56) / 56;
+        return <circle key={`st${i}`} cx={W * 0.63 + t * 90 * u} cy={ground * 0.3 + t * 60 * u} r={(14 + t * 46) * u} fill="#d8fff4" opacity={0.2 * (1 - t)} />;
+      })}
+      <rect x={0} y={ground - 150 * u} width={W} height={12 * u} fill="#2fb8a6" opacity={0.55} />
+      <rect x={0} y={ground - 138 * u} width={W} height={138 * u} fill="#2f3739" opacity={0.8} />
       {/* wall sign */}
       <g>
-        <rect x={W * 0.08} y={ground - 360 * u} width={300 * u} height={110 * u} fill="#d9d4c2" stroke={ink} strokeWidth={sw} />
-        <text x={W * 0.08 + 150 * u} y={ground - 318 * u} textAnchor="middle" fontFamily="sans-serif" fontWeight={800} fontSize={30 * u} fill="#2a2a2a">KEEPERS HAVE</text>
-        <text x={W * 0.08 + 150 * u} y={ground - 278 * u} textAnchor="middle" fontFamily="sans-serif" fontWeight={800} fontSize={30 * u} fill="#2a2a2a">RIGHT OF WAY</text>
+        <rect x={W * 0.08} y={ground - 440 * u} width={300 * u} height={110 * u} fill="#d9d4c2" stroke={ink} strokeWidth={sw} />
+        <text x={W * 0.08 + 150 * u} y={ground - 398 * u} textAnchor="middle" fontFamily="sans-serif" fontWeight={800} fontSize={30 * u} fill="#2a2a2a">KEEPERS HAVE</text>
+        <text x={W * 0.08 + 150 * u} y={ground - 358 * u} textAnchor="middle" fontFamily="sans-serif" fontWeight={800} fontSize={30 * u} fill="#2a2a2a">RIGHT OF WAY</text>
       </g>
       {/* the door */}
       {door ? (

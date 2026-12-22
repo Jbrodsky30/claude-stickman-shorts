@@ -1,0 +1,230 @@
+import React from "react";
+import { C } from "./style";
+
+/**
+ * Props. Units are character units (a person is about 680 tall). Origin = where the hand grips it.
+ * box = [left, top, right, bottom] around the grip, used to stand a prop on the floor and to feed it to Nibs.
+ */
+export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern"] as const;
+export type PropName = (typeof PROP_NAMES)[number];
+
+export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
+  mop: [-60, -260, 60, 236],
+  broom: [-60, -260, 60, 236],
+  bucket: [-66, 0, 66, 150],
+  keys: [-30, -10, 34, 80],
+  sword: [-46, -330, 46, 60],
+  shield: [-84, -96, 84, 116],
+  belt: [-74, -16, 74, 16],
+  phone: [-26, -70, 26, 26],
+  caution_sign: [-92, -10, 92, 250],
+  core: [-54, -64, 54, 64],
+  pipe: [-190, -26, 190, 26],
+  puddle: [-230, -26, 230, 26],
+  lantern: [-36, 0, 36, 120],
+};
+
+const ink = { stroke: C.ink, strokeWidth: 7, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+
+export const PropArt: React.FC<{ kind: PropName; frame?: number }> = ({ kind, frame = 0 }) => {
+  switch (kind) {
+    case "mop":
+      return (
+        <g {...ink}>
+          <rect x={-8} y={-260} width={16} height={430} rx={7} fill="#c98f52" />
+          <path d="M-34,164 L34,164 L40,190 L-40,190Z" fill="#6b7783" />
+          <path d="M-38,190 Q-72,226 -60,236 L-34,226 L-22,238 L0,226 L22,238 L34,226 L60,236 Q72,226 38,190Z" fill="#eee7d6" />
+          <path d="M-20,194 L-28,224 M0,194 L0,220 M20,194 L28,224" strokeWidth={4} fill="none" />
+        </g>
+      );
+    case "broom":
+      return (
+        <g {...ink}>
+          <rect x={-8} y={-260} width={16} height={400} rx={7} fill="#a8703f" />
+          <path d="M-26,136 L26,136 L56,234 L-56,234Z" fill="#8f9f5a" />
+          <path d="M-30,156 L30,156 M-18,170 L-26,226 M0,170 L0,226 M18,170 L26,226" strokeWidth={4} fill="none" />
+        </g>
+      );
+    case "bucket":
+      return (
+        <g {...ink}>
+          <path d="M-56,48 Q0,-46 56,48" fill="none" strokeWidth={6} />
+          <path d="M-64,46 L64,46 L48,150 L-48,150Z" fill="#8895a1" />
+          <ellipse cx={0} cy={46} rx={64} ry={14} fill="#5a6671" />
+          <path d="M-54,78 L54,78" stroke="#c5ced6" strokeWidth={6} />
+        </g>
+      );
+    case "keys":
+      return (
+        <g {...ink} strokeWidth={5}>
+          <circle cx={0} cy={6} r={16} fill="none" stroke={C.ink} strokeWidth={12} />
+          <circle cx={0} cy={6} r={16} fill="none" stroke="#c4ccd3" strokeWidth={5} />
+          {[-24, 4, 30].map((a, i) => (
+            <g key={i} transform={`rotate(${a + 5 * Math.sin(frame / 7 + i)} 0 20)`}>
+              <path d="M-5,20 h10 v40 h10 v8 h-10 v10 h-10Z" fill={["#b8894a", "#c4ccd3", "#8d6f57"][i]} strokeWidth={4} />
+            </g>
+          ))}
+        </g>
+      );
+    case "sword":
+      return (
+        <g {...ink}>
+          <path d="M-17,-40 L-17,-290 L0,-330 L17,-290 L17,-40Z" fill="#dfe6ec" />
+          <path d="M0,-296 L0,-52" stroke="#9fb0bd" strokeWidth={6} />
+          <rect x={-46} y={-42} width={92} height={18} rx={6} fill="#8d97a1" />
+          <rect x={-10} y={-24} width={20} height={64} rx={6} fill="#6a3f28" />
+          <circle cx={0} cy={48} r={13} fill="#8d97a1" />
+        </g>
+      );
+    case "shield":
+      return (
+        <g {...ink}>
+          <path d="M-80,-84 Q0,-112 80,-84 L78,16 Q66,82 0,116 Q-66,82 -78,16Z" fill="#a23b32" />
+          <path d="M-56,-62 Q0,-82 56,-62 L55,10 Q46,58 0,84 Q-46,58 -55,10Z" fill="#c9d0d7" strokeWidth={5} />
+          <circle cx={0} cy={-2} r={24} fill="#8d97a1" strokeWidth={5} />
+        </g>
+      );
+    case "belt":
+      return (
+        <g {...ink} strokeWidth={6}>
+          <rect x={-72} y={-14} width={144} height={28} rx={5} fill="#5a3a22" />
+          <rect x={-20} y={-19} width={40} height={38} rx={5} fill="#c4ccd3" />
+          <rect x={-9} y={-9} width={18} height={18} fill="#5a3a22" strokeWidth={4} />
+        </g>
+      );
+    case "phone":
+      return (
+        <g {...ink} strokeWidth={6}>
+          <rect x={-26} y={-70} width={52} height={96} rx={9} fill="#20242e" />
+          <rect x={-18} y={-58} width={36} height={70} rx={3} fill="#5fe3d0" strokeWidth={3} />
+        </g>
+      );
+    case "caution_sign":
+      return (
+        <g {...ink}>
+          <path d="M40,20 L92,250 L60,250 L10,40Z" fill="#c99a1c" />
+          <path d="M-52,-6 L52,-6 L84,246 L-84,246Z" fill="#ffd447" />
+          <text x={0} y={52} textAnchor="middle" fontFamily="sans-serif" fontWeight={900} fontSize={27} fill={C.ink} stroke="none">CAUTION</text>
+          <g strokeWidth={9} fill="none">
+            <circle cx={-16} cy={86} r={11} fill={C.ink} strokeWidth={3} />
+            <path d="M-12,102 L14,130 L44,118 M14,130 L-10,158 L-38,150 M-6,110 L26,96" />
+          </g>
+          <text x={0} y={200} textAnchor="middle" fontFamily="sans-serif" fontWeight={900} fontSize={25} fill={C.ink} stroke="none">WET FLOOR</text>
+        </g>
+      );
+    case "core": {
+      const p = 0.7 + 0.3 * Math.sin(frame / 6);
+      return (
+        <g {...ink}>
+          <circle r={92} fill="#ff8a5c" opacity={0.18 * p} stroke="none" />
+          <path d="M0,-64 L48,-20 L30,54 L-30,54 L-48,-20Z" fill="#ff7a59" />
+          <path d="M0,-64 L14,-12 L30,54 M14,-12 L48,-20 M14,-12 L-48,-20 M14,-12 L-30,54" strokeWidth={4} fill="none" />
+        </g>
+      );
+    }
+    case "pipe":
+      return (
+        <g {...ink}>
+          <rect x={-180} y={-17} width={360} height={34} fill="#8c9aa3" />
+          <rect x={-190} y={-26} width={36} height={52} rx={5} fill="#a9b6be" />
+          <rect x={154} y={-26} width={36} height={52} rx={5} fill="#a9b6be" />
+          <path d="M-140,-7 L140,-7" stroke="#cfd9de" strokeWidth={6} />
+        </g>
+      );
+    case "puddle":
+      return (
+        <g>
+          <ellipse rx={230} ry={26} fill="#7fd6e8" opacity={0.65} stroke={C.ink} strokeWidth={5} />
+          <path d="M-130,-6 Q-60,-18 10,-10 M60,6 Q110,0 150,6" stroke="#ffffff" strokeWidth={7} strokeLinecap="round" fill="none" opacity={0.9} />
+        </g>
+      );
+    case "lantern":
+      return (
+        <g {...ink}>
+          <path d="M-22,34 Q0,-26 22,34" fill="none" strokeWidth={5} />
+          <circle cx={0} cy={76} r={110} fill="#ffb45c" opacity={0.2 + 0.03 * Math.sin(frame / 4)} stroke="none" />
+          <rect x={-28} y={40} width={56} height={72} rx={10} fill="#ffd98a" />
+          <rect x={-34} y={30} width={68} height={14} rx={4} fill="#4b4f58" />
+          <rect x={-34} y={106} width={68} height={14} rx={4} fill="#4b4f58" />
+        </g>
+      );
+  }
+};
+
+/** How a prop sits in a hand: rotation in degrees for a right facing character. */
+export const HOLD_ANGLE: Partial<Record<PropName, number>> = { sword: 24, pipe: -20, mop: 4, broom: 4 };
+/** Long props lie flat when dropped. */
+export const LONG: PropName[] = ["mop", "broom", "sword"];
+
+/** A prop resting on the floor at x. state broken = snapped in two pieces, dropped = lying flat. */
+export const PlacedProp: React.FC<{ kind: PropName; x: number; floor: number; scale: number; lift?: number; state?: "whole" | "dropped" | "broken"; frame: number; flip?: boolean; angle?: number }> = ({
+  kind, x, floor, scale, lift = 0, state = "whole", frame, flip, angle = 0,
+}) => {
+  const [l, t, r, b] = PROP_BOX[kind];
+  const lying = state !== "whole" && LONG.includes(kind);
+  const h = lying ? r - l : b - t;
+  const cy = lying ? -h / 2 : -b;
+  const shift = lying ? `rotate(90) translate(0,${-(t + b) / 2})` : "";
+  const id = `brk-${kind}-${Math.round(x)}`;
+  const art = <PropArt kind={kind} frame={frame} />;
+  const mid = lying ? (t + b) / 2 : (l + r) / 2;
+  return (
+    <g transform={`translate(${x},${floor - lift}) scale(${(flip ? -1 : 1) * scale},${scale}) rotate(${angle})`}>
+      {state === "broken" ? (
+        <g transform={`translate(0,${cy})`}>
+          <defs>
+            <clipPath id={`${id}a`}>{lying ? <path d={`M-400,-400 H400 V${mid - 12} L30,${mid + 16} L-10,${mid - 16} L-60,${mid + 10} L-400,${mid}Z`} /> : <path d={`M-400,-400 H${mid - 8} L${mid + 14},-20 L${mid - 14},30 L${mid + 8},400 H-400Z`} />}</clipPath>
+            <clipPath id={`${id}b`}>{lying ? <path d={`M-400,400 H400 V${mid - 12} L30,${mid + 16} L-10,${mid - 16} L-60,${mid + 10} L-400,${mid}Z`} /> : <path d={`M400,-400 H${mid - 8} L${mid + 14},-20 L${mid - 14},30 L${mid + 8},400 H400Z`} />}</clipPath>
+          </defs>
+          <g transform="translate(-34,0) rotate(-9)"><g transform={shift}><g clipPath={`url(#${id}b)`}>{art}</g></g></g>
+          <g transform="translate(38,6) rotate(12)"><g transform={shift}><g clipPath={`url(#${id}a)`}>{art}</g></g></g>
+        </g>
+      ) : (
+        <g transform={`translate(0,${cy}) ${shift}`}>{art}</g>
+      )}
+    </g>
+  );
+};
+
+export const EAT_FLY = 9;
+export const EAT_FRAMES = 32;
+
+/** A prop flying from (x0,y0) into Nibs's mouth at (mx,my), then sliding in, bite by bite. t = frames since the bite started. */
+export const EatenProp: React.FC<{ kind: PropName; t: number; x0: number; y0: number; mx: number; my: number; facing: number; scale: number; id: string }> = ({ kind, t, x0, y0, mx, my, facing, scale, id }) => {
+  if (t < 0 || t > EAT_FRAMES + 14) return null;
+  const [l, top, r, b] = PROP_BOX[kind];
+  const vertical = b - top > r - l;
+  const len = (vertical ? b - top : r - l) * scale;
+  const cx = (l + r) / 2;
+  const cy = (top + b) / 2;
+  const fly = Math.min(1, t / EAT_FLY);
+  const chewT = Math.max(0, Math.min(1, (t - EAT_FLY) / (EAT_FRAMES - EAT_FLY)));
+  const eaten = Math.min(1, Math.ceil(chewT * 4) / 4) * 0.6 + chewT * 0.4; // four visible gulps
+  // centre of the prop, long axis level with the mouth
+  const px = x0 + (mx + (facing * len) / 2 - x0) * fly - facing * len * eaten;
+  const py = y0 + (my - y0) * fly - Math.sin(Math.PI * fly) * 70 * scale;
+  const rot = (vertical ? 90 * facing : 0) * fly + (1 - fly) * 200 * (fly > 0 ? 1 : 0) * 0.3;
+  return (
+    <g>
+      <defs>
+        <clipPath id={id}><rect x={facing > 0 ? mx : mx - 9000} y={-9000} width={9000} height={20000} /></clipPath>
+      </defs>
+      {chewT < 1 ? (
+        <g clipPath={fly >= 1 ? `url(#${id})` : undefined}>
+          <g transform={`translate(${px},${py}) rotate(${rot}) scale(${scale}) translate(${-cx},${-cy})`}><PropArt kind={kind} /></g>
+        </g>
+      ) : null}
+      {t > EAT_FLY
+        ? Array.from({ length: 12 }, (_, i) => {
+            const born = EAT_FLY + (i % 4) * 6;
+            const a = t - born;
+            if (a < 0 || a > 16) return null;
+            const vx = facing * (3 + ((i * 7) % 9)) * scale * 2.4;
+            const vy = (-9 - ((i * 5) % 8)) * scale * 2;
+            const sz = (9 + ((i * 3) % 8)) * scale * 1.3;
+            return <rect key={i} x={mx + vx * a} y={my + vy * a + 1.5 * scale * a * a} width={sz} height={sz} fill={["#dfe6ec", "#ffd98a", "#8d97a1"][i % 3]} stroke={C.ink} strokeWidth={2} transform={`rotate(${a * 25} ${mx + vx * a} ${my + vy * a})`} />;
+          })
+        : null}
+    </g>
+  );
+};

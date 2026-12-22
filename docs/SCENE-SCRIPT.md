@@ -19,17 +19,18 @@ node scripts/render-episode.mjs episodes/ep001.json --format both --out-dir out/
 | Option | Meaning |
 | --- | --- |
 | `--format wide` / `tall` / `both` | 1920x1080 for YouTube, 1080x1920 for TikTok, Reels and Shorts, or both (default) |
+| `--check` | Only check the script, render nothing. Takes under a second and needs no browser. Run it right after Claude writes the JSON and send any `error` back to Claude. |
 | `--out-dir` | Where files go (default `out/<id>`) |
 | `--voices` | Make every line's voice first, through a text to speech server (`TTS_URL`, `TTS_MODEL`, `TTS_API_KEY`). Voice ids per speaker come from the script's `voices` map. If speech fails, that line is timed silently and the problem is listed in `warnings`. |
 
 Files made: `<id>-wide.mp4`, `<id>-tall.mp4`, and with `"midpoint_shot"` also `<id>-tall-part1.mp4` and
-`<id>-tall-part2.mp4` (the Instagram split at the midpoint hook). Final audio is set to about -17 LUFS.
+`<id>-tall-part2.mp4` (the Instagram split at the midpoint hook). Final audio is set to -17 LUFS in two passes, then measured again (see `loudness`).
 
 The **last line printed** is JSON for automations:
 
 ```json
 {"ok":true,"id":"ep001","files":["out/ep001/ep001-wide.mp4","out/ep001/ep001-tall.mp4"],"durationSec":312.4,
- "shotTimes":[0,3.3,7.4],"splitAt":160.2,"warnings":[]}
+ "shotTimes":[0,3.3,7.4],"splitAt":160.2,"loudness":{"ep001-wide.mp4":-17.1},"warnings":[]}
 ```
 
 On failure: `{"ok":false,"error":"..."}` and exit code 1. Everything else (progress) goes to stderr.
@@ -38,33 +39,75 @@ On failure: `{"ok":false,"error":"..."}` and exit code 1. Everything else (progr
 
 | Field | What it does |
 | --- | --- |
-| `set` | `village` (golden hour, layered hills and houses), `hall` (dark stone hall with torches), `plain` (soft backdrop for close dialogue), `home` (family home at night), `cave` (dungeon cave with glowing crystals), `backend` (hidden service corridor: pipes, flickering tube lights, a STAFF ONLY door), `ward` (Sleeper ward: beds and heart monitors) |
-| `camera` | `push` slow zoom (1.0 to 1.3), `pan` sideways drift (-1 to 1, in the village the layers move at different speeds for depth), `shake` impact |
-| `characters` | `who` (cast id), `action` (idle, walk, wave, raise, point, talk), `x` or `from`/`to` (0 to 1 across the frame), `facing`, `mood` (neutral, happy, sad, angry, worried, surprised), `scale` |
-| `effects` | `glow` or `rays` around a character, starting `at` seconds into the shot |
-| `timer` | Corner countdown card: `label` and `from` seconds |
-| `sfx` | Sound effects by name (files in `public/audio/sfx/`) at a time in the shot |
-| `lines` | What is said: `speaker`, `text`, `highlight` words in yellow. The speaker's mouth moves while it is spoken. |
+| `framing` | How close the camera is. `wide` (the whole place), `medium` (default, full bodies, large), `close` (one face), `over` (past someone's shoulder, needs `over`: who). `focus` picks who a close up is on. |
+| `set` | `village`, `hall` (torches), `plain`, `home`, `cave` (dungeon: ruined pillars, hanging lamps, violet crystals), `pit` (bottom of the boss pit), `backend` (hidden service corridor), `ward` (Sleeper ward) |
+| `features` | Big things added to any set: `pit` (hole in the floor), `staff_door` (STAFF ONLY door, `at` opens it), `red_seal` (locks the exit) |
+| `characters` | `who`, `x` or `from`/`to`, `action`, `mood`, `facing`, `hold`, `hold2`, `belt`, `tag` (name plate), and `then`: a list of what they do next, each with `at` |
+| `props` | Things standing or lying around: `kind`, `x`, `at`, `state` (whole, dropped, broken) |
+| `hud` | System message panel: `title`, `lines`, `theme`, `at`, `side` |
+| `card` | Character sheet over the whole shot. Rows you leave out show as LOCKED. |
+| `camera` | `push` slow zoom, `pan` sideways drift, `shake` with `shakeAt` |
+| `effects` | `glow`, `rays`, `heartbeat` on a character |
+| `timer`, `sfx`, `lines` | Corner countdown, sound effects, what is said |
 
-Shots get as long as their lines need (about 2.6 words per second without audio, or the real voice length).
+**Actions:** idle, talk, walk, run, wave, raise, point, push, swing, hit, kneel, sit, slip, faint, fall (into a pit),
+land (falls in from above), climb (out of a pit). Nibs only: eat. Thrum: roar, rise.
+
+**Props:** mop, broom, bucket, keys, sword, shield, belt, phone, caution_sign, core, pipe, puddle, lantern.
+
+**Cues.** Every `at` takes seconds or, better, **a word that is said in that shot**. `"at": "sword"` happens when the
+voice says "sword", so actions stay in time when real voices replace the silent timing. If the word comes twice, the
+first one counts.
+
+**Positions** (`x`, `to`) are always places in the finished frame, 0 left to 1 right, whatever the framing. Keep people
+at least 0.25 apart in medium shots, or they overlap in the tall video.
+
+**Safe areas** are automatic. Wide: captions stay under the feet. Tall: faces, panels and captions stay clear of the
+TikTok and Reels buttons (top 215 px, right 140 px, everything under 1440 px). Close ups have captions over the chest,
+never over the face.
+
+**Eating.** Give Nibs `"action": "eat", "target": "sword"`. The sword leaves whoever holds it, flies to his mouth and is
+chewed up. One meal takes about 1.1 seconds, so leave three words between meals.
 
 ## Prompt for Claude (paste into the automation)
 
 > You turn an approved episode script into a scene script for a 2D cartoon engine. Output only JSON that matches
-> the schema below. Rules: one shot per beat, change shot at least every 3 to 6 seconds, one or two sentences per
-> line, keep every line under 18 words, put the speaker's own id in `speaker`, use `mood` to show feelings, use
-> `walk` when someone enters, use `glow` and `rays` only for real power moments, set `midpoint_shot` to the shot
-> where the midpoint hook starts, and only show system elements that have been unlocked by this episode.
-> Available sets: village, hall, plain, home, cave, backend, ward. Available cast ids: milo, mom, theo, kane, keeper, nibs (goat),
-> villager1 to villager5.
+> the schema below.
+>
+> Show, don't tell: for every line, ask "with the sound off, would I see this?" If a line names a thing, that thing is
+> in the shot (`hold`, `props`, `features`). If a line names an action, someone does it at that word (`then` with
+> `at` set to the word). If the engine cannot show it, reword the line.
+>
+> Camera: one shot per beat, new shot every 2 to 5 seconds. Never use the same `framing` more than twice in a row. Open
+> on something happening. Use `close` for a threat, a joke's face or a reaction, `over` when someone is judged or
+> targeted, `wide` for a new place or the boss.
+>
+> Lines: one or two short sentences, under 14 words, speaker's own id in `speaker`, 1 to 2 `highlight` words.
+> Every cue word must be spoken in that same shot.
+>
+> Characters: 1 to 3 per shot, at least 0.25 apart. Milo holds the mop unless he has lost it. Set `mood` on everyone
+> and change it in `then` when the news lands.
+>
+> System: `hud` and `card` theme is teal for Nibs and the back end, gold for the Crown and the System, red for danger.
+> Show only stats, skills and gear unlocked by this episode and leave the other rows out. Put the `hud` on the side
+> away from the faces. Use `glow` and `rays` only for real power moments. End the episode on a `card` when something on
+> the sheet changed.
+>
+> Set `midpoint_shot` to the shot where the midpoint hook starts.
+> Cast ids: milo, mom, theo, kane, fighter, keeper, nibs, thrum (pit boss), dustrat (small monster), villager1 to
+> villager5.
 > Schema: (paste docs/episode.schema.json)
+
+Worked examples: `episodes/samples/sample-a-climb-v2.json` (drama) and `episodes/samples/sample-d-comedy-v2.json`
+(comedy). Pasting one of them after the schema helps a lot.
 
 ## Adding things
 
 - **New character:** add a `Look` in `src/cast/cast.ts` and an id in `CAST`.
 - **New set:** draw it as an SVG component (see `src/sets/Village.tsx`), add its name to `SetName` in
-  `src/episode/types.ts`, the render switch in `src/episode/Episode.tsx`, the list in `scripts/render-episode.mjs`
-  and the schema.
+  `src/episode/types.ts`, the `SetArt` switch in `src/episode/Episode.tsx` and the schema. The validator reads the schema.
+- **New prop:** draw it in `src/kit/Props.tsx` (name, box, art), then add the name to every prop list in the schema (seven places, search for caution_sign).
+- **New action:** add it to `src/episode/staging.ts`, `Action` in `types.ts` and the two action lists in the schema.
 - **New sound effect:** add a function to `scripts/audio/decide_sfx.py` and run `npm run sfx`.
 - If you change shot timing rules in `src/episode/layout.ts`, change the copy at the top of the timing section
   in `scripts/render-episode.mjs` too.

@@ -1,6 +1,6 @@
 import type { Caption } from "@remotion/captions";
 import { textCaptions } from "../templates/Starter";
-import type { EpisodeScript, Line, Shot } from "./types";
+import type { Cue, EpisodeScript, Line, Shot } from "./types";
 
 export const FPS = 30;
 const LEAD = 0.3; // seconds before the first line of a shot
@@ -21,6 +21,26 @@ export interface LaidShot extends Omit<Shot, "lines"> {
 
 export const lineSeconds = (l: Line) => l.durationSec ?? l.text.split(/\s+/).filter(Boolean).length / WPS + 0.2;
 
+const bare = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/**
+ * Cue to seconds into the shot. A word cue ("sword") is the moment that word starts in the shot's lines, so
+ * actions stay in time with the voice whatever its speed. Unknown words fall back to 0 (the validator rejects them).
+ */
+export const cueSeconds = (at: Cue | undefined, lines: LaidLine[]): number => {
+  if (at === undefined) return 0;
+  if (typeof at === "number") return at;
+  for (const l of lines) {
+    const ws = l.text.split(/\s+/).filter(Boolean);
+    const i = ws.findIndex((w) => bare(w) === bare(at));
+    if (i < 0) continue;
+    // Whisper may split words differently; then use the word's share of the line instead.
+    const ms = l.words.length === ws.length ? l.words[i].startMs : (i / ws.length) * (l.frames / FPS) * 1000;
+    return l.start / FPS + ms / 1000;
+  }
+  return 0;
+};
+
 /** Turns the scene script into frame timings. Pure function, used for metadata and rendering. */
 export const layout = (ep: EpisodeScript): { shots: LaidShot[]; total: number } => {
   let t = 0;
@@ -34,7 +54,13 @@ export const layout = (ep: EpisodeScript): { shots: LaidShot[]; total: number } 
     });
     const need = lines.length ? cur - Math.round(GAP * FPS) + Math.round(TAIL * FPS) : Math.round(2 * FPS);
     const frames = Math.max(need, Math.round((s.seconds ?? 0) * FPS));
-    const laid: LaidShot = { ...s, start: t, frames, lines };
+    const fix = <T extends { at?: Cue }>(list?: T[]) => list?.map((e) => (e.at === undefined ? e : { ...e, at: cueSeconds(e.at, lines) }));
+    const laid: LaidShot = {
+      ...s, start: t, frames, lines,
+      characters: s.characters?.map((c) => ({ ...c, then: fix(c.then) })),
+      props: fix(s.props), features: fix(s.features), hud: fix(s.hud), effects: fix(s.effects), sfx: fix(s.sfx),
+      camera: s.camera && s.camera.shakeAt !== undefined ? { ...s.camera, shakeAt: cueSeconds(s.camera.shakeAt, lines) } : s.camera,
+    };
     t += frames;
     return laid;
   });
