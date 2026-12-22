@@ -1,0 +1,439 @@
+{
+ "id": "short1-bait",
+ "title": "They Threw the Janitor to the Monster",
+ "music": "drone",
+ "voices": {
+  "narrator": "am_adam",
+  "milo": "am_adam",
+  "kane": "bm_george",
+  "fighter": "am_onyx",
+  "villager1": "am_echo",
+  "villager2": "bf_emma",
+  "villager3": "am_liam",
+  "villager4": "af_nova",
+  "villager5": "bm_daniel"
+ },
+ "shots": [
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.2,
+    "shake": 18,
+    "shakeAt": 0
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0
+    },
+    {
+     "name": "sub-hit",
+     "at": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "They threw me in because I'm the janitor.",
+     "highlight": [
+      "JANITOR"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "wide",
+   "camera": {
+    "push": 1.08,
+    "shake": 20,
+    "shakeAt": "monster"
+   },
+   "characters": [
+    {
+     "who": "thrum",
+     "x": 0.66,
+     "facing": -1,
+     "action": "rise",
+     "then": [
+      {
+       "at": "monster",
+       "action": "roar"
+      }
+     ]
+    },
+    {
+     "who": "kane",
+     "x": 0.12,
+     "facing": 1,
+     "mood": "smug"
+    },
+    {
+     "who": "milo",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "pit",
+     "x": 0.66,
+     "width": 1.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "debris",
+     "at": 0.4
+    },
+    {
+     "name": "train-rumble",
+     "at": "monster",
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "My captain needed bait. The gate only opens when the monster picks somebody.",
+     "highlight": [
+      "BAIT",
+      "SOMEBODY"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.15
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "smug"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Staff are expendable. That's the law.",
+     "highlight": [
+      "EXPENDABLE"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04,
+    "shake": 16,
+    "shakeAt": "service"
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.34,
+     "facing": 1,
+     "mood": "smug",
+     "then": [
+      {
+       "at": "service",
+       "action": "push"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.56,
+     "facing": -1,
+     "mood": "worried",
+     "tag": "JANITOR",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "service",
+       "action": "fall",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "pit",
+     "x": 0.76,
+     "width": 0.85
+    }
+   ],
+   "seconds": 3.6,
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "service"
+    },
+    {
+     "name": "whoosh",
+     "at": "service"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Thank you for your service.",
+     "highlight": [
+      "SERVICE"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08,
+    "shake": 16,
+    "shakeAt": 0.45
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.44,
+     "facing": 1,
+     "action": "land",
+     "mood": "scared",
+     "then": [
+      {
+       "at": "bottom",
+       "action": "kneel",
+       "mood": "surprised"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "name": "debris",
+     "at": 0.45
+    },
+    {
+     "name": "light-buzz",
+     "at": "door",
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I should be dead. But at the bottom, in solid rock, was a door.",
+     "highlight": [
+      "DEAD",
+      "DOOR"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.25
+   },
+   "characters": [],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "staff"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "The sign said, Staff Only.",
+     "highlight": [
+      "STAFF",
+      "ONLY"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.26,
+     "facing": 1,
+     "mood": "surprised",
+     "then": [
+      {
+       "at": "staff",
+       "action": "walk",
+       "to": 0.6,
+       "mood": "happy"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.74,
+     "at": "staff"
+    }
+   ],
+   "seconds": 3.2,
+   "sfx": [
+    {
+     "name": "hatch",
+     "at": "staff"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Well. I'm staff.",
+     "highlight": [
+      "STAFF"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.14,
+     "facing": 1,
+     "mood": "surprised"
+    },
+    {
+     "who": "nibs",
+     "x": 0.54,
+     "facing": 1,
+     "then": [
+      {
+       "at": "already",
+       "action": "eat",
+       "target": "pipe"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "pipe",
+     "x": 0.86
+    }
+   ],
+   "seconds": 4,
+   "sfx": [
+    {
+     "name": "crank",
+     "at": "already"
+    },
+    {
+     "name": "sparks",
+     "at": "eating",
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And something back there was already eating.",
+     "highlight": [
+      "EATING"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "camera": {
+    "push": 1.18
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.45,
+     "facing": -1,
+     "scale": 1.35,
+     "then": [
+      {
+       "at": "me",
+       "facing": 1
+      }
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "type": "glow",
+     "who": "nibs",
+     "at": "me",
+     "color": "#5fe3d0"
+    }
+   ],
+   "seconds": 3,
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "me"
+    },
+    {
+     "name": "ending-swell",
+     "at": "looked",
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Then it looked at me.",
+     "highlight": [
+      "ME"
+     ]
+    }
+   ]
+  }
+ ]
+}

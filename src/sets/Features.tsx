@@ -83,3 +83,30 @@ export const RedSeal: React.FC<{ x: number; y: number; r: number; t: number }> =
     </g>
   );
 };
+
+/** Black crust grown over a way out. wiped 0..1 clears a person sized hole with a teal edge. */
+export const Grime: React.FC<{ x: number; floor: number; s: number; frame: number; wiped?: number }> = ({ x, floor, s, frame, wiped = 0 }) => {
+  const h = 860;
+  const holeH = 740;
+  return (
+    <g transform={`translate(${x},${floor}) scale(${s})`} strokeLinejoin="round">
+      <defs>
+        <mask id="grimeHole">
+          <rect x={-600} y={-1100} width={1200} height={1300} fill="#fff" />
+          <path d={`M-150,20 V${-holeH + 120} Q-150,${-holeH} 0,${-holeH} Q150,${-holeH} 150,${-holeH + 120} V20Z`} fill="#000" transform={`translate(0,${-(1 - wiped) * 1100})`} opacity={wiped > 0 ? 1 : 0} />
+        </mask>
+      </defs>
+      {wiped > 0 ? <rect x={-170} y={-holeH} width={340} height={holeH} fill="#c9fff5" /> : null}
+      <g mask="url(#grimeHole)">
+        <path d={`M-330,10 Q-372,-160 -300,-300 Q-352,-470 -262,-620 Q-268,-800 -96,${-h} Q60,${-h - 60} 190,${-h + 50} Q330,-690 288,-520 Q362,-360 300,-220 Q352,-90 326,10Z`} fill="#17131c" stroke={C.ink} strokeWidth={10} />
+        {[[-200, -180, 60], [-120, -420, 84], [130, -300, 70], [40, -640, 92], [190, -560, 48], [-190, -640, 44], [20, -140, 58], [210, -110, 50]].map(([cx, cy, r], i) => (
+          <g key={i}>
+            <circle cx={cx} cy={cy} r={r * (1 + 0.03 * Math.sin(frame / 11 + i))} fill="#2b2333" stroke={C.ink} strokeWidth={6} />
+            <circle cx={cx - r * 0.3} cy={cy - r * 0.3} r={r * 0.22} fill="#6a5a7a" />
+          </g>
+        ))}
+      </g>
+      {wiped > 0 ? <path d={`M-150,10 V${-holeH + 120} Q-150,${-holeH} 0,${-holeH} Q150,${-holeH} 150,${-holeH + 120} V10`} fill="none" stroke="#5fe3d0" strokeWidth={16} opacity={wiped} /> : null}
+    </g>
+  );
+};

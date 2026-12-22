@@ -5,7 +5,7 @@ import { C } from "./style";
  * Props. Units are character units (a person is about 680 tall). Origin = where the hand grips it.
  * box = [left, top, right, bottom] around the grip, used to stand a prop on the floor and to feed it to Nibs.
  */
-export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern"] as const;
+export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern", "claw", "badge"] as const;
 export type PropName = (typeof PROP_NAMES)[number];
 
 export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
@@ -22,6 +22,8 @@ export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
   pipe: [-190, -26, 190, 26],
   puddle: [-230, -26, 230, 26],
   lantern: [-36, 0, 36, 120],
+  claw: [-330, -150, 330, 150],
+  badge: [-74, -104, 74, 104],
 };
 
 const ink = { stroke: C.ink, strokeWidth: 7, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -136,6 +138,28 @@ export const PropArt: React.FC<{ kind: PropName; frame?: number }> = ({ kind, fr
         <g>
           <ellipse rx={230} ry={26} fill="#7fd6e8" opacity={0.65} stroke={C.ink} strokeWidth={5} />
           <path d="M-130,-6 Q-60,-18 10,-10 M60,6 Q110,0 150,6" stroke="#ffffff" strokeWidth={7} strokeLinecap="round" fill="none" opacity={0.9} />
+        </g>
+      );
+    case "claw":
+      // One arm of the pit boss, reaching in from the right
+      return (
+        <g {...ink}>
+          <path d="M-120,-64 Q60,-112 330,-86 L330,96 Q80,104 -120,70 Q-176,4 -120,-64Z" fill="#5d5868" />
+          <path d="M20,-70 Q140,-92 310,-68" stroke="#8a8398" strokeWidth={9} fill="none" />
+          <path d="M60,-88 L96,-138 L124,-94 M170,-98 L210,-146 L232,-94" fill="#4a4557" />
+          {[-64, 0, 60].map((y, i) => <path key={y} d={`M-132,${y - 24} Q-262,${y - 40} -326,${y + 22 + i * 6} Q-236,${y + 14} -130,${y + 24}Z`} fill="#eee7d6" />)}
+        </g>
+      );
+    case "badge":
+      return (
+        <g {...ink}>
+          <path d="M-14,-104 L-40,-160 M14,-104 L40,-160" stroke="#5fa8c9" strokeWidth={10} />
+          <rect x={-74} y={-104} width={148} height={208} rx={14} fill="#f2f0e6" />
+          <rect x={-22} y={-94} width={44} height={12} rx={6} fill={C.ink} />
+          <path d="M-74,-66 H74 V-26 H-74Z" fill="#c43a3a" />
+          <text x={0} y={-37} textAnchor="middle" fontFamily="sans-serif" fontWeight={900} fontSize={26} fill="#fff" stroke="none">STAFF</text>
+          <text x={0} y={26} textAnchor="middle" fontFamily="sans-serif" fontWeight={900} fontSize={19} fill={C.ink} stroke="none">EXPENDABLE</text>
+          <path d="M-50,52 H50 M-50,72 H20" strokeWidth={6} stroke="#9aa3ab" />
         </g>
       );
     case "lantern":

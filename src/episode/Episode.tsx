@@ -10,7 +10,7 @@ import { Captions, type CapLine, Vignette } from "../kit/Overlays";
 import { EatenProp, HOLD_ANGLE, PlacedProp, PropArt, type PropName } from "../kit/Props";
 import { type Look, STAND, Stick, StickDefs } from "../kit/Stick";
 import { C, FONT } from "../kit/style";
-import { Pit, RedSeal, StaffDoor } from "../sets/Features";
+import { Grime, Pit, RedSeal, StaffDoor } from "../sets/Features";
 import { Cave, Home, PitFloor } from "../sets/Rooms";
 import { BackEnd, Ward } from "../sets/Staff";
 import { hallTorches, TorchHall, Village } from "../sets/Village";
@@ -207,6 +207,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           const at = Number(f.at ?? 0);
           if (f.type === "red_seal") return <RedSeal key={i} x={x} y={H * (st.tall ? 0.24 : 0.27)} r={(st.tall ? 170 : 190) * u} t={frame / FPS - at} />;
           if (f.type === "staff_door") return <StaffDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} open={f.at === undefined ? 0 : interpolate(frame / FPS - at, [0, 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
+          if (f.type === "grime") return <Grime key={i} x={x} floor={floor} s={S} frame={frame} wiped={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
           return <Pit key={i} x={x} w={pit!.w} top={pitTop} H={H} s={S} frame={frame} />;
         })}
         {pit ? <defs><clipPath id="pitClip"><rect x={-W} y={-H} width={W * 3} height={H + pitTop} /><rect x={pit.x - pit.w / 2 + 14 * S} y={pitTop - 2} width={pit.w - 28 * S} height={H} /></clipPath></defs> : null}
@@ -244,7 +245,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
         {eats.map((e, i) => {
           const g = chars[e.eater];
           const [x0, y0] = heldPos(e);
-          return <EatenProp key={`eat${i}`} id={`eat${i}`} kind={e.kind} t={frame - e.at} x0={x0} y0={y0} mx={g.x + g.a.facing * 118 * g.s * 2} my={g.y - 108 * g.s * 2} facing={g.a.facing} scale={S * (e.kind === "pipe" ? 1 : 1.05)} />;
+          return <EatenProp key={`eat${i}`} id={`eat${i}`} kind={e.kind} t={frame - e.at} x0={x0} y0={y0} mx={g.x + g.a.facing * 118 * g.s * 2} my={g.y - 108 * g.s * 2} facing={g.a.facing} scale={S * (e.from?.type === "placed" ? shot.props?.[e.from.index].scale ?? 1 : 1.05)} />;
         })}
         {fg ? (
           <g style={{ filter: "brightness(0.8)" }}>

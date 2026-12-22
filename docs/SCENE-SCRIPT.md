@@ -41,7 +41,7 @@ On failure: `{"ok":false,"error":"..."}` and exit code 1. Everything else (progr
 | --- | --- |
 | `framing` | How close the camera is. `wide` (the whole place), `medium` (default, full bodies, large), `close` (one face), `over` (past someone's shoulder, needs `over`: who). `focus` picks who a close up is on. |
 | `set` | `village`, `hall` (torches), `plain`, `home`, `cave` (dungeon: ruined pillars, hanging lamps, violet crystals), `pit` (bottom of the boss pit), `backend` (hidden service corridor), `ward` (Sleeper ward) |
-| `features` | Big things added to any set: `pit` (hole in the floor), `staff_door` (STAFF ONLY door, `at` opens it), `red_seal` (locks the exit) |
+| `features` | Big things added to any set: `pit` (hole in the floor), `staff_door` (STAFF ONLY door, `at` opens it), `red_seal` (locks the exit), `grime` (black crust over a way out, `at` wipes a hole in it) |
 | `characters` | `who`, `x` or `from`/`to`, `action`, `mood`, `facing`, `hold`, `hold2`, `belt`, `tag` (name plate), and `then`: a list of what they do next, each with `at` |
 | `props` | Things standing or lying around: `kind`, `x`, `at`, `state` (whole, dropped, broken) |
 | `hud` | System message panel: `title`, `lines`, `theme`, `at`, `side` |
@@ -53,7 +53,7 @@ On failure: `{"ok":false,"error":"..."}` and exit code 1. Everything else (progr
 **Actions:** idle, talk, walk, run, wave, raise, point, push, swing, hit, kneel, sit, slip, faint, fall (into a pit),
 land (falls in from above), climb (out of a pit). Nibs only: eat. Thrum: roar, rise.
 
-**Props:** mop, broom, bucket, keys, sword, shield, belt, phone, caution_sign, core, pipe, puddle, lantern.
+**Props:** mop, broom, bucket, keys, sword, shield, belt, phone, caution_sign, core, pipe, puddle, lantern, claw (one arm of the boss, reaching in from the right; use scale 1.5 or more), badge (STAFF, EXPENDABLE).
 
 **Cues.** Every `at` takes seconds or, better, **a word that is said in that shot**. `"at": "sword"` happens when the
 voice says "sword", so actions stay in time when real voices replace the silent timing. If the word comes twice, the

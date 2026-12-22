@@ -12,7 +12,8 @@
  *
  *   --check    only validate the script, render nothing (fast, no browser needed)
  *
- * Env: BROWSER_EXECUTABLE (optional path to Chrome), CONCURRENCY (default 4).
+ * Env: BROWSER_EXECUTABLE (optional path to Chrome), CONCURRENCY (default 4),
+ *      SCALE (for example 0.5 for a quick half size draft).
  * Progress goes to stderr. The LAST line on stdout is JSON:
  *   {"ok":true,"id":"ep001","files":["out/ep001/ep001-wide.mp4",...],"durationSec":42.1,
  *    "shotTimes":[0,3.2,...],"splitAt":20.4,"loudness":{"ep001-wide.mp4":-17.0},"warnings":[]}
@@ -255,7 +256,7 @@ for (const f of formats) {
   const final = path.join(outDir, `${ep.id}-${f}.mp4`);
   log(`rendering ${f}…`);
   try {
-    execFileSync("npx", ["remotion", "render", "src/index.ts", "Episode", raw, `--props=${propsFile}`, `--concurrency=${process.env.CONCURRENCY ?? 4}`, ...browser], { cwd: root, stdio: ["ignore", process.stderr, process.stderr] });
+    execFileSync("npx", ["remotion", "render", "src/index.ts", "Episode", raw, `--props=${propsFile}`, `--concurrency=${process.env.CONCURRENCY ?? 4}`, ...(process.env.SCALE ? [`--scale=${process.env.SCALE}`] : []), ...browser], { cwd: root, stdio: ["ignore", process.stderr, process.stderr] });
   } catch (e) {
     fail(`render failed for ${f}: ${e.message}`);
   }

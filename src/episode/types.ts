@@ -51,9 +51,9 @@ export interface PropCue {
 }
 
 export interface FeatureCue {
-  type: "pit" | "staff_door" | "red_seal";
+  type: "pit" | "staff_door" | "red_seal" | "grime";
   x?: number;
-  at?: Cue; // staff_door: when it opens. red_seal: when it slams shut.
+  at?: Cue; // staff_door: when it opens. red_seal: when it slams shut. grime: when it is wiped open.
   width?: number; // pit width in character heights, default 0.8
 }
 

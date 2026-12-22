@@ -1,0 +1,396 @@
+{
+ "id": "short3-goat",
+ "title": "My Goat Ate His Magic Sword",
+ "music": "drone",
+ "voices": {
+  "narrator": "am_adam",
+  "milo": "am_adam",
+  "kane": "bm_george",
+  "fighter": "am_onyx",
+  "villager1": "am_echo",
+  "villager2": "bf_emma",
+  "villager3": "am_liam",
+  "villager4": "af_nova",
+  "villager5": "bm_daniel"
+ },
+ "shots": [
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 8,
+    "shakeAt": 0.5
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.24,
+     "facing": 1,
+     "mood": "angry",
+     "hold": "sword",
+     "hold2": "shield",
+     "belt": true,
+     "then": [
+      {
+       "at": "ate",
+       "mood": "surprised"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.68,
+     "facing": -1,
+     "mood": "angry",
+     "then": [
+      {
+       "at": 0.35,
+       "action": "eat",
+       "target": "sword"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crank",
+     "at": 0.5
+    },
+    {
+     "name": "debris",
+     "at": 0.9,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "My goat ate his magic sword.",
+     "highlight": [
+      "ATE",
+      "SWORD"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "angry",
+     "action": "point"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "card-slam",
+     "at": 0.2,
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "fighter",
+     "text": "Tell your pet to back off!",
+     "highlight": [
+      "PET"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.2
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.42,
+     "facing": -1,
+     "scale": 1.35,
+     "mood": "angry"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "hungry",
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Nibs is not a pet. Nibs is hungry.",
+     "highlight": [
+      "NOT",
+      "HUNGRY"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.26,
+     "facing": 1,
+     "mood": "angry",
+     "hold2": "shield",
+     "belt": true,
+     "then": [
+      {
+       "at": "shield",
+       "mood": "scared"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.7,
+     "facing": -1,
+     "then": [
+      {
+       "at": "shield",
+       "action": "eat",
+       "target": "shield"
+      },
+      {
+       "at": "belt",
+       "mood": "angry"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crank",
+     "at": "shield"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "So he ate the shield. Then he looked at the belt.",
+     "highlight": [
+      "SHIELD",
+      "BELT"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.16
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "fighter",
+     "text": "No. No, no, no.",
+     "highlight": [
+      "NO"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 12,
+    "shakeAt": 1
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.26,
+     "facing": 1,
+     "mood": "scared",
+     "belt": true,
+     "then": [
+      {
+       "at": 1,
+       "mood": "surprised"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.7,
+     "facing": -1,
+     "mood": "angry",
+     "then": [
+      {
+       "at": "yes",
+       "action": "eat",
+       "target": "belt"
+      }
+     ]
+    }
+   ],
+   "seconds": 3,
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "yes"
+    },
+    {
+     "name": "crank",
+     "at": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Yes.",
+     "highlight": [
+      "YES"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.24,
+     "belt": false,
+     "facing": 1,
+     "mood": "angry",
+     "then": [
+      {
+       "at": "house",
+       "action": "point"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.58,
+     "facing": -1,
+     "mood": "worried",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "salt",
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.86,
+     "facing": -1,
+     "scale": 0.85
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "salt"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "fighter",
+     "text": "That sword cost more than your house!",
+     "highlight": [
+      "HOUSE"
+     ]
+    },
+    {
+     "speaker": "milo",
+     "text": "He says it needed salt.",
+     "highlight": [
+      "SALT"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [],
+   "card": {
+    "who": "nibs",
+    "name": "Nibs",
+    "class": "Goat",
+    "rank": "?",
+    "theme": "teal",
+    "skills": [
+     "Eats anything"
+    ],
+    "gear_label": "Eaten today",
+    "gear": [
+     "Sword",
+     "Shield",
+     "Belt"
+    ],
+    "highlight": [
+     "Sword",
+     "Shield",
+     "Belt"
+    ],
+    "note": "Hide your trousers."
+   },
+   "seconds": 3.4,
+   "sfx": [
+    {
+     "name": "card-slam",
+     "at": 0.1,
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Nibs is still hungry.",
+     "highlight": [
+      "HUNGRY"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -61,6 +61,15 @@ TTS_URL=http://localhost:8880 TTS_MODEL=mlx-community/Kokoro-82M-bf16 \
 - Any other OpenAI compatible voice server works the same way (Kokoro-FastAPI in Docker, VoiceStudio with
   Chatterbox or Qwen3-TTS, or a paid API): change `TTS_URL`, `TTS_MODEL` and, if needed, `TTS_API_KEY`.
 
+### The pilot videos in one command
+
+```bash
+bash scripts/make-pilot.sh                 # four Shorts and Episode 1, with voices, into out/pilot
+bash scripts/make-pilot.sh short3-goat     # just one of them
+```
+
+It starts the voice server for you if it is not running, and says so if any line ends up without a voice.
+
 ## 5. Preview and edit by hand
 
 ```bash

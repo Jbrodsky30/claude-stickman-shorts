@@ -190,7 +190,9 @@
                     "core",
                     "pipe",
                     "puddle",
-                    "lantern"
+                    "lantern",
+                    "claw",
+                    "badge"
                   ],
                   "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
                 },
@@ -229,6 +231,8 @@
                     "pipe",
                     "puddle",
                     "lantern",
+                    "claw",
+                    "badge",
                     "none"
                   ],
                   "description": "In the front hand"
@@ -248,6 +252,8 @@
                     "pipe",
                     "puddle",
                     "lantern",
+                    "claw",
+                    "badge",
                     "none"
                   ],
                   "description": "In the other hand"
@@ -331,7 +337,9 @@
                           "core",
                           "pipe",
                           "puddle",
-                          "lantern"
+                          "lantern",
+                          "claw",
+                          "badge"
                         ],
                         "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
                       },
@@ -370,6 +378,8 @@
                           "pipe",
                           "puddle",
                           "lantern",
+                          "claw",
+                          "badge",
                           "none"
                         ],
                         "description": "In the front hand"
@@ -389,6 +399,8 @@
                           "pipe",
                           "puddle",
                           "lantern",
+                          "claw",
+                          "badge",
                           "none"
                         ],
                         "description": "In the other hand"
@@ -424,7 +436,9 @@
                     "core",
                     "pipe",
                     "puddle",
-                    "lantern"
+                    "lantern",
+                    "claw",
+                    "badge"
                   ]
                 },
                 "x": {
@@ -477,7 +491,8 @@
                   "enum": [
                     "pit",
                     "staff_door",
-                    "red_seal"
+                    "red_seal",
+                    "grime"
                   ]
                 },
                 "x": {
@@ -492,7 +507,7 @@
                     "string"
                   ],
                   "minimum": 0,
-                  "description": "staff_door: when it opens (leave out = stays shut). red_seal: when it slams on. Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
+                  "description": "staff_door: when it opens (leave out = stays shut). red_seal: when it slams on. grime: when it is wiped open. Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
                 },
                 "width": {
                   "type": "number",
