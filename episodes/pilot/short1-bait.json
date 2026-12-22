@@ -250,12 +250,13 @@
     },
     {
      "speaker": "narrator",
-     "text": "How am I getting home to my mom?",
+     "text": "How am I getting home to my little brother?",
      "highlight": [
-      "MOM"
+      "LITTLE",
+      "BROTHER"
      ],
-     "tone": "Out of breath, spiralling faster and faster.",
-     "pause": 0.35
+     "tone": "Slower. The panic drops and he means it.",
+     "pause": 0.5
     }
    ]
   },
@@ -589,19 +590,10 @@
      "then": [
       {
        "at": "hungry",
-       "mood": "angry",
        "hold": "none"
       }
      ],
      "hold": "talon"
-    }
-   ],
-   "effects": [
-    {
-     "type": "glow",
-     "who": "nibs",
-     "at": "still",
-     "color": "#5fe3d0"
     }
    ],
    "seconds": 3,
@@ -669,29 +661,22 @@
    ]
   },
   {
-   "set": "backend",
+   "set": "pit",
    "framing": "medium",
    "camera": {
-    "push": 1.04
+    "push": 1.0
    },
    "characters": [
     {
      "who": "milo",
-     "x": 0.36,
+     "x": 0.3,
      "facing": 1,
-     "mood": "happy",
-     "hold": "mop",
-     "then": [
-      {
-       "at": "like",
-       "action": "wave",
-       "mood": "happy"
-      }
-     ]
+     "mood": "scared",
+     "scale": 0.92
     },
     {
      "who": "nibs",
-     "x": 0.68,
+     "x": 0.7,
      "facing": -1
     }
    ],
@@ -699,21 +684,17 @@
    "seconds": 3.4,
    "sfx": [
     {
-     "name": "ding",
-     "at": 0.75,
-     "volume": 0.5
-    },
-    {
-     "name": "ding",
-     "at": 1.15,
-     "volume": 0.5
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.6
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
      "text": "Full story in bio. Like and subscribe.",
-     "tone": "Friendly and quick, a smile in the voice."
+     "tone": "Low and uneasy, still staring at the goat. Not cheerful.",
+     "pause": 0.6
     }
    ]
   }
