@@ -1,11 +1,12 @@
 import React from "react";
+import { Dustrat } from "./Monsters";
 import { C } from "./style";
 
 /**
  * Props. Units are character units (a person is about 680 tall). Origin = where the hand grips it.
  * box = [left, top, right, bottom] around the grip, used to stand a prop on the floor and to feed it to Nibs.
  */
-export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern", "claw", "talon", "badge"] as const;
+export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern", "claw", "talon", "badge", "name_badge", "watch", "boot", "dead_rat"] as const;
 export type PropName = (typeof PROP_NAMES)[number];
 
 export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
@@ -25,6 +26,10 @@ export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
   claw: [-330, -150, 330, 150],
   talon: [-30, -44, 210, 40],
   badge: [-74, -104, 74, 104],
+  name_badge: [-74, -10, 74, 150],
+  watch: [-34, -10, 34, 92],
+  boot: [-60, -120, 76, 0],
+  dead_rat: [-190, -150, 190, 0],
 };
 
 const ink = { stroke: C.ink, strokeWidth: 7, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -171,6 +176,38 @@ export const PropArt: React.FC<{ kind: PropName; frame?: number }> = ({ kind, fr
           <path d="M-50,52 H50 M-50,72 H20" strokeWidth={6} stroke="#9aa3ab" />
         </g>
       );
+    case "name_badge":
+      // The second staff card: this one has Milo's name on it. Hangs from the grip, so Nibs can hold it in his mouth
+      return (
+        <g {...ink}>
+          <path d="M0,-6 L-34,34 M0,-6 L34,34" stroke="#5fa8c9" strokeWidth={10} />
+          <rect x={-92} y={30} width={184} height={128} rx={14} fill="#f2f0e6" />
+          <path d="M-92,46 H92 V84 H-92Z" fill="#c43a3a" />
+          <text x={0} y={76} textAnchor="middle" fontFamily="sans-serif" fontWeight={900} fontSize={32} fill="#fff" stroke="none">STAFF</text>
+          <text x={0} y={140} textAnchor="middle" fontFamily="sans-serif" fontWeight={900} fontSize={54} fill={C.ink} stroke="none">MILO</text>
+        </g>
+      );
+    case "watch":
+      return (
+        <g {...ink} strokeWidth={6}>
+          <path d="M0,0 V20" stroke="#e2b84a" strokeWidth={8} />
+          <circle cx={0} cy={56} r={36} fill="#e2b84a" />
+          <circle cx={0} cy={56} r={25} fill="#f6f1e2" strokeWidth={4} />
+          <path d="M0,56 V38 M0,56 L13,62" strokeWidth={5} fill="none" />
+        </g>
+      );
+    case "boot":
+      return (
+        <g {...ink}>
+          <path d="M-46,-116 H18 L16,-54 Q74,-44 76,-12 H-46Z" fill="#6a4a2f" />
+          <rect x={-52} y={-14} width={132} height={16} rx={5} fill="#2d2420" />
+          <ellipse cx={-14} cy={-116} rx={33} ry={10} fill="#1a1413" />
+          <path d="M-4,-88 h18 M-4,-70 h18" strokeWidth={5} stroke="#d9c3a5" />
+        </g>
+      );
+    case "dead_rat":
+      // A dustrat on its back, feet up
+      return <g transform="scale(1,-1) translate(0,150)"><Dustrat x={0} floor={0} frame={0} angry={false} dead /></g>;
     case "lantern":
       return (
         <g {...ink}>

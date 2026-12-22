@@ -11,7 +11,8 @@ import { EatenProp, HOLD_ANGLE, PlacedProp, PropArt, type PropName } from "../ki
 import { type Look, STAND, Stick, StickDefs } from "../kit/Stick";
 import { C, FONT } from "../kit/style";
 import { Outro } from "../kit/Outro";
-import { BiteDoor, Grime, Pit, RedSeal, Shaft, StaffDoor } from "../sets/Features";
+import { PhoneMessage, Stamp } from "../kit/Cards";
+import { BiteDoor, Grime, LightsOut, Pit, RedSeal, Shaft, StaffDoor } from "../sets/Features";
 import { Cave, Home, PitFloor } from "../sets/Rooms";
 import { BackEnd, Ward } from "../sets/Staff";
 import { hallTorches, TorchHall, Village } from "../sets/Village";
@@ -38,6 +39,9 @@ const FACE: Record<Mood, Pick<Look, "mouth" | "brows">> = {
   smug: { mouth: "smirk", brows: -1 },
   scared: { mouth: "shock", brows: 2 },
 };
+
+/** Caption colour per speaker, so one storyteller doing every voice can be followed with the sound off. */
+const VOICE_COLOR = (who?: string) => (!who || who === "narrator" ? undefined : who === "kane" ? "#ff9a8a" : who === "milo" ? "#9fe8b4" : "#9fd2ff");
 
 const MONSTERS = ["nibs", "thrum", "dustrat"];
 
@@ -139,13 +143,13 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
   const draw = ({ c, i, a, s, x, y, headTop, chest }: (typeof chars)[number]) => {
     if (a.hidden) return null;
     const talking = speaking === c.who;
-    const inPit = pit && ["fall", "climb", "rise"].includes(a.action);
+    const inPit = pit && ["fall", "climb", "rise", "lurk"].includes(a.action);
     const shadowR = (c.who === "thrum" ? 300 : c.who === "nibs" ? 170 : 105) * s;
     let body: React.ReactNode;
     if (c.who === "nibs") {
       const gs = s * 2;
       const lit = (shot.effects ?? []).some((e) => e.who === "nibs" && e.color !== undefined && frame >= Number(e.at ?? 0) * FPS);
-      body = <Goat x={x} floor={y - (a.walking ? Math.abs(Math.sin(frame / 3)) * 8 * s : 0)} scale={gs} facing={a.facing} walking={a.walking} phase={x / (260 * gs)} chew={a.action === "eat" ? 0 : 0.3 * (Math.sin(frame / 5) + 1)} mouthOpen={a.mouthOpen || (talking ? 1 : 0)} brow={a.mood === "angry" ? 1 : a.mood === "worried" ? -0.6 : undefined} eyeGlow={lit ? 1 : 0} badge={c.tag} mouthful={a.hold ? <g transform="scale(0.36)"><PropArt kind={a.hold} frame={frame} /></g> : undefined} />;
+      body = <Goat x={x} floor={y - (a.walking ? Math.abs(Math.sin(frame / 3)) * 8 * s : 0)} scale={gs} facing={a.facing} walking={a.walking} phase={x / (260 * gs)} chew={a.action === "eat" ? 0 : 0.3 * (Math.sin(frame / 5) + 1)} mouthOpen={a.mouthOpen || (talking ? 1 : 0)} brow={a.mood === "angry" ? 1 : a.mood === "worried" ? -0.6 : undefined} eyeGlow={lit ? 1 : 0} badge={c.tag} mouthful={a.hold ? <g transform={a.hold === "name_badge" ? `translate(26,0) scale(${0.55 * a.facing},0.55)` : "scale(0.36)"}><PropArt kind={a.hold} frame={frame} /></g> : undefined} />;
     } else if (c.who === "thrum") body = <Thrum x={x} floor={y} scale={s} facing={a.facing} frame={frame} jaw={a.mouthOpen || (talking ? 0.6 : 0.15)} swipe={a.action === "swing" ? Math.max(0, Math.sin(frame / 7)) : a.action === "raise" ? 0.7 : 0} id={`th${i}`} />;
     else if (c.who === "dustrat") body = <Dustrat x={x} floor={y} scale={s} facing={a.facing} frame={frame + i * 9} walking={a.walking} />;
     else {
@@ -210,6 +214,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           if (f.type === "staff_door") return <StaffDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} open={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
           if (f.type === "shaft") return <Shaft key={i} x={x} W={W} H={H} u={u} frame={frame} />;
           if (f.type === "bite_door") return <BiteDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} t={frame - Math.round(at * FPS)} />;
+          if (f.type === "lights_out") return <LightsOut key={i} W={W} H={H} t={f.at === 0 ? 99 : frame / FPS - at} />;
           if (f.type === "grime") return <Grime key={i} x={x} floor={floor} s={S} frame={frame} wiped={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
           return <Pit key={i} x={x} w={pit!.w} top={pitTop} H={H} s={S} frame={frame} />;
         })}
@@ -271,7 +276,7 @@ export const Episode: React.FC<EpisodeProps> = ({ script }) => {
       const start = s.start + l.start;
       const next = s.lines[i + 1];
       const end = next ? s.start + next.start : Math.min(s.start + s.frames, start + l.frames + 12);
-      if (!s.outro) caps.push({ start, end, words: l.words, yellow: (l.highlight ?? []).map((w) => w.toUpperCase()) });
+      if (!s.outro) caps.push({ start, end, words: l.words, yellow: (l.highlight ?? []).map((w) => w.toUpperCase()), color: VOICE_COLOR(l.speaker) });
       spans.push([start, start + l.frames]);
     });
   }
@@ -296,6 +301,7 @@ export const Episode: React.FC<EpisodeProps> = ({ script }) => {
       <AbsoluteFill style={{ background: `linear-gradient(180deg, transparent ${(st.capTop / H) * 100 - 9}%, rgba(8,6,14,${st.tall ? 0.45 : 0.6}) ${(st.capTop / H) * 100 + 3}%, rgba(8,6,14,${st.tall ? 0.35 : 0.78}) 100%)` }} />
       {shots.map((s, i) => (s.hud?.length ? <Sequence key={`h${i}`} from={s.start} durationInFrames={s.frames}>{s.hud.map((h, j) => <Hud key={j} cue={h} />)}</Sequence> : null))}
       {shots.map((s, i) => (s.outro ? <Sequence key={`o${i}`} from={s.start} durationInFrames={s.frames}><Outro title={s.outro} tall={st.tall} buttonsTop={st.capTop} /></Sequence> : null))}
+      {shots.map((s, i) => (s.stamp || s.message ? <Sequence key={`c${i}`} from={s.start} durationInFrames={s.frames}>{s.stamp ? <Stamp text={s.stamp} tall={st.tall} /> : null}{s.message ? <PhoneMessage from={s.message.from} text={s.message.text} at={Number(s.message.at ?? 0) * FPS} tall={st.tall} /> : null}</Sequence> : null))}
       <Captions lines={caps} size={st.tall ? 1.55 : 1.7} box={{ top: st.capTop, height: st.capHeight, side: st.capSide }} maxChars={st.tall ? 22 : 26} />
       <Grain />
     </AbsoluteFill>

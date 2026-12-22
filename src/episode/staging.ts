@@ -220,6 +220,10 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
     } else if (action === "rise") {
       r.lift = -(1 - ease(clamp(t / 30))) * 900 * s;
       r.mouthOpen = t > 24 ? 1 : 0.2;
+    } else if (action === "lurk") {
+      // only the top of the head shows over the edge, slowly breathing
+      r.lift = -(900 - 330 * ease(clamp(t / 45)) + 22 * Math.sin(t / 14)) * s;
+      r.mouthOpen = 0.25 + 0.2 * Math.sin(t / 14);
     } else if (action === "roar") r.mouthOpen = clamp(t / 6);
     else if (action === "eat") r.mouthOpen = t < 8 ? 2 : t < EAT_FRAMES ? 1.2 + 0.8 * Math.sin(t / 1.6) : 0.5 + 0.5 * Math.sin(t / 2.4);
 

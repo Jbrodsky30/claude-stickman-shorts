@@ -174,10 +174,11 @@
                     "climb",
                     "eat",
                     "roar",
-                    "rise"
+                    "rise",
+                    "lurk"
                   ],
                   "default": "idle",
-                  "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. tumble = falling through the air the whole shot, use with the shaft feature. panic = both hands on his head. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar and rise (out of the pit) = thrum."
+                  "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. tumble = falling through the air the whole shot, use with the shaft feature. panic = both hands on his head. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar, rise (out of the pit) and lurk (only the head shows over the edge of the pit) = thrum."
                 },
                 "to": {
                   "type": "number",
@@ -202,7 +203,11 @@
                     "lantern",
                     "claw",
                     "talon",
-                    "badge"
+                    "badge",
+                    "name_badge",
+                    "watch",
+                    "boot",
+                    "dead_rat"
                   ],
                   "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
                 },
@@ -244,6 +249,10 @@
                     "claw",
                     "talon",
                     "badge",
+                    "name_badge",
+                    "watch",
+                    "boot",
+                    "dead_rat",
                     "none"
                   ],
                   "description": "In the front hand"
@@ -266,6 +275,10 @@
                     "claw",
                     "talon",
                     "badge",
+                    "name_badge",
+                    "watch",
+                    "boot",
+                    "dead_rat",
                     "none"
                   ],
                   "description": "In the other hand"
@@ -326,10 +339,11 @@
                           "climb",
                           "eat",
                           "roar",
-                          "rise"
+                          "rise",
+                          "lurk"
                         ],
                         "default": "idle",
-                        "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. tumble = falling through the air the whole shot, use with the shaft feature. panic = both hands on his head. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar and rise (out of the pit) = thrum."
+                        "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. tumble = falling through the air the whole shot, use with the shaft feature. panic = both hands on his head. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar, rise (out of the pit) and lurk (only the head shows over the edge of the pit) = thrum."
                       },
                       "to": {
                         "type": "number",
@@ -354,7 +368,11 @@
                           "lantern",
                           "claw",
                           "talon",
-                          "badge"
+                          "badge",
+                          "name_badge",
+                          "watch",
+                          "boot",
+                          "dead_rat"
                         ],
                         "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
                       },
@@ -396,6 +414,10 @@
                           "claw",
                           "talon",
                           "badge",
+                          "name_badge",
+                          "watch",
+                          "boot",
+                          "dead_rat",
                           "none"
                         ],
                         "description": "In the front hand"
@@ -418,6 +440,10 @@
                           "claw",
                           "talon",
                           "badge",
+                          "name_badge",
+                          "watch",
+                          "boot",
+                          "dead_rat",
                           "none"
                         ],
                         "description": "In the other hand"
@@ -456,7 +482,11 @@
                     "lantern",
                     "claw",
                     "talon",
-                    "badge"
+                    "badge",
+                    "name_badge",
+                    "watch",
+                    "boot",
+                    "dead_rat"
                   ]
                 },
                 "x": {
@@ -512,7 +542,8 @@
                     "red_seal",
                     "grime",
                     "shaft",
-                    "bite_door"
+                    "bite_door",
+                    "lights_out"
                   ]
                 },
                 "x": {
@@ -527,7 +558,7 @@
                     "string"
                   ],
                   "minimum": 0,
-                  "description": "staff_door: when it opens (leave out = stays shut). red_seal: when it slams on. grime: when it is wiped open. bite_door: when the bite lands. Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
+                  "description": "staff_door: when it opens (leave out = stays shut). red_seal: when it slams on. grime: when it is wiped open. bite_door: when the bite lands. lights_out: when the lamps start going out (0 = already dark). Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
                 },
                 "width": {
                   "type": "number",
@@ -668,6 +699,22 @@
                 "type": "string",
                 "maxLength": 60
               }
+            }
+          },
+          "stamp": {
+            "type": "string",
+            "maxLength": 28,
+            "description": "Big words at the top for the first two seconds of the shot, e.g. \"Ten minutes earlier\""
+          },
+          "message": {
+            "type": "object",
+            "required": ["from", "text"],
+            "additionalProperties": false,
+            "description": "A phone text that slides in at the top",
+            "properties": {
+              "from": { "type": "string", "maxLength": 24 },
+              "text": { "type": "string", "maxLength": 60 },
+              "at": { "type": ["number", "string"], "minimum": 0, "description": "When it arrives. Seconds into the shot, or one word from this shot's lines" }
             }
           },
           "outro": {

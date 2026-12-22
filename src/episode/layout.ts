@@ -65,7 +65,7 @@ export const layout = (ep: EpisodeScript): { shots: LaidShot[]; total: number } 
     const laid: LaidShot = {
       ...s, start: t, frames, lines,
       characters: s.characters?.map((c) => ({ ...c, then: fix(c.then) })),
-      props: fix(s.props), features: fix(s.features), hud: fix(s.hud), effects: fix(s.effects), sfx: fix(s.sfx),
+      props: fix(s.props), features: fix(s.features), hud: fix(s.hud), message: s.message && fix([s.message])![0], effects: fix(s.effects), sfx: fix(s.sfx),
       camera: s.camera && s.camera.shakeAt !== undefined ? { ...s.camera, shakeAt: cueSeconds(s.camera.shakeAt, lines) } : s.camera,
     };
     t += frames;

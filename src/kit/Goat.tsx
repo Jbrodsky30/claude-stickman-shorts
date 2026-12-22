@@ -55,10 +55,10 @@ export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?:
       <path d={`M${hx + 22},${hy - 10} q36,2 42,20 q-6,12 -40,10Z`} fill={look.coat} stroke={ink} strokeWidth={6} strokeLinejoin="round" />
       <path d={`M${hx + 26},${hy + 18} q24,${jaw} 34,${jaw - 4}`} stroke={ink} strokeWidth={6} fill="none" strokeLinecap="round" />
       {gape > 0 ? <path d={`M${hx + 22},${hy + 10} L${hx + 66},${hy + 8} L${hx + 58},${hy + 14 + 34 * gape} L${hx + 24},${hy + 18 + 22 * gape}Z`} fill="#7a2f3a" stroke={ink} strokeWidth={6} strokeLinejoin="round" /> : null}
-      {/* something he is chewing on, sticking out of the front of his mouth */}
-      {mouthful ? <g transform={`translate(${hx + 48},${hy + 16}) rotate(${10 + 9 * chew})`}>{mouthful}</g> : null}
       {/* beard */}
       <path d={`M${hx + 30},${hy + 24} q-2,22 -12,30 q-4,-16 2,-30Z`} fill={look.shade} stroke={ink} strokeWidth={5} strokeLinejoin="round" />
+      {/* something he is chewing on, sticking out of the front of his mouth */}
+      {mouthful ? <g transform={`translate(${hx + 48},${hy + 16}) rotate(${10 + 9 * chew})`}>{mouthful}</g> : null}
       {/* ear */}
       <path d={`M${hx - 18},${hy - 4} q-34,-2 -40,14 q22,4 40,-4Z`} fill={look.shade} stroke={ink} strokeWidth={5} strokeLinejoin="round" />
       {/* eye (horizontal goat pupil) + nostril */}

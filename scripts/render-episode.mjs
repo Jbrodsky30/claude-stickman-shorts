@@ -106,6 +106,7 @@ if (!errors.length) {
     };
     cue(s.camera?.shakeAt, `${at}.camera.shakeAt`);
     for (const list of ["props", "features", "hud", "effects", "sfx"]) (s[list] ?? []).forEach((e, j) => cue(e.at, `${at}.${list}[${j}].at`));
+    cue(s.message?.at, `${at}.message.at`);
     const pit = (s.features ?? []).some((f) => f.type === "pit");
     chars.forEach((c, j) => {
       [c, ...(c.then ?? [])].forEach((b, k) => {
@@ -117,7 +118,7 @@ if (!errors.length) {
           if (!b.target) errors.push(`${where}: eat needs a target`);
           else if (!chars.some((o) => o !== c && has(o)) && !(s.props ?? []).some((p) => p.kind === b.target)) errors.push(`${where}: nobody holds "${b.target}" and it is not in props, so Nibs has nothing to eat`);
         }
-        if (["fall", "climb", "rise"].includes(b.action) && !pit) warnings.push(`${where}: "${b.action}" looks right only with a pit in features`);
+        if (["fall", "climb", "rise", "lurk"].includes(b.action) && !pit) warnings.push(`${where}: "${b.action}" looks right only with a pit in features`);
       });
     });
     if (s.framing === "over" && !s.over) errors.push(`${at}: framing over needs "over" (whose shoulder)`);

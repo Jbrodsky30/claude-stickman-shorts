@@ -10,6 +10,7 @@ export interface CapLine {
   end: number; // last frame captions may stay up
   words: Caption[];
   yellow: string[]; // keywords (uppercase, no punctuation)
+  color?: string; // the other words, white unless set
 }
 
 const clean = (w: string) => w.trim().toUpperCase().replace(/[^A-Z0-9'-]/g, "");
@@ -70,7 +71,7 @@ export const Captions: React.FC<{ lines: CapLine[]; lowFrom?: number; size?: num
       >
         <div style={{ transform: `scale(${pop})`, textWrap: "balance" }}>
           {page.map((w, i) => (
-            <span key={i} style={{ display: "inline-block", margin: "0 0.16em", color: line.yellow.includes(clean(w.text)) ? C.capYellow : "white" }}>
+            <span key={i} style={{ display: "inline-block", margin: "0 0.16em", color: line.yellow.includes(clean(w.text)) ? C.capYellow : line.color ?? "white" }}>
               {w.text.toUpperCase()}
             </span>
           ))}

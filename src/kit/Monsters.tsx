@@ -65,7 +65,7 @@ export const Thrum: React.FC<{ x: number; floor: number; scale?: number; facing?
 };
 
 /** PLACEHOLDER dustrat: a rat made of floor sweepings. Small, round, many. */
-export const Dustrat: React.FC<{ x: number; floor: number; scale?: number; facing?: 1 | -1; frame: number; walking?: boolean; angry?: boolean }> = ({ x, floor, scale = 1, facing = 1, frame, walking, angry = true }) => {
+export const Dustrat: React.FC<{ x: number; floor: number; scale?: number; facing?: 1 | -1; frame: number; walking?: boolean; angry?: boolean; dead?: boolean }> = ({ x, floor, scale = 1, facing = 1, frame, walking, angry = true, dead = false }) => {
   const st = { stroke: C.ink, strokeWidth: 7, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
   const hop = walking ? Math.abs(Math.sin(frame / 2.4)) * 14 : 0;
   const spikes = Array.from({ length: 15 }, (_, i) => {
@@ -82,7 +82,7 @@ export const Dustrat: React.FC<{ x: number; floor: number; scale?: number; facin
       <circle cx={34} cy={-130} r={11} fill="#c98a8a" />
       <path d="M50,-104 Q116,-92 142,-48 Q108,-22 58,-30Z" fill="#a99fb2" {...st} />
       <circle cx={142} cy={-50} r={9} fill="#e08a8a" stroke={C.ink} strokeWidth={4} />
-      <circle cx={82} cy={-72} r={13} fill="#ff5a47" stroke={C.ink} strokeWidth={5} />
+      {dead ? <path d="M70,-84 l24,24 M94,-84 l-24,24" {...st} /> : <circle cx={82} cy={-72} r={13} fill="#ff5a47" stroke={C.ink} strokeWidth={5} />}
       {angry ? <path d="M62,-94 L98,-80" {...st} /> : null}
       <path d="M112,-32 l4,20 l12,-20" fill="#efe6d4" {...st} strokeWidth={4} />
       <path d="M-46,-8 v8 M-10,-4 v6 M50,-10 v10" {...st} strokeWidth={13} />
