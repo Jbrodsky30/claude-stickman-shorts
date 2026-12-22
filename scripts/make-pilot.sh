@@ -38,7 +38,12 @@ for name in "${names[@]}"; do
   if ! speak "$script"; then
     echo "  FAILED: $(tail -1 "out/pilot/$script-voice.log")"; bad=1; continue
   fi
-  if [ "$name" = audition ]; then echo "  Listen: open out/pilot/$script-$MODEL.wav"; continue; fi
+  if [ "$name" = audition ]; then
+    listen="out/pilot/$script-$MODEL-paused.wav"
+    node scripts/pause-take.mjs "episodes/pilot/$script.json" "out/pilot/$script-$MODEL.wav" "$listen" >"out/pilot/$script-pause.log" 2>&1 ||
+      { echo "  The voice worked, but its extra pauses did not: $(tail -1 "out/pilot/$script-pause.log")"; listen="out/pilot/$script-$MODEL.wav"; }
+    echo "  Listen: open $listen"; continue
+  fi
   format=tall; [ "$name" = ep001 ] && format=wide
   echo "Making $name..."
   if node scripts/render-episode.mjs "episodes/pilot/$name.json" --format $format --take "out/pilot/$name-$MODEL.wav" --out-dir out/pilot \
