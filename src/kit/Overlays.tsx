@@ -68,7 +68,7 @@ export const Captions: React.FC<{ lines: CapLine[]; lowFrom?: number; size?: num
           textShadow: "0 4px 10px rgba(0,0,0,0.6)", lineHeight: 1.12,
         }}
       >
-        <div style={{ transform: `scale(${pop})` }}>
+        <div style={{ transform: `scale(${pop})`, textWrap: "balance" }}>
           {page.map((w, i) => (
             <span key={i} style={{ display: "inline-block", margin: "0 0.16em", color: line.yellow.includes(clean(w.text)) ? C.capYellow : "white" }}>
               {w.text.toUpperCase()}
