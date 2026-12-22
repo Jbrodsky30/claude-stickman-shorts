@@ -100,6 +100,10 @@ export const timeTake = (ep, heard, takeSec, FPS = 30) => {
     const next = spoken.slice(i + 1).find(Boolean);
     const end = next ? Math.round(Math.max(sp.from + 0.2, next.from - EARLY) * FPS) : Math.round(takeSec * FPS);
     const used = Math.max(1, end - head);
+    // A reveal can ask for a longer silence than the storyteller left ("pause" on the next shot's first line).
+    const nextShot = ep.shots.slice(i + 1).find((x) => (x.lines ?? []).length);
+    const natural = next ? next.from - sp.lines.at(-1).t.at(-1).end : 0;
+    const hold = next ? Math.max(0, Math.round(((nextShot.lines[0].pause ?? 0) - natural) * FPS)) : 0;
     if (!piece) pieces.push((piece = { start: frame, from: head, frames: 0 }));
     piece.frames += used;
     for (const { l, ws, t } of sp.lines) {
@@ -113,10 +117,11 @@ export const timeTake = (ep, heard, takeSec, FPS = 30) => {
       });
       delete l.audio;
     }
-    s.frames = i === last ? Math.max(used, sp.lines.at(-1).l.start + sp.lines.at(-1).l.frames + Math.round(1.2 * FPS), Math.round((s.outro ? s.seconds ?? 0 : 0) * FPS)) : used;
+    s.frames = i === last ? Math.max(used, sp.lines.at(-1).l.start + sp.lines.at(-1).l.frames + Math.round(1.2 * FPS), Math.round((s.outro ? s.seconds ?? 0 : 0) * FPS)) : used + hold;
     if (s.frames < 1.1 * FPS) warnings.push(`shots[${i}] is only ${(s.frames / FPS).toFixed(1)} s in this take`);
     frame += s.frames;
     head = end;
+    if (hold) piece = null; // the take waits, then goes on
   });
   return { pieces, matched, warnings };
 };

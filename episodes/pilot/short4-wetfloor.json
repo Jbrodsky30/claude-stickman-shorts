@@ -348,7 +348,8 @@
      "highlight": [
       "NOT"
      ],
-     "tone": "Deadpan, a pause before the last two words."
+     "tone": "Deadpan, a pause before the last two words.",
+     "pause": 0.8
     }
    ]
   },

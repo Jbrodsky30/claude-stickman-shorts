@@ -291,7 +291,8 @@
       "STAFF",
       "ONLY"
      ],
-     "tone": "Hushed, a pause before the last two words."
+     "tone": "Hushed, a pause before the last two words.",
+     "pause": 0.6
     }
    ]
   },
@@ -345,7 +346,8 @@
       "MONSTER",
       "REACHED"
      ],
-     "tone": "Fast and frightened."
+     "tone": "Fast and frightened.",
+     "pause": 0.5
     }
    ]
   },
@@ -394,7 +396,8 @@
       "DOOR",
       "BIT"
      ],
-     "tone": "Shocked, thrilled."
+     "tone": "Shocked, thrilled.",
+     "pause": 0.7
     }
    ]
   },
@@ -441,7 +444,8 @@
       "GONE",
       "OPEN"
      ],
-     "tone": "Confused, then slow dread."
+     "tone": "Confused, then slow dread.",
+     "pause": 0.7
     }
    ]
   },
@@ -479,7 +483,8 @@
      "highlight": [
       "FOOTSTEPS"
      ],
-     "tone": "Terrified whisper, slow."
+     "tone": "Terrified whisper, slow.",
+     "pause": 0.7
     }
    ]
   },
@@ -523,7 +528,8 @@
      "highlight": [
       "GOAT"
      ],
-     "tone": "A long breath, then completely baffled and flat."
+     "tone": "A long breath, then completely baffled and flat.",
+     "pause": 1.1
     }
    ]
   },
@@ -577,7 +583,8 @@
       "STILL",
       "HUNGRY"
      ],
-     "tone": "Slow, quiet, ominous."
+     "tone": "Slow, quiet, ominous.",
+     "pause": 0.9
     }
    ]
   },

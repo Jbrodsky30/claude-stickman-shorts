@@ -287,7 +287,8 @@
      "highlight": [
       "YES"
      ],
-     "tone": "Deadpan and pleased."
+     "tone": "Deadpan and pleased.",
+     "pause": 0.8
     }
    ]
   },

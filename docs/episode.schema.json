@@ -782,6 +782,12 @@
                   "type": "integer",
                   "minimum": 1,
                   "description": "Change the number to get a different reading of this line. The same number gives the same reading"
+                },
+                "pause": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3,
+                  "description": "With --take: at least this many seconds of silence before this line, for a reveal. First line of a shot only"
                 }
               }
             }

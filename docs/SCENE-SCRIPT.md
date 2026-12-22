@@ -129,4 +129,5 @@ node scripts/render-episode.mjs episodes/pilot/short1-bait.json --format tall --
 The take must say the lines in order. Whisper finds each word and the cuts land just before the next shot's first word.
 No Whisper? Add `--take-words words.json`, a list of `{ "text", "start", "end" }` in seconds. In this mode the `seconds`
 of a shot is ignored (except the outro and shots with no lines), because the recording decides the timing.
+For a reveal, put `"pause": 0.9` on the first line of the shot: the picture holds until at least that much silence has passed.
 `--voices` still makes one clip per line. It is handy for a quick test, but every line starts cold and sounds more robotic.

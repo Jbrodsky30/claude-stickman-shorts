@@ -446,7 +446,8 @@
       "GOAT",
       "BACK"
      ],
-     "tone": "Horrified, very fast."
+     "tone": "Horrified, very fast.",
+     "pause": 0.9
     }
    ]
   },
@@ -507,7 +508,8 @@
       "HANDLE",
       "TURNED"
      ],
-     "tone": "Slow whisper, nearly silent."
+     "tone": "Slow whisper, nearly silent.",
+     "pause": 1.0
     }
    ]
   },

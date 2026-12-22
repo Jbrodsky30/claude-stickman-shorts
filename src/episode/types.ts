@@ -88,6 +88,7 @@ export interface Line {
   text: string;
   highlight?: string[]; // words shown in yellow
   tone?: string; // how this line is said
+  pause?: number; // with --take: at least this much silence (seconds) before the line. First line of a shot only
   take?: number; // another number gives another reading
   audio?: string; // path under public/, e.g. "audio/voice/ep001-03.wav"
   // Filled in by scripts/render-episode.mjs, never written by hand:
