@@ -34,6 +34,7 @@ export interface CharacterCue extends Beat {
   up?: number; // stands this many people over the floor (on a stage, on a machine)
   behind?: boolean; // drawn behind features with layer "mid" (a clerk behind a counter)
   cap?: "cut" | "none"; // milo: the top of his cap sliced off, or no cap
+  cap_at?: number; // seconds into the shot when that happens (default: from the start)
   hat?: boolean; // nibs: wears Milo's sleeve on his head
   no_sleeves?: boolean; // milo: both sleeves gone
   sleeve?: boolean; // false: front sleeve bitten off and slime on him

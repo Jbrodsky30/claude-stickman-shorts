@@ -194,7 +194,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
     else {
       const face = FACE[a.mood];
       const mouth = talking ? (random(`m${c.who}${Math.floor(frame / 4)}`) > 0.45 ? "open" : face.mouth) : face.mouth;
-      const look: Look = { ...lookFor(c.who), ...face, mouth, torn: c.sleeve === false, bare: c.no_sleeves, ...(c.cap === "cut" ? { capCut: true } : c.cap === "none" ? { workCap: undefined } : {}) };
+      const look: Look = { ...lookFor(c.who), ...face, mouth, torn: c.sleeve === false, bare: c.no_sleeves, ...((c.cap_at ?? 0) * FPS > frame ? {} : c.cap === "cut" ? { capCut: true } : c.cap === "none" ? { workCap: undefined } : {}) };
       const p = talking ? { ...a.pose, headTilt: (a.pose.headTilt ?? 0) + 0.04 * Math.sin(frame / 3) } : a.pose;
       const held = (k?: PropName) => (k ? <g transform={`scale(${a.facing},1) rotate(${HOLD_ANGLE[k] ?? 0})${k === "glove" ? " translate(0,40) scale(0.42)" : ""}`}><PropArt kind={k} frame={frame} /></g> : undefined);
       const losesBelt = c.belt === false || (!!c.belt && !a.belt);

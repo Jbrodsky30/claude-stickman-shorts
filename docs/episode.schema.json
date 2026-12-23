@@ -661,6 +661,10 @@
                   "type": "boolean",
                   "description": "Drawn behind mid layer art, e.g. a clerk behind the counter"
                 },
+                "cap_at": {
+                  "type": "number",
+                  "minimum": 0
+                },
                 "cap": {
                   "enum": [
                     "cut",

@@ -87,7 +87,7 @@ export const SignDoor: React.FC<F & { text?: string; off?: number; broom?: boole
   <g transform={`translate(${x},${floor}) scale(${s})`} stroke={C.ink} strokeWidth={9} strokeLinejoin="round">
     <rect x={-193} y={-828} width={386} height={828} fill={wood ? "#4b3828" : "#4a5557"} />
     <rect x={-165} y={-800} width={330} height={800} fill={wood ? "#f3dfb0" : "#17322f"} />
-    <g transform={`translate(${-off * 520 + (rattle ? Math.sin(frame * 1.8) * 5 * rattle : 0)},${-off * 260}) rotate(${-off * 50})`}>
+    <g transform={wood && off ? `translate(${-off * 420},${-20 - 500 * off * (1 - off)}) scale(1,${1 - 0.84 * off}) rotate(${-90 * off})` : `translate(${-off * 520 + (rattle ? Math.sin(frame * 1.8) * 5 * rattle : 0)},${-off * 260}) rotate(${-off * 50})`}>
       <rect x={-165} y={-800} width={330} height={800} fill={wood ? "#8a6647" : "#7d8789"} />
       {wood ? <path d="M-60,-790 V-10 M55,-790 V-10" stroke="#6e4e38" strokeWidth={7} /> : null}
       {text ? <><rect x={-145} y={-740} width={290} height={peek ? 78 : 130} fill="#f2f0e6" />{text.split("|").map((l, i, a) => <text key={i} {...txt} y={(peek ? -686 : a.length > 1 ? -690 : -662) + i * 48} fontSize={l.length > 9 ? 38 : 46}>{l}</text>)}</> : null}

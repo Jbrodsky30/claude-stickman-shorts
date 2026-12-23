@@ -2469,8 +2469,8 @@
      "who": "milo",
      "facing": 1,
      "mood": "angry",
-     "action": "run",
-     "to": 0.95,
+     "action": "walk",
+     "to": 0.55,
      "hold": "mop",
      "sleeve": false,
      "from": 0.05
@@ -3723,7 +3723,7 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.24,
+     "x": 0.2,
      "facing": 1,
      "mood": "terrified",
      "hold": "mop",
@@ -3731,19 +3731,81 @@
     },
     {
      "who": "kane",
-     "x": 0.72,
+     "x": 0.9,
      "facing": -1,
      "mood": "smug",
+     "action": "walk",
+     "to": 0.68,
      "hold": "sword"
     }
    ],
    "features": [],
    "sfx": [
     {
+     "name": "steps",
+     "at": 0.0,
+     "volume": 0.5
+    },
+    {
      "name": "low_boom",
      "at": "ninety",
      "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Kane's a level ninety.",
+     "highlight": [
+      "LEVEL",
+      "NINETY"
+     ],
+     "pause": 0.15
+    }
+   ],
+   "levels": [
+    {
+     "name": "CAPTAIN KANE",
+     "lv": "LV. 90",
+     "who": "kane",
+     "at": "ninety",
+     "big": true
     },
+    {
+     "name": "SWORD",
+     "lv": "LV. 88",
+     "x": 0.5,
+     "y": 0.3,
+     "at": "ninety",
+     "big": true,
+     "scale": 0.8
+    }
+   ]
+  },
+  {
+   "set": "trophy",
+   "framing": "medium",
+   "camera": {
+    "push": 1.2
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.4,
+     "facing": 1,
+     "mood": "terrified",
+     "hold": "mop",
+     "sleeve": false,
+     "then": [
+      {
+       "at": "mop's",
+       "mood": "worried"
+      }
+     ]
+    }
+   ],
+   "features": [],
+   "sfx": [
     {
      "name": "boop",
      "at": "i'm",
@@ -3758,22 +3820,12 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Kane's a level ninety.",
-     "highlight": [
-      "LEVEL",
-      "NINETY"
-     ],
-     "pause": 0.15
-    },
-    {
-     "speaker": "narrator",
-     "text": "I'm a one. The mop's also a one. I can't win that head on.",
+     "text": "I'm a one. The mop's also a one.",
      "highlight": [
       "ONE",
-      "CAN'T",
-      "HEAD"
+      "MOP'S"
      ],
-     "pause": 0.2
+     "pause": 0.1
     }
    ],
    "levels": [
@@ -3784,28 +3836,37 @@
      "at": "i'm"
     },
     {
-     "name": "CAPTAIN KANE",
-     "lv": "LV. 90",
-     "who": "kane",
-     "at": "ninety",
-     "big": true
-    },
-    {
-     "name": "SWORD",
-     "lv": "LV. 88",
-     "x": 0.555,
-     "y": 0.3,
-     "at": "ninety",
-     "big": true,
-     "scale": 0.8
-    },
-    {
      "name": "MOP",
      "lv": "LV. 1",
-     "x": 0.4,
-     "y": 0.62,
-     "at": "mop's",
-     "scale": 0.72
+     "x": 0.58,
+     "y": 0.6,
+     "at": "mop's"
+    }
+   ]
+  },
+  {
+   "set": "trophy",
+   "framing": "close",
+   "camera": {
+    "push": 1.14
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "smug"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I can't win that head on.",
+     "highlight": [
+      "CAN'T",
+      "HEAD"
+     ],
+     "pause": 0.1
     }
    ]
   },
@@ -3824,6 +3885,8 @@
      "facing": 1,
      "mood": "terrified",
      "hold": "mop",
+     "cap": "cut",
+     "cap_at": 0.45,
      "sleeve": false,
      "then": [
       {
@@ -7058,7 +7121,18 @@
      "mood": "neutral",
      "tag": "STAFF",
      "hat": true,
-     "scale": 0.9
+     "scale": 0.9,
+     "then": [
+      {
+       "at": "me",
+       "action": "walk",
+       "to": 0.24
+      },
+      {
+       "at": "plate",
+       "action": "hidden"
+      }
+     ]
     }
    ],
    "features": [
