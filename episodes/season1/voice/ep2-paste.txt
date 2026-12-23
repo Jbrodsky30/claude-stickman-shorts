@@ -1,0 +1,198 @@
+[low, smooth, polite, sad for show]
+We lost a janitor this week. His name was Milo.
+[hushed, dry, disbelief]
+That's the guy who killed me. He's doing the speech.
+[dry, then uneasy]
+And that's not my picture. That's the janitor before me. ... They told me he moved away.
+[low, smooth, polite]
+The monster came, and he panicked. He ran. I tried to save him.
+[flat, annoyed]
+He pushed me in a hole. He checked if it was legal first.
+[older woman, gossipy whisper]
+Did you know him?
+[small, careful]
+Sort of.
+[older woman, tutting]
+Ran off and left his little brother. Who does that?
+[low, smooth, warm]
+The boy will live with me now.
+[very quiet, the joke gone out of it]
+And that's my brother.
+[hushed, still spooked, then confused]
+Last thing I remember is a bucket, in the dark, coming right at me. ... Then I woke up at work. With a note.
+[reading slowly]
+Milo. Do not come back.
+[quick, sure]
+I wasn't going to.
+[nervous whisper]
+Goat?
+[easy, dry, telling a friend]
+In my city you get one class. It picks you when you're sixteen, and you're stuck with it till you die. Mine's the lowest one there is. ... But gear, you can trade.
+[hopeful, friendly]
+Hi. Got anything better?
+[bored office woman, slowing down, uneasy]
+Sir, it keeps going back to you.
+[casual, tired]
+Yeah. It's been weird since the goat. ... Can I just get paid? Milo. Sixty dollars, from yesterday.
+[bored office woman, flat]
+Yesterday was Wednesday. You worked Tuesday.
+[confused]
+What happened to Wednesday?
+[bored office woman, flat]
+Says here you died.
+[polite]
+I didn't, though.
+[bored office woman, flat]
+Did you clock out?
+[polite, losing hope]
+I got thrown in a pit.
+[bored office woman, flat]
+So you didn't clock out. ... We only pay the living.
+[bored office woman, slowing down, uneasy]
+Huh. There's already one in here. Captain Kane signed it on Monday.
+[quiet, it's sinking in]
+I went in the pit on Tuesday.
+[office woman, scared whisper]
+Go home, Milo. Go now.
+[calling softly, warm]
+Theo? I know, I know. I'm late.
+[fond, slowing down]
+He always leaves me half. Then he tells me he's full. He's fifteen, he's never been full in his life. ... It was two days old. I ate all of it.
+[reading, then worried]
+Taken in by Captain Kane. ... It's only Thursday.
+[tight, fast, then very quiet]
+I had till Friday. But that's if you're alive. If you're dead, whoever asks first gets your brother. ... Kane asked on Monday.
+[low, cold, working it out]
+He didn't ask me my name till Tuesday. ... He already knew it.
+[building, angry, then lost, then out of breath and sure of himself]
+He knew I was short on money. The double pay, the pit, he set it all up. He wanted Theo. ... And I had no idea why. ... But I had a plan. Walk in, say I'm alive, take my brother home. What's he going to do, in front of four hundred people?
+[dry, then tight and quiet]
+And that's how I ended up at my own funeral. ... One hand on my brother. The other one on his sword.
+[lighter, younger, steady]
+He didn't run.
+[low, smooth, a warning]
+Theo.
+[lighter, younger, getting braver]
+No, he's scared of, like, everything. He's scared of geese. He still goes to work. He didn't run.
+[low, smooth, polite]
+He's grieving.
+[quiet, hurt]
+That's Nell. She saw him push me. She won't look up.
+[low, smooth, puzzled]
+What are you smiling at?
+[lighter, younger, trying hard not to laugh]
+I'm not. I'm sad.
+[fond, worried]
+Oh, buddy.
+[warm, then panicking quietly]
+Nobody's ever been that happy to see me. I really needed him to stop.
+[low, smooth, polite]
+Thank you for coming. Thank you.
+[tight, torn, fast]
+I wanted to yell it. I'm alive. But Theo was still up there with his students. So I ran.
+[quick, nervous, joking]
+Kane's a level ninety. I'm a one. The mop's also a one. I can't win that head on.
+[low, smooth, curious]
+Does it go faster?
+[small, embarrassed]
+No.
+[scared and angry, fast]
+You signed my death form on Monday! Why do you want my brother?
+[low, smooth, calm]
+Do you know how many people I've saved?
+[quick]
+How many did you throw in?
+[low, smooth, after thinking, almost impressed]
+Fewer. ... You're the first one who came back.
+[low, quiet, not smooth anymore]
+How did you get out of there, Milo?
+[panicked, honest]
+I don't know!
+[low, smooth, polite]
+That's a shame.
+[small, dreading it]
+Oh no.
+[very cheerful, bright store announcement]
+Wet floor!
+[amazed, a bit offended]
+The mop leveled up?
+[out of breath, worried]
+I did the wet floor thing one time, and two of my fingers went numb. ... So I hid in a closet.
+[low, smooth, quiet]
+Milo. Let's be quiet about this.
+[low, smooth, friendly, a threat]
+Your brother's out here with my students. So I'd keep my voice down.
+[low, smooth, a little annoyed]
+I'd like to finish this with a sword. But he told four hundred people you didn't run, and now they're asking questions.
+[low, smooth, quiet]
+It says you ran. Sign it, and leave tonight.
+[scared, quiet]
+What about Theo?
+[low, smooth, kind]
+He stays with me. He gets his own room. Dinner every night. ... What've you got, a closet?
+[low, smooth, soft, wanting it too much]
+He's sixteen next month. That's his choosing day. ... I want him here for that.
+[quiet, suspicious]
+Why?
+[low, flat, the friendliness gone]
+Sign the paper, Milo.
+[quiet, thinking of something]
+What does he do with his plate?
+[low, smooth]
+What?
+[quiet, firmer]
+At dinner. What does Theo do with his plate?
+[low, smooth, bored]
+He leaves half. He's a picky eater.
+[very quiet, certain]
+He's not picky.
+[very quiet, close]
+If I signed that, nobody was ever coming for him.
+[low, smooth, reading, surprised]
+No thank you?
+[low, smooth, sad for show]
+Everybody, please. Back outside. The family needs a minute.
+[low, flat, the kindness gone]
+Okay. Then we'll do the pit again.
+[urgent whisper]
+Goat. Hey. You hungry?
+[low, smooth, patient]
+You're a level one janitor, Milo. With a level one mop.
+[small]
+Two.
+[low, smooth]
+What?
+[small]
+It's a two now.
+[voice shaking, getting braver]
+You threw me in a hole. You took my brother. And you didn't even get my picture right.
+[steady now]
+And I'm still owed sixty dollars.
+[relieved]
+Good boy!
+[low, smooth, realizing]
+No.
+[loud, bright, falling away]
+Tell Theo to save me a plate!
+[low, smooth, polite]
+You always leave half.
+[lighter, younger, calm]
+It's not mine.
+[low, smooth, very kind]
+Are you nervous? About your choosing day?
+[lighter, younger, shrugging, a little proud]
+I'll probably get a mop. Like Milo.
+[low, quiet, certain, almost happy]
+No. ... You won't.
+[quieter, uneasy, curious]
+My card says Wednesday. So I did come to work. I'd love to know what I did.
+[casual, tugging, to an animal]
+Hey, give me that. Nibs. I'm calling you Nibs. Give me that.
+[quiet, stunned]
+That's how I write my K.
+[hushed, scared]
+I wrote it. ... I told me not to come back.
+[steady, making up his mind, then uneasy]
+So. Get my brother home before his choosing day. Make Kane pay for it. ... And find out what I did on Wednesday.
+[quiet, nervous, ready]
+Okay. I'm clocked in.

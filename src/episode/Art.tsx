@@ -56,6 +56,15 @@ const skill_word: Art = ({ f, W, H, u, tall, t }) => {
     </g>
   );
 };
+/** Big words for the first second of a Short, there from the very first frame so it reads with the sound off. | = new line. */
+const hook: Art = ({ f, W, H, u, tall, t }) => {
+  const rows = (f.text ?? "").split("|"), size = (tall ? 140 : 170) * u, k = 1 + 0.12 * Math.exp(-Math.max(0, t) / 3);
+  return (
+    <g transform={`translate(${W / 2},${H * (f.y ?? 0.115)}) scale(${k})`}>
+      {rows.map((r, i) => <Word key={r} x={0} y={i * size * 1.06} size={size} rot={-2} fill={i === rows.length - 1 ? undefined : "#fff"}>{r}</Word>)}
+    </g>
+  );
+};
 const new_skill: Art = ({ W, H, u, tall, t }) => (t < 0 ? null : <g transform={`translate(${W / 2},${H * (tall ? 0.26 : 0.27) - (tall ? 170 : 165) * u}) scale(${pop(t)})`}><Word x={0} y={0} size={78 * u} fill="#fff">NEW SKILL</Word></g>);
 /** The floor turning to water, spreading out from x. */
 const wet: Art = ({ f, x, W, H, S, floor, frame, t }) => {
@@ -417,4 +426,4 @@ const beam: Art = ({ f, x, W, H, S, floor, frame, t }) => {
 };
 const pit_red: Art = ({ x, W, H, floor, S }) => <g stroke={C.ink} strokeWidth={8 * S}><path d={`M${x},${floor + 10 * S} H${W + 20} V${H + 20} H${x - 60 * S}Z`} fill="#a3182c" /><path d={`M${x + 70 * S},${floor + 90 * S} H${W + 20} V${H + 20} H${x + 30 * S}Z`} fill="#4a0a18" /></g>;
 
-export const ART: Record<string, Art> = { goat_peek, two_k, hand, skill_sign, skill_word, new_skill, wet, freeze, move, stage, painting, frame_gold, goose, note, counter, hole, statue, big_door, polisher, trophies, under_door, handle, door_vanish, long_table, punch, night, dim, beam, pit_red };
+export const ART: Record<string, Art> = { goat_peek, two_k, hand, skill_sign, skill_word, new_skill, hook, wet, freeze, move, stage, painting, frame_gold, goose, note, counter, hole, statue, big_door, polisher, trophies, under_door, handle, door_vanish, long_table, punch, night, dim, beam, pit_red };

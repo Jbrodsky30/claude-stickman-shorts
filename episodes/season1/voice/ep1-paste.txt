@@ -1,0 +1,113 @@
+[low, smooth, polite]
+The gate opens when somebody goes in the pit.
+[young, nervous]
+Goes in it? Like, on purpose?
+[low, smooth, polite]
+Lowest level goes.
+[higher, quick, worried]
+Wait. Does gear count?
+[low, smooth, polite]
+Gear counts.
+[relaxed, dry, telling a friend]
+I was in the back, with a mop. I honestly wasn't worried. I'm not on the team. I just clean up after.
+[young, desperate]
+What about him?
+[dry, sinking]
+Eleven months I'd wanted one of those guys to notice me. ... Great.
+[quick, nervous]
+Okay. Can I borrow something? Anybody? A helmet?
+[dry, amused]
+In my city you get one class. Sword, shield, baker, whatever. It picks you when you're sixteen, and you're stuck with it till you die. My best friend got a dragon. I got the lowest one there is.
+[low, smooth, pleased]
+The janitor.
+[higher, hesitant]
+He's a person, though.
+[low, smooth, polite]
+He's staff. It's legal. I checked.
+[flat disbelief]
+He checked. ... Like, ahead of time.
+[wry, a bit rueful]
+See, janitors go in after the fight. This job wanted me to come along. And I thought, oh, nice.
+[quieter, honest]
+I was sixty dollars short that week. Don't pay, and the city takes my brother.
+[lighter, younger, casual]
+I'm full.
+[warm, suspicious]
+You had four bites.
+[lighter, younger]
+Big bites. ... Is it dangerous?
+[warm, breezy]
+It's mopping.
+[lighter, younger, not buying it]
+You're scared of geese. So why's it pay double?
+[a beat too late, careful]
+I didn't ask.
+[lighter, younger]
+Home for dinner?
+[warm, sure of it]
+I'm always home for dinner.
+[fond, embarrassed]
+And I liked Captain Kane. Everybody does. I used to practice his walk.
+[quiet, scared]
+Sir. Please. I've got a little brother.
+[low, smooth, polite]
+What's your name?
+[small]
+Milo.
+[flat]
+Eleven months, and he was the first one who asked.
+[low, smooth, polite]
+And the brother?
+[small]
+Theo.
+[low, smooth, kind]
+I'll look in on him.
+[deadpan, awkward]
+So the mop got stuck. And I'm just kind of hanging there.
+[small, awkward]
+Hi.
+[young, unsure]
+Does that count?
+[low, smooth, polite]
+No.
+Leave him, Nell. He's just a janitor. No one will miss him.
+[straining, scared]
+My brother would!
+[soft, a little dazed]
+They say your whole life goes by. Mine was mostly floors.
+[shaken, then annoyed]
+And the gate opened. Just like he said. ... That's the part that still makes me mad.
+[slower, uneasy]
+They told me the last janitor moved away. ... They said that about the one before him, too.
+[low, tension building]
+So nobody was coming to get me.
+[quick, surprised]
+Staff only. I'm staff! Eleven months, and nobody ever mentioned a door.
+[fast, nervous]
+Come on, come on. Which one is it?
+[whisper]
+Sorry, Theo.
+[stunned, deadpan]
+It was a goat. He ate the lock. Then he ate some of the monster.
+[panicked]
+No, no, no, no!
+[steadier, building]
+I could've run. But somebody had just done that to me, like, five minutes ago. I wasn't doing it to a goat.
+[loud, brave]
+Hey! Put him down!
+[small, amazed]
+What was that?
+[amazed, dry]
+That mop can't get gum off a floor. It just took off half a claw.
+[tired, wry]
+Turns out you pay for that. My arms just quit. I couldn't even pick up the spoon.
+[quieter, uneasy]
+Hundreds of people used to work back here. And in my city, nobody gets to quit. ... So where'd they all go?
+And the last card had my name on it.
+[hushed, picking up speed]
+Okay. I know when a floor's just been mopped. It's kind of my whole thing. And I didn't do this one.
+And that squeak is a bucket with one bad wheel. I'd know it anywhere, because mine does that. ... Mine was upstairs.
+[calling softly]
+Hello? It's okay. I'm staff!
+[very quiet, tender, slow]
+I'd never been late for dinner before. Not once.
