@@ -63,7 +63,7 @@ export const Dining: React.FC<SetProps> = ({ width: W, height: H, ground, frame 
       <defs><linearGradient id="dinW" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#2a1626" /><stop offset="1" stopColor="#6a2b3d" /></linearGradient></defs>
       <rect width={W} height={H} fill="url(#dinW)" stroke="none" />
       {[0.08, 0.31, 0.56, 0.79].map((x) => <g key={x}><rect x={W * x} y={ground * 0.1} width={W * 0.13} height={ground * 0.58} rx={W * 0.06} fill="#1c1a3a" /><path d={`M${W * (x + 0.065)},${ground * 0.1} V${ground * 0.68} M${W * x},${ground * 0.4} h${W * 0.13}`} stroke="#4b3a4e" /></g>)}
-      <circle cx={W * 0.63} cy={ground * 0.25} r={26 * u} fill="#f4efd2" stroke="none" />
+      <circle cx={W * 0.355} cy={ground * 0.3} r={26 * u} fill="#f4efd2" stroke="none" />
       <Glow id="dinG" x={W * 0.52} y={ground * 0.7} r={W * 0.5} color="#ffbe62" strength={0.5 + 0.05 * Math.sin(frame / 4)} />
       <rect y={ground} width={W} height={H - ground} fill="#3a1c2b" />
     </g>

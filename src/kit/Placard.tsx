@@ -10,6 +10,7 @@ export interface PlacardData {
   struck?: string; // this line is crossed out
   ring?: string; // calendar: this day gets a red ring
   stamp?: string; // big ink stamp over it
+  stamp_y?: number; // how far under the middle the stamp sits
 }
 
 export const PLACARD_SIZE = { notice: [640, 420], timecard: [420, 620], paper: [560, 700], board: [900, 560], calendar: [620, 600], sign: [620, 220] } as const;
@@ -33,7 +34,7 @@ export const Placard: React.FC<{ d: PlacardData; u: number; pop: number; stampT:
         const y = top + 210 + i * 88;
         return <g key={day}>{text(day, y, 66, C.ink, -120)}
           {day === d.ring ? <ellipse cx={-120} cy={y - 22} rx={120} ry={46} fill="none" stroke="#c43a3a" strokeWidth={12} /> : null}
-          {lines[i] ? text(lines[i], y - 4, fit(lines[i], 44, 260), "#5b5568", 150) : null}</g>;
+          {lines[i] ? text(lines[i], y - 4, fit(lines[i], 60, 270), C.ink, 150) : null}</g>;
       })}
     </>;
   } else if (d.style === "board") {
@@ -67,7 +68,7 @@ export const Placard: React.FC<{ d: PlacardData; u: number; pop: number; stampT:
       <rect x={-w / 2 + 14} y={top + 16} width={w} height={h} rx={8} fill="#000" opacity={0.3} />
       <rect x={-w / 2} y={top} width={w} height={h} rx={8} fill={PAPER[d.style]} stroke={C.ink} strokeWidth={10} />
       {body}
-      {d.stamp && k ? <g transform={`rotate(-11) scale(${k})`}><rect x={-w * 0.46} y={-58} width={w * 0.92} height={116} rx={12} fill="#ffffff" fillOpacity={0.72} stroke="#1f8f7f" strokeWidth={13} /><text y={32} textAnchor="middle" fontFamily={FONT.caption} fontWeight={900} fontSize={fit(d.stamp, 92, w * 0.74)} fill="#1f8f7f">{d.stamp}</text></g> : null}
+      {d.stamp && k ? <g transform={`translate(0,${d.stamp_y ?? 0}) rotate(-11) scale(${k})`}><rect x={-w * 0.46} y={-58} width={w * 0.92} height={116} rx={12} fill="#ffffff" fillOpacity={0.72} stroke="#1f8f7f" strokeWidth={13} /><text y={32} textAnchor="middle" fontFamily={FONT.caption} fontWeight={900} fontSize={fit(d.stamp, 92, w * 0.74)} fill="#1f8f7f">{d.stamp}</text></g> : null}
     </g>
   );
 };

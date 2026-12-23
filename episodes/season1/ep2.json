@@ -215,11 +215,10 @@
     },
     {
      "who": "milo",
-     "x": 0.62,
+     "x": 0.76,
      "facing": 1,
-     "mood": "scared",
-     "action": "run",
-     "to": 1.2,
+     "mood": "terrified",
+     "action": "panic",
      "hold": "mop"
     }
    ],
@@ -415,11 +414,9 @@
   },
   {
    "set": "square",
-   "framing": "close",
+   "framing": "medium",
    "camera": {
-    "push": 1.18,
-    "shake": 6,
-    "shakeAt": 0.3
+    "push": 1.12
    },
    "characters": [
     {
@@ -430,21 +427,26 @@
      "sleeve": false,
      "then": [
       {
-       "at": 0.35,
+       "at": 0.3,
        "mood": "surprised",
        "action": "raise"
       }
      ]
     }
    ],
-   "seconds": 1.5,
+   "features": [
+    {
+     "type": "crowd"
+    }
+   ],
    "sfx": [
     {
      "name": "breath",
      "at": 0.2,
      "volume": 0.5
     }
-   ]
+   ],
+   "seconds": 1.4
   },
   {
    "set": "square",
@@ -558,7 +560,7 @@
   },
   {
    "set": "closet",
-   "framing": "wide",
+   "framing": "medium",
    "camera": {
     "push": 1.1
    },
@@ -839,15 +841,26 @@
    "features": [
     {
      "type": "painted_door",
-     "x": 0.66,
+     "x": 0.6,
      "at": 0
+    },
+    {
+     "type": "art",
+     "x": 0.83,
+     "name": "goat_peek",
+     "y": 0.33,
+     "at": 0.05,
+     "off": 1.3,
+     "text": "LY",
+     "flag": "left",
+     "layer": "front"
     }
    ],
    "bangs": [
     {
      "text": "MUNCH",
-     "x": 0.68,
-     "y": 0.2,
+     "x": 0.62,
+     "y": 0.14,
      "at": 0.1
     }
    ],
@@ -1254,15 +1267,15 @@
       ],
       [
        0.5,
-       0.53,
-       0.52,
-       90
+       0.5,
+       0.57,
+       86
       ],
       [
        9,
-       0.53,
-       0.52,
-       90
+       0.5,
+       0.57,
+       86
       ]
      ]
     }
@@ -1968,7 +1981,7 @@
   },
   {
    "set": "home",
-   "framing": "wide",
+   "framing": "medium",
    "camera": {
     "push": 1.08
    },
@@ -2321,10 +2334,10 @@
      "scale": 1.3,
      "title": "NOTICE",
      "lines": [
-      "PAY BY",
-      "FRIDAY"
+      "PAY BY FRIDAY"
      ],
-     "struck": "FRIDAY",
+     "struck": "PAY BY FRIDAY",
+     "stamp_y": 105,
      "stamp": "TAKEN IN BY KANE",
      "stamp_at": 0
     }
@@ -2395,7 +2408,7 @@
      "lines": [
       "",
       "",
-      "?",
+      "",
       "TODAY",
       "PAY"
      ]
@@ -2993,37 +3006,23 @@
   },
   {
    "set": "square",
-   "framing": "medium",
+   "framing": "close",
    "camera": {
-    "push": 1.12
+    "push": 1.1
    },
    "characters": [
     {
-     "who": "student_boy",
-     "x": 0.32,
-     "facing": 1,
-     "mood": "worried",
-     "up": 0.22
-    },
-    {
      "who": "student_girl",
-     "x": 0.6,
+     "x": 0.5,
      "facing": -1,
-     "mood": "sad",
-     "up": 0.22,
+     "mood": "worried",
      "then": [
       {
-       "at": "shoes",
-       "action": "flinch"
+       "at": "she's",
+       "action": "flinch",
+       "mood": "sad"
       }
      ]
-    }
-   ],
-   "features": [
-    {
-     "type": "art",
-     "x": 0.05,
-     "name": "stage"
     }
    ],
    "lines": [
@@ -3376,51 +3375,7 @@
      "who": "theo",
      "x": 0.5,
      "facing": -1,
-     "mood": "grin",
-     "then": [
-      {
-       "at": 0.3,
-       "mood": "grin"
-      }
-     ]
-    }
-   ],
-   "features": [
-    {
-     "type": "art",
-     "name": "move",
-     "layer": "front",
-     "kind": "cap",
-     "keys": [
-      [
-       0,
-       0.47,
-       0.32,
-       -8,
-       2.1
-      ],
-      [
-       0.7,
-       0.47,
-       0.32,
-       -8,
-       2.1
-      ],
-      [
-       1.2,
-       0.46,
-       0.02,
-       -14,
-       2.1
-      ],
-      [
-       9,
-       0.46,
-       0.02,
-       -14,
-       2.1
-      ]
-     ]
+     "mood": "grin"
     }
    ],
    "sfx": [
@@ -3582,20 +3537,27 @@
      "facing": -1,
      "mood": "terrified",
      "action": "run",
-     "to": 0.45,
+     "to": 0.6,
      "hold": "mop",
      "sleeve": false,
      "from": 0.8
     },
     {
      "who": "villager4",
-     "x": 0.36,
+     "x": 0.42,
      "facing": 1,
-     "mood": "angry"
+     "mood": "angry",
+     "then": [
+      {
+       "at": 0.45,
+       "action": "flinch",
+       "mood": "angry"
+      }
+     ]
     },
     {
      "who": "villager2",
-     "x": 0.18,
+     "x": 0.2,
      "facing": 1,
      "mood": "angry"
     }
@@ -3603,7 +3565,7 @@
    "bangs": [
     {
      "text": "OOF",
-     "x": 0.42,
+     "x": 0.52,
      "y": 0.2,
      "at": 0.45
     }
@@ -4335,15 +4297,7 @@
      "up": 0.17,
      "cap": "cut",
      "hold": "mop",
-     "sleeve": false,
-     "then": [
-      {
-       "at": "how",
-       "action": "ride",
-       "facing": -1,
-       "mood": "angry"
-      }
-     ]
+     "sleeve": false
     },
     {
      "who": "kane",
@@ -4377,7 +4331,34 @@
       "SAVED"
      ],
      "pause": 0.3
-    },
+    }
+   ]
+  },
+  {
+   "set": "trophy",
+   "framing": "close",
+   "camera": {
+    "push": 1.06,
+    "pan": 1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "angry",
+     "cap": "cut",
+     "sleeve": false
+    }
+   ],
+   "sfx": [
+    {
+     "name": "polisher",
+     "at": 0.0,
+     "volume": 0.3
+    }
+   ],
+   "lines": [
     {
      "speaker": "milo",
      "text": "How many did you throw in?",
@@ -4429,7 +4410,7 @@
   },
   {
    "set": "trophy",
-   "framing": "wide",
+   "framing": "medium",
    "camera": {
     "push": 1.03,
     "pan": 1
@@ -4437,9 +4418,9 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.62,
+     "x": 0.6,
      "facing": 1,
-     "mood": "worried",
+     "mood": "neutral",
      "action": "ride",
      "up": 0.17,
      "cap": "cut",
@@ -4448,7 +4429,7 @@
     },
     {
      "who": "kane",
-     "x": 0.26,
+     "x": 0.42,
      "facing": 1,
      "mood": "neutral",
      "action": "march",
@@ -4458,7 +4439,7 @@
    "features": [
     {
      "type": "art",
-     "x": 0.62,
+     "x": 0.6,
      "name": "polisher",
      "layer": "back"
     }
@@ -4470,7 +4451,7 @@
      "volume": 0.45
     }
    ],
-   "seconds": 1.9
+   "seconds": 1.5
   },
   {
    "set": "trophy",
@@ -4708,7 +4689,7 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.8,
+     "x": 0.86,
      "facing": 1,
      "mood": "surprised",
      "action": "faint",
@@ -4734,7 +4715,7 @@
     },
     {
      "type": "art",
-     "x": 0.5,
+     "x": 0.45,
      "name": "skill_sign",
      "at": 0.3
     },
@@ -4752,13 +4733,13 @@
      "keys": [
       [
        0,
-       0.6,
+       0.64,
        0.05,
        270
       ],
       [
        9,
-       0.6,
+       0.64,
        0.05,
        270
       ]
@@ -4785,7 +4766,7 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.8,
+     "x": 0.86,
      "facing": 1,
      "mood": "surprised",
      "action": "faint",
@@ -4815,7 +4796,7 @@
     },
     {
      "type": "art",
-     "x": 0.5,
+     "x": 0.45,
      "name": "skill_sign",
      "at": 0
     },
@@ -4834,13 +4815,13 @@
      "keys": [
       [
        0,
-       0.6,
+       0.64,
        0.05,
        270
       ],
       [
        9,
-       0.6,
+       0.64,
        0.05,
        270
       ]
@@ -5242,7 +5223,17 @@
      "volume": 0.4
     }
    ],
-   "seconds": 2.0
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "So I locked myself in a closet.",
+     "highlight": [
+      "LOCKED",
+      "CLOSET"
+     ],
+     "pause": 0.9
+    }
+   ]
   },
   {
    "set": "trophy",
@@ -5360,7 +5351,7 @@
    "set": "closet",
    "framing": "close",
    "camera": {
-    "push": 1.06
+    "push": 1.12
    },
    "characters": [],
    "features": [
@@ -5410,13 +5401,46 @@
    "lines": [
     {
      "speaker": "kane",
-     "text": "Your brother just told four hundred people you didn't run.",
+     "text": "Your brother just told four hundred people",
      "highlight": [
       "FOUR",
-      "HUNDRED",
-      "DIDN'T"
+      "HUNDRED"
      ],
      "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "closet",
+   "framing": "close",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "worried",
+     "cap": "cut",
+     "sleeve": false,
+     "then": [
+      {
+       "at": 0.5,
+       "mood": "surprised"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "you didn't run.",
+     "highlight": [
+      "DIDN'T",
+      "RUN"
+     ],
+     "pause": 0.1
     }
    ]
   },
@@ -5688,7 +5712,7 @@
   },
   {
    "set": "closet",
-   "framing": "wide",
+   "framing": "medium",
    "camera": {
     "push": 1.1
    },
@@ -5971,6 +5995,8 @@
     {
      "type": "art",
      "name": "note",
+     "y": 0.52,
+     "scale": 0.8,
      "text": "NO THANK|YOU",
      "flag": "write",
      "at": 0
@@ -6014,6 +6040,7 @@
      "type": "art",
      "x": 0.55,
      "name": "note",
+     "flag": "statement",
      "layer": "front",
      "y": 0.5,
      "scale": 0.2,
@@ -6146,8 +6173,17 @@
    "features": [
     {
      "type": "painted_door",
-     "x": 0.22,
+     "x": 0.2,
      "at": 0
+    },
+    {
+     "type": "art",
+     "x": 0.1,
+     "name": "goat_peek",
+     "y": 0.5,
+     "at": "hungry",
+     "layer": "mid",
+     "scale": 0.9
     },
     {
      "type": "closet_door",
@@ -6958,7 +6994,7 @@
     },
     {
      "type": "art",
-     "x": 0.62,
+     "x": 0.4,
      "name": "skill_sign",
      "at": 0.3
     }
@@ -7026,13 +7062,13 @@
     },
     {
      "type": "art",
-     "x": 0.62,
+     "x": 0.4,
      "name": "wet",
      "at": "wet"
     },
     {
      "type": "art",
-     "x": 0.62,
+     "x": 0.4,
      "name": "skill_sign",
      "at": 0
     },
@@ -7217,7 +7253,15 @@
     "shake": 14,
     "shakeAt": 0.35
    },
-   "characters": [],
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.86,
+     "facing": -1,
+     "mood": "surprised",
+     "action": "sit"
+    }
+   ],
    "features": [
     {
      "type": "art",
@@ -7229,7 +7273,7 @@
    "props": [
     {
      "kind": "bucket",
-     "x": 0.7
+     "x": 0.66
     },
     {
      "kind": "sandwich",
@@ -7240,8 +7284,8 @@
     {
      "text": "CRASH",
      "x": 0.78,
-     "y": 0.2,
-     "at": 0.9
+     "y": 0.24,
+     "at": 0.4
     }
    ],
    "sfx": [
@@ -7252,7 +7296,7 @@
     },
     {
      "name": "crash",
-     "at": 0.9,
+     "at": 0.4,
      "volume": 0.6
     },
     {
@@ -7270,32 +7314,25 @@
   },
   {
    "set": "dining",
-   "framing": "wide",
+   "framing": "close",
    "camera": {
-    "push": 1.05
+    "push": 1.12
    },
    "characters": [
     {
      "who": "theo",
-     "x": 0.18,
+     "x": 0.5,
      "facing": 1,
-     "mood": "neutral",
-     "behind": true
-    },
-    {
-     "who": "kane",
-     "x": 0.84,
-     "facing": -1,
-     "mood": "neutral",
-     "behind": true
+     "mood": "sad",
+     "then": [
+      {
+       "at": 1.1,
+       "mood": "lying"
+      }
+     ]
     }
    ],
    "features": [
-    {
-     "type": "art",
-     "name": "long_table",
-     "layer": "mid"
-    },
     {
      "type": "art",
      "name": "move",
@@ -7304,36 +7341,41 @@
      "keys": [
       [
        0,
-       0.24,
+       0.5,
        0.4,
        0,
-       1.1
-      ]
-     ]
-    },
-    {
-     "type": "art",
-     "name": "move",
-     "layer": "front",
-     "kind": "plate_full",
-     "keys": [
+       1.5
+      ],
       [
-       0,
-       0.74,
+       1.2,
+       0.5,
        0.4,
        0,
-       1.1
+       1.5
+      ],
+      [
+       1.8,
+       0.7,
+       0.4,
+       0,
+       1.5
+      ],
+      [
+       9,
+       0.7,
+       0.4,
+       0,
+       1.5
       ]
      ]
     }
    ],
-   "props": [],
    "seconds": 2.4,
    "sfx": [
     {
      "name": "plate",
-     "at": 0.8,
-     "volume": 0.4
+     "at": 1.2,
+     "volume": 0.5
     }
    ],
    "stamp": "THAT NIGHT"
@@ -7875,7 +7917,7 @@
     },
     {
      "type": "mop_shadow",
-     "x": 0.92,
+     "x": 0.82,
      "at": 1.9,
      "to": 0.4
     }

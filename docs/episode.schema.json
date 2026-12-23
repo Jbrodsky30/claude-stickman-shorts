@@ -1310,6 +1310,9 @@
                   ],
                   "minimum": 0,
                   "description": "When the stamp lands. Seconds into the shot, or one word from this shot's lines"
+                },
+                "stamp_y": {
+                  "type": "number"
                 }
               }
             }
