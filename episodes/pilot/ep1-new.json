@@ -275,6 +275,7 @@
      "x": 0.14,
      "facing": 1,
      "mood": "scared",
+     "hold": "sword",
      "then": [
       {
        "at": 0.35,
@@ -287,6 +288,7 @@
      "x": 0.38,
      "facing": 1,
      "mood": "scared",
+     "hold": "shield",
      "then": [
       {
        "at": 0.75,
@@ -299,6 +301,7 @@
      "x": 0.62,
      "facing": 1,
      "mood": "scared",
+     "hold": "sword",
      "then": [
       {
        "at": 1.15,
@@ -311,6 +314,7 @@
      "x": 0.86,
      "facing": -1,
      "mood": "worried",
+     "hold": "shield",
      "then": [
       {
        "at": 1.65,
@@ -327,25 +331,25 @@
    ],
    "levels": [
     {
-     "name": "FIGHTER",
+     "name": "SWORD CLASS",
      "lv": "LV. 14",
      "who": "student_tall",
      "at": 0.2
     },
     {
-     "name": "FIGHTER",
+     "name": "SHIELD CLASS",
      "lv": "LV. 12",
      "who": "student_small",
      "at": 0.6
     },
     {
-     "name": "FIGHTER",
+     "name": "SWORD CLASS",
      "lv": "LV. 11",
      "who": "student_boy",
      "at": 1.0
     },
     {
-     "name": "FIGHTER",
+     "name": "SHIELD CLASS",
      "lv": "LV. 9",
      "who": "student_girl",
      "at": 1.5,
@@ -786,7 +790,7 @@
    ],
    "levels": [
     {
-     "name": "FIGHTER",
+     "name": "SWORD CLASS",
      "lv": "LV. 11",
      "who": "student_boy",
      "big": true
@@ -837,7 +841,7 @@
    ],
    "levels": [
     {
-     "name": "MILO",
+     "name": "MILO, JANITOR CLASS",
      "lv": "LV. 1",
      "x": 0.5,
      "y": 0.2,
@@ -1079,10 +1083,33 @@
      "mood": "happy"
     },
     {
+     "who": "villager3",
+     "x": 0.48,
+     "facing": -1,
+     "mood": "happy",
+     "then": [
+      {
+       "at": "baker",
+       "hold": "sandwich",
+       "action": "raise"
+      }
+     ]
+    },
+    {
      "who": "milo",
-     "x": 0.76,
+     "x": 0.78,
      "facing": -1,
      "mood": "happy"
+    }
+   ],
+   "levels": [
+    {
+     "name": "BAKER CLASS",
+     "lv": "LV. 3",
+     "x": 0.48,
+     "y": 0.12,
+     "at": "baker",
+     "scale": 1.1
     }
    ],
    "features": [
@@ -1103,10 +1130,10 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "In my city you get one job.",
+     "text": "In my city you get one class. Sword, shield, baker, whatever.",
      "highlight": [
       "ONE",
-      "JOB"
+      "CLASS"
      ],
      "pause": 0.3
     }
@@ -1268,15 +1295,25 @@
    ],
    "levels": [
     {
-     "name": "JANITOR",
+     "name": "JANITOR CLASS",
      "lv": "LV. 1",
      "x": 0.2,
      "y": 0.3,
-     "at": 1.05,
+     "at": "lowest",
      "scale": 1.3
     }
    ],
-   "seconds": 2.2
+   "hold": 0.3,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I got the lowest one there is.",
+     "highlight": [
+      "LOWEST"
+     ],
+     "pause": 1.0
+    }
+   ]
   },
   {
    "set": "cave",
@@ -2763,6 +2800,15 @@
      "at": 1.7
     }
    ],
+   "levels": [
+    {
+     "name": "NELL, SHIELD CLASS",
+     "lv": "LV. 9",
+     "who": "student_girl",
+     "at": 0.15,
+     "until": 1.6
+    }
+   ],
    "seconds": 2.9
   },
   {
@@ -2786,6 +2832,14 @@
     }
    ],
    "lines": [
+    {
+     "speaker": "kane",
+     "text": "Leave him, Nell.",
+     "highlight": [
+      "NELL"
+     ],
+     "pause": 0.3
+    },
     {
      "speaker": "kane",
      "text": "He's just a janitor.",
@@ -3588,7 +3642,7 @@
      "who": "milo",
      "x": 0.42,
      "facing": -1,
-     "mood": "happy",
+     "mood": "scared",
      "action": "push",
      "hold": "keys"
     }
@@ -3621,9 +3675,9 @@
    "lines": [
     {
      "speaker": "milo",
-     "text": "Okay. Doors. I'm great at doors.",
+     "text": "Come on, come on. Which one is it?",
      "highlight": [
-      "GREAT"
+      "WHICH"
      ],
      "pause": 0.2
     }
