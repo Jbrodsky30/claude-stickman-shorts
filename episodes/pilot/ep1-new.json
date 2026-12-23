@@ -1,0 +1,5480 @@
+{
+ "id": "ep001-new",
+ "title": "They Used the Janitor as Monster Bait",
+ "music": "none",
+ "shots": [
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04,
+    "shake": 30,
+    "shakeAt": 0.26
+   },
+   "characters": [
+    {
+     "who": "student_small",
+     "x": 0.13,
+     "facing": 1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": 0.3,
+       "mood": "scared",
+       "facing": 1,
+       "action": "panic"
+      }
+     ]
+    },
+    {
+     "who": "student_tall",
+     "x": 0.27,
+     "facing": 1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": 0.35,
+       "mood": "scared"
+      }
+     ]
+    },
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "neutral"
+    },
+    {
+     "who": "student_girl",
+     "x": 0.73,
+     "facing": -1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": 0.3,
+       "mood": "scared"
+      }
+     ]
+    },
+    {
+     "who": "student_boy",
+     "x": 0.88,
+     "facing": -1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": 0.35,
+       "mood": "scared",
+       "action": "panic"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "gate",
+     "x": 0.5,
+     "at": 0.1
+    },
+    {
+     "type": "lights_out",
+     "at": 0.9
+    }
+   ],
+   "flashes": [
+    {
+     "at": 0.26
+    }
+   ],
+   "bangs": [
+    {
+     "text": "SLAM",
+     "x": 0.5,
+     "y": 0.2,
+     "at": 0.26
+    }
+   ],
+   "seconds": 1.9
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.14,
+    "shake": 8,
+    "shakeAt": 0.3
+   },
+   "characters": [
+    {
+     "who": "thrum",
+     "x": 0.62,
+     "facing": -1,
+     "mood": "neutral",
+     "action": "lurk",
+     "scale": 0.62
+    },
+    {
+     "who": "student_small",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "scared",
+     "scale": 0.95
+    },
+    {
+     "who": "student_tall",
+     "x": 0.08,
+     "facing": 1,
+     "mood": "scared"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.62,
+     "width": 1.05
+    }
+   ],
+   "seconds": 1.7
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "talk",
+     "hold": "watch"
+    },
+    {
+     "who": "student_boy",
+     "x": 0.92,
+     "facing": -1,
+     "mood": "worried",
+     "then": [
+      {
+       "at": "somebody",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.64,
+     "width": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "The gate opens when somebody goes in the pit.",
+     "highlight": [
+      "SOMEBODY",
+      "PIT"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "student_boy",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "scared"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "student_boy",
+     "text": "Goes in it? Like, on purpose?",
+     "highlight": [
+      "PURPOSE"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.05,
+    "punch": 1.12,
+    "punchAt": "goes"
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": "goes",
+       "mood": "smug"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "hold": 0.25,
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Lowest level goes.",
+     "highlight": [
+      "LOWEST",
+      "LEVEL"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.03
+   },
+   "characters": [
+    {
+     "who": "student_tall",
+     "x": 0.14,
+     "facing": 1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": 0.35,
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "student_small",
+     "x": 0.38,
+     "facing": 1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": 0.75,
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "student_boy",
+     "x": 0.62,
+     "facing": 1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": 1.15,
+       "mood": "neutral"
+      }
+     ]
+    },
+    {
+     "who": "student_girl",
+     "x": 0.86,
+     "facing": -1,
+     "mood": "worried",
+     "then": [
+      {
+       "at": 1.65,
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "levels": [
+    {
+     "name": "FIGHTER",
+     "lv": "LV. 14",
+     "who": "student_tall",
+     "at": 0.2
+    },
+    {
+     "name": "FIGHTER",
+     "lv": "LV. 12",
+     "who": "student_small",
+     "at": 0.6
+    },
+    {
+     "name": "FIGHTER",
+     "lv": "LV. 11",
+     "who": "student_boy",
+     "at": 1.0
+    },
+    {
+     "name": "FIGHTER",
+     "lv": "LV. 9",
+     "who": "student_girl",
+     "at": 1.5,
+     "big": true
+    }
+   ],
+   "seconds": 2.5
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "student_girl",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "scared"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "student_girl",
+     "text": "Wait. Does gear count?",
+     "highlight": [
+      "GEAR"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "neutral"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Gear counts.",
+     "highlight": [
+      "GEAR"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1,
+    "shake": 9,
+    "shakeAt": 0
+   },
+   "characters": [
+    {
+     "who": "student_tall",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "angry",
+     "action": "push",
+     "helmets": 1,
+     "then": [
+      {
+       "at": 0.7,
+       "helmets": 0,
+       "action": "run",
+       "to": 0.55,
+       "mood": "scared"
+      },
+      {
+       "at": 1.6,
+       "action": "swing",
+       "mood": "angry"
+      }
+     ]
+    },
+    {
+     "who": "student_small",
+     "x": 0.75,
+     "facing": -1,
+     "mood": "scared",
+     "action": "run",
+     "to": 0.35,
+     "helmets": 1,
+     "then": [
+      {
+       "at": 0.9,
+       "helmets": 0,
+       "action": "panic"
+      }
+     ]
+    },
+    {
+     "who": "student_boy",
+     "x": 0.9,
+     "facing": -1,
+     "mood": "angry",
+     "action": "run",
+     "to": 0.62,
+     "hold": "shield",
+     "helmets": 1,
+     "then": [
+      {
+       "at": 1.1,
+       "hold": "none",
+       "helmets": 0,
+       "action": "panic",
+       "mood": "scared"
+      }
+     ]
+    },
+    {
+     "who": "student_girl",
+     "x": 0.42,
+     "facing": 1,
+     "mood": "angry",
+     "action": "swing",
+     "then": [
+      {
+       "at": 0.7,
+       "helmets": 1
+      },
+      {
+       "at": 0.9,
+       "helmets": 2,
+       "facing": -1
+      },
+      {
+       "at": 1.1,
+       "helmets": 3,
+       "hold": "shield",
+       "facing": 1
+      },
+      {
+       "at": 1.5,
+       "hold2": "shield",
+       "action": "idle"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "kind": "sword",
+     "x": 0.3,
+     "y": 0.9,
+     "at": 0.3,
+     "go": 0.3,
+     "took": 0.7,
+     "to": 0.95,
+     "to_y": 0.35,
+     "angle": 0,
+     "to_angle": 500,
+     "front": true,
+     "scale": 0.9
+    },
+    {
+     "kind": "shield",
+     "x": 0.8,
+     "y": 0.5,
+     "at": 0.6,
+     "until": 1.4,
+     "go": 0.6,
+     "took": 0.7,
+     "to": 0.1,
+     "to_y": 0.9,
+     "angle": 0,
+     "to_angle": -420,
+     "front": true,
+     "scale": 0.8
+    },
+    {
+     "kind": "boot",
+     "x": 0.6,
+     "y": 0.8,
+     "at": 0.9,
+     "go": 0.9,
+     "took": 0.6,
+     "to": 0.2,
+     "to_y": 0.6,
+     "angle": 0,
+     "to_angle": 600,
+     "front": true,
+     "scale": 1.3
+    }
+   ],
+   "bangs": [
+    {
+     "text": "MINE!",
+     "x": 0.24,
+     "y": 0.2,
+     "at": 0.2
+    },
+    {
+     "text": "GIVE IT!",
+     "x": 0.72,
+     "y": 0.26,
+     "at": 0.9
+    }
+   ],
+   "seconds": 2.3
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "student_girl",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "neutral",
+     "helmets": 3,
+     "hold": "shield",
+     "hold2": "shield",
+     "then": [
+      {
+       "at": 1.2,
+       "mood": "happy"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "levels": [
+    {
+     "name": "HELMET",
+     "lv": "LV. 6",
+     "x": 0.66,
+     "y": 0.13,
+     "at": 0.15,
+     "scale": 1.1
+    },
+    {
+     "name": "HELMET",
+     "lv": "LV. 8",
+     "x": 0.33,
+     "y": 0.2,
+     "at": 0.4,
+     "scale": 1.1
+    },
+    {
+     "name": "HELMET",
+     "lv": "LV. 5",
+     "x": 0.7,
+     "y": 0.33,
+     "at": 0.65,
+     "scale": 1.1
+    },
+    {
+     "name": "SHIELD",
+     "lv": "LV. 12",
+     "x": 0.76,
+     "y": 0.6,
+     "at": 0.9,
+     "scale": 1.1
+    },
+    {
+     "name": "SHIELD",
+     "lv": "LV. 10",
+     "x": 0.24,
+     "y": 0.6,
+     "at": 1.1,
+     "scale": 1.1
+    }
+   ],
+   "seconds": 2
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.68,
+     "facing": -1,
+     "mood": "neutral",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "honestly",
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "student_small",
+     "from": 1.1,
+     "facing": -1,
+     "mood": "scared",
+     "action": "run",
+     "to": -0.2,
+     "scale": 0.9
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "kind": "bucket",
+     "x": 0.84
+    },
+    {
+     "kind": "helmet",
+     "x": 0.1,
+     "y": 0.7,
+     "at": 0.8,
+     "go": 0.8,
+     "took": 0.9,
+     "to": 1.1,
+     "to_y": 0.5,
+     "angle": 0,
+     "to_angle": 700,
+     "front": true
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I was in the back, with a mop. I honestly wasn't worried.",
+     "highlight": [
+      "MOP",
+      "WORRIED"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "happy"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I'm not on the team. I just clean up after.",
+     "highlight": [
+      "TEAM",
+      "CLEAN"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "student_boy",
+     "x": 0.34,
+     "facing": 1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": "about",
+       "action": "point"
+      }
+     ]
+    },
+    {
+     "who": "student_girl",
+     "x": 0.1,
+     "facing": 1,
+     "mood": "neutral",
+     "helmets": 3,
+     "hold": "shield"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "levels": [
+    {
+     "name": "FIGHTER",
+     "lv": "LV. 11",
+     "who": "student_boy",
+     "big": true
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "student_boy",
+     "text": "What about him?",
+     "highlight": [
+      "HIM"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "happy",
+     "scale": 0.9,
+     "hold": "mop",
+     "then": [
+      {
+       "at": 0.5,
+       "mood": "neutral"
+      },
+      {
+       "at": 1.3,
+       "mood": "surprised"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "levels": [
+    {
+     "name": "MILO",
+     "lv": "LV. 1",
+     "x": 0.5,
+     "y": 0.2,
+     "at": 0.3,
+     "scale": 1.25
+    },
+    {
+     "name": "MOP",
+     "lv": "LV. 1",
+     "x": 0.72,
+     "y": 0.52,
+     "at": 0.95,
+     "scale": 1.05
+    }
+   ],
+   "seconds": 2.1
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "student_small",
+     "x": 0.08,
+     "facing": 1,
+     "mood": "neutral"
+    },
+    {
+     "who": "student_tall",
+     "x": 0.22,
+     "facing": 1,
+     "mood": "neutral"
+    },
+    {
+     "who": "student_boy",
+     "x": 0.37,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "point"
+    },
+    {
+     "who": "student_girl",
+     "x": 0.52,
+     "facing": 1,
+     "mood": "worried",
+     "helmets": 3
+    },
+    {
+     "who": "milo",
+     "x": 0.86,
+     "facing": -1,
+     "mood": "worried",
+     "hold": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "levels": [
+    {
+     "name": "MILO",
+     "lv": "LV. 1",
+     "who": "milo",
+     "big": true
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Eleven months I'd wanted one of those guys to notice me.",
+     "highlight": [
+      "NOTICE"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.04
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "worried"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "hold": 0.3,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Great.",
+     "highlight": [
+      "GREAT"
+     ],
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.26,
+     "facing": 1,
+     "mood": "worried",
+     "action": "talk",
+     "hold2": "mop"
+    },
+    {
+     "who": "student_girl",
+     "x": 0.72,
+     "facing": -1,
+     "mood": "neutral",
+     "helmets": 3,
+     "hold": "shield",
+     "hold2": "shield",
+     "then": [
+      {
+       "at": "helmet",
+       "facing": 1,
+       "mood": "angry"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Okay. Can I borrow something? Anybody? A helmet?",
+     "highlight": [
+      "BORROW",
+      "ANYBODY",
+      "HELMET"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "student_boy",
+     "x": 0.32,
+     "facing": 1,
+     "mood": "worried",
+     "action": "push",
+     "hold": "spoon",
+     "then": [
+      {
+       "at": 0.8,
+       "hold": "none",
+       "action": "idle"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.66,
+     "facing": -1,
+     "mood": "happy",
+     "hold2": "mop",
+     "then": [
+      {
+       "at": 0.8,
+       "hold": "spoon",
+       "hold2": "mop",
+       "action": "raise",
+       "mood": "neutral"
+      },
+      {
+       "at": 1.6,
+       "mood": "sad"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "levels": [
+    {
+     "name": "SPOON",
+     "lv": "LV. 0",
+     "x": 0.48,
+     "y": 0.16,
+     "at": 0.9,
+     "scale": 1.1
+    }
+   ],
+   "seconds": 2.3
+  },
+  {
+   "set": "hall",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "villager1",
+     "x": 0.24,
+     "facing": 1,
+     "mood": "happy"
+    },
+    {
+     "who": "milo",
+     "x": 0.72,
+     "facing": -1,
+     "mood": "happy"
+    }
+   ],
+   "features": [
+    {
+     "type": "job_light",
+     "x": 0.24
+    }
+   ],
+   "props": [
+    {
+     "kind": "dragon",
+     "x": 0.24,
+     "y": 0.98,
+     "at": 0.9,
+     "scale": 0.9
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "In my city you get one job.",
+     "highlight": [
+      "ONE",
+      "JOB"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "hall",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "villager1",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "happy",
+     "action": "wave"
+    },
+    {
+     "who": "milo",
+     "x": 0.58,
+     "facing": 1,
+     "mood": "happy",
+     "then": [
+      {
+       "at": "stuck",
+       "mood": "worried"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "job_light",
+     "x": 0.58
+    }
+   ],
+   "props": [
+    {
+     "kind": "dragon",
+     "x": 0.2,
+     "y": 0.98,
+     "scale": 0.9
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "They hand it to you at sixteen, and you're stuck with it till you die.",
+     "highlight": [
+      "SIXTEEN",
+      "STUCK",
+      "DIE"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "hall",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "villager1",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "smug",
+     "action": "raise",
+     "hold": "sword"
+    }
+   ],
+   "props": [
+    {
+     "kind": "dragon",
+     "x": 0.5,
+     "y": 0.98,
+     "scale": 1.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "rays",
+     "who": "villager1",
+     "color": "#ffd76a"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "My best friend got a dragon.",
+     "highlight": [
+      "DRAGON"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "hall",
+   "framing": "close",
+   "camera": {
+    "push": 1.05,
+    "shake": 26,
+    "shakeAt": 0.7
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "happy",
+     "then": [
+      {
+       "at": 0.7,
+       "mood": "surprised"
+      },
+      {
+       "at": 1.1,
+       "mood": "sad"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "mop",
+     "x": 1.2,
+     "y": 0.3,
+     "go": 0.5,
+     "took": 0.2,
+     "to": 0.6,
+     "to_y": 0.92,
+     "angle": 120,
+     "to_angle": 188,
+     "front": true
+    }
+   ],
+   "bangs": [
+    {
+     "text": "BONK",
+     "x": 0.76,
+     "y": 0.2,
+     "at": 0.7
+    }
+   ],
+   "seconds": 2
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.07
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "happy"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "The janitor.",
+     "highlight": [
+      "JANITOR"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "student_boy",
+     "x": 0.16,
+     "facing": 1,
+     "mood": "neutral"
+    },
+    {
+     "who": "student_girl",
+     "x": 0.42,
+     "facing": 1,
+     "mood": "worried",
+     "helmets": 3,
+     "hold2": "shield",
+     "then": [
+      {
+       "at": "person",
+       "action": "point"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.8,
+     "facing": -1,
+     "mood": "scared",
+     "hold": "spoon",
+     "hold2": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "student_girl",
+     "text": "He's a person, though.",
+     "highlight": [
+      "PERSON"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "smug"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "He's staff. It's legal. I checked.",
+     "highlight": [
+      "STAFF",
+      "LEGAL",
+      "CHECKED"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.05,
+    "punch": 1.16,
+    "punchAt": "ahead"
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "surprised",
+     "then": [
+      {
+       "at": "like",
+       "mood": "worried"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "hold": 0.7,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "He checked.",
+     "highlight": [
+      "CHECKED"
+     ],
+     "pause": 0.3
+    },
+    {
+     "speaker": "narrator",
+     "text": "Like, ahead of time.",
+     "highlight": [
+      "AHEAD"
+     ],
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "neutral",
+     "hold": "mop"
+    }
+   ],
+   "placards": [
+    {
+     "style": "board",
+     "x": 0.66,
+     "y": 0.52,
+     "scale": 1.0,
+     "title": "JANITOR NEEDED",
+     "lines": [
+      "GO IN WITH",
+      "THE TEAM"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "See, janitors go in after.",
+     "highlight": [
+      "AFTER"
+     ],
+     "pause": 0.3
+    }
+   ],
+   "stamp": "THAT MORNING"
+  },
+  {
+   "set": "cave",
+   "framing": "wide",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.46,
+     "facing": 1,
+     "mood": "smug",
+     "action": "raise",
+     "hold": "sword",
+     "then": [
+      {
+       "at": "everybody",
+       "action": "walk",
+       "to": 1.15
+      }
+     ]
+    },
+    {
+     "who": "villager4",
+     "x": 0.6,
+     "facing": 1,
+     "mood": "happy",
+     "then": [
+      {
+       "at": "everybody",
+       "action": "walk",
+       "to": 1.2
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "from": -0.1,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "walk",
+     "to": 0.3,
+     "hold": "mop",
+     "hold2": "bucket",
+     "then": [
+      {
+       "at": "bucket",
+       "mood": "sad"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "dead_rat",
+     "x": 0.72,
+     "scale": 2.4
+    },
+    {
+     "kind": "slime",
+     "x": 0.5,
+     "scale": 1.1
+    },
+    {
+     "kind": "slime",
+     "x": 0.88,
+     "scale": 1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "The hero kills the thing, everybody goes home, and then it's me and a bucket.",
+     "highlight": [
+      "HOME",
+      "BUCKET"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "framing": "medium",
+   "camera": {
+    "push": 1.03
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "neutral",
+     "hold": "mop"
+    },
+    {
+     "who": "janitor1",
+     "x": 0.4,
+     "facing": 1,
+     "mood": "worried",
+     "then": [
+      {
+       "at": 0.8,
+       "action": "run",
+       "to": 1.2
+      }
+     ]
+    },
+    {
+     "who": "janitor2",
+     "x": 0.56,
+     "facing": -1,
+     "mood": "worried",
+     "then": [
+      {
+       "at": 1.0,
+       "action": "run",
+       "to": 1.2
+      }
+     ]
+    },
+    {
+     "who": "janitor3",
+     "x": 0.72,
+     "facing": -1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": 0.6,
+       "action": "run",
+       "to": 1.2
+      }
+     ]
+    }
+   ],
+   "placards": [
+    {
+     "style": "board",
+     "x": 0.5,
+     "y": 0.2,
+     "scale": 0.62,
+     "title": "JANITOR NEEDED",
+     "lines": [
+      "DOUBLE PAY",
+      "TODAY"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "This job wanted me to come along.",
+     "highlight": [
+      "ALONG"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "framing": "close",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "happy"
+    }
+   ],
+   "hold": 0.3,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And I thought, oh, nice.",
+     "highlight": [
+      "NICE"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.14,
+     "facing": 1,
+     "mood": "worried"
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.34,
+     "scale": 0.9
+    },
+    {
+     "kind": "coins",
+     "x": 0.34,
+     "y": 0.31,
+     "scale": 1.1
+    }
+   ],
+   "placards": [
+    {
+     "style": "notice",
+     "x": 0.68,
+     "y": 0.4,
+     "scale": 1.15,
+     "title": "NOTICE",
+     "lines": [
+      "PAY BY FRIDAY",
+      "OR WE TAKE",
+      "THE BOY"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I was sixty dollars short that week.",
+     "highlight": [
+      "SIXTY",
+      "SHORT"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "framing": "medium",
+   "camera": {
+    "push": 1.14
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.4,
+     "facing": 1,
+     "mood": "happy",
+     "hold": "book"
+    },
+    {
+     "who": "milo",
+     "x": 0.12,
+     "facing": 1,
+     "mood": "sad"
+    }
+   ],
+   "focus": "theo",
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.68,
+     "scale": 0.9
+    }
+   ],
+   "levels": [
+    {
+     "name": "THEO, 15",
+     "lv": "LV. 0",
+     "x": 0.4,
+     "y": 0.2,
+     "at": "brother",
+     "scale": 0.95
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Don't pay, and the city takes my brother.",
+     "highlight": [
+      "CITY",
+      "BROTHER"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "neutral"
+    },
+    {
+     "who": "theo",
+     "x": 0.8,
+     "facing": -1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": 0.9,
+       "action": "push"
+      },
+      {
+       "at": 1.6,
+       "action": "idle",
+       "mood": "happy"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.5,
+     "scale": 1.05
+    },
+    {
+     "kind": "plate_full",
+     "x": 0.62,
+     "y": 0.35,
+     "until": 0.5
+    },
+    {
+     "kind": "plate_half",
+     "x": 0.62,
+     "y": 0.35,
+     "at": 0.5,
+     "go": 0.9,
+     "took": 0.4,
+     "to": 0.4,
+     "to_y": 0.35
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "theo",
+     "text": "I'm full.",
+     "highlight": [
+      "FULL"
+     ],
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "worried"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "You had four bites.",
+     "highlight": [
+      "FOUR"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "framing": "close",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "happy",
+     "then": [
+      {
+       "at": "is",
+       "mood": "worried"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "theo",
+     "text": "Big bites.",
+     "highlight": [
+      "BIG"
+     ],
+     "pause": 0.2
+    },
+    {
+     "speaker": "theo",
+     "text": "Is it dangerous?",
+     "highlight": [
+      "DANGEROUS"
+     ],
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "happy",
+     "action": "raise",
+     "hold": "mop"
+    },
+    {
+     "who": "theo",
+     "x": 0.76,
+     "facing": -1,
+     "mood": "worried"
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.54,
+     "scale": 0.8
+    },
+    {
+     "kind": "plate_half",
+     "x": 0.5,
+     "y": 0.27
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "It's mopping.",
+     "highlight": [
+      "MOPPING"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "neutral"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "theo",
+     "text": "You're scared of geese.",
+     "highlight": [
+      "GEESE"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "village",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12,
+    "shake": 6,
+    "shakeAt": 0.2
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.26,
+     "facing": 1,
+     "mood": "scared",
+     "action": "panic"
+    }
+   ],
+   "props": [
+    {
+     "kind": "goose",
+     "x": 0.9,
+     "go": 0.1,
+     "took": 1.6,
+     "to": 0.56,
+     "scale": 1.25,
+     "front": true
+    }
+   ],
+   "bangs": [
+    {
+     "text": "HONK",
+     "x": 0.7,
+     "y": 0.22,
+     "at": 0.3
+    }
+   ],
+   "hold": 0.4,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Everybody's scared of geese.",
+     "highlight": [
+      "EVERYBODY",
+      "GEESE"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.84,
+     "facing": 1,
+     "mood": "neutral",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "dinner",
+       "facing": -1,
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "theo",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "neutral",
+     "hold": "book"
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.42
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "theo",
+     "text": "Home for dinner?",
+     "highlight": [
+      "DINNER"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "framing": "close",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "happy"
+    }
+   ],
+   "hold": 0.4,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "I'm always home for dinner.",
+     "highlight": [
+      "ALWAYS"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "smug",
+     "action": "walk",
+     "to": 0.5
+    },
+    {
+     "who": "milo",
+     "x": 0.52,
+     "facing": 1,
+     "mood": "scared",
+     "action": "walk",
+     "to": 0.76,
+     "hold2": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 1.0,
+     "width": 0.7
+    }
+   ],
+   "levels": [
+    {
+     "name": "CAPTAIN KANE",
+     "lv": "LV. 90",
+     "who": "kane",
+     "at": 0.3,
+     "big": true
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And I liked Captain Kane. Everybody does.",
+     "highlight": [
+      "KANE",
+      "EVERYBODY"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "framing": "medium",
+   "camera": {
+    "push": 1.03
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.1,
+     "facing": 1,
+     "mood": "smug",
+     "action": "walk",
+     "to": 0.85,
+     "hold": "mop"
+    }
+   ],
+   "hold": 0.3,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I used to practice his walk.",
+     "highlight": [
+      "PRACTICE",
+      "WALK"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "over",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.62,
+     "facing": -1,
+     "mood": "scared",
+     "hold2": "mop"
+    }
+   ],
+   "over": "kane",
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Sir. Please. I've got a little brother.",
+     "highlight": [
+      "PLEASE",
+      "BROTHER"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "happy"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "What's your name?",
+     "highlight": [
+      "NAME"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "worried"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Milo.",
+     "highlight": [
+      "MILO"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "happy"
+    },
+    {
+     "who": "milo",
+     "x": 0.6,
+     "facing": -1,
+     "mood": "sad",
+     "hold2": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.9,
+     "width": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Eleven months, and he was the first one who asked.",
+     "highlight": [
+      "FIRST",
+      "ASKED"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.04
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "happy"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "And the brother?",
+     "highlight": [
+      "BROTHER"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "worried",
+     "then": [
+      {
+       "at": "theo",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Theo.",
+     "highlight": [
+      "THEO"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.05,
+    "punch": 1.14,
+    "punchAt": "him"
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "happy",
+     "then": [
+      {
+       "at": "him",
+       "mood": "smug"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "hold": 0.6,
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "I'll look in on him.",
+     "highlight": [
+      "LOOK"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 30,
+    "shakeAt": 0.25
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.34,
+     "facing": 1,
+     "mood": "smug",
+     "then": [
+      {
+       "at": 0.12,
+       "action": "push"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.47,
+     "facing": -1,
+     "mood": "scared",
+     "hold2": "mop",
+     "then": [
+      {
+       "at": 0.25,
+       "action": "fall"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.68,
+     "width": 0.95
+    }
+   ],
+   "flashes": [
+    {
+     "at": 0.22
+    }
+   ],
+   "seconds": 0.95
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 26,
+    "shakeAt": 0
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "action": "hang"
+    },
+    {
+     "who": "kane",
+     "x": 0.1,
+     "facing": 1,
+     "mood": "neutral"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.5,
+     "width": 0.78
+    }
+   ],
+   "props": [
+    {
+     "kind": "mop",
+     "x": 0.5,
+     "state": "dropped",
+     "y": 0.0,
+     "scale": 1.5,
+     "front": true
+    }
+   ],
+   "bangs": [
+    {
+     "text": "CLACK",
+     "x": 0.5,
+     "y": 0.3,
+     "at": 0.03
+    }
+   ],
+   "flashes": [
+    {
+     "at": 0
+    }
+   ],
+   "seconds": 1.9
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "action": "hang"
+    },
+    {
+     "who": "kane",
+     "x": 0.09,
+     "facing": 1,
+     "mood": "neutral"
+    },
+    {
+     "who": "student_girl",
+     "x": 0.24,
+     "facing": 1,
+     "mood": "worried",
+     "helmets": 3
+    },
+    {
+     "who": "student_boy",
+     "x": 0.77,
+     "facing": -1,
+     "mood": "surprised"
+    },
+    {
+     "who": "student_tall",
+     "x": 0.92,
+     "facing": -1,
+     "mood": "neutral"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.5,
+     "width": 0.85
+    }
+   ],
+   "props": [
+    {
+     "kind": "mop",
+     "x": 0.5,
+     "state": "dropped",
+     "y": 0.0,
+     "scale": 1.5,
+     "front": true
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "So the mop got stuck.",
+     "highlight": [
+      "STUCK"
+     ],
+     "pause": 0.2
+    },
+    {
+     "speaker": "narrator",
+     "text": "And I'm just kind of hanging there.",
+     "highlight": [
+      "HANGING"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.02,
+    "punch": 1.35,
+    "punchAt": 0
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "happy",
+     "action": "hang",
+     "scale": 1.0
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.5,
+     "width": 0.78
+    }
+   ],
+   "props": [
+    {
+     "kind": "mop",
+     "x": 0.5,
+     "state": "dropped",
+     "y": 0.0,
+     "scale": 1.5,
+     "front": true
+    }
+   ],
+   "hold": 0.7,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Hi.",
+     "highlight": [
+      "HI"
+     ],
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "student_boy",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "worried"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "student_boy",
+     "text": "Does that count?",
+     "highlight": [
+      "COUNT"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.03
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "neutral"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "hold": 0.3,
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "No.",
+     "highlight": [
+      "NO"
+     ],
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12,
+    "shake": 24,
+    "shakeAt": 1.7
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.6,
+     "facing": 1,
+     "mood": "scared",
+     "action": "hang",
+     "then": [
+      {
+       "at": 0.7,
+       "mood": "happy",
+       "action": "hang"
+      },
+      {
+       "at": 1.75,
+       "mood": "scared",
+       "action": "hang"
+      }
+     ]
+    },
+    {
+     "who": "student_girl",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "worried",
+     "action": "run",
+     "to": 0.33,
+     "then": [
+      {
+       "at": 0.7,
+       "action": "reach",
+       "mood": "worried"
+      },
+      {
+       "at": 1.75,
+       "mood": "scared"
+      }
+     ]
+    },
+    {
+     "who": "kane",
+     "x": 1.0,
+     "facing": -1,
+     "mood": "angry"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.6,
+     "width": 0.78
+    }
+   ],
+   "props": [
+    {
+     "kind": "shield",
+     "x": 0.12,
+     "at": 0.2,
+     "scale": 0.9
+    },
+    {
+     "kind": "mop",
+     "x": 0.6,
+     "state": "dropped",
+     "y": 0.0,
+     "scale": 1.5,
+     "front": true
+    },
+    {
+     "kind": "sword",
+     "x": 1.1,
+     "y": 0.3,
+     "state": "dropped",
+     "go": 1.5,
+     "took": 0.2,
+     "to": 0.55,
+     "to_y": 0.3,
+     "scale": 1.5,
+     "angle": 180,
+     "front": true
+    }
+   ],
+   "bangs": [
+    {
+     "text": "CLANG",
+     "x": 0.5,
+     "y": 0.24,
+     "at": 1.7
+    }
+   ],
+   "flashes": [
+    {
+     "at": 1.7
+    }
+   ],
+   "seconds": 2.9
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "neutral"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "He's just a janitor.",
+     "highlight": [
+      "JANITOR"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.62,
+     "facing": 1,
+     "mood": "scared",
+     "action": "hang"
+    },
+    {
+     "who": "kane",
+     "x": 0.86,
+     "facing": -1,
+     "mood": "smug"
+    },
+    {
+     "who": "student_girl",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "sad"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.62,
+     "width": 0.78
+    }
+   ],
+   "props": [
+    {
+     "kind": "mop",
+     "x": 0.62,
+     "state": "dropped",
+     "y": 0.0,
+     "scale": 1.5,
+     "front": true
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "No one will miss him.",
+     "highlight": [
+      "MISS"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.02,
+    "punch": 1.3,
+    "punchAt": 0
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "action": "hang"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.5,
+     "width": 0.78
+    }
+   ],
+   "props": [
+    {
+     "kind": "mop",
+     "x": 0.5,
+     "state": "dropped",
+     "y": 0.0,
+     "scale": 1.5,
+     "front": true
+    }
+   ],
+   "hold": 0.2,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "My brother would!",
+     "highlight": [
+      "BROTHER"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": 1.1,
+       "mood": "smug"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "seconds": 1.7
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 14,
+    "shakeAt": 0.7
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.56,
+     "facing": -1,
+     "mood": "scared",
+     "action": "hang",
+     "then": [
+      {
+       "at": 0.85,
+       "action": "drop"
+      }
+     ]
+    },
+    {
+     "who": "kane",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "smug",
+     "then": [
+      {
+       "at": 0.45,
+       "action": "push"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.56,
+     "width": 0.78
+    }
+   ],
+   "props": [
+    {
+     "kind": "mop",
+     "x": 0.56,
+     "state": "dropped",
+     "y": 0.0,
+     "scale": 1.5,
+     "front": true,
+     "go": 0.7,
+     "took": 0.75,
+     "to": 0.58,
+     "to_y": -2.2,
+     "angle": 0,
+     "to_angle": 74
+    }
+   ],
+   "seconds": 1.6
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "action": "tumble",
+     "scale": 1.1
+    }
+   ],
+   "features": [
+    {
+     "type": "shaft",
+     "x": 0.5
+    },
+    {
+     "type": "memories"
+    }
+   ],
+   "hold": 0.3,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "They say your whole life goes by.",
+     "highlight": [
+      "WHOLE",
+      "LIFE"
+     ],
+     "pause": 0.9
+    },
+    {
+     "speaker": "narrator",
+     "text": "Mine was mostly floors.",
+     "highlight": [
+      "FLOORS"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 30,
+    "shakeAt": 0.47
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "action": "land"
+    }
+   ],
+   "props": [
+    {
+     "kind": "mop",
+     "x": 0.8,
+     "y": 1.6,
+     "state": "dropped",
+     "go": 0.7,
+     "took": 0.35,
+     "to": 0.8,
+     "to_y": 0
+    }
+   ],
+   "flashes": [
+    {
+     "at": 0.47
+    }
+   ],
+   "bangs": [
+    {
+     "text": "THUD",
+     "x": 0.5,
+     "y": 0.28,
+     "at": 0.47
+    }
+   ],
+   "seconds": 1.8
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04
+   },
+   "characters": [
+    {
+     "who": "student_small",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": 0.5,
+       "action": "run",
+       "to": 0.8
+      },
+      {
+       "at": 2.0,
+       "action": "hidden"
+      }
+     ]
+    },
+    {
+     "who": "student_tall",
+     "x": 0.16,
+     "facing": 1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": 0.7,
+       "action": "run",
+       "to": 0.8
+      },
+      {
+       "at": 2.3,
+       "action": "hidden"
+      }
+     ]
+    },
+    {
+     "who": "kane",
+     "x": 0.52,
+     "facing": 1,
+     "mood": "smug",
+     "action": "walk",
+     "to": 0.68
+    },
+    {
+     "who": "student_girl",
+     "x": 0.12,
+     "facing": -1,
+     "mood": "sad",
+     "then": [
+      {
+       "at": "said",
+       "facing": 1,
+       "action": "walk",
+       "to": 0.36
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "gate",
+     "x": 0.78,
+     "at": 0,
+     "off": 0.15
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And the gate opened.",
+     "highlight": [
+      "GATE",
+      "OPENED"
+     ],
+     "pause": 0.2
+    },
+    {
+     "speaker": "narrator",
+     "text": "Just like he said.",
+     "highlight": [
+      "SAID"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.42,
+     "facing": 1,
+     "mood": "sad",
+     "action": "sit",
+     "then": [
+      {
+       "at": "mad",
+       "action": "sit",
+       "mood": "angry"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "mop",
+     "x": 0.7,
+     "state": "dropped"
+    },
+    {
+     "kind": "boot",
+     "x": 0.9,
+     "scale": 2
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "That's the part that still makes me mad.",
+     "highlight": [
+      "MAD"
+     ],
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.18,
+     "facing": 1,
+     "mood": "worried",
+     "action": "sit"
+    }
+   ],
+   "props": [
+    {
+     "kind": "boot",
+     "x": 0.44,
+     "scale": 2.4
+    },
+    {
+     "kind": "boot",
+     "x": 0.6,
+     "scale": 2.4
+    },
+    {
+     "kind": "old_badge",
+     "x": 0.84,
+     "scale": 1.35
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "They told me the last janitor moved away.",
+     "highlight": [
+      "LAST",
+      "MOVED"
+     ],
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "wide",
+   "camera": {
+    "push": 1.14
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.16,
+     "facing": 1,
+     "mood": "scared"
+    }
+   ],
+   "props": [
+    {
+     "kind": "boot",
+     "x": 0.29,
+     "scale": 2.3
+    },
+    {
+     "kind": "boot",
+     "x": 0.41,
+     "scale": 2.1
+    },
+    {
+     "kind": "cap",
+     "x": 0.53,
+     "y": 0.06,
+     "scale": 2
+    },
+    {
+     "kind": "boot",
+     "x": 0.65,
+     "scale": 2.4
+    },
+    {
+     "kind": "boot",
+     "x": 0.78,
+     "scale": 2.1
+    },
+    {
+     "kind": "boot",
+     "x": 0.9,
+     "scale": 2.4
+    }
+   ],
+   "hold": 1,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "They said that about the one before him, too.",
+     "highlight": [
+      "BEFORE",
+      "TOO"
+     ],
+     "pause": 0.9
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "wide",
+   "camera": {
+    "push": 1.08,
+    "shake": 16,
+    "shakeAt": 2.4
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.3,
+     "facing": -1,
+     "mood": "sad",
+     "hold": "mop",
+     "then": [
+      {
+       "at": 2.6,
+       "facing": 1,
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "boot",
+     "x": 0.46,
+     "scale": 2
+    },
+    {
+     "kind": "claw",
+     "x": 1.3,
+     "y": 0.62,
+     "scale": 2.7,
+     "at": 1.5,
+     "go": 1.7,
+     "took": 0.9,
+     "to": 0.86,
+     "to_y": 0.62,
+     "front": true
+    }
+   ],
+   "levels": [
+    {
+     "name": "THE THING IN THE PIT",
+     "lv": "LV. 71",
+     "x": 0.72,
+     "y": 0.16,
+     "at": 2.7,
+     "big": true,
+     "scale": 1.2
+    }
+   ],
+   "hold": 1.9,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "So nobody was coming to get me.",
+     "highlight": [
+      "NOBODY"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 30,
+    "shakeAt": 0.62
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop",
+     "then": [
+      {
+       "at": 0.35,
+       "action": "jump",
+       "to": 0.2
+      },
+      {
+       "at": 1.0,
+       "facing": 1
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "boot",
+     "x": 0.54,
+     "scale": 2,
+     "until": 0.6
+    },
+    {
+     "kind": "claw",
+     "x": 1.0,
+     "y": 1.2,
+     "scale": 2.1,
+     "go": 0.3,
+     "took": 0.3,
+     "to": 0.78,
+     "to_y": 0.2,
+     "angle": 0,
+     "to_angle": -14,
+     "front": true
+    }
+   ],
+   "bangs": [
+    {
+     "text": "SMASH",
+     "x": 0.62,
+     "y": 0.24,
+     "at": 0.6
+    }
+   ],
+   "flashes": [
+    {
+     "at": 0.6
+    }
+   ],
+   "seconds": 1.6
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08,
+    "shake": 10,
+    "shakeAt": 1.0
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.74,
+     "facing": 1,
+     "mood": "scared",
+     "action": "walk",
+     "to": 0.42,
+     "hold": "mop",
+     "then": [
+      {
+       "at": 1.05,
+       "action": "idle",
+       "facing": -1,
+       "mood": "surprised"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.24
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 1.12,
+     "y": 0.5,
+     "scale": 1.7,
+     "to": 0.98,
+     "front": true
+    }
+   ],
+   "bangs": [
+    {
+     "text": "BONK",
+     "x": 0.42,
+     "y": 0.2,
+     "at": 1.0
+    }
+   ],
+   "seconds": 1.7
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.68,
+     "facing": -1,
+     "mood": "surprised",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "i'm",
+       "mood": "happy",
+       "action": "raise"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.32
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Staff only. I'm staff!",
+     "highlight": [
+      "STAFF"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "angry"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Eleven months, and nobody ever mentioned a door.",
+     "highlight": [
+      "NOBODY",
+      "DOOR"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 10,
+    "shakeAt": 0.9
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.42,
+     "facing": -1,
+     "mood": "happy",
+     "action": "push",
+     "hold": "keys"
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.18
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 1.06,
+     "y": 0.5,
+     "scale": 1.8,
+     "to": 0.86,
+     "front": true
+    }
+   ],
+   "levels": [
+    {
+     "name": "THE THING IN THE PIT",
+     "lv": "LV. 71",
+     "x": 0.82,
+     "y": 0.14,
+     "big": true
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Okay. Doors. I'm great at doors.",
+     "highlight": [
+      "GREAT"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1,
+    "shake": 20,
+    "shakeAt": 0.8
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.42,
+     "facing": -1,
+     "mood": "scared",
+     "action": "push",
+     "hold": "keys",
+     "then": [
+      {
+       "at": 0.8,
+       "action": "push",
+       "hold": "none"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.18
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.88,
+     "y": 0.5,
+     "scale": 1.9,
+     "to": 0.74,
+     "front": true
+    },
+    {
+     "kind": "keys",
+     "x": 0.5,
+     "state": "dropped",
+     "at": 0.9
+    }
+   ],
+   "bangs": [
+    {
+     "text": "SNAP",
+     "x": 0.4,
+     "y": 0.24,
+     "at": 0.8
+    }
+   ],
+   "seconds": 1.6
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.16
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.42,
+     "facing": 1,
+     "mood": "sad",
+     "action": "flinch"
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 1.2,
+     "y": 0.6,
+     "scale": 1.1,
+     "to": 0.9,
+     "front": true
+    }
+   ],
+   "hold": 0.5,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Sorry, Theo.",
+     "highlight": [
+      "THEO"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 26,
+    "shakeAt": 1.8
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.38,
+     "facing": -1,
+     "mood": "scared",
+     "hold": "mop",
+     "then": [
+      {
+       "at": 1.8,
+       "facing": 1,
+       "mood": "surprised"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.17,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "hidden",
+     "tag": "STAFF",
+     "then": [
+      {
+       "at": 0.75,
+       "action": "idle"
+      },
+      {
+       "at": 0.95,
+       "action": "run",
+       "to": 0.6
+      },
+      {
+       "at": 1.7,
+       "action": "eat",
+       "target": "talon",
+       "mood": "angry"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.17,
+     "at": 0.6,
+     "off": 0.3
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.98,
+     "y": 0.42,
+     "scale": 1.6,
+     "until": 2.4
+    },
+    {
+     "kind": "claw",
+     "x": 0.98,
+     "y": 0.42,
+     "scale": 1.6,
+     "at": 2.4,
+     "go": 2.4,
+     "took": 0.5,
+     "to": 1.5,
+     "to_y": 0.7
+    },
+    {
+     "kind": "talon",
+     "x": 0.74,
+     "y": 0.5,
+     "at": 1.7
+    }
+   ],
+   "bangs": [
+    {
+     "text": "CRUNCH",
+     "x": 0.3,
+     "y": 0.22,
+     "at": 0.3
+    },
+    {
+     "text": "CHOMP",
+     "x": 0.66,
+     "y": 0.2,
+     "at": 1.8
+    }
+   ],
+   "flashes": [
+    {
+     "at": 0.3
+    },
+    {
+     "at": 1.8,
+     "color": "#fff3b0"
+    }
+   ],
+   "seconds": 3.3
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.24,
+     "facing": 1,
+     "mood": "surprised",
+     "hold": "mop"
+    },
+    {
+     "who": "nibs",
+     "x": 0.64,
+     "facing": -1,
+     "mood": "neutral",
+     "hold": "talon",
+     "tag": "STAFF"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "It was a goat. He ate the lock.",
+     "highlight": [
+      "GOAT",
+      "LOCK"
+     ],
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.45,
+     "facing": -1,
+     "mood": "neutral",
+     "scale": 1.25,
+     "hold": "talon",
+     "tag": "STAFF"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Then he ate some of the monster.",
+     "highlight": [
+      "MONSTER"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "neutral",
+     "hold": "talon",
+     "tag": "STAFF"
+    },
+    {
+     "who": "milo",
+     "x": 0.12,
+     "facing": 1,
+     "mood": "worried",
+     "hold": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "goat_shadow",
+     "x": 0.44,
+     "at": "cause"
+    }
+   ],
+   "hold": 0.8,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "On the accident report, under cause, I put \"goat.\"",
+     "highlight": [
+      "ACCIDENT",
+      "GOAT"
+     ],
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 28,
+    "shakeAt": 1.0
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.1,
+     "facing": 1,
+     "mood": "scared",
+     "action": "run",
+     "to": 0.52,
+     "hold": "mop"
+    },
+    {
+     "who": "nibs",
+     "x": 0.05,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "run",
+     "to": 0.26,
+     "hold": "talon",
+     "tag": "STAFF"
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 1.3,
+     "y": 0.42,
+     "scale": 1.9,
+     "go": 0.8,
+     "took": 0.25,
+     "to": 0.92,
+     "to_y": 0.42,
+     "front": true
+    }
+   ],
+   "bangs": [
+    {
+     "text": "SMASH",
+     "x": 0.8,
+     "y": 0.18,
+     "at": 1.0
+    }
+   ],
+   "flashes": [
+    {
+     "at": 1.0
+    }
+   ],
+   "seconds": 1.6
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08,
+    "shake": 8,
+    "shakeAt": 0
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "scared",
+     "action": "grabbed",
+     "hold2": "mop"
+    },
+    {
+     "who": "nibs",
+     "x": 0.14,
+     "facing": 1,
+     "mood": "worried",
+     "hold": "talon",
+     "tag": "STAFF"
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.72,
+     "y": 0.52,
+     "scale": 1.7,
+     "to": 0.8,
+     "front": true
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "No, no, no, no!",
+     "highlight": [
+      "NO"
+     ],
+     "pause": 0.1
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 20,
+    "shakeAt": 0.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "scared",
+     "sleeve": false,
+     "then": [
+      {
+       "at": 0.15,
+       "action": "slip"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.18,
+     "facing": 1,
+     "mood": "worried",
+     "hold": "talon",
+     "tag": "STAFF"
+    }
+   ],
+   "props": [
+    {
+     "kind": "sleeve",
+     "x": 0.62,
+     "y": 0.62,
+     "scale": 1.3,
+     "front": true
+    },
+    {
+     "kind": "claw",
+     "x": 0.82,
+     "y": 0.5,
+     "scale": 1.7,
+     "to": 0.92,
+     "front": true
+    }
+   ],
+   "bangs": [
+    {
+     "text": "RRRIP",
+     "x": 0.5,
+     "y": 0.2,
+     "at": 0.1
+    }
+   ],
+   "flashes": [
+    {
+     "at": 0.1
+    }
+   ],
+   "seconds": 1.5
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 18,
+    "shakeAt": 0.2
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.46,
+     "facing": -1,
+     "mood": "worried",
+     "action": "grabbed",
+     "hold": "talon",
+     "tag": "STAFF"
+    },
+    {
+     "who": "milo",
+     "x": 0.13,
+     "facing": 1,
+     "mood": "scared",
+     "action": "sit",
+     "sleeve": false
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 1.1,
+     "y": 0.36,
+     "scale": 1.7,
+     "go": 0,
+     "took": 0.25,
+     "to": 0.68,
+     "to_y": 0.36,
+     "front": true
+    }
+   ],
+   "seconds": 1.4
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "scared",
+     "sleeve": false,
+     "then": [
+      {
+       "at": "but",
+       "mood": "sad"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I could've run.",
+     "highlight": [
+      "RUN"
+     ],
+     "pause": 0.4
+    },
+    {
+     "speaker": "narrator",
+     "text": "But somebody had just done that to me, like, five minutes ago.",
+     "highlight": [
+      "SOMEBODY",
+      "FIVE"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "worried",
+     "action": "grabbed",
+     "hold": "talon",
+     "tag": "STAFF"
+    },
+    {
+     "who": "milo",
+     "x": 0.14,
+     "facing": 1,
+     "mood": "angry",
+     "sleeve": false,
+     "hold": "mop"
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.72,
+     "y": 0.36,
+     "scale": 1.7,
+     "to": 0.78,
+     "front": true
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I wasn't doing it to a goat.",
+     "highlight": [
+      "GOAT"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08,
+    "shake": 10,
+    "shakeAt": 0
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "angry",
+     "action": "point",
+     "hold2": "mop",
+     "sleeve": false
+    },
+    {
+     "who": "nibs",
+     "x": 0.62,
+     "facing": -1,
+     "mood": "worried",
+     "action": "grabbed",
+     "hold": "talon",
+     "tag": "STAFF"
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.84,
+     "y": 0.36,
+     "scale": 1.7,
+     "to": 0.88,
+     "front": true
+    }
+   ],
+   "levels": [
+    {
+     "name": "MILO",
+     "lv": "LV. 1",
+     "who": "milo",
+     "at": 0.2
+    },
+    {
+     "name": "THE THING",
+     "lv": "LV. 71",
+     "x": 0.84,
+     "y": 0.14,
+     "at": 0.5,
+     "big": true,
+     "scale": 1.2
+    }
+   ],
+   "hold": 0.3,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Hey! Put him down!",
+     "highlight": [
+      "DOWN"
+     ],
+     "pause": 0.1
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "neutral",
+     "scale": 1.1,
+     "hold": "talon",
+     "tag": "STAFF",
+     "then": [
+      {
+       "at": 0.5,
+       "hold": "none"
+      }
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "type": "glow",
+     "who": "nibs",
+     "at": 0.8,
+     "color": "#5fe3d0"
+    }
+   ],
+   "seconds": 1.6
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "surprised",
+     "sleeve": false,
+     "hold": "mop",
+     "then": [
+      {
+       "at": 0.8,
+       "action": "raise",
+       "mood": "angry"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.76,
+     "facing": -1,
+     "mood": "neutral",
+     "tag": "STAFF"
+    }
+   ],
+   "effects": [
+    {
+     "type": "glow",
+     "who": "nibs",
+     "at": 0,
+     "color": "#5fe3d0"
+    },
+    {
+     "type": "trail",
+     "who": "nibs",
+     "to": "milo",
+     "at": 0.1
+    },
+    {
+     "type": "glow",
+     "who": "milo",
+     "at": 0.2,
+     "color": "#5fe3d0"
+    },
+    {
+     "type": "rays",
+     "who": "milo",
+     "at": 0.8,
+     "color": "#5fe3d0"
+    }
+   ],
+   "levels": [
+    {
+     "name": "MOP",
+     "lv": "LV. 1",
+     "x": 0.18,
+     "y": 0.2,
+     "roll": 0.4,
+     "scale": 1.25
+    }
+   ],
+   "seconds": 2.2
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 30,
+    "shakeAt": 0.5
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.28,
+     "facing": 1,
+     "mood": "angry",
+     "action": "swing",
+     "sleeve": false,
+     "hold": "mop",
+     "then": [
+      {
+       "at": 1.2,
+       "action": "idle",
+       "mood": "surprised"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.6,
+     "facing": -1,
+     "mood": "worried",
+     "action": "grabbed",
+     "tag": "STAFF",
+     "then": [
+      {
+       "at": 0.5,
+       "action": "idle",
+       "mood": "neutral"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.84,
+     "y": 0.36,
+     "scale": 1.7,
+     "until": 0.5,
+     "front": true
+    },
+    {
+     "kind": "claw_cut",
+     "x": 0.72,
+     "y": 0.42,
+     "scale": 1.7,
+     "at": 0.5,
+     "go": 1.0,
+     "took": 0.6,
+     "to": 1.5
+    },
+    {
+     "kind": "puddle",
+     "x": 0.8,
+     "at": 0.5
+    }
+   ],
+   "effects": [
+    {
+     "type": "glow",
+     "who": "milo",
+     "color": "#5fe3d0"
+    },
+    {
+     "type": "rays",
+     "who": "milo",
+     "at": 0.5,
+     "color": "#5fe3d0"
+    }
+   ],
+   "bangs": [
+    {
+     "text": "WIPE",
+     "x": 0.62,
+     "y": 0.2,
+     "at": 0.5
+    }
+   ],
+   "flashes": [
+    {
+     "at": 0.5,
+     "color": "#d8fff8"
+    }
+   ],
+   "seconds": 2
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "surprised",
+     "sleeve": false,
+     "hold": "mop"
+    },
+    {
+     "who": "nibs",
+     "x": 0.72,
+     "facing": -1,
+     "mood": "neutral",
+     "tag": "STAFF"
+    }
+   ],
+   "levels": [
+    {
+     "name": "MOP",
+     "lv": "LV. 1",
+     "x": 0.3,
+     "y": 0.13,
+     "roll": 0,
+     "roll_end": 0.5,
+     "end": "LV. 1"
+    }
+   ],
+   "bangs": [
+    {
+     "text": "BUUURP",
+     "x": 0.7,
+     "y": 0.26,
+     "at": "that"
+    }
+   ],
+   "hold": 0.9,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "What was that?",
+     "highlight": [
+      "THAT"
+     ],
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "surprised",
+     "action": "raise",
+     "sleeve": false,
+     "hold": "mop"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "That mop can't get gum off a floor.",
+     "highlight": [
+      "GUM"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "smug",
+     "sleeve": false
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "It just took off half a claw.",
+     "highlight": [
+      "HALF",
+      "CLAW"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 12,
+    "shakeAt": "arms"
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "happy",
+     "hold": "mop",
+     "sleeve": false,
+     "then": [
+      {
+       "at": "my",
+       "action": "limp",
+       "mood": "surprised",
+       "hold": "none"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "mop",
+     "x": 0.76,
+     "state": "dropped",
+     "at": "my"
+    },
+    {
+     "kind": "spoon",
+     "x": 0.3,
+     "scale": 1.6,
+     "at": "my"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Turns out you pay for that.",
+     "highlight": [
+      "PAY"
+     ],
+     "pause": 0.3
+    },
+    {
+     "speaker": "narrator",
+     "text": "My arms just quit.",
+     "highlight": [
+      "QUIT"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.14
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "sad",
+     "action": "limp",
+     "sleeve": false
+    }
+   ],
+   "props": [
+    {
+     "kind": "spoon",
+     "x": 0.56,
+     "scale": 2.2
+    },
+    {
+     "kind": "mop",
+     "x": 0.84,
+     "state": "dropped"
+    }
+   ],
+   "hold": 0.3,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I couldn't even pick up the spoon.",
+     "highlight": [
+      "SPOON"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08,
+    "shake": 12,
+    "shakeAt": 0.3
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "scared",
+     "action": "limp",
+     "sleeve": false
+    },
+    {
+     "who": "nibs",
+     "x": 0.12,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "sleep",
+     "tag": "STAFF",
+     "scale": 0.9
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.7,
+     "gone": 0.9
+    }
+   ],
+   "seconds": 2.2
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.14,
+     "facing": 1,
+     "mood": "worried",
+     "action": "limp",
+     "sleeve": false
+    }
+   ],
+   "features": [
+    {
+     "type": "time_rack",
+     "x": 0.62
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Hundreds of people used to work back here.",
+     "highlight": [
+      "HUNDREDS"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "worried",
+     "sleeve": false,
+     "then": [
+      {
+       "at": "so",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And in my city, nobody gets to quit.",
+     "highlight": [
+      "NOBODY",
+      "QUIT"
+     ]
+    },
+    {
+     "speaker": "narrator",
+     "text": "So where'd they all go?",
+     "highlight": [
+      "WHERE"
+     ],
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.24,
+     "facing": 1,
+     "mood": "worried",
+     "sleeve": false,
+     "then": [
+      {
+       "at": "name",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "placards": [
+    {
+     "style": "timecard",
+     "x": 0.7,
+     "y": 0.42,
+     "scale": 1.25,
+     "title": "MILO",
+     "at": "last"
+    }
+   ],
+   "hold": 1.2,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And the last card had my name on it.",
+     "highlight": [
+      "NAME"
+     ],
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "wide",
+   "camera": {
+    "push": 1.08,
+    "shake": 14,
+    "shakeAt": 1.8
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.3,
+     "facing": -1,
+     "mood": "worried",
+     "action": "limp",
+     "sleeve": false,
+     "then": [
+      {
+       "at": 0.7,
+       "facing": 1,
+       "mood": "scared",
+       "action": "limp"
+      },
+      {
+       "at": 1.4,
+       "action": "fall"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.12,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "sleep",
+     "scale": 0.9,
+     "tag": "STAFF"
+    }
+   ],
+   "props": [
+    {
+     "kind": "puddle",
+     "x": 0.42
+    },
+    {
+     "kind": "puddle",
+     "x": 0.62
+    },
+    {
+     "kind": "puddle",
+     "x": 0.82
+    }
+   ],
+   "features": [
+    {
+     "type": "sign_door",
+     "x": 0.6,
+     "text": "LOCKED"
+    },
+    {
+     "type": "lights_out",
+     "at": 0.4
+    }
+   ],
+   "bangs": [
+    {
+     "text": "SQUEAK",
+     "x": 0.82,
+     "y": 0.34,
+     "at": 0.4
+    }
+   ],
+   "seconds": 2.4
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.24,
+     "facing": 1,
+     "mood": "surprised",
+     "action": "sit",
+     "sleeve": false
+    }
+   ],
+   "props": [
+    {
+     "kind": "puddle",
+     "x": 0.5
+    },
+    {
+     "kind": "puddle",
+     "x": 0.76
+    }
+   ],
+   "features": [
+    {
+     "type": "sign_door",
+     "x": 0.92,
+     "text": "LOCKED"
+    },
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Okay. I know when a floor's just been mopped. It's kind of my whole thing.",
+     "highlight": [
+      "MOPPED",
+      "THING"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "sleeve": false
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And I didn't do this one.",
+     "highlight": [
+      "DIDN'T"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "scared",
+     "action": "limp",
+     "sleeve": false
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "sign_door",
+     "x": 0.56,
+     "text": "LOCKED"
+    }
+   ],
+   "bangs": [
+    {
+     "text": "SQUEAK",
+     "x": 0.82,
+     "y": 0.34,
+     "at": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And that squeak is a bucket with one bad wheel.",
+     "highlight": [
+      "SQUEAK",
+      "WHEEL"
+     ],
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.12,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "walk",
+     "to": 0.4,
+     "hold": "mop",
+     "then": [
+      {
+       "at": "does",
+       "action": "idle",
+       "mood": "sad"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "wheel_bucket",
+     "x": 0.4,
+     "to": 0.72,
+     "scale": 1.5
+    }
+   ],
+   "bangs": [
+    {
+     "text": "SQUEAK",
+     "x": 0.66,
+     "y": 0.4,
+     "at": "mine"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I'd know it anywhere, because mine does that.",
+     "highlight": [
+      "ANYWHERE",
+      "MINE"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "camera": {
+    "push": 1.05,
+    "punch": 1.14,
+    "punchAt": "upstairs"
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "worried",
+     "sleeve": false,
+     "then": [
+      {
+       "at": "upstairs",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "hold": 0.5,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Mine was upstairs.",
+     "highlight": [
+      "UPSTAIRS"
+     ],
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "scared",
+     "action": "limp",
+     "sleeve": false
+    }
+   ],
+   "features": [
+    {
+     "type": "sign_door",
+     "x": 0.86,
+     "text": "LOCKED"
+    },
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Hello? It's okay. I'm staff!",
+     "highlight": [
+      "OKAY",
+      "STAFF"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "wide",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "scared",
+     "action": "limp",
+     "sleeve": false
+    },
+    {
+     "who": "nibs",
+     "x": 0.08,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "sleep",
+     "scale": 0.9,
+     "tag": "STAFF"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "sign_door",
+     "x": 0.5,
+     "text": "LOCKED"
+    }
+   ],
+   "seconds": 2.6
+  },
+  {
+   "set": "backend",
+   "framing": "wide",
+   "camera": {
+    "push": 1.0,
+    "shake": 8,
+    "shakeAt": 0.2
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "scared",
+     "action": "limp",
+     "sleeve": false
+    },
+    {
+     "who": "nibs",
+     "x": 0.08,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "sleep",
+     "scale": 0.9,
+     "tag": "STAFF"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "sign_door",
+     "x": 0.5,
+     "text": "LOCKED"
+    },
+    {
+     "type": "mop_shadow",
+     "x": 0.84,
+     "at": 0.2,
+     "to": 0.9
+    }
+   ],
+   "bangs": [
+    {
+     "text": "SQUEAK",
+     "x": 0.82,
+     "y": 0.2,
+     "at": 0.2
+    },
+    {
+     "text": "SQUEAK",
+     "x": 0.7,
+     "y": 0.42,
+     "at": 1
+    },
+    {
+     "text": "SQUEAK",
+     "x": 0.45,
+     "y": 0.2,
+     "at": 1.6
+    }
+   ],
+   "seconds": 2.4
+  },
+  {
+   "set": "home",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.78,
+     "facing": -1,
+     "mood": "worried",
+     "then": [
+      {
+       "at": 0.7,
+       "action": "push"
+      },
+      {
+       "at": 1.4,
+       "action": "idle"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "chair",
+     "x": 0.2
+    },
+    {
+     "kind": "table",
+     "x": 0.46
+    },
+    {
+     "kind": "plate_half",
+     "x": 0.6,
+     "y": 0.35,
+     "go": 0.7,
+     "took": 0.4,
+     "to": 0.34,
+     "to_y": 0.35
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I'd never been late for dinner before.",
+     "highlight": [
+      "NEVER",
+      "LATE"
+     ],
+     "pause": 1.6
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "framing": "close",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "sad"
+    }
+   ],
+   "hold": 0.6,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Not once.",
+     "highlight": [
+      "ONCE"
+     ],
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "camera": {
+    "push": 1.2
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "sleeve": false,
+     "then": [
+      {
+       "at": 1,
+       "action": "flinch",
+       "mood": "sad"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "seconds": 1.9
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "mop_shadow",
+     "x": 0.5
+    }
+   ],
+   "outro": "Full story in bio",
+   "outro_at": 2,
+   "seconds": 5.5
+  }
+ ]
+}

@@ -249,5 +249,5 @@ export const Gate: React.FC<{ x: number; floor: number; s: number; t: number; up
 
 /** The lamps die one after the other: the place gets darker in three steps. t = seconds since the first one went out. */
 export const LightsOut: React.FC<{ W: number; H: number; t: number }> = ({ W, H, t }) => (
-  <rect x={-W} y={-H} width={W * 3} height={H * 3} fill="#07050d" opacity={t < 0 ? 0 : t < 0.35 ? 0.22 : t < 0.7 ? 0.42 : 0.6} />
+  <rect x={-W} y={-H} width={W * 3} height={H * 3} fill="#07050d" opacity={t < 0 ? 0 : t < 0.35 ? 0.16 : t < 0.7 ? 0.32 : 0.46} />
 );

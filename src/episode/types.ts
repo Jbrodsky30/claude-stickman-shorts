@@ -6,7 +6,7 @@ import type { PropName } from "../kit/Props";
 export type Mood = "neutral" | "happy" | "sad" | "angry" | "worried" | "surprised" | "smug" | "scared" | "lying";
 export type Action =
   | "idle" | "walk" | "run" | "wave" | "raise" | "point" | "talk"
-  | "push" | "swing" | "hit" | "kneel" | "sit" | "slip" | "faint" | "fall" | "tumble" | "panic" | "land" | "climb" | "eat" | "roar" | "rise" | "lurk" | "limp" | "jump" | "sleep" | "grabbed" | "flinch" | "grip" | "hidden" | "hang" | "reach";
+  | "push" | "swing" | "hit" | "kneel" | "sit" | "slip" | "faint" | "fall" | "tumble" | "panic" | "land" | "climb" | "eat" | "roar" | "rise" | "lurk" | "limp" | "jump" | "sleep" | "grabbed" | "flinch" | "grip" | "hidden" | "hang" | "drop" | "reach";
 export type SetName = "village" | "hall" | "plain" | "home" | "cave" | "backend" | "ward" | "pit" | "closet" | "office";
 export type Framing = "wide" | "medium" | "close" | "over";
 export type Theme = "gold" | "teal" | "red";
@@ -57,6 +57,7 @@ export interface PropCue {
   took?: number; // with go: seconds the slide takes, default 0.35
   to_y?: number; // height at the end of the slide
   angle?: number; // degrees
+  to_angle?: number; // degrees at the end of the slide
   front?: boolean; // drawn in front of the characters
   state?: "whole" | "dropped" | "broken";
 }

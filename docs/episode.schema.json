@@ -195,7 +195,8 @@
                     "grabbed",
                     "flinch",
                     "hang",
-                    "reach"
+                    "reach",
+                    "drop"
                   ],
                   "default": "idle",
                   "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. tumble = falling through the air the whole shot, use with the shaft feature. panic = both hands on his head. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar, rise (out of the pit) and lurk (only the head shows over the edge of the pit) = thrum. limp = both arms hang useless. jump = hops to `to`. flinch = eyes squeezed shut. sleep (on his back, snoring) and grabbed (held up by the claw, upside down) = nibs only."
@@ -250,7 +251,8 @@
                     "helmet",
                     "spoon",
                     "old_badge",
-                    "sleeve"
+                    "sleeve",
+                    "goose"
                   ],
                   "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
                 },
@@ -321,7 +323,8 @@
                     "helmet",
                     "spoon",
                     "old_badge",
-                    "sleeve"
+                    "sleeve",
+                    "goose"
                   ],
                   "description": "In the front hand"
                 },
@@ -370,7 +373,8 @@
                     "helmet",
                     "spoon",
                     "old_badge",
-                    "sleeve"
+                    "sleeve",
+                    "goose"
                   ],
                   "description": "In the other hand"
                 },
@@ -440,7 +444,8 @@
                           "grabbed",
                           "flinch",
                           "hang",
-                          "reach"
+                          "reach",
+                          "drop"
                         ],
                         "default": "idle",
                         "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. tumble = falling through the air the whole shot, use with the shaft feature. panic = both hands on his head. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar, rise (out of the pit) and lurk (only the head shows over the edge of the pit) = thrum. limp = both arms hang useless. jump = hops to `to`. flinch = eyes squeezed shut. sleep (on his back, snoring) and grabbed (held up by the claw, upside down) = nibs only."
@@ -495,7 +500,8 @@
                           "helmet",
                           "spoon",
                           "old_badge",
-                          "sleeve"
+                          "sleeve",
+                          "goose"
                         ],
                         "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
                       },
@@ -566,7 +572,8 @@
                           "helmet",
                           "spoon",
                           "old_badge",
-                          "sleeve"
+                          "sleeve",
+                          "goose"
                         ],
                         "description": "In the front hand"
                       },
@@ -615,7 +622,8 @@
                           "helmet",
                           "spoon",
                           "old_badge",
-                          "sleeve"
+                          "sleeve",
+                          "goose"
                         ],
                         "description": "In the other hand"
                       },
@@ -690,7 +698,8 @@
                     "helmet",
                     "spoon",
                     "old_badge",
-                    "sleeve"
+                    "sleeve",
+                    "goose"
                   ]
                 },
                 "x": {
@@ -755,6 +764,9 @@
                   "type": "number"
                 },
                 "angle": {
+                  "type": "number"
+                },
+                "to_angle": {
                   "type": "number"
                 }
               }

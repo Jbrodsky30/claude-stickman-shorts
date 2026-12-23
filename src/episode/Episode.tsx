@@ -160,7 +160,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
   const draw = ({ c, i, a, s, x, y, headTop, chest }: (typeof chars)[number]) => {
     if (a.hidden) return null;
     const talking = speaking === c.who;
-    const inPit = pit && ["fall", "climb", "rise", "lurk", "hang"].includes(a.action);
+    const inPit = pit && ["fall", "climb", "rise", "lurk", "hang", "drop"].includes(a.action);
     const shadowR = (c.who === "thrum" ? 300 : c.who === "nibs" ? 170 : 105) * s;
     let body: React.ReactNode;
     if (c.who === "nibs") {
@@ -232,7 +232,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           if (frame < at || placedEaten(i) || (p.until !== undefined && frame >= Number(p.until) * FPS)) return null;
           const pop = p.at === undefined ? 1 : interpolate(frame - at, [0, 4, 7], [0.2, 1.15, 1], { extrapolateRight: "clamp" });
           const slide = p.go === undefined ? progress : interpolate(frame / FPS - Number(p.go), [0, p.took ?? 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.quad) });
-          return <PlacedProp key={`p${i}`} kind={p.kind} x={(p.to === undefined ? p.x : p.x + (p.to - p.x) * slide) * W - dx} floor={floor + (p.kind === "puddle" ? 24 : 6) * S} lift={((p.y ?? 0) + ((p.to_y ?? p.y ?? 0) - (p.y ?? 0)) * slide) * PERSON * S} angle={p.angle} scale={S * (p.scale ?? 1) * pop} state={p.state} frame={frame} />;
+          return <PlacedProp key={`p${i}`} kind={p.kind} x={(p.to === undefined ? p.x : p.x + (p.to - p.x) * slide) * W - dx} floor={floor + (p.kind === "puddle" ? 24 : 6) * S} lift={((p.y ?? 0) + ((p.to_y ?? p.y ?? 0) - (p.y ?? 0)) * slide) * PERSON * S} angle={(p.angle ?? 0) + ((p.to_angle ?? p.angle ?? 0) - (p.angle ?? 0)) * slide} scale={S * (p.scale ?? 1) * pop * (st.tall && p.kind.startsWith("claw") ? 0.52 : 1)} state={p.state} frame={frame} />;
   });
 
   return (
@@ -343,7 +343,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           const ly = Math.max(74 * k + (st.tall ? 200 * u : 14 * u), l.y !== undefined ? l.y * H : p ? p.headTop - hats - 84 * k : H * 0.2);
           return <LevelTag key={`lv${i}`} x={lx} y={ly} k={k} name={l.name} lv={l.lv} big={l.big} t={frame - at} roll={l.roll === undefined ? -1 : frame - Number(l.roll) * FPS} rollEnd={l.roll_end === undefined ? undefined : frame - Number(l.roll_end) * FPS} end={l.end} />;
         })}
-        {(shot.bangs ?? []).map((b, i) => <Bang key={`b${i}`} text={b.text} x={(b.x ?? 0.5) * W} y={(b.y ?? 0.2) * H} u={u} t={frame - Math.round(Number(b.at ?? 0) * FPS)} />)}
+        {(shot.bangs ?? []).map((b, i) => <Bang key={`b${i}`} text={b.text} x={Math.min(W - 44 * u * b.text.length, Math.max(44 * u * b.text.length, (b.x ?? 0.5) * W))} y={(b.y ?? 0.2) * H} u={u} t={frame - Math.round(Number(b.at ?? 0) * FPS)} />)}
         {fg ? (
           <g style={{ filter: "brightness(0.8)" }}>
             <Stick x={W * (fgLeft ? (st.tall ? 0.1 : 0.15) : st.tall ? 0.9 : 0.85)} floor={H * (st.tall ? 0.52 : 0.6) + HEAD_AT * fgS * PERSON} scale={fgS} look={lookFor(fg)} facing={fgLeft ? 1 : -1} back pose={{ ...STAND, lean: 0.03, headTilt: 0.03 * Math.sin(frame / 22) }} />

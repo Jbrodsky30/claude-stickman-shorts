@@ -6,7 +6,7 @@ import { C } from "./style";
  * Props. Units are character units (a person is about 680 tall). Origin = where the hand grips it.
  * box = [left, top, right, bottom] around the grip, used to stand a prop on the floor and to feed it to Nibs.
  */
-export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern", "claw", "talon", "badge", "name_badge", "watch", "boot", "dead_rat", "table", "plate_full", "plate_half", "plate_empty", "plate_covered", "coffee", "coins", "book", "cap", "pen", "dragon", "mic", "portrait", "glove", "sandwich", "claw_cut", "wheel_bucket", "slime", "chair", "helmet", "spoon", "old_badge", "sleeve"] as const;
+export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern", "claw", "talon", "badge", "name_badge", "watch", "boot", "dead_rat", "table", "plate_full", "plate_half", "plate_empty", "plate_covered", "coffee", "coins", "book", "cap", "pen", "dragon", "mic", "portrait", "glove", "sandwich", "claw_cut", "wheel_bucket", "slime", "chair", "helmet", "spoon", "old_badge", "sleeve", "goose"] as const;
 export type PropName = (typeof PROP_NAMES)[number];
 
 export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
@@ -53,6 +53,7 @@ export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
   spoon: [-26, -120, 26, 50],
   old_badge: [-120, -170, 120, 0],
   sleeve: [-70, -50, 70, 40],
+  goose: [-130, -330, 130, 0],
 };
 
 const ink = { stroke: C.ink, strokeWidth: 7, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -232,6 +233,19 @@ export const PropArt: React.FC<{ kind: PropName; frame?: number }> = ({ kind, fr
           <path d="M-116,-30 L-70,-2 H-116Z M60,-168 L116,-120 V-168Z" fill="#6b5a4a" opacity={0.75} strokeWidth={0} />
         </g>
       );
+    case "goose": {
+      const n = 7 * Math.sin(frame / 3);
+      return (
+        <g {...ink}>
+          <path d="M-10,-40 V-4 h-26 M40,-40 V-4 h-26" fill="none" stroke={C.ink} strokeWidth={18} /><path d="M-10,-40 V-4 h-26 M40,-40 V-4 h-26" fill="none" stroke="#e8862e" strokeWidth={9} />
+          <path d="M130,-130 Q80,-30 0,-34 Q-92,-40 -84,-120 Q-60,-170 10,-150 Q70,-150 130,-130Z" fill="#f6f3ea" />
+          <path d={`M10,-120 Q${70},${-190 - 6 * n} 120,${-200 - 5 * n} Q110,-110 50,-78Z`} fill="#dcd8ca" />
+          <path d={`M-34,-110 Q-96,-160 ${-66 + n},-262 L${-26 + n},-262 Q-46,-180 10,-140Z`} fill="#f6f3ea" /><circle cx={-48 + n} cy={-276} r={36} fill="#f6f3ea" />
+          <path d={`M${-78 + n},-288 L${-136 + n},-286 L${-82 + n},-270Z M${-80 + n},-268 L${-126 + n},-256 L${-70 + n},-254Z`} fill="#e8862e" />
+          <circle cx={-56 + n} cy={-282} r={8} fill={C.ink} /><path d={`M${-78 + n},-304 L${-44 + n},-292`} strokeWidth={9} />
+        </g>
+      );
+    }
     case "sleeve":
       return <g {...ink}><path d="M-66,-20 Q-20,-52 60,-38 L70,18 L44,8 L34,30 L14,10 L-4,34 L-20,12 Q-50,20 -62,26Z" fill="#4c6f8f" /><path d="M-44,-30 L-36,20" stroke="#e9e4d2" strokeWidth={13} /></g>;
     case "slime":

@@ -52,6 +52,14 @@ export const STUDENTS: Record<string, Look> = {
   student_small: { ...TOON, body: "#8f5f42", skin: "#b07a56", limbs: "#b07a56", legs: "#4a4f66", legW: 24, outfit: "#4f6fb8", outfitTrim: "#3a528a", shortHair: "#241d1a", armor: STEEL, boots: "#59627a", mouth: "flat" },
 };
 
+/** Older janitors who know better. */
+const SUIT = { ...TOON, body: "#4c6f8f", limbs: "#4c6f8f", legs: "#4c6f8f", limbW: 22, legW: 32, outfit: "#4c6f8f", outfitLength: 0.12, coverall: "#e9e4d2", workCap: "#35516b", boots: "#3a3f47" } as const;
+export const JANITORS: Record<string, Look> = {
+  janitor1: { ...SUIT, moustache: "#a9a49a", mouth: "flat", brows: 1 },
+  janitor2: { ...SUIT, glasses: true, skin: "#b07a56", mouth: "frown", brows: 1 },
+  janitor3: { ...SUIT, bun: true, hair: "#8d8a86", mouth: "flat", brows: 1 },
+};
+
 /** Animals are drawn by their own rigs, not Looks (see src/episode/Episode.tsx). */
 export const ANIMALS = ["nibs", "thrum", "dustrat"] as const;
 
@@ -64,6 +72,7 @@ export const CAST: Record<string, Look> = {
   fighter: FIGHTER,
   keeper: KEEPER,
   ...STUDENTS,
+  ...JANITORS,
   villager1: VILLAGERS[0],
   villager2: VILLAGERS[1],
   villager3: VILLAGERS[2],
