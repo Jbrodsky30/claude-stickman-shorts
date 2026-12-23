@@ -6,7 +6,7 @@ import type { PropName } from "../kit/Props";
 export type Mood = "neutral" | "happy" | "sad" | "angry" | "worried" | "surprised" | "smug" | "scared" | "lying" | "terrified" | "grin" | "fake_sad";
 export type Action =
   | "idle" | "walk" | "run" | "wave" | "raise" | "point" | "talk"
-  | "push" | "swing" | "hit" | "kneel" | "sit" | "slip" | "faint" | "fall" | "tumble" | "panic" | "land" | "climb" | "eat" | "roar" | "rise" | "lurk" | "limp" | "jump" | "sleep" | "grabbed" | "flinch" | "grip" | "hidden" | "march" | "slide" | "dive" | "shoulder" | "hide_face" | "ride";
+  | "push" | "swing" | "hit" | "kneel" | "sit" | "slip" | "faint" | "fall" | "tumble" | "panic" | "land" | "climb" | "eat" | "roar" | "rise" | "lurk" | "limp" | "jump" | "sleep" | "grabbed" | "flinch" | "grip" | "hidden" | "march" | "slide" | "dive" | "shoulder" | "hide_face" | "ride" | "hang" | "reach";
 export type SetName = "village" | "hall" | "plain" | "home" | "cave" | "backend" | "ward" | "pit" | "closet" | "office" | "square" | "trophy" | "dining";
 export type Framing = "wide" | "medium" | "close" | "over";
 export type Theme = "gold" | "teal" | "red";
@@ -23,6 +23,7 @@ export interface Beat {
   mood?: Mood;
   hold?: PropName | "none"; // front hand
   hold2?: PropName | "none"; // other hand
+  helmets?: number; // how many borrowed helmets are stacked on the head
 }
 
 export interface CharacterCue extends Beat {
@@ -30,9 +31,6 @@ export interface CharacterCue extends Beat {
   x?: number; // 0..1 of frame width (standing position)
   from?: number; // walk start, 0..1
   scale?: number; // size multiplier, default 1
-  lv?: string; // level under the name in `tag`, e.g. "LV. 90": shows a level card
-  lv_at?: Cue; // when that card pops up
-  lv_big?: boolean; // red edge and yellow number, for the scary ones
   up?: number; // stands this many people over the floor (on a stage, on a machine)
   behind?: boolean; // drawn behind features with layer "mid" (a clerk behind a counter)
   cap?: "cut" | "none"; // milo: the top of his cap sliced off, or no cap
@@ -60,6 +58,10 @@ export interface PropCue {
   to?: number; // slides to this x (0..1) over the shot
   y?: number; // height over the floor in character heights
   scale?: number;
+  go?: Cue; // starts sliding to `to` at this moment instead of over the whole shot
+  took?: number; // with go: seconds the slide takes, default 0.35
+  to_y?: number; // height at the end of the slide
+  angle?: number; // degrees
   front?: boolean; // drawn in front of the characters
   state?: "whole" | "dropped" | "broken";
 }
@@ -78,8 +80,25 @@ export interface FeatureCue {
   at?: Cue; // staff_door: when it opens. red_seal: when it slams shut. grime: when it is wiped open. bite_door: when it bites. lights_out: when the lamps start going out (0 = already dark). gate: when it drops.
   width?: number; // pit width in character heights, default 0.8
   to?: number; // footprints: where they end, 0..1. mop_shadow: 1 = keeps coming closer
+  gone?: Cue; // staff_door: when it turns into plain wall
   text?: string; // sign_door: what the sign says, | for a new line
-  off?: Cue; // closet_door: when it flies off. staff_door: when the lock is bitten out. claw_shadow: when it backs away
+  off?: Cue; // gate: when it opens again. closet_door: when it flies off. staff_door: when the lock is bitten out. claw_shadow: when it backs away
+}
+
+/** Small dark card with a name and a level, like a video game tag. Follows `who`, or sits at x, y (share of the frame). */
+export interface LevelCue {
+  name: string;
+  lv: string; // "LV. 9"
+  who?: string;
+  x?: number;
+  y?: number;
+  at?: Cue;
+  until?: Cue;
+  roll?: Cue; // the number starts spinning like a slot machine
+  roll_end?: Cue; // and stops on `end`
+  end?: string;
+  big?: boolean; // red edge and yellow number: this one is dangerous
+  scale?: number;
 }
 
 export interface HudCue {
@@ -127,13 +146,15 @@ export interface Shot {
   focus?: string; // close / over: who the camera looks at (default first character)
   over?: string; // over: whose shoulder we look past (cast id, drawn big from behind)
   seconds?: number; // minimum length; the shot grows to fit its lines
-  camera?: { push?: number; pan?: number; shake?: number; shakeAt?: Cue };
+  camera?: { push?: number; pan?: number; shake?: number; shakeAt?: Cue; punch?: number; punchAt?: Cue }; // punch: a fast zoom in (1.2 = 20 percent) that stays
   characters?: CharacterCue[];
   props?: PropCue[];
   features?: FeatureCue[];
   placards?: (PlacardData & { at?: Cue; stamp_at?: Cue })[]; // things with writing on them
   bangs?: { text: string; x?: number; y?: number; at?: Cue }[]; // comic sound words
   hud?: HudCue[];
+  levels?: LevelCue[];
+  flashes?: { at?: Cue; color?: string }[]; // one bright blink with speed lines, for a hit
   card?: StatCardData;
   hold?: number; // with a take: extra seconds of picture after the last word of this shot
   stamp?: string; // big words at the top for the first two seconds, e.g. "Ten minutes earlier"

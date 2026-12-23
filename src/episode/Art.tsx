@@ -28,24 +28,6 @@ export const Word: React.FC<{ x: number; y: number; size: number; rot?: number; 
   </g>
 );
 
-/** Level tag: a small dark card, name over level. big = the scary ones. */
-export const LevelTag: React.FC<{ x: number; y: number; name: string; lv: string; k: number; big?: boolean }> = ({ x, y, name, lv, k, big }) => {
-  const w = Math.max(250, name.length * 19 + 50);
-  return (
-    <g transform={`translate(${x},${y}) scale(${k})`} textAnchor="middle">
-      <rect x={-w / 2} y={-58} width={w} height={112} rx={12} fill={C.ink} stroke={big ? "#ff5a4f" : "#9fb4c4"} strokeWidth={7} />
-      <text y={-20} fontFamily={FONT.caption} fontWeight={900} fontSize={27} fill="#fff">{name}</text>
-      <text y={40} fontFamily={FONT.title} fontSize={58} fill={big ? YELLOW : "#dfe8ee"}>{lv}</text>
-    </g>
-  );
-};
-
-const tag: Art = ({ f, x, H, u, t }) => {
-  if (t < 0) return null;
-  const [name, lv] = (f.text ?? "|").split("|");
-  return <LevelTag x={x} y={(f.y ?? 0.15) * H} name={name} lv={lv} big={f.flag === "big"} k={pop(t) * u * 1.15 * (f.scale ?? 1)} />;
-};
-
 /* ---- the Wet Floor skill: always these two pieces, always the same ---- */
 /** Yellow sign that pops out of the floor by itself, with light around it. */
 const skill_sign: Art = ({ f, x, S, floor, t }) => {
@@ -114,15 +96,9 @@ const move: Art = ({ f, W, S, floor, frame, t, q }) => {
   const p = b[0] === a[0] ? 1 : Math.max(0, Math.min(1, (s - a[0]) / (b[0] - a[0])));
   const m = (n: number, d: number) => (a[n] ?? d) + ((b[n] ?? d) - (a[n] ?? d)) * p;
   const k = S * m(4, 1);
-  return <g transform={`translate(${m(1, 0.5) * W},${floor - m(2, 0) * 680 * S}) rotate(${m(3, 0)}) scale(${k})`}>{(f.kind as string) === "sleeve" ? <Sleeve /> : (f.kind as string) === "cup" ? <Cup /> : <PropArt kind={f.kind as PropName} frame={frame} />}</g>;
+  return <g transform={`translate(${m(1, 0.5) * W},${floor - m(2, 0) * 680 * S}) rotate(${m(3, 0)}) scale(${k})`}>{(f.kind as string) === "cup" ? <Cup /> : <PropArt kind={f.kind as PropName} frame={frame} />}</g>;
 };
 
-export const Sleeve: React.FC = () => (
-  <g stroke={C.ink} strokeWidth={8} strokeLinejoin="round">
-    <path d="M-78,34 Q-92,-40 0,-46 Q84,-40 72,30 L52,18 L38,40 L16,20 L-6,42 L-28,20 L-50,42Z" fill="#4c6f8f" />
-    <path d="M-70,-4 Q0,-30 70,-6" stroke="#e9e4d2" strokeWidth={14} fill="none" />
-  </g>
-);
 export const Cup: React.FC<{ fill?: string }> = ({ fill = "#e2b84a" }) => (
   <g stroke={C.ink} strokeWidth={8} strokeLinejoin="round">
     <path d="M-46,-96 Q-96,-96 -86,-58 Q-78,-26 -34,-30 M46,-96 Q96,-96 86,-58 Q78,-26 34,-30" fill="none" strokeWidth={26} /><path d="M-46,-96 Q-96,-96 -86,-58 Q-78,-26 -34,-30 M46,-96 Q96,-96 86,-58 Q78,-26 34,-30" fill="none" stroke={fill} strokeWidth={11} />
@@ -359,4 +335,4 @@ const night: Art = ({ f, x, W, H, u }) => <g><rect width={W} height={H} fill="#1
 const dim: Art = ({ f, W, H }) => <rect width={W} height={H} fill="#02090b" opacity={f.scale ?? 0.5} />;
 const pit_red: Art = ({ x, W, H, floor, S }) => <g stroke={C.ink} strokeWidth={8 * S}><path d={`M${x},${floor + 10 * S} H${W + 20} V${H + 20} H${x - 60 * S}Z`} fill="#a3182c" /><path d={`M${x + 70 * S},${floor + 90 * S} H${W + 20} V${H + 20} H${x + 30 * S}Z`} fill="#4a0a18" /></g>;
 
-export const ART: Record<string, Art> = { tag, skill_sign, skill_word, new_skill, wet, freeze, move, stage, painting, frame_gold, goose, note, counter, hole, statue, big_door, polisher, trophies, under_door, handle, door_vanish, long_table, punch, night, dim, pit_red };
+export const ART: Record<string, Art> = { skill_sign, skill_word, new_skill, wet, freeze, move, stage, painting, frame_gold, goose, note, counter, hole, statue, big_door, polisher, trophies, under_door, handle, door_vanish, long_table, punch, night, dim, pit_red };

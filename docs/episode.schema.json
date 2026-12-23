@@ -127,6 +127,15 @@
                 ],
                 "minimum": 0,
                 "description": "When the shake starts (default the start of the shot). Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
+              },
+              "punch": {
+                "type": "number"
+              },
+              "punchAt": {
+                "type": [
+                  "number",
+                  "string"
+                ]
               }
             }
           },
@@ -188,6 +197,8 @@
                     "sleep",
                     "grabbed",
                     "flinch",
+                    "hang",
+                    "reach",
                     "march",
                     "slide",
                     "dive",
@@ -244,7 +255,11 @@
                     "claw_cut",
                     "wheel_bucket",
                     "slime",
-                    "chair"
+                    "chair",
+                    "helmet",
+                    "spoon",
+                    "old_badge",
+                    "sleeve"
                   ],
                   "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
                 },
@@ -314,7 +329,11 @@
                     "wheel_bucket",
                     "slime",
                     "chair",
-                    "none"
+                    "none",
+                    "helmet",
+                    "spoon",
+                    "old_badge",
+                    "sleeve"
                   ],
                   "description": "In the front hand"
                 },
@@ -359,7 +378,11 @@
                     "wheel_bucket",
                     "slime",
                     "chair",
-                    "none"
+                    "none",
+                    "helmet",
+                    "spoon",
+                    "old_badge",
+                    "sleeve"
                   ],
                   "description": "In the other hand"
                 },
@@ -428,6 +451,8 @@
                           "sleep",
                           "grabbed",
                           "flinch",
+                          "hang",
+                          "reach",
                           "march",
                           "slide",
                           "dive",
@@ -484,7 +509,11 @@
                           "claw_cut",
                           "wheel_bucket",
                           "slime",
-                          "chair"
+                          "chair",
+                          "helmet",
+                          "spoon",
+                          "old_badge",
+                          "sleeve"
                         ],
                         "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
                       },
@@ -554,7 +583,11 @@
                           "wheel_bucket",
                           "slime",
                           "chair",
-                          "none"
+                          "none",
+                          "helmet",
+                          "spoon",
+                          "old_badge",
+                          "sleeve"
                         ],
                         "description": "In the front hand"
                       },
@@ -599,9 +632,16 @@
                           "wheel_bucket",
                           "slime",
                           "chair",
-                          "none"
+                          "none",
+                          "helmet",
+                          "spoon",
+                          "old_badge",
+                          "sleeve"
                         ],
                         "description": "In the other hand"
+                      },
+                      "helmets": {
+                        "type": "integer"
                       }
                     }
                   }
@@ -610,19 +650,8 @@
                   "type": "boolean",
                   "description": "false = front sleeve bitten off and slime on him (Milo after the pit)"
                 },
-                "lv": {
-                  "type": "string",
-                  "description": "Level under the name in tag, e.g. LV. 90: shows a level card"
-                },
-                "lv_at": {
-                  "type": [
-                    "number",
-                    "string"
-                  ],
-                  "minimum": 0
-                },
-                "lv_big": {
-                  "type": "boolean"
+                "helmets": {
+                  "type": "integer"
                 },
                 "up": {
                   "type": "number",
@@ -639,7 +668,8 @@
                   ]
                 },
                 "hat": {
-                  "type": "boolean"
+                  "type": "boolean",
+                  "description": "nibs: Milo's torn sleeve on his head"
                 },
                 "no_sleeves": {
                   "type": "boolean"
@@ -698,7 +728,11 @@
                     "claw_cut",
                     "wheel_bucket",
                     "slime",
-                    "chair"
+                    "chair",
+                    "helmet",
+                    "spoon",
+                    "old_badge",
+                    "sleeve"
                   ]
                 },
                 "x": {
@@ -749,6 +783,21 @@
                   ],
                   "minimum": 0,
                   "description": "When it disappears. Seconds into the shot, or one word from this shot's lines"
+                },
+                "go": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "took": {
+                  "type": "number"
+                },
+                "to_y": {
+                  "type": "number"
+                },
+                "angle": {
+                  "type": "number"
                 }
               }
             }
@@ -819,6 +868,7 @@
                 },
                 "text": {
                   "type": "string",
+                  "maxLength": 24,
                   "description": "sign_door: the sign, | starts a new line"
                 },
                 "off": {
@@ -828,6 +878,12 @@
                   ],
                   "minimum": 0,
                   "description": "closet_door: when it flies off. staff_door: when the lock is bitten out. claw_shadow: when it backs away. Seconds into the shot, or one word from this shot's lines"
+                },
+                "gone": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
                 },
                 "name": {
                   "type": "string",
@@ -1294,6 +1350,86 @@
             "type": "number",
             "minimum": 0,
             "description": "With --take: extra seconds of picture after the last word, for a look or a joke to land"
+          },
+          "levels": {
+            "type": "array",
+            "description": "Level tags. Follows who, or sits at x, y.",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "lv"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "lv": {
+                  "type": "string"
+                },
+                "who": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "at": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "until": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "roll": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "roll_end": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "end": {
+                  "type": "string"
+                },
+                "big": {
+                  "type": "boolean"
+                },
+                "scale": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "flashes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "color": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       }

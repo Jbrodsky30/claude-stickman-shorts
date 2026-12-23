@@ -1,6 +1,6 @@
 import { Audio } from "@remotion/media";
 import React from "react";
-import { AbsoluteFill, type CalculateMetadataFunction, interpolate, random, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, type CalculateMetadataFunction, Easing, interpolate, random, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { lookFor, SIZE } from "../cast/cast";
 import { Glow, Grain, LightRays, TimerCard } from "../kit/Atmos";
 import { Goat } from "../kit/Goat";
@@ -12,12 +12,12 @@ import { type Look, STAND, Stick, StickDefs } from "../kit/Stick";
 import { C, FONT } from "../kit/style";
 import { Outro } from "../kit/Outro";
 import { Bang, Placard, PLACARD_SIZE } from "../kit/Placard";
-import { PhoneMessage, Stamp } from "../kit/Cards";
+import { LevelTag, PhoneMessage, SpeedLines, Stamp } from "../kit/Cards";
 import { BiteDoor, Gate, Grime, LightsOut, Pit, RedSeal, Shaft, StaffDoor } from "../sets/Features";
 import { Cave, Home, PitFloor } from "../sets/Rooms";
 import { ClawShadow, GoatShadow, Closet, Crowd, Footprints, GunkWall, JobLight, Memories, MopShadow, Office, PaintedDoor, PayWindow, SignDoor, TimeRack } from "../sets/Places";
 import { Dining, Square, TrophyHall } from "../sets/Ep2";
-import { ART, LevelTag, Sleeve } from "./Art";
+import { ART } from "./Art";
 import { BackEnd, Ward } from "../sets/Staff";
 import { hallTorches, TorchHall, Village } from "../sets/Village";
 import { FPS, type LaidShot, layout } from "./layout";
@@ -33,8 +33,8 @@ export const episodeMetadata: CalculateMetadataFunction<EpisodeProps> = ({ props
   return { width, height, fps: FPS, durationInFrames: layout(props.script).total };
 };
 
-const FACE: Record<Mood, Pick<Look, "mouth" | "brows" | "browLift" | "bigEyes">> = {
-  terrified: { mouth: "shock", brows: 2, bigEyes: true },
+const FACE: Record<Mood, Pick<Look, "mouth" | "brows" | "browLift" | "wideEyes">> = {
+  terrified: { mouth: "shock", brows: 2, wideEyes: true },
   grin: { mouth: "grin", brows: 1 },
   fake_sad: { mouth: "fake_sad", brows: 2 },
   lying: { mouth: "smile", brows: 0, browLift: 1 },
@@ -43,9 +43,9 @@ const FACE: Record<Mood, Pick<Look, "mouth" | "brows" | "browLift" | "bigEyes">>
   sad: { mouth: "frown", brows: 1 },
   angry: { mouth: "frown", brows: -1 },
   worried: { mouth: "flat", brows: 1 },
-  surprised: { mouth: "shock", brows: 1 },
+  surprised: { mouth: "shock", brows: 1, wideEyes: true },
   smug: { mouth: "smirk", brows: -1 },
-  scared: { mouth: "shock", brows: 2 },
+  scared: { mouth: "shock", brows: 2, wideEyes: true },
 };
 
 /** Caption colour per speaker, so one storyteller doing every voice can be followed with the sound off. */
@@ -150,6 +150,8 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
   const shake = q >= 0 && shot.camera?.shake ? shot.camera.shake * u * Math.exp(-q / 9) : 0;
   const sx = (random(`sx${frame}`) - 0.5) * 2 * shake;
   const sy = (random(`sy${frame}`) - 0.5) * 2 * shake;
+  const pf = frame - Math.round(Number(shot.camera?.punchAt ?? 0) * FPS);
+  const punch = shot.camera?.punch ? 1 + (shot.camera.punch - 1) * interpolate(pf, [0, 3, 6], [0, 1.12, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
   const ox = focus ? (focus.x / W) * 100 : 50;
   const oy = framing === "close" ? 42 : (floor / H) * 100;
 
@@ -168,12 +170,12 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
     const A = ART[f.name ?? ""];
     if (!A) throw new Error(`unknown art "${f.name}"`);
     const since = (cue: typeof f.at) => (cue === undefined ? -1 : frame - Math.round(Number(cue) * FPS));
-    return <A key={`a${i}`} f={f} x={(f.x ?? 0.5) * W} W={W} H={H} u={u} S={S} floor={floor} frame={frame} t={f.at === undefined ? (["note", "tag", "painting", "move"].includes(f.name!) ? frame : -1) : since(f.at)} q={since(f.off)} tall={st.tall} progress={progress} />;
+    return <A key={`a${i}`} f={f} x={(f.x ?? 0.5) * W} W={W} H={H} u={u} S={S} floor={floor} frame={frame} t={f.at === undefined ? (["note", "painting", "move"].includes(f.name!) ? frame : -1) : since(f.at)} q={since(f.off)} tall={st.tall} progress={progress} />;
   });
   const draw = ({ c, i, a, s, x, y, headTop, chest }: (typeof chars)[number]) => {
     if (a.hidden) return null;
     const talking = speaking === c.who;
-    const inPit = pit && ["fall", "climb", "rise", "lurk"].includes(a.action);
+    const inPit = pit && ["fall", "climb", "rise", "lurk", "hang"].includes(a.action);
     const shadowR = (c.who === "thrum" ? 300 : c.who === "nibs" ? 170 : 105) * s;
     let body: React.ReactNode;
     if (c.who === "nibs") {
@@ -212,6 +214,10 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
       <g key={`${c.who}${i}`}>
         {a.lift >= 0 && !inPit && a.action !== "tumble" ? <ellipse cx={x} cy={floor + 4 * S - (c.up ?? 0) * PERSON * S} rx={shadowR * (lying ? 2.6 : 1) * Math.max(0.3, 1 - a.lift / (700 * s))} ry={15 * s} fill="#000" opacity={0.34} /> : null}
         <g clipPath={inPit ? "url(#pitClip)" : undefined}>{body}</g>
+        {a.helmets && !MONSTERS.includes(c.who) ? Array.from({ length: a.helmets }, (_, k) => {
+          const r = 68 * (lookFor(c.who).headScale ?? 1) * s;
+          return <g key={`he${k}`} transform={`translate(${x + (a.pose.lean + (a.pose.headTilt ?? 0)) * 250 * s + Math.sin(frame / 6 + k) * 3 * k * s},${headTop + r * 0.92 - k * 62 * s}) rotate(${[0, -7, 9][k % 3] + Math.sin(frame / 7 + k) * 2 * k}) scale(${(r * 1.12) / 96})`}><PropArt kind="helmet" /></g>;
+        }) : null}
         {a.action === "hit" && a.impact >= 0 && a.impact < 8 ? <path d={star(150 * s * (0.6 + a.impact / 10))} transform={`translate(${x + a.facing * 90 * s},${chest - 60 * s}) rotate(${frame * 9})`} fill="#fff3b0" stroke="#ff8a3c" strokeWidth={14 * s} strokeLinejoin="round" /> : null}
         {a.action !== "hit" ? <Puffs x={x} y={floor} t={a.impact} s={s} /> : null}
         {a.dizzy > 0
@@ -220,9 +226,8 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
               return <path key={k} d={star(24 * s)} transform={`translate(${hx + Math.cos(an) * 105 * s},${hy + Math.sin(an) * 30 * s})`} fill="#ffe27a" stroke={C.ink} strokeWidth={5 * s} strokeLinejoin="round" />;
             })
           : null}
-        {c.hat && c.who === "nibs" ? <g transform={`translate(${x + a.facing * 150 * s},${y - 352 * s}) rotate(${10 * a.facing}) scale(${1.08 * s})`}><Sleeve /></g> : null}
-        {c.tag && c.lv && !lying && !["fall", "tumble", "land", "slip", "slide", "dive"].includes(a.action) && frame >= Number(c.lv_at ?? 0) * FPS ? <LevelTag x={Math.min(W - 160 * u, Math.max(160 * u, x))} y={Math.max(74 * u, headTop - 72 * u)} name={c.tag} lv={c.lv} big={c.lv_big} k={(c.lv_big ? 1.05 : 0.72) * u * interpolate(frame - Number(c.lv_at ?? 0) * FPS, [0, 4, 8], [0.2, 1.18, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} /> : null}
-        {c.tag && !c.lv && c.who !== "nibs" && !lying && !["fall", "tumble", "land", "slip", "climb"].includes(a.action) ? (
+        {c.hat && c.who === "nibs" ? <g transform={`translate(${x + a.facing * 150 * s},${y - 352 * s}) rotate(${10 * a.facing}) scale(${1.08 * s})`}><PropArt kind="sleeve" /></g> : null}
+        {c.tag && c.who !== "nibs" && !lying && !["fall", "tumble", "land", "slip", "climb"].includes(a.action) ? (
           <g transform={`translate(${Math.min(W - 130 * u, Math.max(130 * u, x))},${Math.max(60 * u, headTop - 62 * u)})`}>
             <rect x={-(c.tag.length * 11.5 + 24) * u} y={-27 * u} width={(c.tag.length * 23 + 48) * u} height={54 * u} rx={10 * u} fill="#17131f" stroke={THEME.gold.main} strokeWidth={4 * u} />
             <text y={12 * u} textAnchor="middle" fontFamily={FONT.caption} fontWeight={900} fontSize={33 * u} fill={THEME.gold.main}>{c.tag}</text>
@@ -242,11 +247,12 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           const at = Number(p.at ?? 0) * FPS;
           if (frame < at || placedEaten(i) || (p.until !== undefined && frame >= Number(p.until) * FPS)) return null;
           const pop = p.at === undefined ? 1 : interpolate(frame - at, [0, 4, 7], [0.2, 1.15, 1], { extrapolateRight: "clamp" });
-          return <PlacedProp key={`p${i}`} kind={p.kind} x={(p.to === undefined ? p.x : p.x + (p.to - p.x) * progress) * W - dx} floor={floor + (p.kind === "puddle" ? 24 : 6) * S} lift={(p.y ?? 0) * PERSON * S} scale={S * (p.scale ?? 1) * pop} state={p.state} frame={frame} />;
+          const slide = p.go === undefined ? progress : interpolate(frame / FPS - Number(p.go), [0, p.took ?? 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.quad) });
+          return <PlacedProp key={`p${i}`} kind={p.kind} x={(p.to === undefined ? p.x : p.x + (p.to - p.x) * slide) * W - dx} floor={floor + (p.kind === "puddle" ? 24 : 6) * S} lift={((p.y ?? 0) + ((p.to_y ?? p.y ?? 0) - (p.y ?? 0)) * slide) * PERSON * S} angle={p.angle} scale={S * (p.scale ?? 1) * pop} state={p.state} frame={frame} />;
   });
 
   return (
-    <AbsoluteFill style={{ transform: `translate(${sx}px,${sy}px) scale(${1 + (push - 1) * progress + shake / W * 2.4})`, transformOrigin: `${ox}% ${oy}%` }}>
+    <AbsoluteFill style={{ transform: `translate(${sx}px,${sy}px) scale(${(1 + (push - 1) * progress + shake / W * 2.4) * punch})`, transformOrigin: `${ox}% ${oy}%` }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: "absolute", inset: 0, filter: blur ? `blur(${blur}px)` : undefined }}>
         <rect width={W} height={H} fill="#14111c" />
         <g transform={`translate(${tx},${ty}) scale(${z})`}>
@@ -260,10 +266,10 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           const at = Number(f.at ?? 0);
           if (f.type === "art") return null; // drawn in its own layer
           if (f.type === "red_seal") return <RedSeal key={i} x={x} y={H * (st.tall ? 0.24 : 0.27)} r={(st.tall ? 170 : 190) * u} t={frame / FPS - at} />;
-          if (f.type === "staff_door") return <StaffDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} bitten={f.off !== undefined && frame >= Number(f.off) * FPS} open={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
+          if (f.type === "staff_door") return <g key={i} opacity={f.gone === undefined ? 1 : interpolate(frame / FPS - Number(f.gone), [0, 0.5], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}><StaffDoor x={x} floor={floor - 20 * S} s={S} frame={frame} bitten={f.off !== undefined && frame >= Number(f.off) * FPS} open={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} /></g>;
           if (f.type === "shaft") return <Shaft key={i} x={x} W={W} H={H} u={u} frame={frame} />;
           if (f.type === "bite_door") return <BiteDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} t={frame - Math.round(at * FPS)} />;
-          if (f.type === "gate") return <Gate key={i} x={x} floor={floor - 6 * S} s={S} t={f.at === undefined ? -1 : f.at === 0 ? 9 : frame / FPS - at} />;
+          if (f.type === "gate") return <Gate key={i} x={x} floor={floor - 6 * S} s={S} t={f.at === undefined ? -1 : f.at === 0 ? 9 : frame / FPS - at} up={f.off === undefined ? 0 : interpolate(frame / FPS - Number(f.off), [0, 1.3], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
           if (f.type === "lights_out") return <LightsOut key={i} W={W} H={H} t={f.at === 0 ? 99 : frame / FPS - at} />;
           if (f.type === "grime") return <Grime key={i} x={x} floor={floor} s={S} frame={frame} wiped={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
           const ramp = (cue: typeof f.at, sec: number) => (cue === undefined ? 0 : cue === 0 ? 1 : interpolate(frame / FPS - Number(cue), [0, sec], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
@@ -347,6 +353,17 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           return <EatenProp key={`eat${i}`} id={`eat${i}`} kind={e.kind} t={frame - e.at} x0={x0} y0={y0} mx={g.x + g.a.facing * 118 * g.s * 2} my={g.y - 108 * g.s * 2} facing={g.a.facing} scale={S * (e.from?.type === "placed" ? shot.props?.[e.from.index].scale ?? 1 : 1.05)} />;
         })}
         {features.some((f) => f.type === "crowd") ? <Crowd W={W} H={H} y={H * (st.tall ? 0.58 : 0.72)} s={u * 0.8} frame={frame} /> : null}
+        {(shot.flashes ?? []).map((l, i) => <SpeedLines key={`fl${i}`} W={W} H={H} t={frame - Math.round(Number(l.at ?? 0) * FPS)} color={l.color ?? "#ffffff"} />)}
+        {(shot.levels ?? []).map((l, i) => {
+          const p = byWho(l.who);
+          const at = Number(l.at ?? 0) * FPS;
+          if (frame < at || (l.until !== undefined && frame >= Number(l.until) * FPS)) return null;
+          const k = u * (l.scale ?? 1) * (st.tall ? 0.92 : 1);
+          const hats = p ? Math.max(0, p.a.helmets - 1) * 62 * p.s : 0;
+          const lx = Math.min(W - 160 * k, Math.max(160 * k, l.x !== undefined ? l.x * W : p ? p.x : W / 2));
+          const ly = Math.max(74 * k + (st.tall ? 200 * u : 14 * u), l.y !== undefined ? l.y * H : p ? p.headTop - hats - 84 * k : H * 0.2);
+          return <LevelTag key={`lv${i}`} x={lx} y={ly} k={k} name={l.name} lv={l.lv} big={l.big} t={frame - at} roll={l.roll === undefined ? -1 : frame - Number(l.roll) * FPS} rollEnd={l.roll_end === undefined ? undefined : frame - Number(l.roll_end) * FPS} end={l.end} />;
+        })}
         {(shot.bangs ?? []).map((b, i) => <Bang key={`b${i}`} text={b.text} x={(b.x ?? 0.5) * W} y={(b.y ?? 0.2) * H} u={u} t={frame - Math.round(Number(b.at ?? 0) * FPS)} />)}
         {fg ? (
           <g style={{ filter: "brightness(0.8)" }}>

@@ -57,9 +57,9 @@ export interface Look {
   shorts?: string; // boxer shorts colour, seen when pantsDown
   browLift?: number; // 1 = brows shot way up over the hairline or cap (caught lying)
   torn?: boolean; // after the pit: front sleeve bitten off, slime on him
-  bigEyes?: boolean; // wide white eyes with small pupils: real fear
   bare?: boolean; // both sleeves gone
   capCut?: boolean; // the top of the work cap is sliced off
+  wideEyes?: boolean; // big white eyes with small pupils: shock and fear
   brows?: number; // -1 angry, 0 neutral, 1 worried. Leave undefined for no brows.
 }
 
@@ -336,8 +336,9 @@ export const Stick: React.FC<StickProps> = ({
           <path key={s} d={`M${head[0] + eyeDX + s * r * 0.26 - 11},${head[1]} q11,10 22,0`} stroke={C.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
         ))
       ) : (
-        look.bigEyes ? [-1, 1].map((s) => <g key={s}><ellipse cx={head[0] + eyeDX + s * r * 0.3} cy={head[1] + r * 0.03} rx={r * 0.26} ry={r * 0.31} fill="#fff" stroke={C.ink} strokeWidth={6} /><circle cx={head[0] + eyeDX * 1.5 + s * r * 0.3} cy={head[1] + r * 0.05} r={r * 0.085} fill={C.ink} /></g>) :
-        look.blankEyes
+        look.wideEyes
+          ? [-1, 1].map((s) => <g key={s}><ellipse cx={head[0] + eyeDX + s * r * 0.29} cy={head[1] - r * 0.02} rx={r * 0.25} ry={r * 0.3} fill="#ffffff" stroke={C.ink} strokeWidth={Math.max(4, r * 0.055)} /><circle cx={head[0] + eyeDX + s * r * 0.29 + f * lookAt * r * 0.09} cy={head[1] + r * 0.02} r={r * 0.085} fill={C.ink} /></g>)
+          : look.blankEyes
           ? [-1, 1].map((s) => <circle key={s} cx={head[0] + eyeDX + s * r * 0.24} cy={head[1] + r * 0.02} r={r * 0.15} fill="#f4f6ec" stroke={C.ink} strokeWidth={4} />)
           : [-1, 1].map((s) => <circle key={s} cx={head[0] + eyeDX + s * r * 0.24} cy={head[1] + r * 0.02} r={r * 0.105} fill={C.ink} />)
       )}
@@ -371,7 +372,7 @@ export const Stick: React.FC<StickProps> = ({
             const bx = head[0] + eyeDX + s * r * 0.24;
             const lift = look.browLift ?? 0;
             // Lifted brows sit high on the forehead with a skin coloured edge, so the lie is easy to see over dark hair.
-            const by = head[1] - r * (0.24 + 0.3 * lift);
+            const by = head[1] - r * (0.24 + 0.3 * lift + (look.wideEyes ? 0.18 : 0));
             const d = `M${bx - r * 0.14},${by + r * 0.05} Q${bx},${by - r * 0.13} ${bx + r * 0.14},${by + r * 0.05}`;
             if (lift > 0) return (
               <g key={`b${s}`} fill="none" strokeLinecap="round">{s < 0 ? <ellipse cx={head[0] + eyeDX} cy={by} rx={r * 0.56} ry={r * 0.24} fill={look.skin ?? C.skin} /> : null}<path d={d} stroke={C.ink} strokeWidth={r * 0.1} /></g>

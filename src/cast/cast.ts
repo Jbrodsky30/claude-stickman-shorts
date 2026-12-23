@@ -43,10 +43,17 @@ export const VILLAGERS: Look[] = [
   { ...TOON, body: C.skin, outfit: "#7a6a86", outfitTrim: "#5c4f66", sweptHair: { color: "#7a3f2c", streak: "#7a3f2c" }, mouth: "open" },
 ];
 
-/** Episode 2: the clerk at the gear and pay counter, a gossip at the funeral, the student in new armor. */
+/** Episode 2: the clerk at the gear and pay counter, a gossip at the funeral. */
 const CLERK: Look = { ...TOON, body: C.skin, outfit: "#4f7a78", outfitTrim: "#3a5c5a", bun: true, hair: "#c4442f", glasses: true, mouth: "flat", brows: 0 };
 const OLD_WOMAN: Look = { ...TOON, body: C.skin, outfit: "#4a4156", outfitTrim: "#352e40", bun: true, hair: "#d5d2dc", mouth: "frown", brows: 1, outfitLength: 0.75 };
-const ARMOR_GIRL: Look = { ...VILLAGERS[1], hood: undefined, bun: true, hair: "#a8743c", outfit: "#5d7a9a", outfitTrim: "#45607c", armor: { plate: "#dfe6ec", trim: "#5fb4e8" }, boots: "#8f9aa6" };
+/** The four students who went into the cave with Kane in Episode 1. The girl is the one who tried to help. */
+const STEEL = { plate: "#c3cdd8", trim: "#7fb0d8" };
+export const STUDENTS: Record<string, Look> = {
+  student_girl: { ...TOON, body: C.skin, legs: "#4a4f66", legW: 24, outfit: "#7a5fa8", outfitTrim: "#5a4480", bun: true, hair: "#a8482c", armor: { plate: "#d3dae2", trim: "#b79be0" }, boots: "#59627a", mouth: "flat", brows: 1 },
+  student_boy: { ...TOON, body: C.skin, legs: "#4a4f66", legW: 24, outfit: "#3f8f7a", outfitTrim: "#2f6b5c", sweptHair: { color: "#7a3f2c", streak: "#95553c" }, armor: STEEL, boots: "#59627a", mouth: "open" },
+  student_tall: { ...TOON, body: C.skin, legs: "#4a4f66", legW: 24, outfit: "#c2873a", outfitTrim: "#94642a", shortHair: "#d9b566", armor: STEEL, boots: "#59627a", mouth: "flat", headScale: 1.45 },
+  student_small: { ...TOON, body: "#8f5f42", skin: "#b07a56", limbs: "#b07a56", legs: "#4a4f66", legW: 24, outfit: "#4f6fb8", outfitTrim: "#3a528a", shortHair: "#241d1a", armor: STEEL, boots: "#59627a", mouth: "flat" },
+};
 
 /** Animals are drawn by their own rigs, not Looks (see src/episode/Episode.tsx). */
 export const ANIMALS = ["nibs", "thrum", "dustrat"] as const;
@@ -61,7 +68,7 @@ export const CAST: Record<string, Look> = {
   keeper: KEEPER,
   clerk: CLERK,
   oldwoman: OLD_WOMAN,
-  armorgirl: ARMOR_GIRL,
+  ...STUDENTS,
   villager1: VILLAGERS[0],
   villager2: VILLAGERS[1],
   villager3: VILLAGERS[2],
@@ -70,7 +77,7 @@ export const CAST: Record<string, Look> = {
 };
 
 /** Default size per character (Theo is younger, so smaller). */
-export const SIZE: Record<string, number> = { milo: 0.95, theo: 0.82, kane: 1.18, fighter: 1.08, nibs: 1, keeper: 1.15, thrum: 1.5, dustrat: 0.9 };
+export const SIZE: Record<string, number> = { milo: 0.95, theo: 0.82, kane: 1.18, fighter: 1.08, nibs: 1, keeper: 1.15, thrum: 1.5, dustrat: 0.9, student_girl: 0.9, student_boy: 0.94, student_tall: 1.04, student_small: 0.84 };
 
 export const lookFor = (who: string): Look => {
   if (CAST[who]) return CAST[who];

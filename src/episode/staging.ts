@@ -64,6 +64,7 @@ export interface CharState {
   impact: number; // frames since a hit or landing, -1 = none
   action: string;
   mouthOpen: number;
+  helmets: number;
   hidden: boolean;
 }
 
@@ -105,6 +106,7 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
   let hold = c.hold;
   let hold2 = c.hold2;
   let facing: 1 | -1 | undefined = c.facing;
+  let helmets = c.helmets ?? 0;
   let prev: CharState | null = null;
   let out: CharState | null = null;
 
@@ -116,10 +118,11 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
     hold = b.hold ?? hold;
     hold2 = b.hold2 ?? hold2;
     facing = b.facing ?? facing;
+    helmets = b.helmets ?? helmets;
     const action = b.action ?? "idle";
     const f0: 1 | -1 = facing ?? (x < W / 2 ? 1 : -1);
     const r: CharState = {
-      x, lift: 0, hipH: 0, rot: 0, pose: idle(frame, i), facing: f0, walking: false, mood, belt: !!c.belt, dizzy: 0, impact: -1, action, mouthOpen: 0, hidden: false,
+      x, lift: 0, hipH: 0, rot: 0, pose: idle(frame, i), facing: f0, walking: false, mood, belt: !!c.belt, dizzy: 0, impact: -1, action, mouthOpen: 0, helmets, hidden: false,
       hold: hold === "none" ? undefined : hold, hold2: hold2 === "none" ? undefined : hold2,
     };
     let hip: number | null = null;
@@ -267,6 +270,15 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
       hip = 120 + (LIE - 120) * p + 330 * Math.sin(Math.PI * p);
       r.pose = { armF: [2.7, 0.1], armB: [2.5, 0.2], legF: [-0.1 + 0.2 * Math.sin(frame / 2) * (1 - p), 0.2], legB: [-0.4, 0.3], lean: 0, headTilt: -0.35 };
       if (t > T) r.impact = t - T;
+    } else if (action === "hang") {
+      // hangs by both hands from something lying across the pit: hands at floor height, body in the hole
+      const drop = Math.abs(Math.sin(Math.min(t, 24) / 3.4)) * 30 * Math.exp(-t / 7);
+      r.pose = { ...STAND, armF: [2.86, 0.14], armB: [-2.86, -0.14], legF: [0.16 + 0.22 * Math.sin(t / 8), 0.25], legB: [-0.12 + 0.2 * Math.sin(t / 8 + 1), 0.15], headTilt: 0.06 * Math.sin(t / 13) };
+      r.lift = -(254 + 176 + 190 + drop) * s;
+      hip = 254;
+      r.x = x + Math.sin(t / 16) * 8 * s;
+    } else if (action === "reach") {
+      r.pose = { ...base, legF: [1.4, 1.42], legB: [0.02, 1.45], lean: 0.62, armF: [1.0 + 0.04 * Math.sin(t / 5), -0.1], armB: [-0.4, 0.2], headTilt: 0.2 };
     } else if (action === "hidden") {
       r.hidden = true;
     } else if (action === "grabbed") r.lift = (150 + 14 * Math.sin(t / 6)) * s;
@@ -275,7 +287,7 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
 
     r.hipH = hip ?? hipHeight(r.pose);
     // Blend out of the previous action so nothing snaps (falling and landing start hard on purpose).
-    if (prev && prev.action !== "hidden" && !["fall", "tumble", "land", "climb", "rise", "hit", "slide", "dive"].includes(action)) {
+    if (prev && prev.action !== "hidden" && !["fall", "tumble", "land", "climb", "rise", "hit", "slide", "dive", "hang"].includes(action)) {
       const m = ease(clamp(t / (prev.rot ? 14 : 5)));
       if (m < 1) {
         r.pose = lerpPose(prev.pose, r.pose, m);
