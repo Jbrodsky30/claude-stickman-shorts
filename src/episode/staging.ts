@@ -235,13 +235,18 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
       r.pose = p < 1 ? { ...FLAIL(frame), lean: 0.2 } : base;
     } else if (action === "flinch") {
       r.pose = { ...base, lean: -0.05, headTilt: 0.2, armF: [0.2, 0.1], armB: [-0.2, -0.05] };
+    } else if (action === "grip") {
+      // holds someone up by the collar; the other one uses "grabbed" (Episode.tsx hangs them on this hand)
+      r.pose = { ...base, armF: [1.6, 0.02], armB: [-0.3, 0.3], lean: 0.05 };
+    } else if (action === "hidden") {
+      r.hidden = true;
     } else if (action === "grabbed") r.lift = (150 + 14 * Math.sin(t / 6)) * s;
     else if (action === "roar") r.mouthOpen = clamp(t / 6);
     else if (action === "eat") r.mouthOpen = t < 8 ? 2 : t < EAT_FRAMES ? 1.2 + 0.8 * Math.sin(t / 1.6) : 0.5 + 0.5 * Math.sin(t / 2.4);
 
     r.hipH = hip ?? hipHeight(r.pose);
     // Blend out of the previous action so nothing snaps (falling and landing start hard on purpose).
-    if (prev && !["fall", "tumble", "land", "climb", "rise", "hit"].includes(action)) {
+    if (prev && prev.action !== "hidden" && !["fall", "tumble", "land", "climb", "rise", "hit"].includes(action)) {
       const m = ease(clamp(t / (prev.rot ? 14 : 5)));
       if (m < 1) {
         r.pose = lerpPose(prev.pose, r.pose, m);

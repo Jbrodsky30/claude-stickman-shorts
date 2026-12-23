@@ -12,7 +12,7 @@ export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?:
   x, floor, facing = 1, scale = 1, phase = 0, walking = false, chew = 0, look = NIBS_LOOK, mouthOpen = 0, brow, eyeGlow = 0, asleep, mouthful, badge,
 }) => {
   const ink = C.ink;
-  const legLen = 62;
+  const legLen = asleep ? 8 : 62; // asleep: curled up on the floor
   const bodyY = -legLen - 26;
   const swing = (k: number) => (walking ? Math.sin((phase + k) * Math.PI * 2) * 0.4 : 0);
   const leg = (hx: number, k: number, color: string) => {
@@ -28,20 +28,22 @@ export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?:
     );
   };
   const hx = 70;
-  const hy = bodyY - 44;
+  const hy = asleep ? bodyY + 2 : bodyY - 44;
   const jaw = 6 + 10 * Math.max(chew, Math.min(1, mouthOpen));
   const gape = Math.max(0, mouthOpen - 1); // above 1 = mouth wide open for a bite
   return (
     <g transform={`translate(${x},${floor}) scale(${scale * facing},${scale})`}>
-      {leg(-40, 0.5, look.shade)}
-      {leg(40, 0, look.shade)}
+      {asleep ? null : leg(-40, 0.5, look.shade)}
+      {asleep ? null : leg(40, 0, look.shade)}
       {/* stub tail */}
       <path d={`M-66,${bodyY - 18} q-14,-16 -4,-30`} stroke={ink} strokeWidth={18} strokeLinecap="round" fill="none" />
       <path d={`M-66,${bodyY - 18} q-14,-16 -4,-30`} stroke={look.coat} strokeWidth={8} strokeLinecap="round" fill="none" />
       {/* round body */}
       <ellipse cx={0} cy={bodyY} rx={72} ry={40} fill={look.coat} stroke={ink} strokeWidth={7} />
-      {leg(-28, 0, look.coat)}
-      {leg(52, 0.5, look.coat)}
+      {asleep ? [-50, 8].map((lx) => (
+        // legs tucked under him
+        <g key={lx} strokeLinecap="round"><path d={`M${lx},-8 h44`} stroke={ink} strokeWidth={22} /><path d={`M${lx},-8 h38`} stroke={look.coat} strokeWidth={10} /></g>
+      )) : <>{leg(-28, 0, look.coat)}{leg(52, 0.5, look.coat)}</>}
       {/* neck + head */}
       <path d={`M44,${bodyY - 14} L${hx - 6},${hy + 18}`} stroke={ink} strokeWidth={38} strokeLinecap="round" />
       <path d={`M44,${bodyY - 14} L${hx - 6},${hy + 18}`} stroke={look.coat} strokeWidth={24} strokeLinecap="round" />
@@ -74,7 +76,7 @@ export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?:
       <path d={`M${hx - 28},${hy + 16} L${hx + 2},${hy + 36}`} stroke="#2fb8a6" strokeWidth={8} strokeLinecap="round" />
       {badge ? (
         // a staff card clipped to the collar; flipped back so the word reads the right way round
-        <g transform={`translate(${hx - 8},${hy + 38}) scale(${facing},1)`}>
+        <g transform={`translate(${hx - (asleep ? 30 : 8)},${hy + (asleep ? -10 : 38)}) scale(${facing},1)`}>
           <rect x={-31} y={0} width={62} height={44} rx={6} fill="#f2f0e6" stroke={ink} strokeWidth={5} />
           <rect x={-28.5} y={8} width={57} height={20} fill="#c43a3a" />
           <text y={24} textAnchor="middle" fontFamily="sans-serif" fontWeight={900} fontSize={17} fill="#fff">{badge}</text>

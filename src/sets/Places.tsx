@@ -1,6 +1,7 @@
 import React from "react";
 import { lookFor } from "../cast/cast";
 import { Glow } from "../kit/Atmos";
+import { Goat } from "../kit/Goat";
 import { PropArt } from "../kit/Props";
 import { STAND, Stick } from "../kit/Stick";
 import { C } from "../kit/style";
@@ -169,6 +170,18 @@ export const ClawShadow: React.FC<{ x: number; W: number; H: number; floor: numb
         </g>
       ))}
       {[-1, 1].map((d) => <path key={d} d={`M${d * 50},-560 L${d * 150},-600 L${d * 120},-530Z`} fill="#ff5a4a" />)}
+    </g>
+  );
+};
+
+/** The goat's own shadow on the wall behind him, far too big: same horns, same beard, one lit eye. */
+export const GoatShadow: React.FC<{ x: number; W: number; H: number; floor: number; up: number; frame: number }> = ({ x, W, H, floor, up, frame }) => {
+  const k = (Math.min(W, H) * 0.0031) * (0.25 + 0.75 * up);
+  const eye = [x + 84 * k, floor - 138 * k];
+  return (
+    <g>
+      <g opacity={0.85} style={{ filter: "brightness(0)" }}><Goat x={x + Math.sin(frame / 17) * 4} floor={floor} scale={k} facing={1} /></g>
+      <circle cx={eye[0]} cy={eye[1]} r={8 * k} fill="#5fe3d0" opacity={up} />
     </g>
   );
 };

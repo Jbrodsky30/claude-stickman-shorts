@@ -12,6 +12,8 @@
  *              TTS_URL, TTS_MODEL, TTS_API_KEY). Voice per speaker comes from the script's "voices" map,
  *              else the VOICE env var. If speech fails, that line is timed silently and a warning is returned.
  *
+ *   --voice-only  leave out the script's music and sound effects, for when they are mixed separately
+ *   --timing   work out the timing only: writes <id>.timed.json to --out-dir (every shot and word), renders nothing
  *   --check    only validate the script, render nothing (fast, no browser needed)
  *
  * Env: BROWSER_EXECUTABLE (optional path to Chrome), CONCURRENCY (default 4),
@@ -48,6 +50,8 @@ const has = (flag) => {
 const format = opt("--format", "both");
 let outDir = opt("--out-dir", null);
 const voices = has("--voices");
+const voiceOnly = has("--voice-only");
+const timingOnly = has("--timing");
 const takeFile = opt("--take", null);
 const takeWords = opt("--take-words", null);
 if (voices && takeFile) fail("use --voices (one clip per line) or --take (one recording for the whole video), not both");
@@ -255,6 +259,16 @@ const shotTimes = [];
     shotTimes.push(+(t / FPS).toFixed(3));
     t += frames;
   }
+}
+if (voiceOnly) {
+  ep.music = "none";
+  ep.shots.forEach((s) => delete s.sfx);
+}
+if (timingOnly) {
+  const file = path.join(outDir, `${ep.id}.timed.json`);
+  writeFileSync(file, JSON.stringify({ ...ep, shotTimes }, null, 1));
+  console.log(JSON.stringify({ ok: true, id: ep.id, files: [path.relative(process.cwd(), file)], shotTimes, warnings }));
+  process.exit(0);
 }
 const mid = ep.midpoint_shot;
 if (mid != null && !(Number.isInteger(mid) && mid > 0 && mid < ep.shots.length)) {

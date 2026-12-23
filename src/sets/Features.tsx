@@ -35,7 +35,7 @@ export const Pit: React.FC<{ x: number; w: number; top: number; H: number; s: nu
 };
 
 /** STAFF ONLY door. open 0..1 swings it and lets teal light out. */
-export const StaffDoor: React.FC<{ x: number; floor: number; s: number; frame: number; open?: number }> = ({ x, floor, s, frame, open = 0 }) => {
+export const StaffDoor: React.FC<{ x: number; floor: number; s: number; frame: number; open?: number; bitten?: boolean }> = ({ x, floor, s, frame, open = 0, bitten }) => {
   const w = 330;
   const h = 800;
   const pulse = 0.5 + 0.14 * Math.sin(frame / 10);
@@ -52,8 +52,10 @@ export const StaffDoor: React.FC<{ x: number; floor: number; s: number; frame: n
             <rect x={28} y={-h + 110} width={w - 56} height={96} fill="#f2f0e6" />
             <text x={w / 2} y={-h + 174} textAnchor="middle" fontFamily="sans-serif" fontWeight={900} fontSize={42} fill={C.ink} stroke="none">STAFF ONLY</text>
             <rect x={34} y={-250} width={w - 68} height={170} fill="none" strokeWidth={6} />
-            <circle cx={w - 44} cy={-h * 0.46} r={20} fill="#c4ccd3" />
-            <path d={`M${w - 44},${-h * 0.46 + 30} v26`} strokeWidth={8} />
+            {bitten ? <path d={`M${w},${-h * 0.46 - 100} q-34,8 -44,34 q-42,2 -40,38 q-36,22 -8,52 q-8,40 40,40 q14,30 52,28Z`} fill="#c9fff5" /> : <>
+              <circle cx={w - 44} cy={-h * 0.46} r={20} fill="#c4ccd3" />
+              <path d={`M${w - 44},${-h * 0.46 + 30} v26`} strokeWidth={8} />
+            </>}
           </g>
         </g>
         <rect x={-w / 2 - 6} y={-h + 2} width={w + 12} height={10} fill="#5fe3d0" stroke="none" opacity={pulse + 0.4} />

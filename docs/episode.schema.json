@@ -179,6 +179,8 @@
                     "rise",
                     "lurk",
                     "limp",
+                    "grip",
+                    "hidden",
                     "jump",
                     "sleep",
                     "grabbed",
@@ -229,7 +231,10 @@
                     "mic",
                     "portrait",
                     "glove",
-                    "sandwich"
+                    "sandwich",
+                    "claw_cut",
+                    "slime",
+                    "chair"
                   ],
                   "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
                 },
@@ -292,6 +297,9 @@
                     "portrait",
                     "glove",
                     "sandwich",
+                    "claw_cut",
+                    "slime",
+                    "chair",
                     "none"
                   ],
                   "description": "In the front hand"
@@ -333,6 +341,9 @@
                     "portrait",
                     "glove",
                     "sandwich",
+                    "claw_cut",
+                    "slime",
+                    "chair",
                     "none"
                   ],
                   "description": "In the other hand"
@@ -396,6 +407,8 @@
                           "rise",
                           "lurk",
                           "limp",
+                          "grip",
+                          "hidden",
                           "jump",
                           "sleep",
                           "grabbed",
@@ -446,7 +459,10 @@
                           "mic",
                           "portrait",
                           "glove",
-                          "sandwich"
+                          "sandwich",
+                          "claw_cut",
+                          "slime",
+                          "chair"
                         ],
                         "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
                       },
@@ -509,6 +525,9 @@
                           "portrait",
                           "glove",
                           "sandwich",
+                          "claw_cut",
+                          "slime",
+                          "chair",
                           "none"
                         ],
                         "description": "In the front hand"
@@ -550,6 +569,9 @@
                           "portrait",
                           "glove",
                           "sandwich",
+                          "claw_cut",
+                          "slime",
+                          "chair",
                           "none"
                         ],
                         "description": "In the other hand"
@@ -611,13 +633,16 @@
                     "mic",
                     "portrait",
                     "glove",
-                    "sandwich"
+                    "sandwich",
+                    "claw_cut",
+                    "slime",
+                    "chair"
                   ]
                 },
                 "x": {
                   "type": "number",
                   "minimum": 0,
-                  "maximum": 1
+                  "maximum": 1.3
                 },
                 "at": {
                   "type": [
@@ -647,6 +672,7 @@
                   ],
                   "default": "whole"
                 },
+                "to": { "type": "number", "description": "Slides to this x (0..1) over the shot" },
                 "until": {
                   "type": [
                     "number",
@@ -686,6 +712,7 @@
                     "time_rack",
                     "mop_shadow",
                     "claw_shadow",
+                    "goat_shadow",
                     "footprints",
                     "pay_window",
                     "painted_door",
@@ -731,7 +758,7 @@
                     "string"
                   ],
                   "minimum": 0,
-                  "description": "closet_door: when it flies off. claw_shadow: when it backs away. Seconds into the shot, or one word from this shot's lines"
+                  "description": "closet_door: when it flies off. staff_door: when the lock is bitten out. claw_shadow: when it backs away. Seconds into the shot, or one word from this shot's lines"
                 }
               }
             }
@@ -1161,6 +1188,11 @@
                 }
               }
             }
+          },
+          "hold": {
+            "type": "number",
+            "minimum": 0,
+            "description": "With --take: extra seconds of picture after the last word, for a look or a joke to land"
           }
         }
       }

@@ -12,11 +12,11 @@ export interface PlacardData {
   stamp?: string; // big ink stamp over it
 }
 
-const SIZE = { notice: [640, 420], timecard: [420, 620], paper: [560, 700], board: [900, 560], calendar: [620, 600], sign: [620, 220] } as const;
+export const PLACARD_SIZE = { notice: [640, 420], timecard: [420, 620], paper: [560, 700], board: [900, 560], calendar: [620, 600], sign: [620, 220] } as const;
 const PAPER = { notice: "#c43a3a", timecard: "#f7edcf", paper: "#fbf8ee", board: "#a8794a", calendar: "#fbf8ee", sign: "#f2f0e6" } as const;
 
 export const Placard: React.FC<{ d: PlacardData; u: number; pop: number; stampT: number }> = ({ d, u, pop, stampT }) => {
-  const [w, h] = SIZE[d.style];
+  const [w, h] = PLACARD_SIZE[d.style];
   const light = d.style === "notice";
   const ink = light ? "#ffffff" : C.ink;
   const lines = d.lines ?? [];

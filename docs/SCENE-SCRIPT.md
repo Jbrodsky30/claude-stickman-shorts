@@ -47,6 +47,7 @@ On failure: `{"ok":false,"error":"..."}` and exit code 1. Everything else (progr
 | `placards` | Something to read, shown large: `style` (notice, timecard, paper, board, calendar, sign), `title`, `lines`, `struck` (line crossed out), `ring` (day circled), `stamp` with `stamp_at` |
 | `bangs` | Comic sound words like KNOCK KNOCK: `text` (16 letters or fewer), `x`, `y`, `at` |
 | `outro` | The closing shot of **every** video: the text big, plus LIKE and SUBSCRIBE buttons. Use "Full story in bio". `outro_at: 2` waits two quiet seconds first (make `seconds` that much longer) |
+| `hold` | With `--take`: extra seconds of picture after the shot's last word, so a look or a joke can land |
 | `stamp` | Big words at the top for the first two seconds, like TEN MINUTES EARLIER |
 | `message` | A phone text sliding in at the top: `from`, `text`, `at` |
 | `hud` | System message panel: `title`, `lines`, `theme`, `at`, `side` |

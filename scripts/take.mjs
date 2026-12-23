@@ -188,7 +188,8 @@ export const timeTake = (ep, heard, takeSec, FPS = 30, findQuiet = null) => {
     });
     play(end);
     const used = end - base + waited;
-    const after = next ? missing(nextLine) : 0;
+    // `hold` keeps the picture up after the last word, for a look or a joke to land.
+    const after = Math.max(next ? missing(nextLine) : 0, Math.round((s.hold ?? 0) * FPS));
     if (after) piece = null;
     const tail = sp.lines.at(-1).l;
     s.frames = i === last ? Math.max(used, tail.start + tail.frames + Math.round(1.2 * FPS), Math.round((s.outro ? s.seconds ?? 0 : 0) * FPS)) : Math.max(1, used + after);

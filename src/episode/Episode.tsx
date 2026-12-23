@@ -11,11 +11,11 @@ import { EatenProp, HOLD_ANGLE, PlacedProp, PropArt, type PropName } from "../ki
 import { type Look, STAND, Stick, StickDefs } from "../kit/Stick";
 import { C, FONT } from "../kit/style";
 import { Outro } from "../kit/Outro";
-import { Bang, Placard } from "../kit/Placard";
+import { Bang, Placard, PLACARD_SIZE } from "../kit/Placard";
 import { PhoneMessage, Stamp } from "../kit/Cards";
 import { BiteDoor, Gate, Grime, LightsOut, Pit, RedSeal, Shaft, StaffDoor } from "../sets/Features";
 import { Cave, Home, PitFloor } from "../sets/Rooms";
-import { ClawShadow, Closet, Crowd, Footprints, GunkWall, JobLight, Memories, MopShadow, Office, PaintedDoor, PayWindow, SignDoor, TimeRack } from "../sets/Places";
+import { ClawShadow, GoatShadow, Closet, Crowd, Footprints, GunkWall, JobLight, Memories, MopShadow, Office, PaintedDoor, PayWindow, SignDoor, TimeRack } from "../sets/Places";
 import { BackEnd, Ward } from "../sets/Staff";
 import { hallTorches, TorchHall, Village } from "../sets/Village";
 import { FPS, type LaidShot, layout } from "./layout";
@@ -114,6 +114,16 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
     const top = c.who === "nibs" ? 400 : c.who === "thrum" ? 700 : c.who === "dustrat" ? 170 : a.hipH + 190 + 18 + 136 * (lookFor(c.who).headScale ?? 1);
     return { c, i, a, s, x: a.x - dx - (headFirst ? a.facing * 150 * s : 0), y, headTop: y - top * s, chest: y - (c.who === "nibs" ? 180 : c.who === "thrum" ? 190 : c.who === "dustrat" ? 70 : a.hipH + 80) * s };
   });
+  // Held by the collar: the one who is grabbed hangs from the fist of the one with "grip", over the pit.
+  const gripper = chars.find((k) => k.a.action === "grip");
+  const held = gripper && chars.find((k) => k.a.action === "grabbed");
+  if (gripper && held) {
+    const g = gripper;
+    held.x = g.x + g.a.facing * 214 * g.s;
+    held.y = g.y - 436 * g.s + (held.a.hipH + 178) * held.s + Math.sin(frame / 9) * 5 * S;
+    held.headTop = held.y - (held.a.hipH + 344) * held.s;
+    if (pit) pit.x = held.x + pit.w * 0.24 * g.a.facing;
+  }
   const byWho = (who: string | undefined) => chars.find((k) => k.c.who === who);
   const focus = byWho(shot.focus) ?? chars.find((k) => k.c.who !== shot.over) ?? chars[0];
 
@@ -158,8 +168,8 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
       if (a.action === "sleep" || a.action === "grabbed") {
         const cy = y - 120 * gs;
         body = <g>
-          <g transform={`rotate(180 ${x} ${a.action === "sleep" ? y - 96 * gs : cy})`}>{body}</g>
-          {a.action === "sleep" ? [0, 1, 2].map((k) => { const t = ((frame + k * 22) % 66) / 66; return <text key={k} x={x + (90 + t * 90) * s} y={y - (330 + t * 190) * s} fontFamily={FONT.caption} fontWeight={900} fontSize={(44 + t * 44) * s} fill="#fff" stroke={C.ink} strokeWidth={8 * s} paintOrder="stroke" opacity={1 - t}>Z</text>; }) : null}
+          <g transform={a.action === "sleep" ? undefined : `rotate(180 ${x} ${cy})`}>{body}</g>
+          {a.action === "sleep" ? [0, 1, 2].map((k) => { const t = ((frame + k * 22) % 66) / 66; return <text key={k} x={x + (90 + t * 90) * s} y={y - (210 + t * 190) * s} fontFamily={FONT.caption} fontWeight={900} fontSize={(44 + t * 44) * s} fill="#fff" stroke={C.ink} strokeWidth={8 * s} paintOrder="stroke" opacity={1 - t}>Z</text>; }) : null}
         </g>;
       }
     } else if (c.who === "thrum") body = <Thrum sunk={a.action === "lurk"} x={x} floor={y} scale={s} facing={a.facing} frame={frame} jaw={a.mouthOpen || (talking ? 0.6 : 0.15)} swipe={a.action === "swing" ? Math.max(0, Math.sin(frame / 7)) : a.action === "raise" ? 0.7 : 0} id={`th${i}`} />;
@@ -169,12 +179,13 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
       const mouth = talking ? (random(`m${c.who}${Math.floor(frame / 4)}`) > 0.45 ? "open" : face.mouth) : face.mouth;
       const look: Look = { ...lookFor(c.who), ...face, mouth, torn: c.sleeve === false };
       const p = talking ? { ...a.pose, headTilt: (a.pose.headTilt ?? 0) + 0.04 * Math.sin(frame / 3) } : a.pose;
-      const held = (k?: PropName) => (k ? <g transform={`scale(${a.facing},1) rotate(${HOLD_ANGLE[k] ?? 0})`}><PropArt kind={k} frame={frame} /></g> : undefined);
+      const held = (k?: PropName) => (k ? <g transform={`scale(${a.facing},1) rotate(${HOLD_ANGLE[k] ?? 0})${k === "glove" ? " translate(0,40) scale(0.42)" : ""}`}><PropArt kind={k} frame={frame} /></g> : undefined);
       const losesBelt = c.belt === false || (!!c.belt && !a.belt);
       body = (
         <Stick
           x={x} floor={y} hip={[x, y - a.hipH * s]} rot={a.rot} scale={s} look={look} facing={a.facing} pose={p}
-          holdF={held(a.hold)} holdB={held(a.hold2)} belt={a.belt ? <PropArt kind="belt" /> : c.who === "milo" ? <g transform={`translate(${-40 * a.facing},6)`}><PropArt kind="keys" frame={frame} /></g> : undefined}
+          holdF={held(a.hold)} holdB={held(a.hold2)} belt={a.belt ? <PropArt kind="belt" /> : c.who === "milo" && a.hold !== "keys" && a.action !== "limp" ? <g transform={`translate(${-40 * a.facing},6)`}><PropArt kind="keys" frame={frame} /></g> : undefined}
+          noodle={a.action === "limp" ? frame : undefined}
           pantsDown={losesBelt} eyesClosed={a.dizzy > 0 || a.action === "flinch" ? true : eyesClosed(i)}
         />
       );
@@ -220,10 +231,10 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: "absolute", inset: 0 }}>
         <StickDefs />
         {features.map((f, i) => {
-          const x = (f.x ?? 0.5) * W;
+          const x = f.type === "pit" ? pit!.x : (f.x ?? 0.5) * W;
           const at = Number(f.at ?? 0);
           if (f.type === "red_seal") return <RedSeal key={i} x={x} y={H * (st.tall ? 0.24 : 0.27)} r={(st.tall ? 170 : 190) * u} t={frame / FPS - at} />;
-          if (f.type === "staff_door") return <StaffDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} open={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
+          if (f.type === "staff_door") return <StaffDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} bitten={f.off !== undefined && frame >= Number(f.off) * FPS} open={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
           if (f.type === "shaft") return <Shaft key={i} x={x} W={W} H={H} u={u} frame={frame} />;
           if (f.type === "bite_door") return <BiteDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} t={frame - Math.round(at * FPS)} />;
           if (f.type === "gate") return <Gate key={i} x={x} floor={floor - 6 * S} s={S} t={f.at === undefined ? -1 : f.at === 0 ? 9 : frame / FPS - at} />;
@@ -241,6 +252,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
             case "time_rack": return <TimeRack key={i} {...base} lit={f.at !== undefined && frame >= at * FPS} />;
             case "mop_shadow": return f.at !== undefined && frame < at * FPS ? null : <MopShadow key={i} {...base} near={f.to ? progress * f.to : 0} />;
             case "claw_shadow": return <ClawShadow key={i} x={x} W={W} H={H} floor={floor} frame={frame} up={f.at === undefined ? 1 : ramp(f.at, 0.8)} back={ramp(f.off, 1.1)} />;
+            case "goat_shadow": return <GoatShadow key={i} x={x} W={W} H={H} floor={floor - 10 * S} frame={frame} up={f.at === undefined ? 1 : ramp(f.at, 0.8)} />;
             case "footprints": {
               const x1 = (f.to ?? 0.8) * W;
               const n = Math.max(3, Math.round(Math.abs(x1 - x) / (150 * S)));
@@ -257,7 +269,8 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           const at = Number(d.at ?? 0) * FPS;
           if (frame < at) return null;
           const pop = d.at === undefined ? 1 : interpolate(frame - at, [0, 4, 7], [0.3, 1.1, 1], { extrapolateRight: "clamp" });
-          return <g key={`pl${i}`} transform={`translate(${(d.x ?? 0.5) * W},${(d.y ?? 0.42) * H})`}><Placard d={d} u={u} pop={pop} stampT={d.stamp ? frame - Number(d.stamp_at ?? 0) * FPS : -1} /></g>;
+          const half = (PLACARD_SIZE[d.style][0] / 2) * u * (d.scale ?? 1) + 24 * u; // keep it inside the frame, tall video too
+          return <g key={`pl${i}`} transform={`translate(${Math.min(W - half, Math.max(half, (d.x ?? 0.5) * W))},${(d.y ?? 0.42) * H})`}><Placard d={d} u={u} pop={pop} stampT={d.stamp ? frame - Number(d.stamp_at ?? 0) * FPS : -1} /></g>;
         })}
         {(shot.effects ?? []).map((e, i) => {
           const p = byWho(e.who);
@@ -273,9 +286,9 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           const at = Number(p.at ?? 0) * FPS;
           if (frame < at || placedEaten(i) || (p.until !== undefined && frame >= Number(p.until) * FPS)) return null;
           const pop = p.at === undefined ? 1 : interpolate(frame - at, [0, 4, 7], [0.2, 1.15, 1], { extrapolateRight: "clamp" });
-          return <PlacedProp key={`p${i}`} kind={p.kind} x={p.x * W - dx} floor={floor + (p.kind === "puddle" ? 24 : 6) * S} lift={(p.y ?? 0) * PERSON * S} scale={S * (p.scale ?? 1) * pop} state={p.state} frame={frame} />;
+          return <PlacedProp key={`p${i}`} kind={p.kind} x={(p.to === undefined ? p.x : p.x + (p.to - p.x) * progress) * W - dx} floor={floor + (p.kind === "puddle" ? 24 : 6) * S} lift={(p.y ?? 0) * PERSON * S} scale={S * (p.scale ?? 1) * pop} state={p.state} frame={frame} />;
         })}
-        {chars.map(draw)}
+        {(gripper ? [...chars.filter((k) => k !== gripper), gripper] : chars).map(draw)}
         {(shot.effects ?? []).map((e, i) => {
           const p = byWho(e.who);
           const t = frame - Number(e.at ?? 0) * FPS;

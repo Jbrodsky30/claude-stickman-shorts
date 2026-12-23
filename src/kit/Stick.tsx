@@ -161,12 +161,13 @@ interface StickProps {
   hideLegs?: boolean;
   rot?: number; // degrees, turns the whole body around the hip (falls, slips). Use with hip.
   back?: boolean; // seen from behind (over the shoulder shots): no face
+  noodle?: number; // frame number: both arms hang to the floor like wet noodles
   belt?: React.ReactNode; // drawn at the waist (local px, belt centre at 0,0)
   pantsDown?: boolean;
 }
 
 export const Stick: React.FC<StickProps> = ({
-  x, floor, hip: hipWorld, scale = 1, facing = 1, pose = STAND, reach = {}, holdF, holdB, look, eyesClosed, lookAt = 0.5, lampAngle = 0.12, hideLegs, rot = 0, back, belt, pantsDown,
+  x, floor, hip: hipWorld, scale = 1, facing = 1, pose = STAND, reach = {}, holdF, holdB, look, eyesClosed, lookAt = 0.5, lampAngle = 0.12, hideLegs, rot = 0, back, belt, pantsDown, noodle,
 }) => {
   const f = facing;
   // Hip at origin; compute feet, then lift so the lowest foot touches the floor (unless hip is pinned).
@@ -210,6 +211,20 @@ export const Stick: React.FC<StickProps> = ({
     );
   };
 
+  /** Arm that quit: a long wobbly noodle that reaches the floor and lies on it. */
+  const noodleArm = (side: 1 | -1, key: string) => {
+    const end = 236;
+    const w = (k: number) => Math.sin((noodle ?? 0) / 6 + k) * 13;
+    const px = shoulder[0] + side * 34;
+    const path = `M${shoulder[0]},${shoulder[1]} C${px + side * 50},${shoulder[1] + 60} ${px + side * 8 + w(0)},${shoulder[1] + 130} ${px + side * 40 + w(1)},${shoulder[1] + 210} S${px + side * 26 + w(2)},${end - 20} ${px + side * 74},${end}`;
+    return (
+      <g key={key} fill="none" strokeLinecap="round">
+        <path d={path} stroke={C.ink} strokeWidth={lw + INK * 2} /><path d={path} stroke={armColor} strokeWidth={lw} />
+        <ellipse cx={px + side * 88} cy={end + 2} rx={lw * 1.25} ry={lw * 0.7} fill={look.gloves ?? look.skin ?? C.skin} stroke={C.ink} strokeWidth={INK * 0.9} />
+      </g>
+    );
+  };
+
   const leg = (pts: P[], key: string) => {
     const w = look.legW ?? lw;
     const foot = pts[2];
@@ -240,8 +255,8 @@ export const Stick: React.FC<StickProps> = ({
         />
       ) : null}
       {holdB ? <g transform={`translate(${aB[2][0]},${aB[2][1]})`}>{holdB}</g> : null}
-      {limb(aB, armColor, "aB")}
-      {look.gloves ? <Glove p={aB[2]} color={look.gloves} w={lw} /> : null}
+      {noodle !== undefined ? noodleArm(-f as 1 | -1, "aB") : limb(aB, armColor, "aB")}
+      {look.gloves && noodle === undefined ? <Glove p={aB[2]} color={look.gloves} w={lw} /> : null}
       {hideLegs ? null : leg(lB, "lB")}
       {look.outfit ? null : limb([hip, [(hip[0] + neck[0]) / 2, (hip[1] + neck[1]) / 2], neck], look.body, "torso")}
       {hideLegs ? null : leg(lF, "lF")}
@@ -290,7 +305,8 @@ export const Stick: React.FC<StickProps> = ({
         <path d={`M${head[0] - r * 1.02},${head[1] + r * 0.05} A${r * 1.03},${r * 1.03} 0 0 1 ${head[0] + r * 1.02},${head[1] - r * 0.05} Q${head[0] + r * 0.55 * f},${head[1] - r * 0.55} ${head[0] - r * 0.2 * f},${head[1] - r * 0.45} Q${head[0] - r * 0.8 * f},${head[1] - r * 0.35} ${head[0] - r * 1.02},${head[1] + r * 0.05}Z`} fill={look.shortHair} stroke={C.ink} strokeWidth={INK * 0.8} strokeLinejoin="round" />
       ) : null}
       {look.workCap ? (
-        <g>
+        // brows shooting up (caught lying) push the cap up with them
+        <g transform={look.browLift ? `translate(0,${-r * 0.42 * look.browLift}) rotate(${-7 * f},${head[0]},${head[1] - r})` : undefined}>
           <path d={`M${head[0] - r * 1.06},${head[1] - r * 0.28} Q${head[0] - r * 1.1},${head[1] - r * 1.22} ${head[0]},${head[1] - r * 1.24} Q${head[0] + r * 1.1},${head[1] - r * 1.22} ${head[0] + r * 1.06},${head[1] - r * 0.28} Q${head[0]},${head[1] - r * 0.52} ${head[0] - r * 1.06},${head[1] - r * 0.28}Z`} fill={look.workCap} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
           {back ? null : (
             <g>
@@ -344,11 +360,11 @@ export const Stick: React.FC<StickProps> = ({
         ? [-1, 1].map((s) => {
             const bx = head[0] + eyeDX + s * r * 0.24;
             const lift = look.browLift ?? 0;
-            // Lifted brows float clear above the hair or cap, so the lie is easy to see.
-            const by = head[1] - r * (0.24 + (look.cap || look.workCap ? 1.42 : 1.02) * lift);
+            // Lifted brows sit high on the forehead with a skin coloured edge, so the lie is easy to see over dark hair.
+            const by = head[1] - r * (0.24 + 0.3 * lift);
             const d = `M${bx - r * 0.18},${by + r * 0.08} Q${bx},${by - r * 0.18} ${bx + r * 0.18},${by + r * 0.08}`;
             if (lift > 0) return (
-              <path key={`b${s}`} d={d} fill="none" strokeLinecap="round" stroke={C.ink} strokeWidth={r * 0.14} />
+              <g key={`b${s}`} fill="none" strokeLinecap="round"><path d={d} stroke={look.skin ?? C.skin} strokeWidth={r * 0.32} /><path d={d} stroke={C.ink} strokeWidth={r * 0.13} /></g>
             );
             const k = -look.brows! * r * 0.07; // angry (-1): inner ends down; worried (1): inner ends up
             const w = r * 0.11;
@@ -371,8 +387,8 @@ export const Stick: React.FC<StickProps> = ({
           <circle cx={shoulder[0] + 16 * f} cy={shoulder[1] + 86} r={9} />
         </g>
       ) : null}
-      {limb(aF, look.torn ? look.skin ?? C.skin : armColor, "aF", look.band)}
-      {look.gloves ? <Glove p={aF[2]} color={look.gloves} w={lw} /> : null}
+      {noodle !== undefined ? noodleArm(f, "aF") : limb(aF, look.torn ? look.skin ?? C.skin : armColor, "aF", look.band)}
+      {look.gloves && noodle === undefined ? <Glove p={aF[2]} color={look.gloves} w={lw} /> : null}
     </g>
   );
 };

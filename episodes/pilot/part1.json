@@ -12,15 +12,15 @@
    "characters": [
     {
      "who": "kane",
-     "x": 0.36,
+     "x": 0.34,
      "facing": 1,
      "mood": "neutral",
-     "action": "point",
-     "scale": 0.88
+     "action": "grip",
+     "scale": 0.9
     },
     {
      "who": "milo",
-     "x": 0.545,
+     "x": 0.5,
      "facing": -1,
      "mood": "scared",
      "action": "grabbed",
@@ -137,7 +137,7 @@
     },
     {
      "who": "milo",
-     "x": 0.52,
+     "x": 0.47,
      "facing": -1,
      "mood": "scared",
      "action": "fall",
@@ -601,7 +601,8 @@
      ],
      "pause": 0.9
     }
-   ]
+   ],
+   "hold": 0.5
   },
   {
    "set": "cave",
@@ -673,27 +674,38 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.36,
+     "x": 0.22,
      "facing": 1,
      "mood": "sad",
      "action": "swing",
      "hold": "mop"
     }
    ],
-   "features": [
-    {
-     "type": "gunk_wall",
-     "x": 0.56
-    }
-   ],
    "props": [
     {
      "kind": "dead_rat",
-     "x": 0.16
+     "x": 0.68,
+     "scale": 2.5
     },
     {
-     "kind": "puddle",
-     "x": 0.8
+     "kind": "slime",
+     "x": 0.4,
+     "scale": 1
+    },
+    {
+     "kind": "slime",
+     "x": 0.86,
+     "scale": 1.1
+    },
+    {
+     "kind": "slime",
+     "x": 0.6,
+     "scale": 1.2
+    },
+    {
+     "kind": "slime",
+     "x": 0.12,
+     "scale": 0.8
     }
    ],
    "sfx": [
@@ -717,36 +729,41 @@
   },
   {
    "set": "cave",
-   "framing": "close",
+   "framing": "medium",
    "camera": {
-    "push": 1.06
+    "push": 1.2
    },
    "characters": [
     {
      "who": "milo",
-     "x": 0.34,
+     "x": 0.5,
      "facing": 1,
-     "mood": "neutral",
+     "mood": "surprised",
+     "hold": "sandwich",
      "then": [
       {
-       "at": 0.8,
-       "facing": -1
+       "at": 0.7,
+       "facing": -1,
+       "mood": "worried"
       },
       {
-       "at": 1.3,
+       "at": 1.4,
        "facing": 1,
-       "mood": "happy"
+       "mood": "happy",
+       "hold": "none"
       }
      ]
     }
    ],
    "props": [
     {
-     "kind": "sandwich",
-     "x": 0.72,
-     "y": 0.5,
-     "scale": 1.8,
-     "until": 1.5
+     "kind": "slime",
+     "x": 0.2
+    },
+    {
+     "kind": "slime",
+     "x": 0.84,
+     "scale": 1.2
     }
    ],
    "sfx": [
@@ -845,7 +862,8 @@
      ],
      "pause": 0.3
     }
-   ]
+   ],
+   "hold": 0.6
   },
   {
    "set": "home",
@@ -988,16 +1006,22 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.2,
+     "x": 0.14,
      "facing": 1,
      "mood": "worried"
     }
    ],
    "props": [
     {
+     "kind": "table",
+     "x": 0.34,
+     "scale": 0.9
+    },
+    {
      "kind": "coins",
      "x": 0.34,
-     "scale": 1.2
+     "y": 0.31,
+     "scale": 1.1
     }
    ],
    "placards": [
@@ -1168,7 +1192,8 @@
      ],
      "pause": 0.9
     }
-   ]
+   ],
+   "hold": 0.4
   },
   {
    "set": "home",
@@ -1246,7 +1271,8 @@
      ],
      "pause": 0.2
     }
-   ]
+   ],
+   "hold": 0.4
   },
   {
    "set": "cave",
@@ -1946,7 +1972,8 @@
      ],
      "pause": 0.6
     }
-   ]
+   ],
+   "hold": 0.4
   },
   {
    "set": "cave",
@@ -1988,13 +2015,28 @@
    "camera": {
     "push": 1.12
    },
-   "characters": [],
-   "props": [
+   "characters": [
     {
-     "kind": "glove",
-     "x": 0.5,
-     "y": 0.16,
-     "scale": 1.55
+     "who": "kane",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "wave",
+     "hold": "glove",
+     "scale": 0.95
+    },
+    {
+     "who": "milo",
+     "x": 0.68,
+     "facing": -1,
+     "mood": "scared",
+     "hold": "mop",
+     "then": [
+      {
+       "at": 0.6,
+       "mood": "worried"
+      }
+     ]
     }
    ],
    "features": [
@@ -2071,7 +2113,8 @@
      ],
      "pause": 0.3
     }
-   ]
+   ],
+   "hold": 0.3
   },
   {
    "set": "cave",
@@ -2132,15 +2175,15 @@
    "characters": [
     {
      "who": "kane",
-     "x": 0.36,
+     "x": 0.34,
      "facing": 1,
      "mood": "neutral",
-     "action": "point",
-     "scale": 0.88
+     "action": "grip",
+     "scale": 0.9
     },
     {
      "who": "milo",
-     "x": 0.545,
+     "x": 0.5,
      "facing": -1,
      "mood": "scared",
      "action": "grabbed",
@@ -2196,16 +2239,29 @@
   },
   {
    "set": "cave",
-   "framing": "close",
+   "framing": "medium",
    "camera": {
     "push": 1.12
    },
    "characters": [
     {
+     "who": "kane",
+     "x": 0.66,
+     "facing": 1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": "miss",
+       "mood": "smug"
+      }
+     ]
+    },
+    {
      "who": "villager2",
-     "x": 0.5,
+     "x": 0.26,
      "facing": 1,
      "mood": "sad",
+     "scale": 0.88,
      "then": [
       {
        "at": "miss",
@@ -2237,7 +2293,8 @@
      ],
      "pause": 0.2
     }
-   ]
+   ],
+   "hold": 0.5
   },
   {
    "set": "pit",
@@ -2309,13 +2366,18 @@
     },
     {
      "who": "villager2",
-     "x": 0.34,
+     "x": 0.42,
      "facing": -1,
      "mood": "sad",
      "scale": 0.88
     }
    ],
    "features": [
+    {
+     "type": "pit",
+     "x": 0.2,
+     "width": 0.8
+    },
     {
      "type": "gate",
      "x": 0.86
@@ -2406,13 +2468,19 @@
    "props": [
     {
      "kind": "boot",
-     "x": 0.46,
+     "x": 0.42,
      "scale": 1.5
     },
     {
      "kind": "boot",
-     "x": 0.64,
-     "scale": 1.4
+     "x": 0.56,
+     "scale": 1.5
+    },
+    {
+     "kind": "cap",
+     "x": 0.76,
+     "y": 0.04,
+     "scale": 1.3
     }
    ],
    "lines": [
@@ -2458,9 +2526,10 @@
      "scale": 1.7
     },
     {
-     "kind": "boot",
+     "kind": "cap",
      "x": 0.58,
-     "scale": 1.4
+     "y": 0.04,
+     "scale": 1.3
     },
     {
      "kind": "boot",
@@ -2496,7 +2565,8 @@
      ],
      "pause": 0.9
     }
-   ]
+   ],
+   "hold": 1.3
   },
   {
    "set": "pit",
@@ -2525,9 +2595,10 @@
    "props": [
     {
      "kind": "claw",
-     "x": 0.94,
+     "x": 1.12,
      "y": 0.5,
      "scale": 1.7,
+     "to": 0.92,
      "at": "which"
     }
    ],
@@ -2588,9 +2659,10 @@
    "props": [
     {
      "kind": "claw",
-     "x": 0.98,
+     "x": 1.02,
      "y": 0.5,
-     "scale": 1.5
+     "scale": 1.5,
+     "to": 0.92
     }
    ],
    "sfx": [
@@ -2668,7 +2740,8 @@
      "x": 0.42,
      "facing": -1,
      "mood": "happy",
-     "action": "push"
+     "action": "push",
+     "hold": "keys"
     }
    ],
    "features": [
@@ -2680,9 +2753,10 @@
    "props": [
     {
      "kind": "claw",
-     "x": 1.0,
+     "x": 1.06,
      "y": 0.5,
-     "scale": 1.7
+     "scale": 1.7,
+     "to": 0.88
     }
    ],
    "sfx": [
@@ -2722,7 +2796,15 @@
      "x": 0.42,
      "facing": -1,
      "mood": "scared",
-     "action": "push"
+     "action": "push",
+     "hold": "keys",
+     "then": [
+      {
+       "at": 0.8,
+       "action": "push",
+       "hold": "none"
+      }
+     ]
     }
    ],
    "features": [
@@ -2734,9 +2816,10 @@
    "props": [
     {
      "kind": "claw",
-     "x": 0.8,
+     "x": 0.88,
      "y": 0.5,
-     "scale": 1.8
+     "scale": 1.8,
+     "to": 0.76
     },
     {
      "kind": "keys",
@@ -2776,10 +2859,19 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.5,
+     "x": 0.45,
      "facing": 1,
      "mood": "sad",
      "action": "flinch"
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 1.2,
+     "y": 0.6,
+     "scale": 1.1,
+     "to": 0.96
     }
    ],
    "sfx": [
@@ -2799,7 +2891,8 @@
      ],
      "pause": 0.4
     }
-   ]
+   ],
+   "hold": 0.8
   },
   {
    "set": "pit",
@@ -2829,9 +2922,15 @@
      "x": 0.17,
      "facing": 1,
      "mood": "neutral",
+     "action": "hidden",
+     "tag": "STAFF",
      "then": [
       {
-       "at": 0.9,
+       "at": 0.75,
+       "action": "idle"
+      },
+      {
+       "at": 0.95,
        "action": "run",
        "to": 0.6
       },
@@ -2848,7 +2947,8 @@
     {
      "type": "staff_door",
      "x": 0.17,
-     "at": 0.6
+     "at": 0.6,
+     "off": 0.3
     }
    ],
    "props": [
@@ -2951,7 +3051,8 @@
      "facing": -1,
      "mood": "neutral",
      "scale": 1.25,
-     "hold": "talon"
+     "hold": "talon",
+     "tag": "STAFF"
     }
    ],
    "sfx": [
@@ -2984,7 +3085,8 @@
      "x": 0.3,
      "facing": 1,
      "mood": "neutral",
-     "hold": "talon"
+     "hold": "talon",
+     "tag": "STAFF"
     },
     {
      "who": "milo",
@@ -3000,8 +3102,8 @@
      "at": 0
     },
     {
-     "type": "claw_shadow",
-     "x": 0.72,
+     "type": "goat_shadow",
+     "x": 0.62,
      "at": "cause"
     }
    ],
@@ -3023,7 +3125,8 @@
      ],
      "pause": 0.5
     }
-   ]
+   ],
+   "hold": 1.3
   },
   {
    "set": "backend",
@@ -3057,6 +3160,7 @@
      "action": "run",
      "to": 0.6,
      "hold": "talon",
+     "tag": "STAFF",
      "then": [
       {
        "at": 1.3,
@@ -3141,7 +3245,8 @@
      "facing": -1,
      "mood": "worried",
      "action": "grabbed",
-     "hold": "talon"
+     "hold": "talon",
+     "tag": "STAFF"
     },
     {
      "who": "milo",
@@ -3154,9 +3259,10 @@
    "props": [
     {
      "kind": "claw",
-     "x": 0.84,
+     "x": 0.86,
      "y": 0.42,
-     "scale": 1.7
+     "scale": 1.7,
+     "to": 0.9
     }
    ],
    "lines": [
@@ -3192,7 +3298,8 @@
      "facing": -1,
      "mood": "worried",
      "action": "grabbed",
-     "hold": "talon"
+     "hold": "talon",
+     "tag": "STAFF"
     }
    ],
    "props": [
@@ -3228,6 +3335,7 @@
      "mood": "neutral",
      "scale": 1.1,
      "hold": "talon",
+     "tag": "STAFF",
      "then": [
       {
        "at": 0.5,
@@ -3333,6 +3441,7 @@
      "facing": -1,
      "mood": "worried",
      "action": "grabbed",
+     "tag": "STAFF",
      "then": [
       {
        "at": 0.5,
@@ -3345,10 +3454,17 @@
    "props": [
     {
      "kind": "claw",
-     "x": 0.98,
+     "x": 0.93,
      "y": 0.42,
      "scale": 1.7,
      "until": 0.5
+    },
+    {
+     "kind": "claw_cut",
+     "x": 0.93,
+     "y": 0.42,
+     "scale": 1.7,
+     "at": 0.5
     },
     {
      "kind": "puddle",
@@ -3439,7 +3555,7 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.24,
+     "x": 0.2,
      "facing": 1,
      "mood": "smug",
      "action": "raise",
@@ -3447,12 +3563,20 @@
     },
     {
      "who": "nibs",
-     "x": 0.54,
-     "facing": -1,
-     "mood": "neutral"
+     "x": 0.48,
+     "facing": 1,
+     "mood": "neutral",
+     "tag": "STAFF"
     }
    ],
    "props": [
+    {
+     "kind": "claw_cut",
+     "x": 0.86,
+     "y": 0.42,
+     "scale": 1.7,
+     "to": 1.0
+    },
     {
      "kind": "puddle",
      "x": 0.8
@@ -3495,15 +3619,18 @@
       {
        "at": "arms",
        "action": "limp",
-       "mood": "surprised"
+       "mood": "surprised",
+       "hold": "none"
       }
      ]
     }
    ],
-   "features": [
+   "props": [
     {
-     "type": "staff_door",
-     "x": 0.22
+     "kind": "mop",
+     "x": 0.82,
+     "state": "dropped",
+     "at": "arms"
     }
    ],
    "sfx": [
@@ -3576,7 +3703,8 @@
      "x": 0.6,
      "facing": 1,
      "mood": "neutral",
-     "action": "sleep"
+     "action": "sleep",
+     "tag": "STAFF"
     },
     {
      "who": "milo",
@@ -3702,7 +3830,7 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.26,
+     "x": 0.24,
      "facing": 1,
      "mood": "worried",
      "then": [
@@ -3717,8 +3845,8 @@
     {
      "style": "timecard",
      "x": 0.7,
-     "y": 0.4,
-     "scale": 1.0,
+     "y": 0.42,
+     "scale": 1.25,
      "title": "MILO",
      "at": "and"
     }
@@ -3753,7 +3881,8 @@
      ],
      "pause": 1.2
     }
-   ]
+   ],
+   "hold": 1.6
   },
   {
    "set": "backend",
@@ -3787,7 +3916,8 @@
      "facing": 1,
      "mood": "neutral",
      "action": "sleep",
-     "scale": 0.9
+     "scale": 0.9,
+     "tag": "STAFF"
     }
    ],
    "props": [
@@ -3987,6 +4117,58 @@
    ]
   },
   {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "walk",
+     "to": 0.8,
+     "hold": "mop",
+     "hold2": "bucket",
+     "then": [
+      {
+       "at": "does",
+       "action": "walk",
+       "to": 0.86,
+       "mood": "sad"
+      }
+     ]
+    }
+   ],
+   "bangs": [
+    {
+     "text": "SQUEAK",
+     "x": 0.3,
+     "y": 0.3,
+     "at": "mine"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "brake-screech",
+     "at": "mine",
+     "volume": 0.3
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I'd know it anywhere, because mine does that.",
+     "highlight": [
+      "ANYWHERE",
+      "MINE"
+     ]
+    }
+   ]
+  },
+  {
    "set": "backend",
    "framing": "close",
    "camera": {
@@ -4022,21 +4204,14 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "I'd know it anywhere, because mine does that.",
-     "highlight": [
-      "ANYWHERE",
-      "MINE"
-     ]
-    },
-    {
-     "speaker": "narrator",
      "text": "Mine was upstairs.",
      "highlight": [
       "UPSTAIRS"
      ],
      "pause": 1.0
     }
-   ]
+   ],
+   "hold": 0.6
   },
   {
    "set": "backend",
@@ -4075,7 +4250,8 @@
      ],
      "pause": 0.3
     }
-   ]
+   ],
+   "hold": 0.5
   },
   {
    "set": "backend",
@@ -4097,7 +4273,8 @@
      "facing": 1,
      "mood": "neutral",
      "action": "sleep",
-     "scale": 0.9
+     "scale": 0.9,
+     "tag": "STAFF"
     }
    ],
    "features": [
@@ -4135,7 +4312,8 @@
      "facing": 1,
      "mood": "neutral",
      "action": "sleep",
-     "scale": 0.9
+     "scale": 0.9,
+     "tag": "STAFF"
     }
    ],
    "features": [
@@ -4158,14 +4336,14 @@
    "bangs": [
     {
      "text": "SQUEAK",
-     "x": 0.84,
-     "y": 0.3,
+     "x": 0.82,
+     "y": 0.2,
      "at": 0.2
     },
     {
      "text": "SQUEAK",
-     "x": 0.72,
-     "y": 0.4,
+     "x": 0.7,
+     "y": 0.42,
      "at": 1
     },
     {
@@ -4222,12 +4400,16 @@
    ],
    "props": [
     {
+     "kind": "chair",
+     "x": 0.26
+    },
+    {
      "kind": "table",
      "x": 0.5
     },
     {
-     "kind": "plate_half",
-     "x": 0.42,
+     "kind": "plate_full",
+     "x": 0.445,
      "y": 0.35
     }
    ],
@@ -4243,7 +4425,8 @@
      ],
      "pause": 0.5
     }
-   ]
+   ],
+   "hold": 0.8
   },
   {
    "set": "backend",

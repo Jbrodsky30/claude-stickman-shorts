@@ -6,7 +6,7 @@ import { C } from "./style";
  * Props. Units are character units (a person is about 680 tall). Origin = where the hand grips it.
  * box = [left, top, right, bottom] around the grip, used to stand a prop on the floor and to feed it to Nibs.
  */
-export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern", "claw", "talon", "badge", "name_badge", "watch", "boot", "dead_rat", "table", "plate_full", "plate_half", "plate_empty", "plate_covered", "coffee", "coins", "book", "cap", "pen", "dragon", "mic", "portrait", "glove", "sandwich"] as const;
+export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern", "claw", "talon", "badge", "name_badge", "watch", "boot", "dead_rat", "table", "plate_full", "plate_half", "plate_empty", "plate_covered", "coffee", "coins", "book", "cap", "pen", "dragon", "mic", "portrait", "glove", "sandwich", "claw_cut", "slime", "chair"] as const;
 export type PropName = (typeof PROP_NAMES)[number];
 
 export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
@@ -45,6 +45,9 @@ export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
   portrait: [-190, -560, 190, 0],
   glove: [-150, -230, 170, 230],
   sandwich: [-80, -60, 80, 24],
+  claw_cut: [-330, -150, 330, 150],
+  slime: [-200, -60, 200, 20],
+  chair: [-80, -330, 80, 0],
 };
 
 const ink = { stroke: C.ink, strokeWidth: 7, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -162,15 +165,40 @@ export const PropArt: React.FC<{ kind: PropName; frame?: number }> = ({ kind, fr
         </g>
       );
     case "claw":
-      // One arm of the pit boss, reaching in from the right
+    case "claw_cut": {
+      // One hand of the pit boss, reaching in from the right: scaly knuckles, hooked nails. claw_cut = the top half wiped clean away.
+      const cut = kind === "claw_cut";
+      const flex = Math.sin(frame / 7) * 5;
       return (
         <g {...ink}>
-          <path d="M-120,-64 Q60,-112 330,-86 L330,96 Q80,104 -120,70 Q-176,4 -120,-64Z" fill="#5d5868" />
-          <path d="M20,-70 Q140,-92 310,-68" stroke="#8a8398" strokeWidth={9} fill="none" />
-          <path d="M60,-88 L96,-138 L124,-94 M170,-98 L210,-146 L232,-94" fill="#4a4557" />
-          {[-64, 0, 60].map((y, i) => <path key={y} d={`M-132,${y - 24} Q-262,${y - 40} -326,${y + 22 + i * 6} Q-236,${y + 14} -130,${y + 24}Z`} fill="#dcc48c" />)}
+          {cut ? <defs><clipPath id="clawCut"><path d="M-400,14 L-250,2 L-120,22 L20,4 L170,24 L330,8 L1500,8 V400 H-400Z" /></clipPath></defs> : null}
+          <g clipPath={cut ? "url(#clawCut)" : undefined}>
+            {[[-70, 17], [0, 0], [70, -17]].map(([y, a], i) => (
+              <g key={y} transform={`translate(-30,${y}) rotate(${a + flex * (i - 1)})`}>
+                <path d="M-190,-6 Q-262,-40 -330,38 Q-250,24 -180,40Z" fill="#d8c79a" />
+                <path d="M-226,-10 Q-262,-10 -286,8" fill="none" stroke="#f4ead0" strokeWidth={7} />
+                <path d="M70,-36 H-96 Q-128,-54 -156,-30 L-196,-22 Q-214,14 -190,38 L-150,36 Q-124,52 -96,38 H70Z" fill="#5f566d" />
+                <path d="M-104,-28 q-20,30 0,58" fill="none" stroke="#332d3d" strokeWidth={6} />
+              </g>
+            ))}
+            <path d="M-40,-96 Q120,-126 330,-96 L1400,-120 V130 L330,106 Q120,126 -40,92 Q-96,0 -40,-96Z" fill="#4d4658" />
+            <path d="M70,-108 L112,-168 L138,-112Z M190,-114 L236,-176 L258,-108Z M320,-98 L366,-158 L388,-100Z" fill="#332d3d" />
+            {[[70, -40], [150, 20], [230, -44], [300, 30], [110, 66], [390, -20]].map(([cx, cy], i) => <path key={i} d={`M${cx - 24},${cy} q24,26 48,0`} fill="none" stroke="#7a7188" strokeWidth={8} />)}
+          </g>
+          {cut ? <><path d="M-250,2 L-120,22 L20,4 L170,24 L330,8 L1400,8" fill="none" stroke="#5fe3d0" strokeWidth={22} opacity={0.75} /><path d="M-250,2 L-120,22 L20,4 L170,24 L330,8 L1400,8" fill="none" stroke="#eafffb" strokeWidth={9} /></> : null}
         </g>
       );
+    }
+    case "slime":
+      return (
+        <g {...ink}>
+          <path d="M-196,10 Q-206,-22 -150,-20 Q-130,-58 -84,-34 Q-30,-74 26,-36 Q76,-60 104,-26 Q190,-34 198,6 Q150,26 60,16 Q-60,30 -196,10Z" fill="#8fae3a" />
+          <path d="M-120,-10 q30,-14 60,-2 M20,-16 q34,-10 60,4" fill="none" stroke="#d5ea7c" strokeWidth={8} />
+          <circle cx={-20} cy={-58 - 4 * Math.sin(frame / 9)} r={13} fill="#b4d04f" /><circle cx={130} cy={-46 + 4 * Math.sin(frame / 11)} r={9} fill="#b4d04f" />
+        </g>
+      );
+    case "chair":
+      return <g {...ink}><path d="M-62,-330 V0 M62,-150 V0" stroke={C.ink} strokeWidth={26} /><path d="M-62,-330 V0 M62,-150 V0" stroke="#7a4f2c" strokeWidth={13} /><rect x={-76} y={-168} width={152} height={26} rx={6} fill="#96653b" /><path d="M-62,-318 V-190" stroke="#96653b" strokeWidth={20} /></g>;
     case "talon":
       // One claw bitten off the pit boss, with the torn end
       return (
@@ -289,8 +317,8 @@ export const PropArt: React.FC<{ kind: PropName; frame?: number }> = ({ kind, fr
     case "boot":
       return (
         <g {...ink}>
-          <path d="M-46,-116 H18 L16,-54 Q74,-44 76,-12 H-46Z" fill="#6a4a2f" />
-          <rect x={-52} y={-14} width={132} height={16} rx={5} fill="#2d2420" />
+          <path d="M-46,-116 H18 L16,-54 Q74,-44 76,-12 H-46Z" fill="#3a3f47" />
+          <rect x={-52} y={-14} width={132} height={16} rx={5} fill="#23262c" />
           <ellipse cx={-14} cy={-116} rx={33} ry={10} fill="#1a1413" />
           <path d="M-4,-88 h18 M-4,-70 h18" strokeWidth={5} stroke="#d9c3a5" />
         </g>
