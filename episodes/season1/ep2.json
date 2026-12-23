@@ -1130,18 +1130,245 @@
      "volume": 0.3
     }
    ],
+   "levels": [
+    {
+     "name": "JANITOR CLASS",
+     "lv": "LV. 1",
+     "who": "milo",
+     "at": 1.5,
+     "scale": 0.8
+    },
+    {
+     "name": "SHIELD CLASS",
+     "lv": "LV. 9",
+     "who": "student_girl",
+     "at": 1.0,
+     "scale": 0.8
+    },
+    {
+     "name": "SWORD CLASS",
+     "lv": "LV. 20",
+     "who": "fighter",
+     "at": 0.5,
+     "scale": 0.8
+    }
+   ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "In my city you get one job, and you're stuck with it till you die.",
+     "text": "In my city you get one class.",
      "highlight": [
       "ONE",
-      "JOB",
-      "DIE"
+      "CLASS"
      ],
      "pause": 0.2
     }
    ]
+  },
+  {
+   "set": "plain",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "happy",
+     "then": [
+      {
+       "at": 0.9,
+       "mood": "surprised",
+       "action": "flinch"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "name": "dim",
+     "scale": 0.72
+    },
+    {
+     "type": "art",
+     "x": 0.5,
+     "name": "beam",
+     "at": 0
+    },
+    {
+     "type": "art",
+     "name": "move",
+     "layer": "front",
+     "kind": "mop",
+     "keys": [
+      [
+       0.35,
+       0.5,
+       1.9,
+       180
+      ],
+      [
+       0.9,
+       0.52,
+       0.98,
+       250
+      ],
+      [
+       1.25,
+       0.68,
+       0.5,
+       420
+      ],
+      [
+       1.6,
+       0.74,
+       0.05,
+       450
+      ],
+      [
+       9,
+       0.74,
+       0.05,
+       450
+      ]
+     ]
+    }
+   ],
+   "bangs": [
+    {
+     "text": "BONK",
+     "x": 0.66,
+     "y": 0.2,
+     "at": 0.9
+    }
+   ],
+   "sfx": [
+    {
+     "name": "glow",
+     "at": 0.0,
+     "volume": 0.6
+    },
+    {
+     "name": "bonk",
+     "at": 0.9,
+     "volume": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "It picks you when you're sixteen,",
+     "highlight": [
+      "PICKS",
+      "SIXTEEN"
+     ],
+     "pause": 0.05
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "clerk",
+     "x": 0.6,
+     "facing": -1,
+     "mood": "neutral",
+     "behind": true,
+     "up": 0.16
+    },
+    {
+     "who": "milo",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "sad",
+     "hold": "mop",
+     "sleeve": false
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "x": 0.6,
+     "name": "hole",
+     "to": 0.86
+    },
+    {
+     "type": "art",
+     "x": 0.6,
+     "name": "counter",
+     "to": 0.86,
+     "layer": "mid"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "and you're stuck with it till you die.",
+     "highlight": [
+      "STUCK",
+      "DIE"
+     ],
+     "pause": 0.05
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "sad",
+     "sleeve": false,
+     "then": [
+      {
+       "at": "lowest",
+       "mood": "worried"
+      }
+     ]
+    }
+   ],
+   "levels": [
+    {
+     "name": "JANITOR CLASS",
+     "lv": "LV. 1",
+     "x": 0.76,
+     "y": 0.2,
+     "at": "lowest",
+     "scale": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "aww",
+     "at": "lowest",
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Mine's the lowest one there is.",
+     "highlight": [
+      "LOWEST"
+     ],
+     "pause": 0.2
+    }
+   ],
+   "hold": 0.3
   },
   {
    "set": "office",
@@ -2917,6 +3144,39 @@
    "hold": 0.5
   },
   {
+   "set": "home",
+   "framing": "close",
+   "camera": {
+    "push": 1.14
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "worried",
+     "sleeve": false,
+     "then": [
+      {
+       "at": "idea",
+       "mood": "angry"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And I had no idea why.",
+     "highlight": [
+      "NO",
+      "IDEA"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
    "set": "village",
    "framing": "medium",
    "camera": {
@@ -2950,7 +3210,7 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "So I had a plan.",
+     "text": "But I had a plan.",
      "highlight": [
       "PLAN"
      ],
@@ -3575,11 +3835,29 @@
      ]
     }
    ],
+   "levels": [
+    {
+     "name": "SHIELD CLASS",
+     "lv": "NELL",
+     "x": 0.76,
+     "y": 0.2,
+     "at": "nell",
+     "scale": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "nell",
+     "volume": 0.4
+    }
+   ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "She saw him push me. She won't look up.",
+     "text": "That's Nell. She saw him push me. She won't look up.",
      "highlight": [
+      "NELL",
       "PUSH"
      ],
      "pause": 0.2
@@ -4341,7 +4619,7 @@
    ],
    "levels": [
     {
-     "name": "MILO",
+     "name": "JANITOR CLASS",
      "lv": "LV. 1",
      "who": "milo",
      "at": "i'm"
@@ -6494,8 +6772,8 @@
      "mood": "neutral",
      "then": [
       {
-       "at": "somebody",
-       "mood": "smug"
+       "at": "choosing",
+       "mood": "happy"
       }
      ]
     }
@@ -6503,17 +6781,17 @@
    "sfx": [
     {
      "name": "low_boom",
-     "at": "sixteen",
-     "volume": 0.6
+     "at": "choosing",
+     "volume": 0.5
     }
    ],
    "lines": [
     {
      "speaker": "kane",
-     "text": "He's sixteen next month. Somebody has to pick his job.",
+     "text": "He's sixteen next month. That's his choosing day.",
      "highlight": [
       "SIXTEEN",
-      "PICK"
+      "CHOOSING"
      ],
      "pause": 0.5
     }
@@ -6523,93 +6801,149 @@
    "set": "plain",
    "framing": "medium",
    "camera": {
-    "push": 1.08
+    "push": 1.18
    },
    "characters": [
     {
      "who": "theo",
      "x": 0.5,
      "facing": 1,
-     "mood": "happy",
-     "action": "raise",
-     "hold": "sword"
+     "mood": "surprised"
     }
    ],
    "features": [
     {
      "type": "art",
-     "name": "painting"
+     "name": "dim",
+     "scale": 0.85
     },
     {
      "type": "art",
-     "name": "frame_gold",
-     "layer": "front"
+     "x": 0.5,
+     "name": "beam",
+     "flag": "secret",
+     "at": 0.3
     }
    ],
    "sfx": [
     {
-     "name": "harp",
-     "at": 0.0,
+     "name": "glow",
+     "at": 0.2,
+     "volume": 0.8
+    },
+    {
+     "name": "low_boom",
+     "at": "want",
      "volume": 0.5
     }
    ],
    "lines": [
     {
      "speaker": "kane",
-     "text": "Sign, and he's a fighter.",
+     "text": "I want him here for that.",
      "highlight": [
-      "FIGHTER"
+      "WANT",
+      "HERE"
      ],
-     "pause": 0.1
+     "pause": 0.8
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "set": "closet",
+   "framing": "close",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "cap": "cut",
+     "sleeve": false,
+     "then": [
+      {
+       "at": "why",
+       "mood": "angry"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Why?",
+     "highlight": [
+      "WHY"
+     ],
+     "pause": 0.3
     }
    ]
   },
   {
-   "set": "cave",
-   "framing": "medium",
+   "set": "closet",
+   "framing": "close",
+   "camera": {
+    "push": 1.14
+   },
+   "characters": [],
+   "features": [
+    {
+     "type": "art",
+     "name": "under_door",
+     "keys": [
+      [
+       0,
+       0.5
+      ],
+      [
+       9,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.4,
+     "volume": 0.7
+    },
+    {
+     "name": "heartbeat",
+     "at": 1.4,
+     "volume": 0.8
+    }
+   ],
+   "seconds": 2.3
+  },
+  {
+   "set": "trophy",
+   "framing": "close",
    "camera": {
     "push": 1.16
    },
    "characters": [
     {
-     "who": "theo",
-     "x": 0.36,
+     "who": "kane",
+     "x": 0.45,
      "facing": 1,
-     "mood": "terrified",
-     "hold": "mop"
-    }
-   ],
-   "features": [
-    {
-     "type": "pit",
-     "x": 0.74,
-     "width": 0.8
-    }
-   ],
-   "sfx": [
-    {
-     "name": "light_off",
-     "at": 0.0,
-     "volume": 0.7
-    },
-    {
-     "name": "low_boom",
-     "at": "next",
-     "volume": 0.5
+     "mood": "neutral"
     }
    ],
    "lines": [
     {
      "speaker": "kane",
-     "text": "Don't, and he's my next janitor.",
+     "text": "Sign the paper, Milo.",
      "highlight": [
-      "NEXT",
-      "JANITOR"
+      "SIGN"
      ],
-     "pause": 0.15
+     "pause": 0.4
     }
-   ],
-   "hold": 0.5
+   ]
   },
   {
    "set": "closet",
@@ -8577,119 +8911,6 @@
    "set": "dining",
    "framing": "medium",
    "camera": {
-    "push": 1.1
-   },
-   "characters": [
-    {
-     "who": "theo",
-     "x": 0.36,
-     "facing": 1,
-     "mood": "neutral",
-     "behind": true,
-     "scale": 1.1
-    },
-    {
-     "who": "kane",
-     "x": 0.86,
-     "facing": -1,
-     "mood": "neutral",
-     "behind": true,
-     "then": [
-      {
-       "at": 1.6,
-       "mood": "surprised"
-      }
-     ]
-    }
-   ],
-   "features": [
-    {
-     "type": "art",
-     "name": "long_table",
-     "layer": "mid"
-    }
-   ],
-   "levels": [
-    {
-     "name": "THEO",
-     "lv": "LV. 0",
-     "who": "theo",
-     "at": 0.3,
-     "roll": 0.7,
-     "end": "LV. ??",
-     "roll_end": 2.3,
-     "big": true
-    }
-   ],
-   "sfx": [
-    {
-     "name": "ding",
-     "at": 0.3,
-     "volume": 0.7
-    },
-    {
-     "name": "tick",
-     "at": 0.8,
-     "volume": 0.4
-    },
-    {
-     "name": "tick",
-     "at": 1.1,
-     "volume": 0.4
-    },
-    {
-     "name": "tick",
-     "at": 1.4,
-     "volume": 0.4
-    },
-    {
-     "name": "tick",
-     "at": 1.7,
-     "volume": 0.4
-    },
-    {
-     "name": "tick",
-     "at": 2.0,
-     "volume": 0.4
-    },
-    {
-     "name": "low_boom",
-     "at": 2.3,
-     "volume": 1.0
-    }
-   ],
-   "seconds": 3.3
-  },
-  {
-   "set": "dining",
-   "framing": "close",
-   "camera": {
-    "push": 1.08
-   },
-   "characters": [
-    {
-     "who": "kane",
-     "x": 0.5,
-     "facing": -1,
-     "mood": "happy"
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "kane",
-     "text": "You know, I can get you any job in this city.",
-     "highlight": [
-      "ANY",
-      "JOB"
-     ],
-     "pause": 0.3
-    }
-   ]
-  },
-  {
-   "set": "dining",
-   "framing": "medium",
-   "camera": {
     "push": 1.08
    },
    "characters": [
@@ -8704,8 +8925,14 @@
      "who": "kane",
      "x": 0.84,
      "facing": -1,
-     "mood": "happy",
-     "behind": true
+     "mood": "neutral",
+     "behind": true,
+     "then": [
+      {
+       "at": "nervous",
+       "mood": "happy"
+      }
+     ]
     }
    ],
    "features": [
@@ -8718,11 +8945,12 @@
    "lines": [
     {
      "speaker": "kane",
-     "text": "What do you want to be?",
+     "text": "Are you nervous? About your choosing day?",
      "highlight": [
-      "WANT"
+      "NERVOUS",
+      "CHOOSING"
      ],
-     "pause": 0.1
+     "pause": 0.9
     }
    ]
   },
@@ -8730,7 +8958,7 @@
    "set": "dining",
    "framing": "close",
    "camera": {
-    "push": 1.16
+    "push": 1.1
    },
    "characters": [
     {
@@ -8740,36 +8968,29 @@
      "mood": "neutral",
      "then": [
       {
-       "at": "janitor",
-       "mood": "angry"
+       "at": "milo",
+       "mood": "sad"
       }
      ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "low_boom",
-     "at": "janitor",
-     "volume": 0.6
     }
    ],
    "lines": [
     {
      "speaker": "theo",
-     "text": "Janitor.",
+     "text": "I'll probably get a mop. Like Milo.",
      "highlight": [
-      "JANITOR"
+      "MOP",
+      "MILO"
      ],
-     "pause": 0.8
+     "pause": 0.4
     }
-   ],
-   "hold": 0.5
+   ]
   },
   {
    "set": "dining",
    "framing": "close",
    "camera": {
-    "push": 1.12
+    "push": 1.1
    },
    "characters": [
     {
@@ -8779,18 +9000,82 @@
      "mood": "neutral",
      "then": [
       {
-       "at": 0.9,
-       "mood": "worried"
+       "at": 0.4,
+       "mood": "happy"
       }
      ]
     }
    ],
-   "seconds": 2.2,
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "No.",
+     "highlight": [
+      "NO"
+     ],
+     "pause": 0.9
+    }
+   ]
+  },
+  {
+   "set": "dining",
+   "framing": "close",
+   "camera": {
+    "push": 1.3
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "smug"
+    }
+   ],
    "sfx": [
     {
      "name": "low_boom",
-     "at": 0.9,
-     "volume": 0.5
+     "at": "won't",
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "You won't.",
+     "highlight": [
+      "WON'T"
+     ],
+     "pause": 0.7
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "set": "dining",
+   "framing": "close",
+   "camera": {
+    "push": 1.14
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": 0.6,
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "seconds": 2.0,
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.6,
+     "volume": 0.7
     }
    ]
   },
@@ -9146,10 +9431,10 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "So. Get my brother home before he turns sixteen. Make Kane pay for it.",
+     "text": "So. Get my brother home before his choosing day. Make Kane pay for it.",
      "highlight": [
       "BROTHER",
-      "SIXTEEN",
+      "CHOOSING",
       "KANE"
      ],
      "pause": 0.4

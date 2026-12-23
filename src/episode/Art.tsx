@@ -401,6 +401,20 @@ const punch: Art = ({ x, S, floor, frame, t }) => {
 /** Warm window light and night outside, for one lit thing in a dark room. */
 const night: Art = ({ f, x, W, H, u }) => <g><rect width={W} height={H} fill="#141a3a" opacity={0.5} /><Glow id="nightGlow" x={x} y={(f.y ?? 0.5) * H} r={560 * u} color="#ffd28a" strength={0.5} /></g>;
 const dim: Art = ({ f, W, H }) => <rect width={W} height={H} fill="#02090b" opacity={f.scale ?? 0.5} />;
+/** Choosing day: light coming down on someone. flag "secret" = something bright is up there, too bright to make out. */
+const beam: Art = ({ f, x, W, H, S, floor, frame, t }) => {
+  if (t < 0) return null;
+  const o = lerp(t, [0, 12], [0, 1]), sway = Math.sin(frame / 14) * 8 * S, top = -40, w = 210 * S;
+  return (
+    <g opacity={o}>
+      <defs><linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fffbe0" stopOpacity={0.95} /><stop offset="1" stopColor="#ffe89a" stopOpacity={0.35} /></linearGradient></defs>
+      <path d={`M${x - w * 0.55 + sway},${top} H${x + w * 0.55 + sway} L${x + w * 1.35},${floor + 20 * S} H${x - w * 1.35}Z`} fill="url(#beamG)" />
+      <ellipse cx={x} cy={floor + 20 * S} rx={w * 1.35} ry={34 * S} fill="#fff3b8" opacity={0.75} />
+      {Array.from({ length: 16 }, (_, i) => { const p = ((frame / 70 + random(`bp${i}`)) % 1); return <circle key={i} cx={x + (random(`bx${i}`) - 0.5) * w * 1.7} cy={p * floor} r={(5 + random(`br${i}`) * 7) * S} fill="#fff" opacity={0.85 * Math.sin(p * Math.PI)} />; })}
+      {f.flag === "secret" ? <g transform={`translate(${x},${H * 0.09})`}><Glow id="beamGlow" x={0} y={0} r={420 * S} color="#ffffff" strength={1} />{Array.from({ length: 12 }, (_, i) => <path key={i} d={`M0,${-70 * S} L${10 * S},${-(190 + 30 * Math.sin(frame / 5 + i * 2)) * S} L${-10 * S},${-(190 + 30 * Math.sin(frame / 5 + i * 2)) * S}Z`} transform={`rotate(${i * 30 + frame * 0.6})`} fill="#fff" opacity={0.8} />)}<circle r={92 * S} fill="#fff" /></g> : null}
+    </g>
+  );
+};
 const pit_red: Art = ({ x, W, H, floor, S }) => <g stroke={C.ink} strokeWidth={8 * S}><path d={`M${x},${floor + 10 * S} H${W + 20} V${H + 20} H${x - 60 * S}Z`} fill="#a3182c" /><path d={`M${x + 70 * S},${floor + 90 * S} H${W + 20} V${H + 20} H${x + 30 * S}Z`} fill="#4a0a18" /></g>;
 
-export const ART: Record<string, Art> = { goat_peek, two_k, hand, skill_sign, skill_word, new_skill, wet, freeze, move, stage, painting, frame_gold, goose, note, counter, hole, statue, big_door, polisher, trophies, under_door, handle, door_vanish, long_table, punch, night, dim, pit_red };
+export const ART: Record<string, Art> = { goat_peek, two_k, hand, skill_sign, skill_word, new_skill, wet, freeze, move, stage, painting, frame_gold, goose, note, counter, hole, statue, big_door, polisher, trophies, under_door, handle, door_vanish, long_table, punch, night, dim, beam, pit_red };
