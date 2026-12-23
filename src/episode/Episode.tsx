@@ -390,7 +390,7 @@ export const Episode: React.FC<EpisodeProps> = ({ script }) => {
       <AbsoluteFill style={{ background: `linear-gradient(180deg, transparent ${(st.capTop / H) * 100 - 9}%, rgba(8,6,14,${st.tall ? 0.45 : 0.6}) ${(st.capTop / H) * 100 + 3}%, rgba(8,6,14,${st.tall ? 0.35 : 0.78}) 100%)` }} />
       {shots.map((s, i) => (s.hud?.length ? <Sequence key={`h${i}`} from={s.start} durationInFrames={s.frames}>{s.hud.map((h, j) => <Hud key={j} cue={h} />)}</Sequence> : null))}
       {shots.map((s, i) => (s.outro ? <Sequence key={`o${i}`} from={s.start + Math.round((s.outro_at ?? 0) * FPS)} durationInFrames={Math.max(1, s.frames - Math.round((s.outro_at ?? 0) * FPS))}><Outro title={s.outro} tall={st.tall} buttonsTop={st.capTop} /></Sequence> : null))}
-      {shots.map((s, i) => (s.stamp || s.message ? <Sequence key={`c${i}`} from={s.start} durationInFrames={s.frames}>{s.stamp ? <Stamp text={s.stamp} tall={st.tall} /> : null}{s.message ? <PhoneMessage from={s.message.from} text={s.message.text} at={Number(s.message.at ?? 0) * FPS} tall={st.tall} /> : null}</Sequence> : null))}
+      {shots.map((s, i) => (s.stamp || s.message ? <Sequence key={`c${i}`} from={s.start} durationInFrames={s.frames}>{s.stamp ? <Stamp text={s.stamp} tall={st.tall} y={s.stamp_y} /> : null}{s.message ? <PhoneMessage from={s.message.from} text={s.message.text} at={Number(s.message.at ?? 0) * FPS} tall={st.tall} /> : null}</Sequence> : null))}
       <Captions lines={caps} size={st.tall ? 1.55 : 1.7} box={{ top: st.capTop, height: st.capHeight, side: st.capSide }} maxChars={st.tall ? 22 : 26} />
       <Grain />
     </AbsoluteFill>

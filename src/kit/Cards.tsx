@@ -3,15 +3,15 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 import { C, FONT } from "./style";
 
 /** Big words at the top for the first two seconds of a shot, e.g. TEN MINUTES EARLIER. */
-export const Stamp: React.FC<{ text: string; tall: boolean }> = ({ text, tall }) => {
+export const Stamp: React.FC<{ text: string; tall: boolean; y?: number }> = ({ text, tall, y }) => {
   const frame = useCurrentFrame();
   const { fps, width: W, height: H } = useVideoConfig();
   const u = tall ? W / 1080 : W / 1920;
   const s = spring({ frame, fps, config: { stiffness: 260, damping: 18 } });
   return (
     <AbsoluteFill style={{ opacity: interpolate(frame, [0, 4, 58, 68], [0, 1, 1, 0], { extrapolateRight: "clamp" }) }}>
-      <div style={{ position: "absolute", left: "8%", right: "8%", top: H * (tall ? 0.14 : 0.08), textAlign: "center", fontFamily: FONT.caption, fontWeight: 900, fontSize: 104 * u, lineHeight: 1.04, color: "white", textTransform: "uppercase", textWrap: "balance", WebkitTextStroke: `${13 * u}px ${C.ink}`, paintOrder: "stroke fill", transform: `scale(${interpolate(s, [0, 1], [1.25, 1])})` } as React.CSSProperties}>
-        {text}
+      <div style={{ position: "absolute", left: "8%", right: "8%", top: H * (y ?? (tall ? 0.14 : 0.08)), textAlign: "center", fontFamily: FONT.caption, fontWeight: 900, fontSize: (y ? 124 : 104) * u, lineHeight: 1.04, color: "white", textTransform: "uppercase", textWrap: "balance", WebkitTextStroke: `${13 * u}px ${C.ink}`, paintOrder: "stroke fill", transform: `scale(${interpolate(s, [0, 1], [1.25, 1])})` } as React.CSSProperties}>
+        {text.split("|").map((line, i) => <div key={i} style={{ color: i ? "#ffd84d" : "white" }}>{line}</div>)}
       </div>
     </AbsoluteFill>
   );

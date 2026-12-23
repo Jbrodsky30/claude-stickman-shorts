@@ -147,6 +147,7 @@ export interface Shot {
   card?: StatCardData;
   hold?: number; // with a take: extra seconds of picture after the last word of this shot
   stamp?: string; // big words at the top for the first two seconds, e.g. "Ten minutes earlier"
+  stamp_y?: number; // put those words lower instead (0 top, 1 bottom), larger; for the first second of a Short
   message?: { from: string; text: string; at?: Cue }; // a phone text sliding in at the top
   outro_at?: number; // seconds of quiet before the outro text appears
   outro?: string; // closing shot: this line big, plus LIKE and SUBSCRIBE; captions are hidden
