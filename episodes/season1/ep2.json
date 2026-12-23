@@ -2376,6 +2376,14 @@
      "sleeve": false
     }
    ],
+   "features": [
+    {
+     "type": "art",
+     "x": 0.66,
+     "name": "night",
+     "y": 0.42
+    }
+   ],
    "placards": [
     {
      "style": "calendar",
@@ -3785,8 +3793,8 @@
     {
      "name": "SWORD",
      "lv": "LV. 88",
-     "x": 0.93,
-     "y": 0.34,
+     "x": 0.555,
+     "y": 0.3,
      "at": "ninety",
      "big": true,
      "scale": 0.8
@@ -3794,8 +3802,8 @@
     {
      "name": "MOP",
      "lv": "LV. 1",
-     "x": 0.43,
-     "y": 0.5,
+     "x": 0.4,
+     "y": 0.62,
      "at": "mop's",
      "scale": 0.72
     }
@@ -5693,21 +5701,21 @@
        0.5,
        0.2,
        -50,
-       2.4
+       1.2
       ],
       [
        0.9,
        0.47,
-       0.12,
+       0.14,
        -50,
-       2.4
+       1.2
       ],
       [
        9,
        0.47,
-       0.12,
+       0.14,
        -50,
-       2.4
+       1.2
       ]
      ]
     }
@@ -7026,24 +7034,14 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.5,
+     "x": 0.62,
      "facing": 1,
-     "mood": "surprised",
-     "action": "walk",
-     "to": 0.2,
+     "mood": "happy",
+     "action": "slide",
+     "to": 0.27,
      "cap": "cut",
      "no_sleeves": true,
-     "sleeve": false,
-     "then": [
-      {
-       "at": 0.1,
-       "action": "fall"
-      },
-      {
-       "at": "save",
-       "mood": "happy"
-      }
-     ]
+     "sleeve": false
     },
     {
      "who": "kane",
@@ -7055,7 +7053,7 @@
     },
     {
      "who": "nibs",
-     "x": 0.1,
+     "x": 0.12,
      "facing": 1,
      "mood": "neutral",
      "tag": "STAFF",

@@ -31,7 +31,8 @@ export const stageFor = (shot: Pick<Shot, "framing" | "characters" | "features" 
     ? { wide: 0.25, medium: crowd > 2 ? 0.33 : 0.385, close: 0.86, over: 0.34 }
     : { wide: 0.38, medium: crowd > 4 ? 0.5 : 0.58, close: 1.22, over: 0.54 };
   const grip = (shot.characters ?? []).some((c) => c.action === "grip"); // smaller and higher, so the hole under them shows
-  if (grip && !tall) heights.medium = 0.5;
+  const onStage = (shot.characters ?? []).some((c) => (c.up ?? 0) >= 0.2); // room over the heads of people standing on a stage
+  if ((grip || onStage) && !tall) heights.medium = 0.5;
   const zooms: Record<Framing, number> = { wide: 1.08, medium: 1.45, close: 2.3, over: 1.6 };
   const subject = (shot.characters ?? []).find((c) => c.who === shot.focus) ?? shot.characters?.[0];
   const longFace = framing === "close" && tall && subject?.who === "nibs" ? 0.72 : 1; // a goat is wider than tall

@@ -47,11 +47,11 @@ const skill_sign: Art = ({ f, x, S, floor, t }) => {
 const skill_word: Art = ({ f, W, H, u, tall, t }) => {
   if (t < 0) return null;
   const k = t < 6 ? lerp(t, [0, 6], [2.2, 1]) : 1 + 0.05 * Math.sin(t * 1.3) * Math.exp(-(t - 6) / 8);
-  const y = H * (tall ? 0.26 : 0.27);
+  const rise = lerp(t, [13, 21], [0, 1]), y = H * (tall ? 0.26 - 0.075 * rise : 0.27 - 0.1 * rise), rest = 1 - (tall ? 0.18 : 0.42) * rise; // slams in big, then lifts off the faces
   return (
     <g opacity={lerp(t, [0, 2], [0, 1])}>
-      {f.flag === "new" ? <Word x={W / 2} y={y - (tall ? 170 : 165) * u} size={78 * u} fill="#fff">NEW SKILL</Word> : null}
-      <g transform={`translate(${W / 2},${y}) scale(${k})`}><Word x={0} y={0} size={(tall ? 172 : 235) * u} rot={-3}>WET FLOOR!</Word></g>
+      {f.flag === "new" ? <g opacity={1 - rise}><Word x={W / 2} y={y - (tall ? 170 : 165) * u} size={78 * u} fill="#fff">NEW SKILL</Word></g> : null}
+      <g transform={`translate(${W / 2},${y}) scale(${k * rest})`}><Word x={0} y={0} size={(tall ? 172 : 235) * u} rot={-3}>WET FLOOR!</Word></g>
     </g>
   );
 };
@@ -145,7 +145,7 @@ const goose: Art = ({ f, x, W, S, floor, frame }) => {
 const note: Art = ({ f, x, W, H, u, tall, t }) => {
   if (t < 0) return null;
   const k = u * (f.scale ?? 1) * (tall ? 1.05 : 1.25) * (f.at ? pop(t) : 1), lines = (f.text ?? "").split("|");
-  const size = 150, gap = 168, top = -((lines.length - 1) * gap) / 2 + 48, est = (l: string) => l.length * size * 0.5;
+  const size = 112, gap = 142, top = -((lines.length - 1) * gap) / 2 + 48, est = (l: string) => l.length * size * 0.64;
   return (
     <g transform={`translate(${f.x === undefined ? W / 2 : x},${(f.y ?? (tall ? 0.36 : 0.42)) * H}) rotate(-3) scale(${k})`}>
       <path d={`M-440,-300 H440 V${f.flag === "bite" ? 90 : 300} ${f.flag === "bite" ? "q-50,-20 -60,40 q-60,-10 -50,50 q-60,10 -40,60 q-40,20 -40,60" : ""} H-440Z`} transform="translate(16,18)" fill="#000" opacity={0.3} />
@@ -153,8 +153,8 @@ const note: Art = ({ f, x, W, H, u, tall, t }) => {
       {lines.map((l, i) => {
         const shown = f.flag === "write" ? l.slice(0, Math.max(0, Math.floor(t / 2.4) - lines.slice(0, i).join("").length)) : l;
         const right = est(l) / 2, y = top + i * gap, tail = l.endsWith("K") && shown.length === l.length;
-        return <g key={i}><text x={l.endsWith("K") ? right - 30 : 0} y={y} textAnchor={l.endsWith("K") ? "end" : "middle"} fontFamily={FONT.hand} fontSize={size} fill={C.ink}>{shown}</text>
-          {tail ? <path d={`M${right - 38},${y - 4} q48,46 92,12 q26,-34 -8,-48 q-34,-2 -4,44 q34,30 78,4`} fill="none" stroke={C.ink} strokeWidth={13} strokeLinecap="round" /> : null}</g>;
+        return <g key={i}><text x={l.endsWith("K") ? right - 60 : 0} y={y} textAnchor={l.endsWith("K") ? "end" : "middle"} fontFamily={FONT.hand} fontSize={size} fill={C.ink}>{shown}<tspan opacity={0}>{l.slice(shown.length)}</tspan></text>
+          {tail ? <path d={`M${right - 68},${y - 4} q48,46 92,12 q26,-34 -8,-48 q-34,-2 -4,44 q34,30 78,4`} fill="none" stroke={C.ink} strokeWidth={13} strokeLinecap="round" /> : null}</g>;
       })}
     </g>
   );
@@ -314,7 +314,7 @@ const long_table: Art = ({ W, H, S, floor }) => {
     <g stroke={C.ink} strokeWidth={9 * S} strokeLinejoin="round">
       <path d={`M${W * 0.03},${y} H${W * 0.97} L${W},${y + 74 * S} H0Z`} fill="#fbf6ea" /><path d={`M0,${y + 74 * S} H${W} V${H + 20} H0Z`} fill="#dcd2bf" />
       {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${(W * (i + 0.5)) / 9},${y + 80 * S} q${20 * S},${120 * S} 0,${300 * S}`} fill="none" stroke="#c4b89f" />)}
-      {[0.42, 0.62].map((k, i) => <g key={k} transform={`translate(${W * k},${y + 30 * S}) scale(${S})`}><rect x={-13} y={-130} width={26} height={130} fill="#fff6e0" /><path d="M-40,0 H40" strokeWidth={16} /><path d={`M0,-136 q-22,-30 ${3 * Math.sin(i * 2)},-62 q22,30 0,62Z`} fill="#ffb03a" /></g>)}
+      {[0.53, 0.63].map((k, i) => <g key={k} transform={`translate(${W * k},${y + 30 * S}) scale(${S})`}><rect x={-13} y={-130} width={26} height={130} fill="#fff6e0" /><path d="M-40,0 H40" strokeWidth={16} /><path d={`M0,-136 q-22,-30 ${3 * Math.sin(i * 2)},-62 q22,30 0,62Z`} fill="#ffb03a" /></g>)}
     </g>
   );
 };

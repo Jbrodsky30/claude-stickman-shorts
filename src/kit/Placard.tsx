@@ -67,7 +67,7 @@ export const Placard: React.FC<{ d: PlacardData; u: number; pop: number; stampT:
       <rect x={-w / 2 + 14} y={top + 16} width={w} height={h} rx={8} fill="#000" opacity={0.3} />
       <rect x={-w / 2} y={top} width={w} height={h} rx={8} fill={PAPER[d.style]} stroke={C.ink} strokeWidth={10} />
       {body}
-      {d.stamp && k ? <g transform={`rotate(-11) scale(${k})`}><rect x={-w * 0.46} y={-58} width={w * 0.92} height={116} rx={12} fill="#ffffff" fillOpacity={0.72} stroke="#1f8f7f" strokeWidth={13} /><text y={32} textAnchor="middle" fontFamily={FONT.caption} fontWeight={900} fontSize={fit(d.stamp, 92, w * 0.84)} fill="#1f8f7f">{d.stamp}</text></g> : null}
+      {d.stamp && k ? <g transform={`rotate(-11) scale(${k})`}><rect x={-w * 0.46} y={-58} width={w * 0.92} height={116} rx={12} fill="#ffffff" fillOpacity={0.72} stroke="#1f8f7f" strokeWidth={13} /><text y={32} textAnchor="middle" fontFamily={FONT.caption} fontWeight={900} fontSize={fit(d.stamp, 92, w * 0.74)} fill="#1f8f7f">{d.stamp}</text></g> : null}
     </g>
   );
 };

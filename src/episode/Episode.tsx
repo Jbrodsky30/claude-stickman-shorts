@@ -364,7 +364,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           const ly = Math.max(74 * k + (st.tall ? 200 * u : 14 * u), l.y !== undefined ? l.y * H : p ? p.headTop - hats - 84 * k : H * 0.2);
           return <LevelTag key={`lv${i}`} x={lx} y={ly} k={k} name={l.name} lv={l.lv} big={l.big} t={frame - at} roll={l.roll === undefined ? -1 : frame - Number(l.roll) * FPS} rollEnd={l.roll_end === undefined ? undefined : frame - Number(l.roll_end) * FPS} end={l.end} />;
         })}
-        {(shot.bangs ?? []).map((b, i) => <Bang key={`b${i}`} text={b.text} x={(b.x ?? 0.5) * W} y={(b.y ?? 0.2) * H} u={u} t={frame - Math.round(Number(b.at ?? 0) * FPS)} />)}
+        {(shot.bangs ?? []).map((b, i) => <Bang key={`b${i}`} text={b.text} x={Math.min(W - (b.text.length * 42 + 30) * u, Math.max((b.text.length * 42 + 30) * u, (b.x ?? 0.5) * W))} y={(b.y ?? 0.2) * H} u={u} t={frame - Math.round(Number(b.at ?? 0) * FPS)} />)}
         {fg ? (
           <g style={{ filter: "brightness(0.8)" }}>
             <Stick x={W * (fgLeft ? (st.tall ? 0.1 : 0.15) : st.tall ? 0.9 : 0.85)} floor={H * (st.tall ? 0.52 : 0.6) + HEAD_AT * fgS * PERSON} scale={fgS} look={lookFor(fg)} facing={fgLeft ? 1 : -1} back pose={{ ...STAND, lean: 0.03, headTilt: 0.03 * Math.sin(frame / 22) }} />
