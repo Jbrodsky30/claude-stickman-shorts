@@ -123,7 +123,7 @@
    "set": "square",
    "framing": "medium",
    "camera": {
-    "push": 1.14
+    "push": 1.18
    },
    "characters": [
     {
@@ -134,9 +134,14 @@
      "sleeve": false,
      "then": [
       {
-       "at": "who",
+       "at": "before",
        "facing": 1,
        "mood": "worried"
+      },
+      {
+       "at": "moved",
+       "facing": -1,
+       "mood": "scared"
       }
      ]
     }
@@ -153,26 +158,33 @@
      "name": "boop",
      "at": "picture",
      "volume": 0.5
+    },
+    {
+     "name": "low_boom",
+     "at": "moved",
+     "volume": 0.5
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "And that's not my picture.",
+     "text": "And that's not my picture. That's the janitor before me.",
      "highlight": [
       "NOT",
-      "PICTURE"
+      "BEFORE"
      ]
     },
     {
      "speaker": "narrator",
-     "text": "I don't know who that is.",
+     "text": "They told me he moved away.",
      "highlight": [
-      "WHO"
+      "MOVED",
+      "AWAY"
      ],
-     "pause": 0.35
+     "pause": 0.5
     }
-   ]
+   ],
+   "hold": 0.4
   },
   {
    "set": "square",
@@ -559,6 +571,126 @@
    "hold": 0.9
   },
   {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.2
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.24,
+     "facing": 1,
+     "mood": "terrified",
+     "hold": "mop",
+     "sleeve": false
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "mop_shadow",
+     "x": 0.86,
+     "to": 0.75
+    },
+    {
+     "type": "art",
+     "name": "move",
+     "layer": "front",
+     "kind": "bucket",
+     "keys": [
+      [
+       0,
+       0.76,
+       0.3,
+       0,
+       1
+      ],
+      [
+       0.6,
+       0.72,
+       0.32,
+       -8,
+       1.15
+      ],
+      [
+       1.3,
+       0.68,
+       0.3,
+       8,
+       1.35
+      ],
+      [
+       2,
+       0.63,
+       0.33,
+       -8,
+       1.6
+      ],
+      [
+       2.8,
+       0.58,
+       0.3,
+       8,
+       1.9
+      ],
+      [
+       9,
+       0.55,
+       0.3,
+       0,
+       2
+      ]
+     ]
+    }
+   ],
+   "bangs": [
+    {
+     "text": "SQUEAK",
+     "x": 0.72,
+     "y": 0.22,
+     "at": 0.9
+    }
+   ],
+   "sfx": [
+    {
+     "name": "squeak",
+     "at": 0.3,
+     "volume": 0.6
+    },
+    {
+     "name": "squeak",
+     "at": 1.4,
+     "volume": 0.8
+    },
+    {
+     "name": "squeak",
+     "at": 2.4,
+     "volume": 1.0
+    },
+    {
+     "name": "light_off",
+     "at": 0.05,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Last thing I remember is a bucket, in the dark, coming right at me.",
+     "highlight": [
+      "BUCKET",
+      "DARK",
+      "ME"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
    "set": "closet",
    "framing": "medium",
    "camera": {
@@ -574,9 +706,9 @@
      "sleeve": false,
      "then": [
       {
-       "at": 1.6,
+       "at": 0.7,
        "action": "sit",
-       "mood": "worried",
+       "mood": "surprised",
        "hold": "bucket"
       }
      ]
@@ -590,23 +722,23 @@
    ],
    "sfx": [
     {
-     "name": "glow",
-     "at": 0.0,
-     "volume": 0.2
+     "name": "pop",
+     "at": 0.7,
+     "volume": 0.4
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "I don't know how I got out of that pit.",
+     "text": "Then I woke up at work.",
      "highlight": [
-      "HOW",
-      "PIT"
+      "WOKE",
+      "WORK"
      ],
-     "pause": 0.3
+     "pause": 0.5
     }
    ],
-   "stamp": "THAT MORNING"
+   "stamp": "THURSDAY MORNING"
   },
   {
    "set": "closet",
@@ -653,12 +785,11 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "But that morning I woke up at work. With a note.",
+     "text": "With a note.",
      "highlight": [
-      "WORK",
       "NOTE"
      ],
-     "pause": 0.1
+     "pause": 0.35
     }
    ]
   },
@@ -1111,117 +1242,6 @@
      "up": 0.16
     },
     {
-     "who": "student_girl",
-     "x": 0.28,
-     "facing": 1,
-     "mood": "happy",
-     "then": [
-      {
-       "at": "whatever",
-       "action": "raise",
-       "mood": "grin"
-      }
-     ]
-    }
-   ],
-   "features": [
-    {
-     "type": "art",
-     "x": 0.6,
-     "name": "hole",
-     "to": 0.86
-    },
-    {
-     "type": "art",
-     "x": 0.6,
-     "name": "counter",
-     "to": 0.86,
-     "layer": "mid"
-    },
-    {
-     "type": "art",
-     "name": "move",
-     "layer": "front",
-     "kind": "shield",
-     "keys": [
-      [
-       0,
-       0.34,
-       0.42,
-       0,
-       1
-      ],
-      [
-       0.5,
-       0.34,
-       0.42,
-       0,
-       1
-      ],
-      [
-       0.75,
-       0.52,
-       0.55,
-       0,
-       0.8
-      ],
-      [
-       1.1,
-       0.36,
-       0.46,
-       0,
-       1.75
-      ],
-      [
-       9,
-       0.36,
-       0.46,
-       0,
-       1.75
-      ]
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "name": "boop",
-     "at": 0.5,
-     "volume": 0.4
-    },
-    {
-     "name": "coins",
-     "at": 1.0,
-     "volume": 0.4
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Swords, boots, whatever.",
-     "highlight": [
-      "SWORDS",
-      "BOOTS"
-     ],
-     "pause": 0.1
-    }
-   ]
-  },
-  {
-   "set": "office",
-   "framing": "medium",
-   "camera": {
-    "push": 1.05
-   },
-   "characters": [
-    {
-     "who": "clerk",
-     "x": 0.6,
-     "facing": -1,
-     "mood": "neutral",
-     "behind": true,
-     "up": 0.16
-    },
-    {
      "who": "milo",
      "x": 0.24,
      "facing": 1,
@@ -1489,13 +1509,7 @@
      "facing": -1,
      "mood": "worried",
      "behind": true,
-     "up": 0.16,
-     "then": [
-      {
-       "at": "what",
-       "mood": "surprised"
-      }
-     ]
+     "up": 0.16
     },
     {
      "who": "milo",
@@ -1530,16 +1544,9 @@
       "GOAT"
      ],
      "pause": 0.1
-    },
-    {
-     "speaker": "clerk",
-     "text": "The what?",
-     "highlight": [
-      "WHAT"
-     ],
-     "pause": 0.1
     }
-   ]
+   ],
+   "hold": 0.35
   },
   {
    "set": "office",
@@ -1870,9 +1877,7 @@
    "set": "office",
    "framing": "medium",
    "camera": {
-    "push": 1.05,
-    "shake": 10,
-    "shakeAt": 1.75
+    "push": 1.05
    },
    "characters": [
     {
@@ -1905,15 +1910,7 @@
      "x": 0.6,
      "name": "counter",
      "to": 0.86,
-     "layer": "mid",
-     "off": 1.7
-    }
-   ],
-   "sfx": [
-    {
-     "name": "shutter",
-     "at": 1.65,
-     "volume": 0.8
+     "layer": "mid"
     }
    ],
    "lines": [
@@ -1925,8 +1922,146 @@
      ],
      "pause": 0.1
     }
+   ]
+  },
+  {
+   "set": "office",
+   "framing": "close",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [],
+   "placards": [
+    {
+     "style": "paper",
+     "x": 0.5,
+     "y": 0.42,
+     "scale": 1.2,
+     "title": "DEATH FORM",
+     "lines": [
+      "MILO, JANITOR",
+      "SIGNED: KANE"
+     ],
+     "stamp": "MONDAY",
+     "stamp_y": 95,
+     "stamp_at": "monday"
+    }
    ],
-   "hold": 0.5
+   "sfx": [
+    {
+     "name": "paper",
+     "at": 0.1,
+     "volume": 0.5
+    },
+    {
+     "name": "low_boom",
+     "at": "monday",
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "clerk",
+     "text": "Huh. There's already one in here. Captain Kane signed it on Monday.",
+     "highlight": [
+      "ALREADY",
+      "KANE",
+      "MONDAY"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "framing": "close",
+   "camera": {
+    "push": 1.16
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "surprised",
+     "sleeve": false,
+     "then": [
+      {
+       "at": "tuesday",
+       "mood": "terrified"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": "tuesday",
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "I went in the pit on Tuesday.",
+     "highlight": [
+      "TUESDAY"
+     ],
+     "pause": 0.5
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "set": "office",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 10,
+    "shakeAt": 0.8
+   },
+   "characters": [
+    {
+     "who": "clerk",
+     "x": 0.86,
+     "facing": -1,
+     "mood": "terrified",
+     "behind": true,
+     "up": 0.16
+    },
+    {
+     "who": "milo",
+     "x": 0.52,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop",
+     "sleeve": false
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "x": 0.6,
+     "name": "hole",
+     "to": 0.86
+    },
+    {
+     "type": "art",
+     "x": 0.6,
+     "name": "counter",
+     "to": 0.86,
+     "layer": "mid",
+     "off": 0.75
+    }
+   ],
+   "sfx": [
+    {
+     "name": "shutter",
+     "at": 0.65,
+     "volume": 0.8
+    }
+   ],
+   "seconds": 1.3
   },
   {
    "set": "office",
@@ -1939,14 +2074,16 @@
      "who": "milo",
      "x": 0.52,
      "facing": 1,
-     "mood": "neutral",
+     "mood": "scared",
      "hold": "mop",
      "sleeve": false,
      "then": [
       {
-       "at": "loss",
+       "at": "now",
        "facing": -1,
-       "mood": "sad"
+       "mood": "terrified",
+       "action": "run",
+       "to": 0.1
       }
      ]
     }
@@ -1967,15 +2104,22 @@
      "off": 0
     }
    ],
+   "sfx": [
+    {
+     "name": "run",
+     "at": "now",
+     "volume": 0.5
+    }
+   ],
    "lines": [
     {
      "speaker": "clerk",
-     "text": "Sorry for your loss.",
+     "text": "Go home, Milo. Go now.",
      "highlight": [
-      "SORRY",
-      "LOSS"
+      "HOME",
+      "NOW"
      ],
-     "pause": 0.4
+     "pause": 0.2
     }
    ]
   },
@@ -2471,6 +2615,308 @@
    ]
   },
   {
+   "set": "home",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "terrified",
+     "sleeve": false
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "x": 0.66,
+     "name": "night",
+     "y": 0.42
+    }
+   ],
+   "placards": [
+    {
+     "style": "calendar",
+     "x": 0.66,
+     "y": 0.42,
+     "scale": 1.1,
+     "title": "THIS WEEK",
+     "ring": "MON",
+     "lines": [
+      "KANE",
+      "PIT",
+      "?",
+      "TODAY",
+      ""
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "low_boom",
+     "at": "monday",
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Kane asked on Monday.",
+     "highlight": [
+      "KANE",
+      "MONDAY"
+     ],
+     "pause": 0.4
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.68,
+     "facing": -1,
+     "mood": "happy",
+     "action": "talk"
+    },
+    {
+     "who": "milo",
+     "x": 0.32,
+     "facing": 1,
+     "mood": "worried",
+     "hold": "mop"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "falling",
+     "at": 0.0,
+     "volume": 0.15
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "He didn't ask me my name till Tuesday.",
+     "highlight": [
+      "NAME",
+      "TUESDAY"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.25
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "happy",
+     "then": [
+      {
+       "at": 0.5,
+       "mood": "smug"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": "knew",
+     "volume": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "He already knew it.",
+     "highlight": [
+      "KNEW"
+     ],
+     "pause": 0.3
+    }
+   ],
+   "hold": 0.35
+  },
+  {
+   "set": "office",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.24,
+     "facing": 1,
+     "mood": "smug",
+     "action": "point"
+    }
+   ],
+   "placards": [
+    {
+     "style": "board",
+     "x": 0.67,
+     "y": 0.42,
+     "scale": 1.0,
+     "title": "SHIFTS",
+     "lines": [
+      "JANITOR",
+      "DOUBLE PAY"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "paper",
+     "at": 0.1,
+     "volume": 0.7
+    },
+    {
+     "name": "knock",
+     "at": 0.4,
+     "volume": 0.3
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "He knew I was short on money. The double pay,",
+     "highlight": [
+      "SHORT",
+      "DOUBLE"
+     ],
+     "pause": 0.1
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08,
+    "shake": 20,
+    "shakeAt": 0.15
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.28,
+     "facing": 1,
+     "mood": "smug",
+     "then": [
+      {
+       "at": 0.1,
+       "action": "push"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "scared",
+     "hold": "mop",
+     "then": [
+      {
+       "at": 0.15,
+       "action": "fall"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "pit",
+     "x": 0.7,
+     "width": 0.95
+    }
+   ],
+   "sfx": [
+    {
+     "name": "shove",
+     "at": 0.1,
+     "volume": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "the pit, he set it all up.",
+     "highlight": [
+      "PIT",
+      "SET"
+     ],
+     "pause": 0.05
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "framing": "medium",
+   "camera": {
+    "push": 1.2
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "sad"
+    },
+    {
+     "who": "kane",
+     "facing": -1,
+     "mood": "smug",
+     "action": "walk",
+     "to": 0.66,
+     "from": 0.95
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "x": 0.5,
+     "name": "night",
+     "y": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "low_boom",
+     "at": "theo",
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "He wanted Theo.",
+     "highlight": [
+      "THEO"
+     ],
+     "pause": 0.3
+    }
+   ],
+   "hold": 0.5
+  },
+  {
    "set": "village",
    "framing": "medium",
    "camera": {
@@ -2555,11 +3001,10 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Walk in, say hi, I'm alive, take Theo home. Easy.",
+     "text": "Walk in, say I'm alive, take my brother home.",
      "highlight": [
       "ALIVE",
-      "HOME",
-      "EASY"
+      "HOME"
      ],
      "pause": 0.05
     }
@@ -2576,13 +3021,13 @@
      "who": "milo",
      "x": 0.1,
      "facing": 1,
-     "mood": "surprised",
+     "mood": "happy",
      "hold": "mop",
      "sleeve": false,
      "then": [
       {
-       "at": "who'd",
-       "mood": "terrified"
+       "at": "four",
+       "mood": "worried"
       }
      ]
     },
@@ -2621,20 +3066,20 @@
    ],
    "sfx": [
     {
-     "name": "low_boom",
-     "at": "who'd",
-     "volume": 0.6
+     "name": "crowd",
+     "at": 0.0,
+     "volume": 0.4
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "I should've thought about who'd be there.",
+     "text": "What's he going to do, in front of four hundred people?",
      "highlight": [
-      "WHO'D",
-      "THERE"
+      "FOUR",
+      "HUNDRED"
      ],
-     "pause": 0.7
+     "pause": 0.3
     }
    ]
   },
@@ -2710,6 +3155,111 @@
      "pause": 0.3
     }
    ]
+  },
+  {
+   "set": "square",
+   "framing": "medium",
+   "camera": {
+    "push": 1.2
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.4,
+     "facing": -1,
+     "mood": "sad",
+     "hold": "cap",
+     "up": 0.22
+    },
+    {
+     "who": "kane",
+     "x": 0.6,
+     "facing": -1,
+     "mood": "smug",
+     "action": "shoulder",
+     "up": 0.22,
+     "hold2": "sword"
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "x": 0.05,
+     "name": "stage"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "low_boom",
+     "at": "brother",
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "One hand on my brother.",
+     "highlight": [
+      "BROTHER"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "square",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.24,
+     "facing": -1,
+     "mood": "worried",
+     "hold": "cap",
+     "up": 0.22
+    },
+    {
+     "who": "kane",
+     "x": 0.52,
+     "facing": -1,
+     "mood": "smug",
+     "up": 0.22,
+     "hold": "sword"
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "x": 0.02,
+     "name": "stage"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sword_in",
+     "at": "sword",
+     "volume": 0.25
+    },
+    {
+     "name": "heartbeat",
+     "at": "sword",
+     "volume": 0.9
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "The other one on his sword.",
+     "highlight": [
+      "SWORD"
+     ],
+     "pause": 0.15
+    }
+   ],
+   "hold": 0.35
   },
   {
    "set": "square",
@@ -3018,7 +3568,7 @@
      "mood": "worried",
      "then": [
       {
-       "at": "she's",
+       "at": "won't",
        "action": "flinch",
        "mood": "sad"
       }
@@ -3028,10 +3578,9 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "She saw him push me. She's really into her shoes right now.",
+     "text": "She saw him push me. She won't look up.",
      "highlight": [
-      "PUSH",
-      "SHOES"
+      "PUSH"
      ],
      "pause": 0.2
     }
@@ -4022,139 +4571,6 @@
      "who": "kane",
      "x": 0.26,
      "facing": 1,
-     "mood": "angry",
-     "action": "march",
-     "hold": "sword",
-     "then": [
-      {
-       "at": "walking",
-       "action": "march",
-       "mood": "worried"
-      }
-     ]
-    }
-   ],
-   "features": [
-    {
-     "type": "art",
-     "x": 0.62,
-     "name": "polisher",
-     "layer": "back"
-    }
-   ],
-   "sfx": [
-    {
-     "name": "polisher",
-     "at": 0.0,
-     "volume": 0.45
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "So I was on a vehicle. And he was walking.",
-     "highlight": [
-      "VEHICLE",
-      "WALKING"
-     ],
-     "pause": 0.4
-    }
-   ],
-   "hold": 0.7
-  },
-  {
-   "set": "trophy",
-   "framing": "medium",
-   "camera": {
-    "push": 1.03,
-    "pan": 1
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.62,
-     "facing": 1,
-     "mood": "worried",
-     "action": "ride",
-     "up": 0.17,
-     "cap": "cut",
-     "hold": "mop",
-     "sleeve": false,
-     "then": [
-      {
-       "at": "polisher",
-       "action": "ride",
-       "facing": -1,
-       "mood": "lying"
-      }
-     ]
-    },
-    {
-     "who": "kane",
-     "x": 0.26,
-     "facing": 1,
-     "mood": "neutral",
-     "action": "march",
-     "hold": "sword"
-    }
-   ],
-   "features": [
-    {
-     "type": "art",
-     "x": 0.62,
-     "name": "polisher",
-     "layer": "back"
-    }
-   ],
-   "sfx": [
-    {
-     "name": "polisher",
-     "at": 0.0,
-     "volume": 0.45
-    }
-   ],
-   "lines": [
-    {
-     "speaker": "kane",
-     "text": "What is this?",
-     "highlight": [
-      "WHAT"
-     ],
-     "pause": 0.3
-    },
-    {
-     "speaker": "milo",
-     "text": "Floor polisher.",
-     "highlight": [
-      "POLISHER"
-     ],
-     "pause": 0.35
-    }
-   ]
-  },
-  {
-   "set": "trophy",
-   "framing": "wide",
-   "camera": {
-    "push": 1.03,
-    "pan": 1
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.62,
-     "facing": 1,
-     "mood": "worried",
-     "action": "ride",
-     "up": 0.17,
-     "cap": "cut",
-     "hold": "mop",
-     "sleeve": false
-    },
-    {
-     "who": "kane",
-     "x": 0.26,
-     "facing": 1,
      "mood": "neutral",
      "action": "march",
      "hold": "sword"
@@ -4279,6 +4695,77 @@
     }
    ],
    "seconds": 2.0
+  },
+  {
+   "set": "trophy",
+   "framing": "close",
+   "camera": {
+    "push": 1.1,
+    "pan": 1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "angry",
+     "cap": "cut",
+     "sleeve": false
+    }
+   ],
+   "sfx": [
+    {
+     "name": "polisher",
+     "at": 0.0,
+     "volume": 0.3
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "You signed my death form on Monday! Why do you want my brother?",
+     "highlight": [
+      "MONDAY",
+      "BROTHER"
+     ],
+     "pause": 0.1
+    }
+   ]
+  },
+  {
+   "set": "trophy",
+   "framing": "close",
+   "camera": {
+    "push": 1.12,
+    "pan": 1
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "smug",
+     "then": [
+      {
+       "at": 0.45,
+       "mood": "neutral"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "polisher",
+     "at": 0.0,
+     "volume": 0.25
+    },
+    {
+     "name": "low_boom",
+     "at": 0.45,
+     "volume": 0.7
+    }
+   ],
+   "seconds": 1.2
   },
   {
    "set": "trophy",
@@ -4418,9 +4905,9 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.6,
+     "x": 0.66,
      "facing": 1,
-     "mood": "neutral",
+     "mood": "scared",
      "action": "ride",
      "up": 0.17,
      "cap": "cut",
@@ -4429,7 +4916,7 @@
     },
     {
      "who": "kane",
-     "x": 0.42,
+     "x": 0.27,
      "facing": 1,
      "mood": "neutral",
      "action": "march",
@@ -4439,59 +4926,7 @@
    "features": [
     {
      "type": "art",
-     "x": 0.6,
-     "name": "polisher",
-     "layer": "back"
-    }
-   ],
-   "sfx": [
-    {
-     "name": "polisher",
-     "at": 0.0,
-     "volume": 0.45
-    }
-   ],
-   "seconds": 1.5
-  },
-  {
-   "set": "trophy",
-   "framing": "medium",
-   "camera": {
-    "push": 1.03,
-    "pan": 1
-   },
-   "characters": [
-    {
-     "who": "milo",
-     "x": 0.62,
-     "facing": 1,
-     "mood": "neutral",
-     "action": "ride",
-     "up": 0.17,
-     "cap": "cut",
-     "hold": "mop",
-     "sleeve": false
-    },
-    {
-     "who": "kane",
-     "x": 0.26,
-     "facing": 1,
-     "mood": "neutral",
-     "action": "march",
-     "hold": "sword",
-     "then": [
-      {
-       "at": "cord",
-       "action": "march",
-       "mood": "smug"
-      }
-     ]
-    }
-   ],
-   "features": [
-    {
-     "type": "art",
-     "x": 0.62,
+     "x": 0.66,
      "name": "polisher",
      "layer": "back"
     }
@@ -4506,10 +4941,10 @@
    "lines": [
     {
      "speaker": "kane",
-     "text": "What happens when the cord runs out?",
+     "text": "You're the first one who came back.",
      "highlight": [
-      "CORD",
-      "OUT"
+      "FIRST",
+      "BACK"
      ],
      "pause": 0.2
     }
@@ -4519,25 +4954,32 @@
    "set": "trophy",
    "framing": "medium",
    "camera": {
-    "push": 1.12
+    "push": 1.12,
+    "pan": 1
    },
    "characters": [
     {
      "who": "milo",
-     "x": 0.62,
+     "x": 0.68,
      "facing": 1,
-     "mood": "neutral",
+     "mood": "terrified",
      "action": "ride",
      "up": 0.17,
      "cap": "cut",
      "hold": "mop",
-     "sleeve": false,
+     "sleeve": false
+    },
+    {
+     "who": "kane",
+     "x": 0.33,
+     "facing": 1,
+     "mood": "angry",
+     "action": "march",
+     "hold": "sword",
      "then": [
       {
-       "at": 0.3,
-       "action": "ride",
-       "facing": -1,
-       "mood": "terrified"
+       "at": 0.2,
+       "action": "point"
       }
      ]
     }
@@ -4545,10 +4987,9 @@
    "features": [
     {
      "type": "art",
-     "x": 0.62,
+     "x": 0.68,
      "name": "polisher",
-     "layer": "back",
-     "at": 0.2
+     "layer": "back"
     }
    ],
    "sfx": [
@@ -4558,8 +4999,173 @@
      "volume": 0.45
     },
     {
+     "name": "swipe",
+     "at": 0.15,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "How did you get out of there, Milo?",
+     "highlight": [
+      "HOW",
+      "OUT"
+     ],
+     "pause": 0.35
+    }
+   ]
+  },
+  {
+   "set": "trophy",
+   "framing": "close",
+   "camera": {
+    "push": 1.1,
+    "pan": 1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "terrified",
+     "cap": "cut",
+     "sleeve": false
+    }
+   ],
+   "sfx": [
+    {
+     "name": "polisher",
+     "at": 0.0,
+     "volume": 0.3
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "I don't know!",
+     "highlight": [
+      "KNOW"
+     ],
+     "pause": 0.1
+    }
+   ]
+  },
+  {
+   "set": "trophy",
+   "framing": "close",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "worried",
+     "then": [
+      {
+       "at": 0.5,
+       "mood": "smug"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.0,
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "That's a shame.",
+     "highlight": [
+      "SHAME"
+     ],
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "set": "trophy",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08,
+    "shake": 8,
+    "shakeAt": 0.45
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.68,
+     "facing": 1,
+     "mood": "worried",
+     "action": "ride",
+     "up": 0.17,
+     "cap": "cut",
+     "hold": "mop",
+     "sleeve": false,
+     "then": [
+      {
+       "at": 0.6,
+       "action": "ride",
+       "facing": -1,
+       "mood": "terrified"
+      }
+     ]
+    },
+    {
+     "who": "kane",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "smug",
+     "hold": "sword",
+     "then": [
+      {
+       "at": 0.1,
+       "action": "raise"
+      },
+      {
+       "at": 0.4,
+       "action": "idle"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "x": 0.68,
+     "name": "polisher",
+     "layer": "back",
+     "at": 0.4
+    }
+   ],
+   "bangs": [
+    {
+     "text": "STOMP",
+     "x": 0.22,
+     "y": 0.14,
+     "at": 0.42
+    }
+   ],
+   "sfx": [
+    {
+     "name": "polisher",
+     "at": 0.0,
+     "volume": 0.45
+    },
+    {
+     "name": "mop_smack",
+     "at": 0.42,
+     "volume": 0.8
+    },
+    {
      "name": "creak",
-     "at": 0.2,
+     "at": 0.6,
      "volume": 0.7
     }
    ],
@@ -4570,7 +5176,7 @@
      "highlight": [
       "NO"
      ],
-     "pause": 0.8
+     "pause": 1.1
     }
    ]
   },
@@ -5170,6 +5776,44 @@
   },
   {
    "set": "closet",
+   "framing": "close",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [],
+   "features": [
+    {
+     "type": "art",
+     "name": "hand",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "wall_shut",
+     "at": 0.0,
+     "volume": 0.5
+    },
+    {
+     "name": "tick",
+     "at": "numb",
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I did the wet floor thing one time, and two of my fingers went numb.",
+     "highlight": [
+      "FINGERS",
+      "NUMB"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "closet",
    "framing": "medium",
    "camera": {
     "push": 1.08
@@ -5187,11 +5831,11 @@
      "sleeve": false,
      "then": [
       {
-       "at": 0.6,
+       "at": 0.5,
        "action": "push"
       },
       {
-       "at": 1.4,
+       "at": 1.3,
        "action": "idle",
        "mood": "worried"
       }
@@ -5208,30 +5852,25 @@
    ],
    "sfx": [
     {
-     "name": "wall_shut",
-     "at": 0.0,
-     "volume": 0.7
-    },
-    {
      "name": "lock",
-     "at": 0.6,
+     "at": 0.5,
      "volume": 0.6
     },
     {
      "name": "tick",
-     "at": 1.3,
+     "at": 1.2,
      "volume": 0.4
     }
    ],
    "lines": [
     {
      "speaker": "narrator",
-     "text": "So I locked myself in a closet.",
+     "text": "So I hid in a closet.",
      "highlight": [
-      "LOCKED",
+      "HID",
       "CLOSET"
      ],
-     "pause": 0.9
+     "pause": 0.7
     }
    ]
   },
@@ -5401,12 +6040,88 @@
    "lines": [
     {
      "speaker": "kane",
-     "text": "Your brother just told four hundred people",
+     "text": "Your brother's out here with my students.",
      "highlight": [
-      "FOUR",
-      "HUNDRED"
+      "BROTHER",
+      "STUDENTS"
      ],
-     "pause": 0.4
+     "pause": 0.9
+    }
+   ]
+  },
+  {
+   "set": "trophy",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.14,
+     "facing": 1,
+     "mood": "worried",
+     "hold": "cap"
+    },
+    {
+     "who": "student_girl",
+     "x": 0.28,
+     "facing": 1,
+     "mood": "worried"
+    },
+    {
+     "who": "kane",
+     "x": 0.58,
+     "facing": 1,
+     "mood": "smug"
+    }
+   ],
+   "features": [
+    {
+     "type": "closet_door",
+     "x": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "So I'd keep my voice down.",
+     "highlight": [
+      "VOICE",
+      "DOWN"
+     ],
+     "pause": 0.1
+    }
+   ]
+  },
+  {
+   "set": "trophy",
+   "framing": "close",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.45,
+     "facing": 1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": "sword",
+       "mood": "happy"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "I was going to do this with a sword.",
+     "highlight": [
+      "SWORD"
+     ],
+     "pause": 0.2
     }
    ]
   },
@@ -5426,7 +6141,7 @@
      "sleeve": false,
      "then": [
       {
-       "at": 0.5,
+       "at": 0.8,
        "mood": "surprised"
       }
      ]
@@ -5435,9 +6150,10 @@
    "lines": [
     {
      "speaker": "kane",
-     "text": "you didn't run.",
+     "text": "But he told four hundred people you didn't run,",
      "highlight": [
-      "DIDN'T",
+      "FOUR",
+      "HUNDRED",
       "RUN"
      ],
      "pause": 0.1
@@ -5448,7 +6164,7 @@
    "set": "closet",
    "framing": "close",
    "camera": {
-    "push": 1.14
+    "push": 1.16
    },
    "characters": [
     {
@@ -5462,20 +6178,24 @@
    ],
    "sfx": [
     {
+     "name": "whisper",
+     "at": 0.0,
+     "volume": 0.5
+    },
+    {
      "name": "heartbeat",
-     "at": "dead",
+     "at": "questions",
      "volume": 0.7
     }
    ],
    "lines": [
     {
      "speaker": "kane",
-     "text": "So I can't have you dead in my hall.",
+     "text": "and now they're asking questions.",
      "highlight": [
-      "DEAD",
-      "HALL"
+      "QUESTIONS"
      ],
-     "pause": 0.2
+     "pause": 0.05
     }
    ]
   },
@@ -5761,6 +6481,137 @@
    "hold": 0.5
   },
   {
+   "set": "trophy",
+   "framing": "close",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.45,
+     "facing": 1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": "somebody",
+       "mood": "smug"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "low_boom",
+     "at": "sixteen",
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "He's sixteen next month. Somebody has to pick his job.",
+     "highlight": [
+      "SIXTEEN",
+      "PICK"
+     ],
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "plain",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "happy",
+     "action": "raise",
+     "hold": "sword"
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "name": "painting"
+    },
+    {
+     "type": "art",
+     "name": "frame_gold",
+     "layer": "front"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "harp",
+     "at": 0.0,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Sign, and he's a fighter.",
+     "highlight": [
+      "FIGHTER"
+     ],
+     "pause": 0.1
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.16
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "terrified",
+     "hold": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "pit",
+     "x": 0.74,
+     "width": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "name": "light_off",
+     "at": 0.0,
+     "volume": 0.7
+    },
+    {
+     "name": "low_boom",
+     "at": "next",
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Don't, and he's my next janitor.",
+     "highlight": [
+      "NEXT",
+      "JANITOR"
+     ],
+     "pause": 0.15
+    }
+   ],
+   "hold": 0.5
+  },
+  {
    "set": "closet",
    "framing": "close",
    "camera": {
@@ -5985,6 +6836,92 @@
    "hold": 0.7
   },
   {
+   "set": "home",
+   "framing": "medium",
+   "camera": {
+    "push": 1.16
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.24,
+     "facing": 1,
+     "mood": "sad",
+     "action": "sit"
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "x": 0.5,
+     "name": "night",
+     "y": 0.5
+    },
+    {
+     "type": "art",
+     "name": "move",
+     "layer": "front",
+     "kind": "plate_half",
+     "keys": [
+      [
+       0,
+       0.44,
+       0.37,
+       0,
+       1.2
+      ],
+      [
+       1.0,
+       0.44,
+       0.37,
+       0,
+       1.2
+      ],
+      [
+       1.8,
+       0.62,
+       0.37,
+       0,
+       1.2
+      ],
+      [
+       9,
+       0.62,
+       0.37,
+       0,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.52,
+     "scale": 1.05
+    }
+   ],
+   "sfx": [
+    {
+     "name": "plate",
+     "at": 1.0,
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "If I signed that, nobody was ever coming for him.",
+     "highlight": [
+      "NOBODY",
+      "HIM"
+     ],
+     "pause": 0.3
+    }
+   ],
+   "hold": 0.5
+  },
+  {
    "set": "closet",
    "framing": "close",
    "camera": {
@@ -6070,23 +7007,31 @@
    "set": "trophy",
    "framing": "medium",
    "camera": {
-    "push": 1.1
+    "push": 1.06
    },
    "characters": [
     {
+     "who": "villager1",
+     "x": 0.1,
+     "facing": 1,
+     "mood": "worried"
+    },
+    {
+     "who": "villager3",
+     "x": 0.26,
+     "facing": 1,
+     "mood": "worried"
+    },
+    {
      "who": "kane",
-     "x": 0.4,
+     "x": 0.66,
      "facing": -1,
      "mood": "surprised",
      "then": [
       {
-       "at": 1.0,
-       "facing": 1,
-       "mood": "smug"
-      },
-      {
-       "at": 1.4,
-       "action": "push"
+       "at": 0.35,
+       "mood": "sad",
+       "action": "talk"
       }
      ]
     }
@@ -6094,28 +7039,136 @@
    "features": [
     {
      "type": "closet_door",
-     "x": 0.7,
-     "at": 1.5
+     "x": 0.88
     }
    ],
    "sfx": [
     {
-     "name": "bell",
+     "name": "crowd",
      "at": 0.0,
-     "volume": 0.9
-    },
-    {
-     "name": "bell",
-     "at": 0.8,
-     "volume": 0.7
-    },
-    {
-     "name": "low_boom",
-     "at": 1.4,
-     "volume": 0.6
+     "volume": 0.3
     }
    ],
-   "seconds": 2.0
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Everybody, please. Back outside.",
+     "highlight": [
+      "PLEASE",
+      "OUTSIDE"
+     ],
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "trophy",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "villager1",
+     "facing": -1,
+     "mood": "sad",
+     "action": "walk",
+     "to": -0.2,
+     "from": 0.12
+    },
+    {
+     "who": "villager3",
+     "facing": -1,
+     "mood": "sad",
+     "action": "walk",
+     "to": -0.1,
+     "from": 0.3
+    },
+    {
+     "who": "theo",
+     "facing": 1,
+     "mood": "worried",
+     "action": "walk",
+     "to": 0.02,
+     "from": 0.42
+    },
+    {
+     "who": "kane",
+     "x": 0.68,
+     "facing": -1,
+     "mood": "sad"
+    }
+   ],
+   "features": [
+    {
+     "type": "closet_door",
+     "x": 0.88
+    }
+   ],
+   "sfx": [
+    {
+     "name": "steps",
+     "at": 0.0,
+     "volume": 0.4
+    },
+    {
+     "name": "door",
+     "at": 1.0,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "The family needs a minute.",
+     "highlight": [
+      "FAMILY"
+     ],
+     "pause": 0.1
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "set": "trophy",
+   "framing": "close",
+   "camera": {
+    "push": 1.18
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "sad",
+     "then": [
+      {
+       "at": 0.45,
+       "facing": 1,
+       "mood": "smug"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "low_boom",
+     "at": "pit",
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Okay. Then we'll do the pit again.",
+     "highlight": [
+      "OKAY",
+      "PIT"
+     ],
+     "pause": 0.7
+    }
+   ],
+   "hold": 0.3
   },
   {
    "set": "closet",
@@ -6502,7 +7555,7 @@
        "action": "talk"
       },
       {
-       "at": "brother",
+       "at": "took",
        "action": "point"
       }
      ]
@@ -6536,9 +7589,8 @@
    "lines": [
     {
      "speaker": "milo",
-     "text": "No. You threw me in a hole. You've got my brother eating at your house.",
+     "text": "You threw me in a hole. You took my brother.",
      "highlight": [
-      "NO",
       "HOLE",
       "BROTHER"
      ],
@@ -6633,9 +7685,9 @@
    "lines": [
     {
      "speaker": "milo",
-     "text": "And you owe me sixty dollars.",
+     "text": "And I'm still owed sixty dollars.",
      "highlight": [
-      "OWE",
+      "OWED",
       "SIXTY"
      ],
      "pause": 0.3
@@ -6765,18 +7817,18 @@
    "sfx": [
     {
      "name": "bleat",
-     "at": "look",
+     "at": "boy",
      "volume": 0.4
     }
    ],
    "lines": [
     {
      "speaker": "milo",
-     "text": "Good boy. Nibs. You look like a Nibs.",
+     "text": "Good boy!",
      "highlight": [
-      "NIBS"
+      "GOOD"
      ],
-     "pause": 0.1
+     "pause": 0.15
     }
    ]
   },
@@ -7481,9 +8533,9 @@
    "lines": [
     {
      "speaker": "kane",
-     "text": "You're not going to finish that?",
+     "text": "You always leave half.",
      "highlight": [
-      "FINISH"
+      "HALF"
      ],
      "pause": 1.4
     }
@@ -7520,6 +8572,198 @@
      "pause": 0.5
     }
    ]
+  },
+  {
+   "set": "dining",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "neutral",
+     "behind": true,
+     "scale": 1.1
+    },
+    {
+     "who": "kane",
+     "x": 0.86,
+     "facing": -1,
+     "mood": "neutral",
+     "behind": true,
+     "then": [
+      {
+       "at": 1.6,
+       "mood": "surprised"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "name": "long_table",
+     "layer": "mid"
+    }
+   ],
+   "levels": [
+    {
+     "name": "THEO",
+     "lv": "LV. 0",
+     "who": "theo",
+     "at": 0.3,
+     "roll": 0.7,
+     "end": "LV. ??",
+     "roll_end": 2.3,
+     "big": true
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.3,
+     "volume": 0.7
+    },
+    {
+     "name": "tick",
+     "at": 0.8,
+     "volume": 0.4
+    },
+    {
+     "name": "tick",
+     "at": 1.1,
+     "volume": 0.4
+    },
+    {
+     "name": "tick",
+     "at": 1.4,
+     "volume": 0.4
+    },
+    {
+     "name": "tick",
+     "at": 1.7,
+     "volume": 0.4
+    },
+    {
+     "name": "tick",
+     "at": 2.0,
+     "volume": 0.4
+    },
+    {
+     "name": "low_boom",
+     "at": 2.3,
+     "volume": 1.0
+    }
+   ],
+   "seconds": 3.3
+  },
+  {
+   "set": "dining",
+   "framing": "close",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "happy"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "You know, I can get you any job in this city.",
+     "highlight": [
+      "ANY",
+      "JOB"
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "dining",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.18,
+     "facing": 1,
+     "mood": "neutral",
+     "behind": true
+    },
+    {
+     "who": "kane",
+     "x": 0.84,
+     "facing": -1,
+     "mood": "happy",
+     "behind": true
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "name": "long_table",
+     "layer": "mid"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "What do you want to be?",
+     "highlight": [
+      "WANT"
+     ],
+     "pause": 0.1
+    }
+   ]
+  },
+  {
+   "set": "dining",
+   "framing": "close",
+   "camera": {
+    "push": 1.16
+   },
+   "characters": [
+    {
+     "who": "theo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": "janitor",
+       "mood": "angry"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "low_boom",
+     "at": "janitor",
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "theo",
+     "text": "Janitor.",
+     "highlight": [
+      "JANITOR"
+     ],
+     "pause": 0.8
+    }
+   ],
+   "hold": 0.5
   },
   {
    "set": "dining",
@@ -7671,11 +8915,21 @@
      "who": "milo",
      "x": 0.26,
      "facing": 1,
-     "mood": "neutral",
+     "mood": "surprised",
      "cap": "cut",
      "no_sleeves": true,
-     "hold": "mop",
-     "sleeve": false
+     "sleeve": false,
+     "then": [
+      {
+       "at": "nibs",
+       "mood": "worried",
+       "action": "point"
+      },
+      {
+       "at": "give",
+       "action": "raise"
+      }
+     ]
     },
     {
      "who": "nibs",
@@ -7712,11 +8966,11 @@
    "lines": [
     {
      "speaker": "milo",
-     "text": "You didn't see anything, did you?",
+     "text": "Hey, give me that. Nibs. I'm calling you Nibs. Give me that.",
      "highlight": [
-      "ANYTHING"
+      "NIBS"
      ],
-     "pause": 0.1
+     "pause": 0.3
     }
    ]
   },
@@ -7724,7 +8978,7 @@
    "set": "backend",
    "framing": "close",
    "camera": {
-    "push": 1.06
+    "push": 1.12
    },
    "characters": [],
    "features": [
@@ -7744,16 +8998,127 @@
      "volume": 0.6
     }
    ],
+   "seconds": 1.6
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [],
+   "features": [
+    {
+     "type": "art",
+     "name": "two_k",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "paper",
+     "at": 0.35,
+     "volume": 0.7
+    },
+    {
+     "name": "low_boom",
+     "at": 0.95,
+     "volume": 0.5
+    }
+   ],
    "lines": [
     {
      "speaker": "milo",
-     "text": "That's evidence.",
+     "text": "That's how I write my K.",
      "highlight": [
-      "EVIDENCE"
+      "WRITE",
+      "K"
+     ],
+     "pause": 1.3
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "camera": {
+    "push": 1.2
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "surprised",
+     "cap": "cut",
+     "no_sleeves": true,
+     "sleeve": false,
+     "then": [
+      {
+       "at": "told",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": "wrote",
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I wrote it.",
+     "highlight": [
+      "WROTE"
+     ],
+     "pause": 0.4
+    },
+    {
+     "speaker": "narrator",
+     "text": "I told me not to come back.",
+     "highlight": [
+      "TOLD",
+      "NOT"
      ],
      "pause": 0.5
     }
-   ]
+   ],
+   "hold": 0.4
+  },
+  {
+   "set": "backend",
+   "framing": "close",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [],
+   "features": [
+    {
+     "type": "art",
+     "name": "hand",
+     "at": 0,
+     "flag": "grey",
+     "off": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stone",
+     "at": 0.7,
+     "volume": 0.5
+    },
+    {
+     "name": "glow",
+     "at": 0.7,
+     "volume": 0.4
+    }
+   ],
+   "seconds": 2.4
   },
   {
    "set": "backend",
@@ -7781,11 +9146,11 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "So. Get my brother home. Make a level ninety pay for it.",
+     "text": "So. Get my brother home before he turns sixteen. Make Kane pay for it.",
      "highlight": [
       "BROTHER",
-      "NINETY",
-      "PAY"
+      "SIXTEEN",
+      "KANE"
      ],
      "pause": 0.4
     }
@@ -7798,13 +9163,15 @@
     "push": 1.1
    },
    "characters": [],
-   "features": [
+   "placards": [
     {
-     "type": "art",
-     "name": "note",
-     "text": "DO NOT|COME BACK",
-     "flag": "bite",
-     "scale": 0.95
+     "style": "timecard",
+     "x": 0.5,
+     "y": 0.42,
+     "scale": 1.3,
+     "title": "MILO",
+     "stamp": "WEDNESDAY",
+     "stamp_at": 0
     }
    ],
    "lines": [
@@ -8042,18 +9409,31 @@
     }
    ],
    "outro": "Full story in bio",
-   "outro_at": 2,
-   "seconds": 5.5,
+   "outro_at": 2.9,
+   "seconds": 6.4,
+   "bangs": [
+    {
+     "text": "KA CHUNK",
+     "x": 0.5,
+     "y": 0.3,
+     "at": 0.9
+    }
+   ],
    "sfx": [
     {
      "name": "low_boom",
      "at": 0.1,
-     "volume": 0.8
+     "volume": 0.6
     },
     {
      "name": "squeak",
-     "at": 0.5,
+     "at": 0.3,
      "volume": 0.6
+    },
+    {
+     "name": "clock",
+     "at": 0.9,
+     "volume": 1.0
     }
    ]
   }

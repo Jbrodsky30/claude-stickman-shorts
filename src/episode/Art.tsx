@@ -180,6 +180,52 @@ const goat_peek: Art = ({ f, x, H, S, frame, t, q }) => {
   );
 };
 
+/** The two papers one above the other, the same curly K circled in both. */
+const two_k: Art = (c) => {
+  const { f, W, H, u, tall, t } = c, s = f.scale ?? 1;
+  const at = tall ? [[0.5, 0.21], [0.5, 0.5]] : [[0.27, 0.42], [0.73, 0.42]], k = tall ? 0.6 : 0.62, ring = lerp(t, [28, 40], [0, 1]);
+  const one = (i: number, text: string, flag?: string) => {
+    const [px, py] = at[i], paper = (note as (c: ArtCtx) => React.ReactElement)({ ...c, x: px * W, t: 99, f: { ...f, at: 0, x: px, y: py, text, flag, scale: k * s } as FeatureCue });
+    return <g key={i} opacity={i ? lerp(t, [9, 14], [0, 1]) : 1} transform={i ? `translate(0,${lerp(t, [9, 15], [-90 * u, 0])})` : undefined}>{paper}</g>;
+  };
+  // the K sits at the right end of its line: "COME BACK" is line 2 of 2, "THANK" line 1 of 2
+  const z = u * k * s * (tall ? 1.05 : 1.25), spot = [[282, 90], [200, -62]];
+  return (
+    <g>
+      <rect width={W} height={H} fill="#02090b" opacity={0.45} />
+      {one(0, "DO NOT|COME BACK", "bite")}{one(1, "NO THANK|YOU")}
+      {ring > 0 ? spot.map(([dx, dy], i) => <ellipse key={i} cx={at[i][0] * W + dx * z} cy={at[i][1] * H + dy * z} rx={112 * z} ry={92 * z} fill="none" stroke="#c4262f" strokeWidth={15 * z} strokeDasharray={`${ring * 700 * z} ${900 * z}`} strokeLinecap="round" />) : null}
+    </g>
+  );
+};
+/** Milo's glove up close. Two fingers hang numb; flag "grey" = they turn to stone from `off` on. */
+const hand: Art = ({ f, W, H, u, tall, frame, q }) => {
+  const grey = f.flag === "grey", g = grey ? (q < 0 ? 0 : lerp(q, [0, 34], [0, 1])) : 0, k = u * (tall ? 1.35 : 1.5), glove = "#f0786a", line = { stroke: C.ink, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  const fingers = [{ x: -128, l: 235, r: -12 }, { x: -44, l: 285, r: -4 }, { x: 44, l: 268, r: 5 }, { x: 124, l: 205, r: 14 }];
+  return (
+    <g>
+      <Glow id="handGlow" x={W / 2} y={H * (tall ? 0.36 : 0.45)} r={760 * u} color={grey ? "#bfe9ff" : "#ffe6b0"} strength={0.4} />
+      <g transform={`translate(${W / 2 + Math.sin(frame * 1.7) * 3 * u},${H * (tall ? 0.5 : 0.62)}) scale(${k}) rotate(-6)`} strokeWidth={13} {...line}>
+        <path d="M-92,120 L-120,620 H120 L92,120Z" fill="#4c6f8f" /><path d="M-128,150 H128 V215 H-128Z" fill={glove} />
+        {fingers.map((n, i) => {
+          const numb = i > 1, wig = numb ? 0 : Math.sin(frame / 5 + i) * 5, bend = numb && !grey ? 24 + Math.sin(frame / 9 + i) * 3 : 0, id = `fg${i}`;
+          return (
+            <g key={i} transform={`translate(${n.x},-70) rotate(${n.r + wig + bend * (i === 2 ? 1 : 1.25)})`}>
+              <defs><clipPath id={id}><rect x={-41} y={-n.l} width={82} height={n.l + 60} rx={41} /></clipPath></defs>
+              <rect x={-41} y={-n.l} width={82} height={n.l + 60} rx={41} fill={glove} />
+              {numb && g > 0 ? <g clipPath={`url(#${id})`}><rect x={-50} y={-n.l - 10} width={100} height={(n.l + 70) * g} fill="#9298a3" /><path d={`M-20,${-n.l + 30} l24,34 l-18,30 l30,38 l-14,30 M22,${-n.l + 120} l-20,26 l16,34`} fill="none" stroke="#565b66" strokeWidth={8} opacity={lerp(g, [0.4, 1], [0, 1])} /></g> : null}
+              <rect x={-41} y={-n.l} width={82} height={n.l + 60} rx={41} fill="none" />
+              {numb && !grey ? <g stroke="#fff" strokeWidth={9} opacity={0.55 + 0.45 * Math.sin(frame / 3)}><path d={`M-62,${-n.l + 10} l-16,-24 M0,${-n.l - 24} v-30 M62,${-n.l + 10} l16,-24`} /></g> : null}
+            </g>
+          );
+        })}
+        <path d="M-165,-80 Q-172,90 -110,150 H110 Q172,90 165,-80 Q0,-120 -165,-80Z" fill={glove} stroke="none" /><path d="M-165,-60 Q-172,90 -110,150 H110 Q172,90 165,-60" fill="none" />
+        <g transform="translate(-150,40) rotate(-58)"><rect x={-40} y={-190} width={80} height={220} rx={40} fill={glove} /></g><path d="M-60,30 Q-20,80 -34,128" fill="none" strokeWidth={9} />
+      </g>
+    </g>
+  );
+};
+
 /* ---- the counter ---- */
 /** GEAR at x and PAY at `to`: walls round two windows and the desk. off = the PAY shutter drops. */
 const counter: Art = ({ f, x, W, S, floor, q }) => {
@@ -357,4 +403,4 @@ const night: Art = ({ f, x, W, H, u }) => <g><rect width={W} height={H} fill="#1
 const dim: Art = ({ f, W, H }) => <rect width={W} height={H} fill="#02090b" opacity={f.scale ?? 0.5} />;
 const pit_red: Art = ({ x, W, H, floor, S }) => <g stroke={C.ink} strokeWidth={8 * S}><path d={`M${x},${floor + 10 * S} H${W + 20} V${H + 20} H${x - 60 * S}Z`} fill="#a3182c" /><path d={`M${x + 70 * S},${floor + 90 * S} H${W + 20} V${H + 20} H${x + 30 * S}Z`} fill="#4a0a18" /></g>;
 
-export const ART: Record<string, Art> = { goat_peek, skill_sign, skill_word, new_skill, wet, freeze, move, stage, painting, frame_gold, goose, note, counter, hole, statue, big_door, polisher, trophies, under_door, handle, door_vanish, long_table, punch, night, dim, pit_red };
+export const ART: Record<string, Art> = { goat_peek, two_k, hand, skill_sign, skill_word, new_skill, wet, freeze, move, stage, painting, frame_gold, goose, note, counter, hole, statue, big_door, polisher, trophies, under_door, handle, door_vanish, long_table, punch, night, dim, pit_red };
