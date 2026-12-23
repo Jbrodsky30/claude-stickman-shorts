@@ -1111,7 +1111,7 @@
      "pause": 0.3
     }
    ],
-   "stamp": "CHOOSING DAY, AGE 16"
+   "stamp": "CHOOSING DAY"
   },
   {
    "set": "hall",
@@ -1157,7 +1157,7 @@
    "lines": [
     {
      "speaker": "narrator",
-     "text": "It picks you, at sixteen, and you're stuck with it till you die.",
+     "text": "It picks you when you're sixteen, and you're stuck with it till you die.",
      "highlight": [
       "SIXTEEN",
       "STUCK",
