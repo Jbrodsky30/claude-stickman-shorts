@@ -208,12 +208,12 @@ const hand: Art = ({ f, W, H, u, tall, frame, q }) => {
       <g transform={`translate(${W / 2 + Math.sin(frame * 1.7) * 3 * u},${H * (tall ? 0.5 : 0.62)}) scale(${k}) rotate(-6)`} strokeWidth={13} {...line}>
         <path d="M-92,120 L-120,620 H120 L92,120Z" fill="#4c6f8f" /><path d="M-128,150 H128 V215 H-128Z" fill={glove} />
         {fingers.map((n, i) => {
-          const numb = i > 1, wig = numb ? 0 : Math.sin(frame / 5 + i) * 5, bend = numb && !grey ? 24 + Math.sin(frame / 9 + i) * 3 : 0, id = `fg${i}`;
+          const numb = i > 1 || (grey && i === 1), gg = i === 1 ? lerp(g, [0.7, 1], [0, 0.38]) : g, wig = numb ? 0 : Math.sin(frame / 5 + i) * 5, bend = numb && !grey ? 24 + Math.sin(frame / 9 + i) * 3 : 0, id = `fg${i}`;
           return (
             <g key={i} transform={`translate(${n.x},-70) rotate(${n.r + wig + bend * (i === 2 ? 1 : 1.25)})`}>
               <defs><clipPath id={id}><rect x={-41} y={-n.l} width={82} height={n.l + 60} rx={41} /></clipPath></defs>
               <rect x={-41} y={-n.l} width={82} height={n.l + 60} rx={41} fill={glove} />
-              {numb && g > 0 ? <g clipPath={`url(#${id})`}><rect x={-50} y={-n.l - 10} width={100} height={(n.l + 70) * g} fill="#9298a3" /><path d={`M-20,${-n.l + 30} l24,34 l-18,30 l30,38 l-14,30 M22,${-n.l + 120} l-20,26 l16,34`} fill="none" stroke="#565b66" strokeWidth={8} opacity={lerp(g, [0.4, 1], [0, 1])} /></g> : null}
+              {numb && gg > 0 ? <g clipPath={`url(#${id})`}><rect x={-50} y={-n.l - 10} width={100} height={(n.l + 70) * gg} fill="#9298a3" /><path d={`M-20,${-n.l + 30} l24,34 l-18,30 l30,38 l-14,30 M22,${-n.l + 120} l-20,26 l16,34`} fill="none" stroke="#565b66" strokeWidth={8} opacity={i === 1 ? 0 : lerp(g, [0.4, 1], [0, 1])} /></g> : null}
               <rect x={-41} y={-n.l} width={82} height={n.l + 60} rx={41} fill="none" />
               {numb && !grey ? <g stroke="#fff" strokeWidth={9} opacity={0.55 + 0.45 * Math.sin(frame / 3)}><path d={`M-62,${-n.l + 10} l-16,-24 M0,${-n.l - 24} v-30 M62,${-n.l + 10} l16,-24`} /></g> : null}
             </g>

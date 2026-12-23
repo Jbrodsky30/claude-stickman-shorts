@@ -2167,10 +2167,11 @@
      "title": "DEATH FORM",
      "lines": [
       "MILO, JANITOR",
-      "SIGNED: KANE"
+      "SIGNED: KANE",
+      "BOY GOES TO KANE"
      ],
      "stamp": "MONDAY",
-     "stamp_y": 95,
+     "stamp_y": 135,
      "stamp_at": "monday"
     }
    ],
@@ -4352,6 +4353,102 @@
   },
   {
    "set": "square",
+   "framing": "close",
+   "camera": {
+    "push": 1.14
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "angry",
+     "sleeve": false,
+     "then": [
+      {
+       "at": "alive",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "breath",
+     "at": 0.1,
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I wanted to yell it. I'm alive.",
+     "highlight": [
+      "YELL",
+      "ALIVE"
+     ],
+     "pause": 0.15
+    }
+   ]
+  },
+  {
+   "set": "square",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "student_boy",
+     "x": 0.22,
+     "facing": 1,
+     "mood": "neutral",
+     "up": 0.22
+    },
+    {
+     "who": "theo",
+     "x": 0.46,
+     "facing": -1,
+     "mood": "worried",
+     "up": 0.22,
+     "hold": "cap"
+    },
+    {
+     "who": "student_girl",
+     "x": 0.7,
+     "facing": -1,
+     "mood": "sad",
+     "up": 0.22
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "x": 0.02,
+     "name": "stage"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "low_boom",
+     "at": "theo",
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "But Theo was still up there with his students.",
+     "highlight": [
+      "THEO",
+      "STUDENTS"
+     ],
+     "pause": 0.1
+    }
+   ]
+  },
+  {
+   "set": "square",
    "framing": "medium",
    "camera": {
     "push": 1.05,
@@ -4409,7 +4506,17 @@
      "volume": 0.6
     }
    ],
-   "seconds": 1.4
+   "seconds": 1.4,
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "So I ran.",
+     "highlight": [
+      "RAN"
+     ],
+     "pause": 0.1
+    }
+   ]
   },
   {
    "set": "trophy",
@@ -6395,7 +6502,7 @@
    "lines": [
     {
      "speaker": "kane",
-     "text": "I was going to do this with a sword.",
+     "text": "I'd like to finish this with a sword.",
      "highlight": [
       "SWORD"
      ],
