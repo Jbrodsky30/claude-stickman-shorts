@@ -1489,7 +1489,7 @@
    "characters": [
     {
      "who": "milo",
-     "x": 0.2,
+     "x": 0.17,
      "facing": 1,
      "mood": "neutral",
      "hold": "mop"
@@ -1498,9 +1498,9 @@
    "placards": [
     {
      "style": "board",
-     "x": 0.66,
-     "y": 0.52,
-     "scale": 1.0,
+     "x": 0.72,
+     "y": 0.5,
+     "scale": 0.76,
      "title": "JANITOR NEEDED",
      "lines": [
       "GO IN WITH",
