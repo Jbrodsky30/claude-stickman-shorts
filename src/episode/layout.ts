@@ -62,12 +62,17 @@ export const layout = (ep: EpisodeScript): { shots: LaidShot[]; total: number } 
     const need = lines.length ? cur - Math.round(GAP * FPS) + Math.round(TAIL * FPS) : Math.round(2 * FPS);
     const frames = timed ? timed[i].frames : Math.max(need, Math.round((s.seconds ?? 0) * FPS));
     const fix = <T extends { at?: Cue }>(list?: T[]) => list?.map((e) => (e.at === undefined ? e : { ...e, at: cueSeconds(e.at, lines) }));
+    const more = <T extends object>(o: T, keys: (keyof T)[]): T => {
+      const r = { ...o };
+      for (const k of keys) if (r[k] !== undefined) (r as Record<keyof T, unknown>)[k] = cueSeconds(r[k] as Cue, lines);
+      return r;
+    };
     const laid: LaidShot = {
       ...s, start: t, frames, lines,
       characters: s.characters?.map((c) => ({ ...c, then: fix(c.then) })),
-      props: fix(s.props)?.map((p) => (p.until === undefined ? p : { ...p, until: cueSeconds(p.until, lines) })), features: fix(s.features)?.map((f) => (f.off === undefined ? f : { ...f, off: cueSeconds(f.off, lines) })), bangs: fix(s.bangs),
+      props: fix(s.props)?.map((p) => more(p, ["until", "go"])), features: fix(s.features)?.map((f) => more(f, ["off", "gone"])), levels: fix(s.levels)?.map((l) => more(l, ["until", "roll", "roll_end"])), flashes: fix(s.flashes), bangs: fix(s.bangs),
       placards: fix(s.placards)?.map((p) => (p.stamp_at === undefined ? p : { ...p, stamp_at: cueSeconds(p.stamp_at, lines) })), hud: fix(s.hud), message: s.message && fix([s.message])![0], effects: fix(s.effects), sfx: fix(s.sfx),
-      camera: s.camera && s.camera.shakeAt !== undefined ? { ...s.camera, shakeAt: cueSeconds(s.camera.shakeAt, lines) } : s.camera,
+      camera: s.camera && more(s.camera, ["shakeAt", "punchAt"]),
     };
     t += frames;
     return laid;

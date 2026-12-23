@@ -32,6 +32,9 @@ export const stageFor = (shot: Pick<Shot, "framing" | "characters" | "features" 
     : { wide: 0.38, medium: crowd > 4 ? 0.5 : 0.58, close: 1.22, over: 0.54 };
   const grip = (shot.characters ?? []).some((c) => c.action === "grip"); // smaller and higher, so the hole under them shows
   if (grip && !tall) heights.medium = 0.5;
+  // Someone hanging in the hole by their hands: the edge goes up, so the face is over the captions.
+  const hangs = framing !== "close" && (shot.characters ?? []).some((c) => c.action === "hang");
+  if (hangs && !tall) heights.medium = 0.5;
   const zooms: Record<Framing, number> = { wide: 1.08, medium: 1.45, close: 2.3, over: 1.6 };
   const subject = (shot.characters ?? []).find((c) => c.who === shot.focus) ?? shot.characters?.[0];
   const longFace = framing === "close" && tall && subject?.who === "nibs" ? 0.72 : 1; // a goat is wider than tall
@@ -40,10 +43,10 @@ export const stageFor = (shot: Pick<Shot, "framing" | "characters" | "features" 
   const headAt = subject?.who === "nibs" ? 264 : subject?.who === "thrum" ? 470 : subject?.who === "dustrat" ? 60 : HEAD_AT * PERSON;
   const faceUp = headAt * (charH / PERSON) * (subject ? (subject.scale ?? 1) * (SIZE[subject.who] ?? 1) : 1);
   const hasPit = framing !== "close" && (shot.features ?? []).some((f) => f.type === "pit"); // lift the floor so the fall is seen over the captions
-  const floor = framing === "close" ? (tall ? 0.4 : 0.44) * H + faceUp : (tall ? 0.63 : grip ? 0.68 : hasPit ? 0.75 : 0.825) * H;
+  const floor = hangs ? (tall ? 0.5 : 0.61) * H : framing === "close" ? (tall ? 0.4 : 0.44) * H + faceUp : (tall ? 0.63 : grip ? 0.68 : hasPit ? 0.75 : 0.825) * H;
   return {
     W, H, tall, u, framing, s: charH / PERSON, floor,
-    setZoom: zooms[framing], setGround: H * (tall ? 0.6 : 0.78),
+    setZoom: hangs ? (tall ? 1.6 : 2.05) : zooms[framing], setGround: H * (tall ? 0.6 : 0.78),
     capTop: tall ? 0.647 * H : 0.862 * H, capHeight: tall ? 0.103 * H : 0.1 * H, capSide: tall ? 130 * u : 120 * u,
   };
 };
@@ -64,6 +67,7 @@ export interface CharState {
   impact: number; // frames since a hit or landing, -1 = none
   action: string;
   mouthOpen: number;
+  helmets: number;
   hidden: boolean;
 }
 
@@ -105,6 +109,7 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
   let hold = c.hold;
   let hold2 = c.hold2;
   let facing: 1 | -1 | undefined = c.facing;
+  let helmets = c.helmets ?? 0;
   let prev: CharState | null = null;
   let out: CharState | null = null;
 
@@ -116,10 +121,11 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
     hold = b.hold ?? hold;
     hold2 = b.hold2 ?? hold2;
     facing = b.facing ?? facing;
+    helmets = b.helmets ?? helmets;
     const action = b.action ?? "idle";
     const f0: 1 | -1 = facing ?? (x < W / 2 ? 1 : -1);
     const r: CharState = {
-      x, lift: 0, hipH: 0, rot: 0, pose: idle(frame, i), facing: f0, walking: false, mood, belt: !!c.belt, dizzy: 0, impact: -1, action, mouthOpen: 0, hidden: false,
+      x, lift: 0, hipH: 0, rot: 0, pose: idle(frame, i), facing: f0, walking: false, mood, belt: !!c.belt, dizzy: 0, impact: -1, action, mouthOpen: 0, helmets, hidden: false,
       hold: hold === "none" ? undefined : hold, hold2: hold2 === "none" ? undefined : hold2,
     };
     let hip: number | null = null;
@@ -240,6 +246,20 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
     } else if (action === "grip") {
       // holds someone up by the collar; the other one uses "grabbed" (Episode.tsx hangs them on this hand)
       r.pose = { ...base, armF: [1.6, 0.02], armB: [-0.3, 0.3], lean: 0.05 };
+    } else if (action === "hang") {
+      // hangs by both hands from something lying across the pit: hands at floor height, body in the hole
+      const drop = Math.abs(Math.sin(Math.min(t, 24) / 3.4)) * 30 * Math.exp(-t / 7);
+      r.pose = { ...STAND, armF: [2.36, 0.1], armB: [-2.36, -0.1], legF: [0.16 + 0.22 * Math.sin(t / 8), 0.25], legB: [-0.12 + 0.2 * Math.sin(t / 8 + 1), 0.15], headTilt: 0.06 * Math.sin(t / 13) };
+      r.lift = -(254 + 124 + 190 + drop) * s;
+      hip = 254;
+      r.x = x + Math.sin(t / 16) * 8 * s;
+    } else if (action === "drop") { // lets go of what he hung from
+      r.pose = FLAIL(frame);
+      hip = 254;
+      r.lift = (prev?.lift ?? 0) - (6 * t + 1.6 * t * t) * s;
+      r.hidden = -r.lift > st.H;
+    } else if (action === "reach") {
+      r.pose = { ...base, legF: [1.4, 1.42], legB: [0.02, 1.45], lean: 0.62, armF: [1.0 + 0.04 * Math.sin(t / 5), -0.1], armB: [-0.4, 0.2], headTilt: 0.2 };
     } else if (action === "hidden") {
       r.hidden = true;
     } else if (action === "grabbed") r.lift = (150 + 14 * Math.sin(t / 6)) * s;
@@ -248,7 +268,7 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
 
     r.hipH = hip ?? hipHeight(r.pose);
     // Blend out of the previous action so nothing snaps (falling and landing start hard on purpose).
-    if (prev && prev.action !== "hidden" && !["fall", "tumble", "land", "climb", "rise", "hit"].includes(action)) {
+    if (prev && prev.action !== "hidden" && !["fall", "tumble", "land", "climb", "rise", "hit", "hang", "drop"].includes(action)) {
       const m = ease(clamp(t / (prev.rot ? 14 : 5)));
       if (m < 1) {
         r.pose = lerpPose(prev.pose, r.pose, m);
