@@ -64,7 +64,7 @@ export const layout = (ep: EpisodeScript): { shots: LaidShot[]; total: number } 
     const fix = <T extends { at?: Cue }>(list?: T[]) => list?.map((e) => (e.at === undefined ? e : { ...e, at: cueSeconds(e.at, lines) }));
     const laid: LaidShot = {
       ...s, start: t, frames, lines,
-      characters: s.characters?.map((c) => ({ ...c, then: fix(c.then) })),
+      characters: s.characters?.map((c) => ({ ...c, then: fix(c.then), ...(c.lv_at === undefined ? {} : { lv_at: cueSeconds(c.lv_at, lines) }) })),
       props: fix(s.props)?.map((p) => (p.until === undefined ? p : { ...p, until: cueSeconds(p.until, lines) })), features: fix(s.features)?.map((f) => (f.off === undefined ? f : { ...f, off: cueSeconds(f.off, lines) })), bangs: fix(s.bangs),
       placards: fix(s.placards)?.map((p) => (p.stamp_at === undefined ? p : { ...p, stamp_at: cueSeconds(p.stamp_at, lines) })), hud: fix(s.hud), message: s.message && fix([s.message])![0], effects: fix(s.effects), sfx: fix(s.sfx),
       camera: s.camera && s.camera.shakeAt !== undefined ? { ...s.camera, shakeAt: cueSeconds(s.camera.shakeAt, lines) } : s.camera,

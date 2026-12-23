@@ -3,11 +3,11 @@ import type { PlacardData } from "../kit/Placard";
 import type { PropName } from "../kit/Props";
 
 /** The scene script Claude writes. See docs/SCENE-SCRIPT.md and docs/episode.schema.json. */
-export type Mood = "neutral" | "happy" | "sad" | "angry" | "worried" | "surprised" | "smug" | "scared" | "lying";
+export type Mood = "neutral" | "happy" | "sad" | "angry" | "worried" | "surprised" | "smug" | "scared" | "lying" | "terrified" | "grin" | "fake_sad";
 export type Action =
   | "idle" | "walk" | "run" | "wave" | "raise" | "point" | "talk"
-  | "push" | "swing" | "hit" | "kneel" | "sit" | "slip" | "faint" | "fall" | "tumble" | "panic" | "land" | "climb" | "eat" | "roar" | "rise" | "lurk" | "limp" | "jump" | "sleep" | "grabbed" | "flinch" | "grip" | "hidden";
-export type SetName = "village" | "hall" | "plain" | "home" | "cave" | "backend" | "ward" | "pit" | "closet" | "office";
+  | "push" | "swing" | "hit" | "kneel" | "sit" | "slip" | "faint" | "fall" | "tumble" | "panic" | "land" | "climb" | "eat" | "roar" | "rise" | "lurk" | "limp" | "jump" | "sleep" | "grabbed" | "flinch" | "grip" | "hidden" | "march" | "slide" | "dive" | "shoulder" | "hide_face" | "ride";
+export type SetName = "village" | "hall" | "plain" | "home" | "cave" | "backend" | "ward" | "pit" | "closet" | "office" | "square" | "trophy" | "dining";
 export type Framing = "wide" | "medium" | "close" | "over";
 export type Theme = "gold" | "teal" | "red";
 
@@ -30,6 +30,14 @@ export interface CharacterCue extends Beat {
   x?: number; // 0..1 of frame width (standing position)
   from?: number; // walk start, 0..1
   scale?: number; // size multiplier, default 1
+  lv?: string; // level under the name in `tag`, e.g. "LV. 90": shows a level card
+  lv_at?: Cue; // when that card pops up
+  lv_big?: boolean; // red edge and yellow number, for the scary ones
+  up?: number; // stands this many people over the floor (on a stage, on a machine)
+  behind?: boolean; // drawn behind features with layer "mid" (a clerk behind a counter)
+  cap?: "cut" | "none"; // milo: the top of his cap sliced off, or no cap
+  hat?: boolean; // nibs: wears Milo's sleeve on his head
+  no_sleeves?: boolean; // milo: both sleeves gone
   sleeve?: boolean; // false: front sleeve bitten off and slime on him
   belt?: boolean; // true: wears the belt prop, lose it and the trousers drop. false: already lost
   tag?: string; // small name plate over the head, e.g. "F RANK"; on nibs it is a card on his collar
@@ -58,7 +66,14 @@ export interface PropCue {
 
 export interface FeatureCue {
   type: "pit" | "staff_door" | "red_seal" | "grime" | "shaft" | "bite_door" | "lights_out" | "gate"
-    | "job_light" | "gunk_wall" | "memories" | "sign_door" | "break_room" | "time_rack" | "mop_shadow" | "claw_shadow" | "goat_shadow" | "footprints" | "pay_window" | "painted_door" | "closet_door" | "crowd";
+    | "job_light" | "gunk_wall" | "memories" | "sign_door" | "break_room" | "time_rack" | "mop_shadow" | "claw_shadow" | "goat_shadow" | "footprints" | "pay_window" | "painted_door" | "closet_door" | "crowd" | "art";
+  name?: string; // art: which piece, see src/episode/Art.tsx
+  layer?: "back" | "mid" | "front"; // art: behind everyone (default), in front of characters with `behind`, or in front of everyone
+  y?: number; // art: 0..1 of the frame height
+  scale?: number;
+  flag?: string;
+  kind?: PropName; // art move: which prop
+  keys?: number[][]; // art: points in time, see the piece
   x?: number;
   at?: Cue; // staff_door: when it opens. red_seal: when it slams shut. grime: when it is wiped open. bite_door: when it bites. lights_out: when the lamps start going out (0 = already dark). gate: when it drops.
   width?: number; // pit width in character heights, default 0.8

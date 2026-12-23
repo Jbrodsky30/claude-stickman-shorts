@@ -240,6 +240,33 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
     } else if (action === "grip") {
       // holds someone up by the collar; the other one uses "grabbed" (Episode.tsx hangs them on this hand)
       r.pose = { ...base, armF: [1.6, 0.02], armB: [-0.3, 0.3], lean: 0.05 };
+    } else if (action === "march") {
+      // walks on the spot while the background moves
+      r.walking = true;
+      r.pose = { ...walk(t / 34, 0.75), headTilt: 0.03 * Math.sin(frame / 10) };
+    } else if (action === "shoulder") r.pose = lerpPose(base, { ...base, armF: [1.05, 0.12], lean: 0.05 }, ease(clamp(t / 8)));
+    else if (action === "hide_face") {
+      r.pose = { ...base, armF: [1.95, 1.6], armB: [1.75, 1.85], headTilt: 0.16 + 0.05 * Math.sin(frame / 2.2) };
+      r.x = x + Math.sin(frame / 1.8) * 5 * s;
+    } else if (action === "ride") { r.pose = { ...base, legF: [1.3, 0.75], legB: [1.1, 0.6], lean: -0.1 + 0.02 * Math.sin(frame * 1.9), armF: [0.6, 0.7], armB: [-0.5, -0.2] }; hip = 40; }
+    else if (action === "slide") {
+      // both feet go, then he slides to `to` flat on his back, spinning
+      const T = 11, p = clamp(t / T), x1 = (b.to ?? 0.9) * W, dir = x1 >= x ? 1 : -1;
+      const g = clamp((t - T * 0.6) / 40), go = 1 - (1 - g) * (1 - g);
+      r.x = x + (x1 - x) * go;
+      r.facing = t > T && Math.floor((t - T) / 7) % 2 && g < 1 ? ((-f0) as 1 | -1) : f0;
+      r.rot = -90 * r.facing * ease(p);
+      void dir;
+      hip = 254 + (LIE - 254) * p * p + 230 * Math.sin(Math.PI * p);
+      r.pose = { ...FLAIL(frame), legF: [1.2 + 0.2 * Math.sin(frame / 2), 0.3], legB: [0.5, 0.4 + 0.2 * Math.cos(frame / 2)] };
+    } else if (action === "dive") {
+      // thrown forward off something, lands flat on his front at `to`
+      const T = 17, p = clamp(t / T), x1 = (b.to ?? 0.7) * W;
+      r.x = x + (x1 - x) * (p + 0.12 * clamp((t - T) / 14));
+      r.rot = 88 * f0 * ease(clamp(p * 1.3));
+      hip = 120 + (LIE - 120) * p + 330 * Math.sin(Math.PI * p);
+      r.pose = { armF: [2.7, 0.1], armB: [2.5, 0.2], legF: [-0.1 + 0.2 * Math.sin(frame / 2) * (1 - p), 0.2], legB: [-0.4, 0.3], lean: 0, headTilt: -0.35 };
+      if (t > T) r.impact = t - T;
     } else if (action === "hidden") {
       r.hidden = true;
     } else if (action === "grabbed") r.lift = (150 + 14 * Math.sin(t / 6)) * s;
@@ -248,7 +275,7 @@ export const charAt = (c: CharacterCue, i: number, frame: number, st: Stage, pit
 
     r.hipH = hip ?? hipHeight(r.pose);
     // Blend out of the previous action so nothing snaps (falling and landing start hard on purpose).
-    if (prev && prev.action !== "hidden" && !["fall", "tumble", "land", "climb", "rise", "hit"].includes(action)) {
+    if (prev && prev.action !== "hidden" && !["fall", "tumble", "land", "climb", "rise", "hit", "slide", "dive"].includes(action)) {
       const m = ease(clamp(t / (prev.rot ? 14 : 5)));
       if (m < 1) {
         r.pose = lerpPose(prev.pose, r.pose, m);

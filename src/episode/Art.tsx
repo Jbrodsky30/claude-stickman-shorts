@@ -1,0 +1,362 @@
+import React from "react";
+import { interpolate, random } from "remotion";
+import { KANE } from "../cast/cast";
+import { Glow } from "../kit/Atmos";
+import { PropArt, type PropName } from "../kit/Props";
+import { STAND, Stick, type Look } from "../kit/Stick";
+import { C, FONT } from "../kit/style";
+import { StaffDoor } from "../sets/Features";
+import type { FeatureCue } from "./types";
+
+/**
+ * One-off pieces for a scene, used as { type: "art", name: "..." } in `features`.
+ * `t` = frames since `at`, `q` = frames since `off` (negative = not yet, no cue = -1). Sizes follow S (character scale) or u (frame).
+ */
+export interface ArtCtx { f: FeatureCue; x: number; W: number; H: number; u: number; S: number; floor: number; frame: number; t: number; q: number; tall: boolean; progress: number }
+type Art = React.FC<ArtCtx>;
+const YELLOW = "#ffe03d";
+const WATER = "#8fd6f5";
+const lerp = (v: number, a: number[], b: number[]) => interpolate(v, a, b, { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+const pop = (t: number) => lerp(t, [0, 4, 8], [0.2, 1.18, 1]);
+const txt = { textAnchor: "middle" as const, stroke: "none", fill: C.ink, fontFamily: FONT.caption, fontWeight: 900 };
+
+/** Big outlined title words. */
+export const Word: React.FC<{ x: number; y: number; size: number; rot?: number; fill?: string; children: string }> = ({ x, y, size, rot = 0, fill = YELLOW, children }) => (
+  <g transform={`translate(${x},${y}) rotate(${rot})`} fontFamily={FONT.title} fontSize={size} textAnchor="middle" letterSpacing={size * 0.02}>
+    <text y={size * 0.05} fill={C.ink} stroke={C.ink} strokeWidth={size * 0.24} strokeLinejoin="round">{children}</text>
+    <text fill={fill}>{children}</text>
+  </g>
+);
+
+/** Level tag: a small dark card, name over level. big = the scary ones. */
+export const LevelTag: React.FC<{ x: number; y: number; name: string; lv: string; k: number; big?: boolean }> = ({ x, y, name, lv, k, big }) => {
+  const w = Math.max(250, name.length * 19 + 50);
+  return (
+    <g transform={`translate(${x},${y}) scale(${k})`} textAnchor="middle">
+      <rect x={-w / 2} y={-58} width={w} height={112} rx={12} fill={C.ink} stroke={big ? "#ff5a4f" : "#9fb4c4"} strokeWidth={7} />
+      <text y={-20} fontFamily={FONT.caption} fontWeight={900} fontSize={27} fill="#fff">{name}</text>
+      <text y={40} fontFamily={FONT.title} fontSize={58} fill={big ? YELLOW : "#dfe8ee"}>{lv}</text>
+    </g>
+  );
+};
+
+const tag: Art = ({ f, x, H, u, t }) => {
+  if (t < 0) return null;
+  const [name, lv] = (f.text ?? "|").split("|");
+  return <LevelTag x={x} y={(f.y ?? 0.15) * H} name={name} lv={lv} big={f.flag === "big"} k={pop(t) * u * 1.15 * (f.scale ?? 1)} />;
+};
+
+/* ---- the Wet Floor skill: always these two pieces, always the same ---- */
+/** Yellow sign that pops out of the floor by itself, with light around it. */
+const skill_sign: Art = ({ f, x, S, floor, t }) => {
+  if (t < 0) return null;
+  const up = t < 7 ? lerp(t, [0, 5, 7], [0, 1.2, 1]) : 1 + 0.03 * Math.sin(t / 5) * Math.exp(-t / 30);
+  const k = S * (f.scale ?? 1) * 1.25;
+  return (
+    <g transform={`translate(${x},${floor + 26 * S}) scale(${k})`}>
+      <g stroke={YELLOW} strokeWidth={11} strokeLinecap="round" opacity={lerp(t, [4, 8, 40, 60], [0, 1, 1, 0.5])}>
+        {[-75, -50, -25, 0, 25, 50, 75].map((a) => <path key={a} d={`M0,${-190 - 12 * Math.sin(t / 4)} V-250`} transform={`rotate(${a} 0 -110)`} />)}
+      </g>
+      <g transform={`scale(${2 - up},${up}) translate(0,-250)`}><PropArt kind="caution_sign" /></g>
+    </g>
+  );
+};
+/** WET FLOOR! across the whole screen. flag "new" adds NEW SKILL over it. */
+const skill_word: Art = ({ f, W, H, u, tall, t }) => {
+  if (t < 0) return null;
+  const k = t < 6 ? lerp(t, [0, 6], [2.2, 1]) : 1 + 0.05 * Math.sin(t * 1.3) * Math.exp(-(t - 6) / 8);
+  const y = H * (tall ? 0.26 : 0.27);
+  return (
+    <g opacity={lerp(t, [0, 2], [0, 1])}>
+      {f.flag === "new" ? <Word x={W / 2} y={y - (tall ? 170 : 165) * u} size={78 * u} fill="#fff">NEW SKILL</Word> : null}
+      <g transform={`translate(${W / 2},${y}) scale(${k})`}><Word x={0} y={0} size={(tall ? 172 : 235) * u} rot={-3}>WET FLOOR!</Word></g>
+    </g>
+  );
+};
+const new_skill: Art = ({ W, H, u, tall, t }) => (t < 0 ? null : <g transform={`translate(${W / 2},${H * (tall ? 0.26 : 0.27) - (tall ? 170 : 165) * u}) scale(${pop(t)})`}><Word x={0} y={0} size={78 * u} fill="#fff">NEW SKILL</Word></g>);
+/** The floor turning to water, spreading out from x. */
+const wet: Art = ({ f, x, W, H, S, floor, frame, t }) => {
+  if (t < 0) return null;
+  const r = f.at === 0 ? W * 1.6 : lerp(t, [0, 14], [40, W * 1.6]);
+  const y = floor - 24 * S;
+  return (
+    <g>
+      <defs><clipPath id="wetClip"><ellipse cx={x} cy={floor + 30 * S} rx={r} ry={Math.max(30 * S, r * 0.55)} /></clipPath></defs>
+      <g clipPath="url(#wetClip)">
+        <rect x={-W} y={y} width={W * 3} height={H} fill={WATER} opacity={0.94} />
+        <rect x={-W} y={y} width={W * 3} height={7 * S} fill="#fff" opacity={0.9} />
+        {Array.from({ length: 16 }, (_, i) => {
+          const px = ((i * 0.137 + 0.04) % 1) * W * 1.2 - W * 0.1, py = y + (40 + ((i * 53) % 190)) * S, l = (90 + ((i * 41) % 130)) * S;
+          return <path key={i} d={`M${px + Math.sin(frame / 14 + i) * 26 * S},${py} h${l}`} stroke="#fff" strokeWidth={9 * S} strokeLinecap="round" opacity={0.5 + 0.4 * Math.sin(frame / 7 + i * 2)} />;
+        })}
+      </g>
+      {f.at !== 0 && t < 20 ? <ellipse cx={x} cy={floor + 30 * S} rx={r} ry={r * 0.55} fill="none" stroke="#fff" strokeWidth={14 * S} opacity={1 - t / 20} /> : null}
+    </g>
+  );
+};
+/** Everything stops: a white blink and speed lines pointing at x. */
+const freeze: Art = ({ x, W, H, u, floor, t }) => (t < 0 || t > 40 ? null : (
+  <g>
+    <g stroke="#fff" strokeWidth={9 * u} opacity={lerp(t, [0, 6, 40], [0, 0.55, 0])}>{Array.from({ length: 26 }, (_, i) => { const a = (i / 26) * Math.PI * 2; return <path key={i} d={`M${x + Math.cos(a) * W * 0.36},${floor * 0.75 + Math.sin(a) * W * 0.36} L${x + Math.cos(a) * W},${floor * 0.75 + Math.sin(a) * W}`} />; })}</g>
+    <rect width={W} height={H} fill="#fff" opacity={lerp(t, [0, 1, 7], [0.95, 0.8, 0])} />
+  </g>
+));
+
+/** Any prop moving along keys: [seconds after at, x, height over floor in people, degrees, scale]. */
+const move: Art = ({ f, W, S, floor, frame, t, q }) => {
+  const ks = f.keys ?? [];
+  if (t < 0 || !ks.length) return null;
+  const s = t / 30;
+  if (s < ks[0][0] || (q >= 0)) return null;
+  let i = ks.findIndex((k) => k[0] > s);
+  if (i < 0) i = ks.length - 1;
+  const a = ks[Math.max(0, i - 1)], b = ks[i];
+  const p = b[0] === a[0] ? 1 : Math.max(0, Math.min(1, (s - a[0]) / (b[0] - a[0])));
+  const m = (n: number, d: number) => (a[n] ?? d) + ((b[n] ?? d) - (a[n] ?? d)) * p;
+  const k = S * m(4, 1);
+  return <g transform={`translate(${m(1, 0.5) * W},${floor - m(2, 0) * 680 * S}) rotate(${m(3, 0)}) scale(${k})`}>{(f.kind as string) === "sleeve" ? <Sleeve /> : (f.kind as string) === "cup" ? <Cup /> : <PropArt kind={f.kind as PropName} frame={frame} />}</g>;
+};
+
+export const Sleeve: React.FC = () => (
+  <g stroke={C.ink} strokeWidth={8} strokeLinejoin="round">
+    <path d="M-78,34 Q-92,-40 0,-46 Q84,-40 72,30 L52,18 L38,40 L16,20 L-6,42 L-28,20 L-50,42Z" fill="#4c6f8f" />
+    <path d="M-70,-4 Q0,-30 70,-6" stroke="#e9e4d2" strokeWidth={14} fill="none" />
+  </g>
+);
+export const Cup: React.FC<{ fill?: string }> = ({ fill = "#e2b84a" }) => (
+  <g stroke={C.ink} strokeWidth={8} strokeLinejoin="round">
+    <path d="M-46,-96 Q-96,-96 -86,-58 Q-78,-26 -34,-30 M46,-96 Q96,-96 86,-58 Q78,-26 34,-30" fill="none" strokeWidth={26} /><path d="M-46,-96 Q-96,-96 -86,-58 Q-78,-26 -34,-30 M46,-96 Q96,-96 86,-58 Q78,-26 34,-30" fill="none" stroke={fill} strokeWidth={11} />
+    <path d="M-56,-116 H56 Q58,-20 14,-4 V30 H-14 V-4 Q-58,-20 -56,-116Z" fill={fill} /><rect x={-44} y={28} width={88} height={34} rx={5} fill="#5a4030" /><path d="M-30,-96 V-60" stroke="#fff3c0" strokeWidth={11} strokeLinecap="round" />
+  </g>
+);
+
+/* ---- the funeral ---- */
+/** Wooden stage from x to the right edge, black cloth and flowers in front. Its top is 0.22 people high. */
+const stage: Art = ({ x, W, H, S, floor }) => {
+  const top = floor - 150 * S, w = W * 1.3 - x;
+  return (
+    <g stroke={C.ink} strokeWidth={8 * S} strokeLinejoin="round">
+      <rect x={x} y={top} width={w} height={H} fill="#6b4a3a" />
+      <rect x={x - 20 * S} y={top - 22 * S} width={w} height={34 * S} fill="#8a6246" />
+      {Array.from({ length: Math.ceil(w / (190 * S)) }, (_, i) => <path key={i} d={`M${x + i * 190 * S},${top + 14 * S} q${95 * S},${120 * S} ${190 * S},0Z`} fill="#1d1826" />)}
+      {Array.from({ length: Math.ceil(w / (95 * S)) }, (_, i) => <g key={`f${i}`} transform={`translate(${x + (i * 95 + 40) * S},${top + (112 + (i % 2) * 24) * S}) scale(${S})`} strokeWidth={5}>{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={17 * Math.cos(a / 57.3)} cy={17 * Math.sin(a / 57.3)} r={13} fill={i % 3 ? "#fff" : "#d9b8e8"} />)}<circle r={9} fill="#ffd23f" /></g>)}
+    </g>
+  );
+};
+/** Gold rays and a picture frame: how Kane tells it. */
+const painting: Art = ({ W, H, u, frame }) => (
+  <g>
+    <rect width={W} height={H} fill="#ffe9b0" />
+    {Array.from({ length: 18 }, (_, i) => { const a = (i / 18) * Math.PI * 2 + frame / 160; const p = (d: number, o: number) => `${W / 2 + Math.cos(a + o) * d},${H * 0.45 + Math.sin(a + o) * d}`; return <path key={i} d={`M${W / 2},${H * 0.45} L${p(W * 1.3, -0.09)} L${p(W * 1.3, 0.09)}Z`} fill="#ffd070" />; })}
+    <path d={`M-10,${H * 0.83} Q${W / 2},${H * 0.77} ${W + 10},${H * 0.83} V${H + 10} H-10Z`} fill="#8a6b8f" stroke={C.ink} strokeWidth={8 * u} />
+  </g>
+);
+const frame_gold: Art = ({ W, H, u }) => <g fill="none"><rect x={26 * u} y={26 * u} width={W - 52 * u} height={H - 52 * u} stroke={C.ink} strokeWidth={66 * u} /><rect x={26 * u} y={26 * u} width={W - 52 * u} height={H - 52 * u} stroke="#d9a43a" strokeWidth={48 * u} /><rect x={48 * u} y={48 * u} width={W - 96 * u} height={H - 96 * u} stroke="#fff0b8" strokeWidth={7 * u} /></g>;
+const goose: Art = ({ f, x, W, S, floor, frame }) => {
+  const gx = x + ((f.to ?? 0.5) * W - x) * Math.min(1, frame / 60), hop = Math.abs(Math.sin(frame / 2.4)) * 24 * S, dir = (f.to ?? 0.5) * W > x ? 1 : -1;
+  return (
+    <g transform={`translate(${gx},${floor - hop}) scale(${S * 1.5 * dir},${S * 1.5})`} stroke={C.ink} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round">
+      {[-14, 16].map((k, i) => <path key={k} d={`M${k},-46 l${Math.sin(frame / 2 + i * 3) * 22},40 h20`} fill="none" stroke="#e8862e" strokeWidth={9} />)}
+      <path d="M-96,-108 Q-60,-150 20,-128 Q36,-200 70,-226 Q104,-240 112,-206 Q108,-182 84,-180 Q74,-120 58,-76 Q10,-28 -54,-52 Q-86,-68 -96,-108Z" fill="#fff" />
+      <path d={`M-40,-104 Q-20,${-190 - Math.sin(frame / 2) * 40} -90,${-196 - Math.sin(frame / 2) * 50} Q-70,-120 -10,-70Z`} fill="#e7e3ee" />
+      <path d="M108,-218 L164,-226 L118,-204 L160,-190 L104,-192Z" fill="#e8862e" /><circle cx={92} cy={-210} r={5} fill={C.ink} /><path d="M78,-228 l22,8" />
+    </g>
+  );
+};
+
+/* ---- notes in the curly K handwriting ---- */
+/** Paper with handwriting filling the screen. Lines split by |, a line ending in K gets the curly tail. flag "bite" = goat had some. */
+const note: Art = ({ f, x, W, H, u, tall, t }) => {
+  if (t < 0) return null;
+  const k = u * (f.scale ?? 1) * (tall ? 1.05 : 1.25) * (f.at ? pop(t) : 1), lines = (f.text ?? "").split("|");
+  const size = 150, gap = 168, top = -((lines.length - 1) * gap) / 2 + 48, est = (l: string) => l.length * size * 0.5;
+  return (
+    <g transform={`translate(${f.x === undefined ? W / 2 : x},${(f.y ?? (tall ? 0.36 : 0.42)) * H}) rotate(-3) scale(${k})`}>
+      <path d={`M-440,-300 H440 V${f.flag === "bite" ? 90 : 300} ${f.flag === "bite" ? "q-50,-20 -60,40 q-60,-10 -50,50 q-60,10 -40,60 q-40,20 -40,60" : ""} H-440Z`} transform="translate(16,18)" fill="#000" opacity={0.3} />
+      <path d={`M-440,-300 H440 V${f.flag === "bite" ? 90 : 300} ${f.flag === "bite" ? "q-50,-20 -60,40 q-60,-10 -50,50 q-60,10 -40,60 q-40,20 -40,60" : ""} H-440Z`} fill="#fff6e0" stroke={C.ink} strokeWidth={12} strokeLinejoin="round" />
+      {lines.map((l, i) => {
+        const shown = f.flag === "write" ? l.slice(0, Math.max(0, Math.floor(t / 2.4) - lines.slice(0, i).join("").length)) : l;
+        const right = est(l) / 2, y = top + i * gap, tail = l.endsWith("K") && shown.length === l.length;
+        return <g key={i}><text x={l.endsWith("K") ? right - 30 : 0} y={y} textAnchor={l.endsWith("K") ? "end" : "middle"} fontFamily={FONT.hand} fontSize={size} fill={C.ink}>{shown}</text>
+          {tail ? <path d={`M${right - 38},${y - 4} q48,46 92,12 q26,-34 -8,-48 q-34,-2 -4,44 q34,30 78,4`} fill="none" stroke={C.ink} strokeWidth={13} strokeLinecap="round" /> : null}</g>;
+      })}
+    </g>
+  );
+};
+
+/* ---- the counter ---- */
+/** GEAR at x and PAY at `to`: walls round two windows and the desk. off = the PAY shutter drops. */
+const counter: Art = ({ f, x, W, S, floor, q }) => {
+  const half = Math.min(225 * S, W * 0.125), x2 = (f.to ?? 0.86) * W, L = x - half - 90 * S, top = floor - 1000 * S, desk = floor - 330 * S, wt = floor - 800 * S;
+  const shut = q < 0 ? 0 : lerp(q, [0, 5, 7, 9], [0, 1, 0.94, 1]);
+  return (
+    <g stroke={C.ink} strokeWidth={9 * S} strokeLinejoin="round">
+      <defs><clipPath id="payHole"><rect x={x2 - half} y={wt} width={half * 2} height={desk - wt} /></clipPath></defs>
+      <path fillRule="evenodd" d={`M${L},${top} H${W * 1.3} V${floor} H${L}Z M${x - half},${wt} V${desk} H${x + half} V${wt}Z M${x2 - half},${wt} V${desk} H${x2 + half} V${wt}Z`} fill="#8d8570" />
+      {q >= 0 ? <g clipPath="url(#payHole)"><g transform={`translate(0,${(shut - 1) * (desk - wt)})`}><rect x={x2 - half - 9} y={wt} width={half * 2 + 18} height={desk - wt} fill="#9aa3ab" />{Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${x2 - half},${wt + i * 54 * S} h${half * 2}`} strokeWidth={6 * S} />)}<text {...txt} x={x2} y={(wt + desk) / 2} fontSize={half * 0.42}>CLOSED</text></g></g> : null}
+      {[[x, "GEAR"], [x2, "PAY"]].map(([cx, l]) => <g key={l}><rect x={(cx as number) - half * 0.8} y={floor - 945 * S} width={half * 1.6} height={112 * S} rx={10 * S} fill="#fff6e0" /><text {...txt} fontFamily={FONT.title} fontWeight={400} x={cx} y={floor - 860 * S} fontSize={88 * S}>{l}</text></g>)}
+      <rect x={L} y={desk} width={W * 1.3} height={330 * S} fill="#7b7361" /><rect x={L - 30 * S} y={desk - 26 * S} width={W * 1.3} height={52 * S} fill="#a78a5e" />
+      {Array.from({ length: 6 }, (_, i) => <rect key={i} x={L + (40 + i * 250) * S} y={desk + 70 * S} width={200 * S} height={210 * S} fill="none" stroke="#5f5848" />)}
+    </g>
+  );
+};
+const hole: Art = ({ f, x, W, S, floor }) => { const x2 = (f.to ?? 0.86) * W; return <rect x={x - 340 * S} y={floor - 900 * S} width={x2 - x + 900 * S} height={800 * S} fill="#33413f" />; };
+
+/* ---- the chase ---- */
+/** Kane in stone. off = his head comes off and rolls away. */
+const STONE: Look = { ...KANE, body: "#b9bcc6", limbs: "#b9bcc6", legs: "#b9bcc6", skin: "#cfd2da", outfit: "#aeb2bd", outfitTrim: "#8e93a0", cape: { color: "#9ca0ad", lining: "#878b99" }, armor: { plate: "#c3c6cf", trim: "#8e93a0" }, gloves: "#b9bcc6", boots: "#a3a7b3", sweptHair: { color: "#a3a7b3", streak: "#dfe1e8" }, goatee: "#a3a7b3", mouth: "smile", brows: 0 };
+const statue: Art = ({ f, x, S, floor, q }) => {
+  const k = S * 0.95 * (f.scale ?? 1), base = floor - 210 * k, cut = base - 440 * k, dir = f.flag === "left" ? -1 : 1;
+  const art = <Stick x={x} floor={base} scale={k} look={STONE} facing={dir as 1 | -1} pose={{ ...STAND, armF: [2.5, 0.1], armB: [-0.7, 1.4] }} />;
+  const fall = Math.max(0, q), dy = Math.min(560 * k + 60 * S, 0.9 * fall * fall * S * 1.5 - 9 * fall * S), id = `st${Math.round(x)}`;
+  return (
+    <g>
+      <defs><clipPath id={`${id}a`}><rect x={x - 900 * k} y={cut} width={1800 * k} height={900 * k} /><rect x={x + (dir > 0 ? 60 : -900) * k} y={base - 900 * k} width={840 * k} height={480 * k} /></clipPath><clipPath id={`${id}b`}><rect x={x - 190 * k} y={base - 900 * k} width={(dir > 0 ? 250 : 380) * k} height={900 * k - 440 * k} /></clipPath></defs>
+      <g stroke={C.ink} strokeWidth={8 * k} strokeLinejoin="round"><rect x={x - 170 * k} y={base} width={340 * k} height={210 * k} fill="#8e93a0" /><rect x={x - 200 * k} y={base - 26 * k} width={400 * k} height={42 * k} fill="#a9adb9" /><text {...txt} x={x} y={base + 126 * k} fontSize={62 * k}>MY HERO</text></g>
+      {q < 0 ? art : <><g clipPath={`url(#${id}a)`}>{art}</g><g transform={`translate(${-fall * 9 * S * dir},${dy}) rotate(${-fall * 9 * dir} ${x} ${cut - 100 * k})`}><g clipPath={`url(#${id}b)`}>{art}</g></g></>}
+    </g>
+  );
+};
+/** Tall double door. at = a sword comes through it. off = it falls in two halves. */
+const big_door: Art = ({ x, S, floor, t, q }) => {
+  const w = 480, h = 960, fall = Math.max(0, q);
+  const panel = <g><rect x={-w / 2} y={-h} width={w} height={h} fill="#8a6647" /><path d={`M0,${-h} V0 M${-w / 2 + 40},${-h + 60} H-30 V-520 H${-w / 2 + 40}Z M30,${-h + 60} H${w / 2 - 40} V-520 H30Z M${-w / 2 + 40},-460 H-30 V-60 H${-w / 2 + 40}Z M30,-460 H${w / 2 - 40} V-60 H30Z`} fill="none" stroke="#5f4430" /><circle cx={-26} cy={-480} r={15} fill="#e2b84a" /><circle cx={26} cy={-480} r={15} fill="#e2b84a" /></g>;
+  return (
+    <g transform={`translate(${x},${floor}) scale(${S})`} stroke={C.ink} strokeWidth={9} strokeLinejoin="round">
+      <defs><clipPath id="bdA"><path d={`M-400,-1100 H400 V-760 L-400,-200Z`} /></clipPath><clipPath id="bdB"><path d={`M400,-760 L-400,-200 V60 H400Z`} /></clipPath></defs>
+      <path d={`M${-w / 2 - 44},0 V${-h - 44} H${w / 2 + 44} V0 H${w / 2} V${-h} H${-w / 2} V0Z`} fill="#e2d5bf" />
+      {q < 0 ? <g transform={t >= 0 && t < 8 ? `translate(${Math.sin(t * 3) * 8},0)` : undefined}>{panel}</g> : <>
+        <g transform={`translate(${fall * 16},${Math.min(900, fall * fall * 1.7)}) rotate(${fall * 2.6})`} opacity={lerp(q, [20, 30], [1, 0])}><g clipPath="url(#bdA)">{panel}</g></g>
+        <g transform={`translate(${-fall * 9},0) rotate(${Math.max(-86, -fall * fall * 0.45)} ${-w / 2} 0)`} opacity={lerp(q, [22, 34], [1, 0])}><g clipPath="url(#bdB)">{panel}</g></g>
+        {fall < 5 ? <path d="M-400,-200 L400,-760" stroke="#fff" strokeWidth={34 - fall * 6} /> : null}
+      </>}
+      {t >= 0 && q < 0 ? <g transform={`translate(${lerp(t, [0, 3], [260, -30])},-560) rotate(-90)`}><g transform="scale(1.35)"><path d="M-20,0 L-16,-280 L0,-330 L16,-280 L20,0Z" fill="#dfe6ec" /><path d="M0,-20 V-300" stroke="#fff" strokeWidth={5} /></g></g> : null}
+    </g>
+  );
+};
+/** The floor polisher Milo rides. Seat height 0.17 people. at = the cord is tight. off = twang. */
+const polisher: Art = ({ x, S, floor, frame, t, q }) => {
+  const on = q < 0, j = on ? Math.sin(frame * 1.9) * 2.5 : 0, tight = t < 0 ? 0 : lerp(t, [0, 14], [0, 1]), y0 = floor - 60 * S;
+  const cord = `M${x - 150 * S},${y0 - 20 * S} Q${x - 500 * S},${floor + (1 - tight) * 46 * S - tight * 70 * S + (tight ? Math.sin(frame * 2.4) * 5 * S : 0)} ${x - 1900 * S},${floor + (1 - tight) * 20 * S - tight * 110 * S}`;
+  return (
+    <g strokeLinejoin="round">
+      {on ? <><path d={cord} fill="none" stroke={C.ink} strokeWidth={20 * S} /><path d={cord} fill="none" stroke={tight > 0.8 ? "#ff5a4f" : "#e8862e"} strokeWidth={10 * S} /></> : <path d={`M${x - 150 * S},${y0} q${-90 * S},${-150 * S * Math.exp(-q / 12) * Math.cos(q / 2)} ${-190 * S},${50 * S}`} fill="none" stroke="#e8862e" strokeWidth={12 * S} strokeLinecap="round" />}
+      <g transform={`translate(${x + j * S},${floor}) scale(${S * 1.3})`} stroke={C.ink} strokeWidth={8}>
+        <path d="M-90,-70 L-176,-262 M-204,-250 L-146,-282" strokeWidth={24} strokeLinecap="round" /><path d="M-90,-70 L-176,-262" stroke="#c4ccd3" strokeWidth={9} strokeLinecap="round" />
+        <rect x={-130} y={-96} width={260} height={62} rx={20} fill="#ffd23f" /><rect x={-20} y={-84} width={110} height={26} rx={6} fill="#fff6e0" /><circle cx={-70} cy={-66} r={11} fill={on ? "#6dff9e" : "#c43a3a"} strokeWidth={5} />
+        <rect x={-150} y={-36} width={300} height={26} rx={12} fill="#4b4f58" /><ellipse cy={-2} rx={168} ry={13} fill="#c43a3a" />
+        {[0, 1, 2, 3, 4].map((i) => { const a = ((frame * 14 + i * 67) % 336) - 168; return <path key={i} d={`M${a},-10 v16`} stroke="#fff" strokeWidth={5} opacity={on ? 0.8 : 0} />; })}
+      </g>
+      {on ? [0, 1, 2].map((i) => { const k = ((frame + i * 9) % 27) / 27; return <circle key={i} cx={x - (200 + k * 160) * S} cy={floor - (20 + k * 60) * S} r={(10 + k * 16) * S} fill="none" stroke="#fff" strokeWidth={5 * S} opacity={1 - k} />; }) : null}
+    </g>
+  );
+};
+/** Glass case full of cups. at = something hits it and everything flies. */
+const trophies: Art = ({ x, S, floor, t }) => {
+  const cups = Array.from({ length: 9 }, (_, i) => ({ cx: -230 + (i % 3) * 230, cy: -640 + Math.floor(i / 3) * 235 }));
+  return (
+    <g transform={`translate(${x},${floor}) scale(${S})`} stroke={C.ink} strokeWidth={9} strokeLinejoin="round">
+      <g transform={t >= 0 ? `rotate(${lerp(t, [0, 5, 10], [0, 9, 6])} 350 0)` : undefined}>
+        <rect x={-370} y={-840} width={740} height={840} fill="#5a4030" /><rect x={-340} y={-810} width={680} height={740} fill="#3a2a22" />
+        {[-560, -325, -90].map((y) => <rect key={y} x={-340} y={y} width={680} height={20} fill="#8a6647" />)}
+        {t < 0 ? <rect x={-340} y={-810} width={680} height={740} fill="#cfeaff" opacity={0.16} /> : null}
+      </g>
+      {cups.map((c, i) => {
+        if (t < 0) return <g key={i} transform={`translate(${c.cx},${c.cy + 16})`}><Cup /></g>;
+        const vx = (random(`cx${i}`) - 0.62) * 34, vy = -20 - random(`cy${i}`) * 20, y = Math.min(-34, c.cy + vy * t + 1.5 * t * t), k = y >= -34 ? Math.min(t, 28) : t;
+        return <g key={i} transform={`translate(${c.cx + vx * Math.min(k, 30)},${y}) rotate(${Math.min(k, 30) * (random(`cr${i}`) - 0.5) * 40})`}><Cup /></g>;
+      })}
+      {t >= 0 && t < 26 ? Array.from({ length: 22 }, (_, i) => { const a = random(`ga${i}`) * 6.28, v = 14 + random(`gv${i}`) * 26; return <path key={i} transform={`translate(${Math.cos(a) * v * t},${-400 + Math.sin(a) * v * t + 0.9 * t * t}) rotate(${t * 20 + i * 40})`} d="M0,-26 L18,16 L-16,10Z" fill="#dff3ff" strokeWidth={5} opacity={1 - t / 26} />; }) : null}
+    </g>
+  );
+};
+
+/* ---- the closet door, very close ---- */
+/** Under the door: light, the shadow of two boots moving along keys [seconds, x]. at = a paper slides in. off = a pen follows it. */
+const under_door: Art = ({ f, W, H, u, tall, frame, t, q }) => {
+  const y = H * (tall ? 0.42 : 0.5), ks = f.keys ?? [[0, 0.5]], s = frame / 30;
+  let i = ks.findIndex((k) => k[0] > s); if (i < 0) i = ks.length - 1;
+  const a = ks[Math.max(0, i - 1)], b = ks[i], p = b[0] === a[0] ? 1 : Math.max(0, Math.min(1, (s - a[0]) / (b[0] - a[0])));
+  const bx = (a[1] + (b[1] - a[1]) * p) * W, step = p > 0 && p < 1 ? Math.sin(s * 9) * 16 * u : 0;
+  const px = lerp(t, [0, 12], [0, 1]), roll = lerp(q, [0, 26], [0, 1]);
+  return (
+    <g strokeLinejoin="round">
+      <rect width={W} height={H} fill="#3a332c" />
+      <path d={`M0,${y} H${W} L${W * 1.1},${H} H${-W * 0.1}Z`} fill="#51483d" /><path d={`M${W * 0.06},${y} H${W * 0.94} L${W * 1.05},${H} H${-W * 0.05}Z`} fill="#f6d98f" opacity={0.42} />
+      <rect y={-10} width={W} height={y - 44 * u} fill="#8a6647" stroke={C.ink} strokeWidth={9 * u} />
+      {[0.16, 0.34, 0.52, 0.7, 0.88].map((k) => <path key={k} d={`M${W * k},0 V${y - 50 * u}`} stroke="#6e4e38" strokeWidth={9 * u} />)}
+      <rect y={y - 40 * u} width={W} height={42 * u} fill="#ffe9ac" />
+      {[-1, 1].map((k) => <g key={k}><rect x={bx + k * 95 * u - 62 * u} y={y - 40 * u - Math.max(0, step * k)} width={124 * u} height={42 * u} fill={C.ink} /><path d={`M${bx + k * 95 * u - 62 * u},${y} h${124 * u} l${40 * u},${H * 0.3} h${-204 * u}Z`} fill={C.ink} opacity={0.5} /></g>)}
+      {t >= 0 ? <g transform={`translate(${W * 0.5},${y + (30 + 170 * px) * u}) scale(${u})`}><path d="M-190,-80 H190 L240,110 H-240Z" fill="#fff6e0" stroke={C.ink} strokeWidth={9} /><path d="M-130,-40 H130 M-150,0 H150 M-166,40 H60" stroke="#8d8570" strokeWidth={9} /><path d="M60,82 H190" stroke={C.ink} strokeWidth={7} /></g> : null}
+      {q >= 0 ? <g transform={`translate(${W * (0.66 - 0.36 * roll)},${y + (40 + 330 * roll) * u}) rotate(${-roll * 640 + 14}) scale(${1.5 * u})`}><PropArt kind="pen" /></g> : null}
+      <path d={`M${W * 0.02},${H + 20} V${y + 300 * u} q${20 * u},${-110 * u} ${130 * u},${-70 * u} q${150 * u},${30 * u} ${150 * u},${120 * u} V${H + 20}Z`} fill="#3a3f47" stroke={C.ink} strokeWidth={11 * u} />
+    </g>
+  );
+};
+/** The handle with a very small broom through it. at = it turns. off = the broom cracks. flag "crush" = the metal bends in someone's grip. */
+const handle: Art = ({ f, W, H, u, tall, frame, t, q }) => {
+  const turn = t < 0 ? 0 : lerp(t, [0, 45], [0, 26]) + Math.sin(frame / 2) * 1.2, crush = f.flag === "crush" ? lerp(t, [0, 40], [0, 1]) : 0, cy = H * (tall ? 0.38 : 0.44), k = u * 1.7, bend = turn * 2.2;
+  const crack = q >= 0;
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      <rect width={W} height={H} fill="#8a6647" />
+      {[-0.05, 0.2, 0.45, 0.7, 0.95].map((x) => <path key={x} d={`M${W * x},0 V${H}`} stroke="#6e4e38" strokeWidth={14 * u} />)}
+      <Glow id="hg" x={W * 0.5} y={cy} r={760 * u} color="#ffd98a" strength={0.25} />
+      <g transform={`translate(${W * 0.54 + (crush ? Math.sin(frame * 2) * 4 * u : 0)},${cy}) scale(${k})`} stroke={C.ink} strokeWidth={9}>
+        <rect x={-70} y={-150} width={140} height={300} rx={22} fill="#9aa3ab" /><circle cy={-112} r={9} fill="#6c747b" /><circle cy={112} r={9} fill="#6c747b" />
+        <g transform={`rotate(${-turn})`}>
+          <path d={crush ? `M0,0 Q-90,${-60 * crush} -140,${20 * crush} T-290,${40 * crush}` : "M0,0 H-290"} strokeWidth={66} fill="none" /><path d={crush ? `M0,0 Q-90,${-60 * crush} -140,${20 * crush} T-290,${40 * crush}` : "M0,0 H-290"} stroke="#c4ccd3" strokeWidth={46} fill="none" />
+          <circle r={46} fill="#c4ccd3" />
+          {crush ? [0.3, 0.55, 0.8].map((z) => <path key={z} d={`M${-290 * z},${-28 + 20 * z * crush} l${10},${46 * crush}`} strokeWidth={7} opacity={crush} />) : null}
+        </g>
+        {f.flag === "crush" ? null : <g transform="translate(-150,0)">
+          <path d={`M-20,240 Q${-20 + bend},${80} ${-6 + bend * 1.4},0 T-20,-250`} strokeWidth={34} fill="none" /><path d={`M-20,240 Q${-20 + bend},${80} ${-6 + bend * 1.4},0 T-20,-250`} strokeWidth={18} stroke="#d9a35c" fill="none" />
+          <path d="M-62,236 H22 L44,330 H-84Z" fill="#e2c15a" /><path d="M-52,262 L-62,322 M-20,262 V322 M12,262 L22,322" strokeWidth={6} />
+          {crack ? <g><path d={`M${bend * 1.2 - 40},-20 l26,14 l-12,20 l30,10 l-8,18`} fill="none" stroke="#fff6e0" strokeWidth={13} /><path d={`M${bend * 1.2 - 40},-20 l26,14 l-12,20 l30,10 l-8,18`} fill="none" strokeWidth={6} />{q < 16 ? [0, 1, 2, 3, 4].map((i) => <path key={i} d="M0,0 l22,-6" strokeWidth={8} transform={`translate(${bend + Math.cos(i * 1.3) * q * 14},${Math.sin(i * 1.3) * q * 14 + q * q * 0.6}) rotate(${q * 20 + i * 60})`} stroke="#d9a35c" />) : null}</g> : null}
+        </g>}
+      </g>
+    </g>
+  );
+};
+/** The hidden door shutting itself and turning back into plain wall. at = it slams. */
+const door_vanish: Art = ({ x, S, floor, frame, t }) => {
+  const open = t < 0 ? 1 : lerp(t, [0, 4], [1, 0]), gone = lerp(t, [12, 30], [0, 1]), w = 390;
+  return (
+    <g>
+      <g opacity={1 - gone}><StaffDoor x={x} floor={floor - 14 * S} s={S} frame={frame} open={open} /></g>
+      <g transform={`translate(${x},${floor - 14 * S}) scale(${S})`} opacity={gone}><rect x={-w / 2 - 4} y={-832} width={w + 8} height={832} fill="#5c6b5f" />{[-130, 0, 130].map((k) => <path key={k} d={`M${k},-832 V0`} stroke="#4d5a50" strokeWidth={6} />)}</g>
+      {t > 10 && t < 40 ? <g transform={`translate(${x},${floor - 400 * S})`}>{Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * 6.28, d = (140 + (t - 10) * 13) * S; return <circle key={i} cx={Math.cos(a) * d * 0.7} cy={Math.sin(a) * d * 1.2} r={(24 - (t - 10) * 0.7) * S} fill="#d8fff4" opacity={0.8} />; })}</g> : null}
+    </g>
+  );
+};
+
+/* ---- dinner and the clock ---- */
+/** Long table across the front; its top is 0.36 people high. */
+const long_table: Art = ({ W, H, S, floor }) => {
+  const y = floor - 245 * S;
+  return (
+    <g stroke={C.ink} strokeWidth={9 * S} strokeLinejoin="round">
+      <path d={`M${W * 0.03},${y} H${W * 0.97} L${W},${y + 74 * S} H0Z`} fill="#fbf6ea" /><path d={`M0,${y + 74 * S} H${W} V${H + 20} H0Z`} fill="#dcd2bf" />
+      {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${(W * (i + 0.5)) / 9},${y + 80 * S} q${20 * S},${120 * S} 0,${300 * S}`} fill="none" stroke="#c4b89f" />)}
+      {[0.42, 0.62].map((k, i) => <g key={k} transform={`translate(${W * k},${y + 30 * S}) scale(${S})`}><rect x={-13} y={-130} width={26} height={130} fill="#fff6e0" /><path d="M-40,0 H40" strokeWidth={16} /><path d={`M0,-136 q-22,-30 ${3 * Math.sin(i * 2)},-62 q22,30 0,62Z`} fill="#ffb03a" /></g>)}
+    </g>
+  );
+};
+/** Punch clock. at = the card goes in, KA CHUNK. */
+const punch: Art = ({ x, S, floor, frame, t }) => {
+  const down = t < 0 ? 0 : lerp(t, [0, 6, 10, 18], [0, 1, 1, 0.35]), k = S * 1.7;
+  return (
+    <g transform={`translate(${x + (t > 5 && t < 12 ? Math.sin(t * 4) * 7 * S : 0)},${floor - 430 * S}) scale(${k})`} stroke={C.ink} strokeWidth={6} strokeLinejoin="round">
+      <g transform={`translate(0,${-150 + down * 96})`}><rect x={-46} y={-96} width={92} height={130} fill="#f7edcf" /><text {...txt} y={-60} fontSize={26}>MILO</text><path d="M-34,-48 H34 M-34,-10 H34 M-34,6 H34" stroke="#b7a67c" strokeWidth={4} /><text {...txt} y={-20} fontSize={15} fill="#c4262f">WEDNESDAY</text></g>
+      <rect x={-104} y={-80} width={208} height={236} rx={16} fill="#56636a" /><rect x={-64} y={-86} width={128} height={18} rx={8} fill="#17131f" />
+      <circle cy={34} r={62} fill="#f4f0e2" /><path d={`M0,34 L${30 * Math.sin(frame / 60)},${34 - 30 * Math.cos(frame / 60)} M0,34 V-10`} strokeWidth={8} strokeLinecap="round" />
+      <circle cx={-76} cy={128} r={8} fill={t > 5 ? "#6dff9e" : "#c43a3a"} strokeWidth={4} />
+    </g>
+  );
+};
+/** Warm window light and night outside, for one lit thing in a dark room. */
+const night: Art = ({ f, x, W, H, u }) => <g><rect width={W} height={H} fill="#141a3a" opacity={0.5} /><Glow id="nightGlow" x={x} y={(f.y ?? 0.5) * H} r={560 * u} color="#ffd28a" strength={0.5} /></g>;
+const dim: Art = ({ f, W, H }) => <rect width={W} height={H} fill="#02090b" opacity={f.scale ?? 0.5} />;
+const pit_red: Art = ({ x, W, H, floor, S }) => <g stroke={C.ink} strokeWidth={8 * S}><path d={`M${x},${floor + 10 * S} H${W + 20} V${H + 20} H${x - 60 * S}Z`} fill="#a3182c" /><path d={`M${x + 70 * S},${floor + 90 * S} H${W + 20} V${H + 20} H${x + 30 * S}Z`} fill="#4a0a18" /></g>;
+
+export const ART: Record<string, Art> = { tag, skill_sign, skill_word, new_skill, wet, freeze, move, stage, painting, frame_gold, goose, note, counter, hole, statue, big_door, polisher, trophies, under_door, handle, door_vanish, long_table, punch, night, dim, pit_red };

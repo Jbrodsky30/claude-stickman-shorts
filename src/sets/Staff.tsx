@@ -78,8 +78,8 @@ export const BackEnd: React.FC<SetProps & { door?: boolean }> = ({ width: W, hei
       {/* wall sign */}
       <g>
         <rect x={W * 0.08} y={ground - 440 * u} width={300 * u} height={110 * u} fill="#d9d4c2" stroke={ink} strokeWidth={sw} />
-        <text x={W * 0.08 + 150 * u} y={ground - 398 * u} textAnchor="middle" fontFamily="sans-serif" fontWeight={800} fontSize={30 * u} fill="#2a2a2a">KEEPERS HAVE</text>
-        <text x={W * 0.08 + 150 * u} y={ground - 358 * u} textAnchor="middle" fontFamily="sans-serif" fontWeight={800} fontSize={30 * u} fill="#2a2a2a">RIGHT OF WAY</text>
+        <text x={W * 0.08 + 150 * u} y={ground - 398 * u} textAnchor="middle" fontFamily="sans-serif" fontWeight={800} fontSize={30 * u} fill="#2a2a2a">REMEMBER TO</text>
+        <text x={W * 0.08 + 150 * u} y={ground - 358 * u} textAnchor="middle" fontFamily="sans-serif" fontWeight={800} fontSize={30 * u} fill="#2a2a2a">CLOCK IN</text>
       </g>
       {/* the door */}
       {door ? (

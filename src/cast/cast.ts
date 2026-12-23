@@ -43,6 +43,11 @@ export const VILLAGERS: Look[] = [
   { ...TOON, body: C.skin, outfit: "#7a6a86", outfitTrim: "#5c4f66", sweptHair: { color: "#7a3f2c", streak: "#7a3f2c" }, mouth: "open" },
 ];
 
+/** Episode 2: the clerk at the gear and pay counter, a gossip at the funeral, the student in new armor. */
+const CLERK: Look = { ...TOON, body: C.skin, outfit: "#4f7a78", outfitTrim: "#3a5c5a", bun: true, hair: "#c4442f", glasses: true, mouth: "flat", brows: 0 };
+const OLD_WOMAN: Look = { ...TOON, body: C.skin, outfit: "#4a4156", outfitTrim: "#352e40", bun: true, hair: "#d5d2dc", mouth: "frown", brows: 1, outfitLength: 0.75 };
+const ARMOR_GIRL: Look = { ...VILLAGERS[1], hood: undefined, bun: true, hair: "#a8743c", outfit: "#5d7a9a", outfitTrim: "#45607c", armor: { plate: "#dfe6ec", trim: "#5fb4e8" }, boots: "#8f9aa6" };
+
 /** Animals are drawn by their own rigs, not Looks (see src/episode/Episode.tsx). */
 export const ANIMALS = ["nibs", "thrum", "dustrat"] as const;
 
@@ -54,6 +59,9 @@ export const CAST: Record<string, Look> = {
   kane: KANE,
   fighter: FIGHTER,
   keeper: KEEPER,
+  clerk: CLERK,
+  oldwoman: OLD_WOMAN,
+  armorgirl: ARMOR_GIRL,
   villager1: VILLAGERS[0],
   villager2: VILLAGERS[1],
   villager3: VILLAGERS[2],

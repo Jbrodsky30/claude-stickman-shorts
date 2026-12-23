@@ -41,7 +41,7 @@ export interface Look {
   outfitTrim?: string; // darker hem band on the outfit
   outfitLength?: number; // how far the outfit covers the thighs, 0..1 (default 0.35)
   // Face
-  mouth?: "flat" | "smile" | "frown" | "open" | "smirk" | "shock";
+  mouth?: "flat" | "smile" | "frown" | "open" | "smirk" | "shock" | "grin" | "fake_sad";
   // Costume parts (series characters)
   workCap?: string; // soft janitor cap with a visor and badge
   coverall?: string; // reflective stripe colour: draws a one piece work suit (pair with limbs / legs in the suit colour)
@@ -57,6 +57,9 @@ export interface Look {
   shorts?: string; // boxer shorts colour, seen when pantsDown
   browLift?: number; // 1 = brows shot way up over the hairline or cap (caught lying)
   torn?: boolean; // after the pit: front sleeve bitten off, slime on him
+  bigEyes?: boolean; // wide white eyes with small pupils: real fear
+  bare?: boolean; // both sleeves gone
+  capCut?: boolean; // the top of the work cap is sliced off
   brows?: number; // -1 angry, 0 neutral, 1 worried. Leave undefined for no brows.
 }
 
@@ -255,7 +258,7 @@ export const Stick: React.FC<StickProps> = ({
         />
       ) : null}
       {holdB ? <g transform={`translate(${aB[2][0]},${aB[2][1]})`}>{holdB}</g> : null}
-      {noodle !== undefined ? noodleArm(-f as 1 | -1, "aB") : limb(aB, armColor, "aB")}
+      {noodle !== undefined ? noodleArm(-f as 1 | -1, "aB") : limb(aB, look.bare ? look.skin ?? C.skin : armColor, "aB")}
       {look.gloves && noodle === undefined ? <Glove p={aB[2]} color={look.gloves} w={lw} /> : null}
       {hideLegs ? null : leg(lB, "lB")}
       {look.outfit ? null : limb([hip, [(hip[0] + neck[0]) / 2, (hip[1] + neck[1]) / 2], neck], look.body, "torso")}
@@ -307,7 +310,8 @@ export const Stick: React.FC<StickProps> = ({
       {look.workCap ? (
         // brows shooting up (caught lying) push the cap up with them
         <g transform={look.browLift ? `translate(0,${-r * 0.42 * look.browLift}) rotate(${-7 * f},${head[0]},${head[1] - r})` : undefined}>
-          <path d={`M${head[0] - r * 1.06},${head[1] - r * 0.28} Q${head[0] - r * 1.1},${head[1] - r * 1.22} ${head[0]},${head[1] - r * 1.24} Q${head[0] + r * 1.1},${head[1] - r * 1.22} ${head[0] + r * 1.06},${head[1] - r * 0.28} Q${head[0]},${head[1] - r * 0.52} ${head[0] - r * 1.06},${head[1] - r * 0.28}Z`} fill={look.workCap} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
+          {look.capCut ? <path d={`M${head[0] - r * 0.7},${head[1] - r * 0.7} l${r * 0.1},${-r * 0.62} l${r * 0.24},${r * 0.3} l${r * 0.14},${-r * 0.5} l${r * 0.26},${r * 0.44} l${r * 0.3},${-r * 0.4} l${r * 0.1},${r * 0.62}Z`} fill={look.shortHair ?? C.hair} stroke={C.ink} strokeWidth={INK * 0.8} strokeLinejoin="round" /> : null}
+          <path d={look.capCut ? `M${head[0] - r * 1.06},${head[1] - r * 0.28} L${head[0] - r * 1.0},${head[1] - r * 0.78} L${head[0] + r * 1.0},${head[1] - r * 0.72} L${head[0] + r * 1.06},${head[1] - r * 0.28} Q${head[0]},${head[1] - r * 0.52} ${head[0] - r * 1.06},${head[1] - r * 0.28}Z` : `M${head[0] - r * 1.06},${head[1] - r * 0.28} Q${head[0] - r * 1.1},${head[1] - r * 1.22} ${head[0]},${head[1] - r * 1.24} Q${head[0] + r * 1.1},${head[1] - r * 1.22} ${head[0] + r * 1.06},${head[1] - r * 0.28} Q${head[0]},${head[1] - r * 0.52} ${head[0] - r * 1.06},${head[1] - r * 0.28}Z`} fill={look.workCap} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
           {back ? null : (
             <g>
               <path d={`M${head[0] - r * 0.1 * f},${head[1] - r * 0.44} Q${head[0] + r * 0.9 * f},${head[1] - r * 0.62} ${head[0] + r * 1.62 * f},${head[1] - r * 0.2} Q${head[0] + r * 0.9 * f},${head[1] - r * 0.2} ${head[0] + r * 0.0 * f},${head[1] - r * 0.28}Z`} fill={look.workCap} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
@@ -332,6 +336,7 @@ export const Stick: React.FC<StickProps> = ({
           <path key={s} d={`M${head[0] + eyeDX + s * r * 0.26 - 11},${head[1]} q11,10 22,0`} stroke={C.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
         ))
       ) : (
+        look.bigEyes ? [-1, 1].map((s) => <g key={s}><ellipse cx={head[0] + eyeDX + s * r * 0.3} cy={head[1] + r * 0.03} rx={r * 0.26} ry={r * 0.31} fill="#fff" stroke={C.ink} strokeWidth={6} /><circle cx={head[0] + eyeDX * 1.5 + s * r * 0.3} cy={head[1] + r * 0.05} r={r * 0.085} fill={C.ink} /></g>) :
         look.blankEyes
           ? [-1, 1].map((s) => <circle key={s} cx={head[0] + eyeDX + s * r * 0.24} cy={head[1] + r * 0.02} r={r * 0.15} fill="#f4f6ec" stroke={C.ink} strokeWidth={4} />)
           : [-1, 1].map((s) => <circle key={s} cx={head[0] + eyeDX + s * r * 0.24} cy={head[1] + r * 0.02} r={r * 0.105} fill={C.ink} />)
@@ -344,7 +349,12 @@ export const Stick: React.FC<StickProps> = ({
       ) : null}
       {look.goatee ? <path d={`M${head[0] + eyeDX - r * 0.2},${head[1] + r * 0.62} Q${head[0] + eyeDX},${head[1] + r * 0.54} ${head[0] + eyeDX + r * 0.2},${head[1] + r * 0.62} L${head[0] + eyeDX + r * 0.04 * f},${head[1] + r * 1.22}Z`} fill={look.goatee} stroke={C.ink} strokeWidth={4} strokeLinejoin="round" /> : null}
       {look.moustache ? <path d={`M${head[0] + eyeDX},${head[1] + r * 0.2} Q${head[0] + eyeDX + r * 0.5},${head[1] + r * 0.12} ${head[0] + eyeDX + r * 0.62},${head[1] + r * 0.52} Q${head[0] + eyeDX + r * 0.25},${head[1] + r * 0.46} ${head[0] + eyeDX},${head[1] + r * 0.34} Q${head[0] + eyeDX - r * 0.25},${head[1] + r * 0.46} ${head[0] + eyeDX - r * 0.62},${head[1] + r * 0.52} Q${head[0] + eyeDX - r * 0.5},${head[1] + r * 0.12} ${head[0] + eyeDX},${head[1] + r * 0.2}Z`} fill={look.moustache} stroke={C.ink} strokeWidth={5} strokeLinejoin="round" /> : null}
-      {look.mouth === "shock" ? <path d={`M${head[0] + eyeDX - r * 0.2},${head[1] + r * 0.46} Q${head[0] + eyeDX},${head[1] + r * 0.18} ${head[0] + eyeDX + r * 0.2},${head[1] + r * 0.46} Q${head[0] + eyeDX},${head[1] + r * 0.92} ${head[0] + eyeDX - r * 0.2},${head[1] + r * 0.46}Z`} fill="#5b1f2b" stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />
+      {look.mouth === "grin" ? <g strokeLinejoin="round">
+          <path d={`M${head[0] + eyeDX - r * 0.52},${head[1] + r * 0.24} Q${head[0] + eyeDX},${head[1] + r * 0.4} ${head[0] + eyeDX + r * 0.52},${head[1] + r * 0.2} Q${head[0] + eyeDX + r * 0.42},${head[1] + r * 0.8} ${head[0] + eyeDX},${head[1] + r * 0.8} Q${head[0] + eyeDX - r * 0.44},${head[1] + r * 0.78} ${head[0] + eyeDX - r * 0.52},${head[1] + r * 0.24}Z`} fill="#fff" stroke={C.ink} strokeWidth={r * 0.07} />
+          <path d={`M${head[0] + eyeDX - r * 0.45},${head[1] + r * 0.5} Q${head[0] + eyeDX},${head[1] + r * 0.62} ${head[0] + eyeDX + r * 0.46},${head[1] + r * 0.48}`} fill="none" stroke={C.ink} strokeWidth={r * 0.035} />
+        </g>
+      : look.mouth === "fake_sad" ? <path d={`M${head[0] + eyeDX - r * 0.36},${head[1] + r * 0.62} Q${head[0] + eyeDX - r * 0.2},${head[1] + r * 0.3} ${head[0] + eyeDX},${head[1] + r * 0.4} T${head[0] + eyeDX + r * 0.36},${head[1] + r * 0.6}`} fill="none" stroke={C.ink} strokeWidth={r * 0.08} strokeLinecap="round" />
+      : look.mouth === "shock" ? <path d={`M${head[0] + eyeDX - r * 0.2},${head[1] + r * 0.46} Q${head[0] + eyeDX},${head[1] + r * 0.18} ${head[0] + eyeDX + r * 0.2},${head[1] + r * 0.46} Q${head[0] + eyeDX},${head[1] + r * 0.92} ${head[0] + eyeDX - r * 0.2},${head[1] + r * 0.46}Z`} fill="#5b1f2b" stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />
       : look.mouth === "smirk" ? <path d={`M${head[0] + eyeDX - r * 0.2 * f},${head[1] + r * 0.42} Q${head[0] + eyeDX + r * 0.12 * f},${head[1] + r * 0.52} ${head[0] + eyeDX + r * 0.28 * f},${head[1] + r * 0.28}`} fill="none" stroke={C.ink} strokeWidth={Math.max(4, r * 0.07)} strokeLinecap="round" />
       : look.mouth ? (
         look.mouth === "open" ? (
@@ -387,7 +397,7 @@ export const Stick: React.FC<StickProps> = ({
           <circle cx={shoulder[0] + 16 * f} cy={shoulder[1] + 86} r={9} />
         </g>
       ) : null}
-      {noodle !== undefined ? noodleArm(f, "aF") : limb(aF, look.torn ? look.skin ?? C.skin : armColor, "aF", look.band)}
+      {noodle !== undefined ? noodleArm(f, "aF") : limb(aF, look.torn || look.bare ? look.skin ?? C.skin : armColor, "aF", look.band)}
       {look.gloves && noodle === undefined ? <Glove p={aF[2]} color={look.gloves} w={lw} /> : null}
     </g>
   );

@@ -65,7 +65,10 @@
               "ward",
               "pit",
               "closet",
-              "office"
+              "office",
+              "square",
+              "trophy",
+              "dining"
             ],
             "description": "village = golden hour village, hall = dark torch hall, plain = soft backdrop for close dialogue, home = family home at night, cave = dungeon cave with glowing crystals, backend = hidden service corridor with pipes and a STAFF ONLY door, ward = Sleeper ward with beds and heart monitors, pit = bottom of the boss pit, closet = the janitor's mop closet, office = city pay office"
           },
@@ -184,7 +187,13 @@
                     "jump",
                     "sleep",
                     "grabbed",
-                    "flinch"
+                    "flinch",
+                    "march",
+                    "slide",
+                    "dive",
+                    "shoulder",
+                    "hide_face",
+                    "ride"
                   ],
                   "default": "idle",
                   "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. tumble = falling through the air the whole shot, use with the shaft feature. panic = both hands on his head. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar, rise (out of the pit) and lurk (only the head shows over the edge of the pit) = thrum. limp = both arms hang useless. jump = hops to `to`. flinch = eyes squeezed shut. sleep (on his back, snoring) and grabbed (held up by the claw, upside down) = nibs only."
@@ -256,7 +265,10 @@
                     "surprised",
                     "smug",
                     "scared",
-                    "lying"
+                    "lying",
+                    "terrified",
+                    "grin",
+                    "fake_sad"
                   ],
                   "default": "neutral",
                   "description": "lying = eyebrows shoot way up"
@@ -415,7 +427,13 @@
                           "jump",
                           "sleep",
                           "grabbed",
-                          "flinch"
+                          "flinch",
+                          "march",
+                          "slide",
+                          "dive",
+                          "shoulder",
+                          "hide_face",
+                          "ride"
                         ],
                         "default": "idle",
                         "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. tumble = falling through the air the whole shot, use with the shaft feature. panic = both hands on his head. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar, rise (out of the pit) and lurk (only the head shows over the edge of the pit) = thrum. limp = both arms hang useless. jump = hops to `to`. flinch = eyes squeezed shut. sleep (on his back, snoring) and grabbed (held up by the claw, upside down) = nibs only."
@@ -487,7 +505,10 @@
                           "surprised",
                           "smug",
                           "scared",
-                          "lying"
+                          "lying",
+                          "terrified",
+                          "grin",
+                          "fake_sad"
                         ],
                         "default": "neutral",
                         "description": "lying = eyebrows shoot way up"
@@ -588,6 +609,40 @@
                 "sleeve": {
                   "type": "boolean",
                   "description": "false = front sleeve bitten off and slime on him (Milo after the pit)"
+                },
+                "lv": {
+                  "type": "string",
+                  "description": "Level under the name in tag, e.g. LV. 90: shows a level card"
+                },
+                "lv_at": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "minimum": 0
+                },
+                "lv_big": {
+                  "type": "boolean"
+                },
+                "up": {
+                  "type": "number",
+                  "description": "Stands this many people over the floor, e.g. 0.22 on the stage"
+                },
+                "behind": {
+                  "type": "boolean",
+                  "description": "Drawn behind mid layer art, e.g. a clerk behind the counter"
+                },
+                "cap": {
+                  "enum": [
+                    "cut",
+                    "none"
+                  ]
+                },
+                "hat": {
+                  "type": "boolean"
+                },
+                "no_sleeves": {
+                  "type": "boolean"
                 }
               }
             }
@@ -731,7 +786,8 @@
                     "pay_window",
                     "painted_door",
                     "closet_door",
-                    "crowd"
+                    "crowd",
+                    "art"
                   ]
                 },
                 "x": {
@@ -763,7 +819,6 @@
                 },
                 "text": {
                   "type": "string",
-                  "maxLength": 24,
                   "description": "sign_door: the sign, | starts a new line"
                 },
                 "off": {
@@ -773,6 +828,33 @@
                   ],
                   "minimum": 0,
                   "description": "closet_door: when it flies off. staff_door: when the lock is bitten out. claw_shadow: when it backs away. Seconds into the shot, or one word from this shot's lines"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "art: which piece, the names at the bottom of src/episode/Art.tsx"
+                },
+                "layer": {
+                  "enum": [
+                    "back",
+                    "mid",
+                    "front"
+                  ]
+                },
+                "y": {
+                  "type": "number"
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "flag": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "keys": {
+                  "type": "array",
+                  "description": "art move: [seconds, x, height in people, degrees, scale]"
                 }
               }
             }
