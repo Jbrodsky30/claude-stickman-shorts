@@ -119,7 +119,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
   const held = gripper && chars.find((k) => k.a.action === "grabbed");
   if (gripper && held) {
     const g = gripper;
-    held.x = g.x + g.a.facing * 214 * g.s;
+    held.x = g.x + g.a.facing * (214 * g.s + 30 * held.s);
     held.y = g.y - 436 * g.s + (held.a.hipH + 178) * held.s + Math.sin(frame / 9) * 5 * S;
     held.headTop = held.y - (held.a.hipH + 344) * held.s;
     if (pit) pit.x = held.x + pit.w * 0.24 * g.a.facing;
@@ -164,7 +164,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
     if (c.who === "nibs") {
       const gs = s * 2;
       const lit = (shot.effects ?? []).some((e) => e.who === "nibs" && e.color !== undefined && frame >= Number(e.at ?? 0) * FPS);
-      body = <Goat x={x} floor={y - (a.walking ? Math.abs(Math.sin(frame / 3)) * 8 * s : 0)} scale={gs} facing={a.facing} walking={a.walking} phase={x / (260 * gs)} chew={a.action === "eat" ? 0 : 0.3 * (Math.sin(frame / 5) + 1)} mouthOpen={a.mouthOpen || (talking ? 1 : 0)} brow={a.mood === "angry" ? 1 : a.mood === "worried" ? -0.6 : undefined} eyeGlow={lit ? 1 : 0} asleep={a.action === "sleep"} badge={c.tag} mouthful={a.hold ? <g transform={a.hold === "name_badge" ? `translate(26,0) scale(${0.55 * a.facing},0.55)` : "scale(0.36)"}><PropArt kind={a.hold} frame={frame} /></g> : undefined} />;
+      body = <Goat x={x} floor={y - (a.walking ? Math.abs(Math.sin(frame / 3)) * 8 * s : 0)} scale={gs} facing={a.facing} walking={a.walking} phase={x / (260 * gs)} chew={a.action === "eat" ? 0 : 0.3 * (Math.sin(frame / 5) + 1)} mouthOpen={a.mouthOpen || (talking ? 1 : 0)} brow={a.mood === "angry" ? 1 : a.mood === "worried" ? -0.6 : undefined} eyeGlow={lit ? 1 : 0} asleep={a.action === "sleep"} badge={c.tag} mouthful={a.hold ? <g transform={a.hold === "name_badge" ? `translate(26,0) scale(${0.55 * a.facing},0.55)` : a.hold === "talon" ? "translate(-10,-26) rotate(66) scale(0.36)" : "scale(0.36)"}><PropArt kind={a.hold} frame={frame} /></g> : undefined} />;
       if (a.action === "sleep" || a.action === "grabbed") {
         const cy = y - 120 * gs;
         body = <g>
@@ -219,6 +219,14 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
   const fg = framing === "over" && shot.over && !MONSTERS.includes(shot.over) ? shot.over : null;
   const fgLeft = focus ? focus.x > W * 0.5 : true;
   const fgS = ((st.tall ? 0.62 : 1.3) * H) / PERSON;
+
+  const placed = (front: boolean) => (shot.props ?? []).map((p, i) => {
+          if (!!p.front !== front) return null;
+          const at = Number(p.at ?? 0) * FPS;
+          if (frame < at || placedEaten(i) || (p.until !== undefined && frame >= Number(p.until) * FPS)) return null;
+          const pop = p.at === undefined ? 1 : interpolate(frame - at, [0, 4, 7], [0.2, 1.15, 1], { extrapolateRight: "clamp" });
+          return <PlacedProp key={`p${i}`} kind={p.kind} x={(p.to === undefined ? p.x : p.x + (p.to - p.x) * progress) * W - dx} floor={floor + (p.kind === "puddle" ? 24 : 6) * S} lift={(p.y ?? 0) * PERSON * S} scale={S * (p.scale ?? 1) * pop} state={p.state} frame={frame} />;
+  });
 
   return (
     <AbsoluteFill style={{ transform: `translate(${sx}px,${sy}px) scale(${1 + (push - 1) * progress + shake / W * 2.4})`, transformOrigin: `${ox}% ${oy}%` }}>
@@ -282,13 +290,21 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           if (e.type === "rays") return <LightRays key={`e${i}`} x={p.x} y={p.chest} len={rad * 1.1 * k} color={e.color ?? "#ffe08a"} t={frame / 30} opacity={k} count={11} />;
           return null;
         })}
-        {(shot.props ?? []).map((p, i) => {
-          const at = Number(p.at ?? 0) * FPS;
-          if (frame < at || placedEaten(i) || (p.until !== undefined && frame >= Number(p.until) * FPS)) return null;
-          const pop = p.at === undefined ? 1 : interpolate(frame - at, [0, 4, 7], [0.2, 1.15, 1], { extrapolateRight: "clamp" });
-          return <PlacedProp key={`p${i}`} kind={p.kind} x={(p.to === undefined ? p.x : p.x + (p.to - p.x) * progress) * W - dx} floor={floor + (p.kind === "puddle" ? 24 : 6) * S} lift={(p.y ?? 0) * PERSON * S} scale={S * (p.scale ?? 1) * pop} state={p.state} frame={frame} />;
-        })}
+        {placed(false)}
         {(gripper ? [...chars.filter((k) => k !== gripper), gripper] : chars).map(draw)}
+        {placed(true)}
+        {(shot.effects ?? []).map((e, i) => {
+          const from = byWho(e.who), to = byWho(e.to);
+          const k = (frame - Number(e.at ?? 0) * FPS) / 16;
+          if (e.type !== "trail" || !from || !to || k < 0) return null;
+          // sparks of light running in an arc from one to the other
+          return <g key={`tr${i}`}>{Array.from({ length: 16 }, (_, j) => {
+            const q = Math.min(1, k) * (j / 15);
+            const fade = Math.max(0, Math.min(1, 2.4 - k)) * (0.35 + 0.65 * (j / 15));
+            const px = from.x + (to.x - from.x) * q, py = from.chest + (to.chest - from.chest) * q - Math.sin(Math.PI * q) * 260 * S + Math.sin(frame / 3 + j) * 6 * S;
+            return <g key={j} opacity={fade}><circle cx={px} cy={py} r={(16 + 22 * (j / 15)) * S} fill={e.color ?? "#5fe3d0"} opacity={0.55} /><circle cx={px} cy={py} r={(7 + 12 * (j / 15)) * S} fill="#eafffb" /></g>;
+          })}</g>;
+        })}
         {(shot.effects ?? []).map((e, i) => {
           const p = byWho(e.who);
           const t = frame - Number(e.at ?? 0) * FPS;

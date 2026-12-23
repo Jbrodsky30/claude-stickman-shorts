@@ -30,6 +30,8 @@ export const stageFor = (shot: Pick<Shot, "framing" | "characters" | "features" 
   const heights: Record<Framing, number> = tall
     ? { wide: 0.25, medium: crowd > 2 ? 0.33 : 0.385, close: 0.86, over: 0.34 }
     : { wide: 0.38, medium: crowd > 4 ? 0.5 : 0.58, close: 1.22, over: 0.54 };
+  const grip = (shot.characters ?? []).some((c) => c.action === "grip"); // smaller and higher, so the hole under them shows
+  if (grip && !tall) heights.medium = 0.5;
   const zooms: Record<Framing, number> = { wide: 1.08, medium: 1.45, close: 2.3, over: 1.6 };
   const subject = (shot.characters ?? []).find((c) => c.who === shot.focus) ?? shot.characters?.[0];
   const longFace = framing === "close" && tall && subject?.who === "nibs" ? 0.72 : 1; // a goat is wider than tall
@@ -38,7 +40,7 @@ export const stageFor = (shot: Pick<Shot, "framing" | "characters" | "features" 
   const headAt = subject?.who === "nibs" ? 264 : subject?.who === "thrum" ? 470 : subject?.who === "dustrat" ? 60 : HEAD_AT * PERSON;
   const faceUp = headAt * (charH / PERSON) * (subject ? (subject.scale ?? 1) * (SIZE[subject.who] ?? 1) : 1);
   const hasPit = framing !== "close" && (shot.features ?? []).some((f) => f.type === "pit"); // lift the floor so the fall is seen over the captions
-  const floor = framing === "close" ? (tall ? 0.4 : 0.44) * H + faceUp : (tall ? 0.63 : hasPit ? 0.75 : 0.825) * H;
+  const floor = framing === "close" ? (tall ? 0.4 : 0.44) * H + faceUp : (tall ? 0.63 : grip ? 0.68 : hasPit ? 0.75 : 0.825) * H;
   return {
     W, H, tall, u, framing, s: charH / PERSON, floor,
     setZoom: zooms[framing], setGround: H * (tall ? 0.6 : 0.78),

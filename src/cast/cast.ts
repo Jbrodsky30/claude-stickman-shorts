@@ -36,7 +36,7 @@ export const KEEPER: Look = { ...TOON, body: "#8a929c", skin: "#8a929c", outfit:
 
 /** Background villagers: muted outfits, varied faces. */
 export const VILLAGERS: Look[] = [
-  { ...TOON, body: C.skin, outfit: "#7d6b52", outfitTrim: "#5f513e", shortHair: "#8d8a86", mouth: "smile" },
+  { ...TOON, body: C.skin, outfit: "#7d6b52", outfitTrim: "#5f513e", shortHair: "#b8492f", mouth: "smile" },
   { ...TOON, body: C.skin, outfit: "#6b7d5a", outfitTrim: "#4f5e42", hood: "#4f5e42", shortHair: "#a8743c", mouth: "flat", brows: 1 },
   { ...TOON, body: C.skin, outfit: "#8a5d5d", outfitTrim: "#6b4545", mouth: "frown", bun: true },
   { ...TOON, body: C.skin, outfit: "#5d6b8a", outfitTrim: "#45506b", shortHair: "#d9b566", mouth: "smile", brows: 0 },

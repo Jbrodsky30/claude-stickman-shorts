@@ -174,14 +174,12 @@ export const ClawShadow: React.FC<{ x: number; W: number; H: number; floor: numb
   );
 };
 
-/** The goat's own shadow on the wall behind him, far too big: same horns, same beard, one lit eye. */
+/** The goat's own shadow on the wall behind him, far too big: same horns, same beard. Joined to him at the feet. */
 export const GoatShadow: React.FC<{ x: number; W: number; H: number; floor: number; up: number; frame: number }> = ({ x, W, H, floor, up, frame }) => {
   const k = (Math.min(W, H) * 0.0031) * (0.25 + 0.75 * up);
-  const eye = [x + 84 * k, floor - 138 * k];
   return (
     <g>
-      <g opacity={0.85} style={{ filter: "brightness(0)" }}><Goat x={x + Math.sin(frame / 17) * 4} floor={floor} scale={k} facing={1} /></g>
-      <circle cx={eye[0]} cy={eye[1]} r={8 * k} fill="#5fe3d0" opacity={up} />
+      <g opacity={0.62 * Math.min(1, up * 3)} style={{ filter: "brightness(0)" }}><Goat x={x + Math.sin(frame / 17) * 4} floor={floor} scale={k} facing={1} /></g>
     </g>
   );
 };

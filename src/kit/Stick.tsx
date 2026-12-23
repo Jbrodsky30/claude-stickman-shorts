@@ -211,16 +211,16 @@ export const Stick: React.FC<StickProps> = ({
     );
   };
 
-  /** Arm that quit: a long wobbly noodle that reaches the floor and lies on it. */
+  /** Arm that quit: a long wobbly noodle that dangles to the shins. */
   const noodleArm = (side: 1 | -1, key: string) => {
-    const end = 236;
+    const end = 128;
     const w = (k: number) => Math.sin((noodle ?? 0) / 6 + k) * 13;
     const px = shoulder[0] + side * 34;
-    const path = `M${shoulder[0]},${shoulder[1]} C${px + side * 50},${shoulder[1] + 60} ${px + side * 8 + w(0)},${shoulder[1] + 130} ${px + side * 40 + w(1)},${shoulder[1] + 210} S${px + side * 26 + w(2)},${end - 20} ${px + side * 74},${end}`;
+    const path = `M${shoulder[0]},${shoulder[1]} C${px + side * 64},${shoulder[1] + 40} ${px + side * 12 + w(0)},${shoulder[1] + 90} ${px + side * 56 + w(1)},${shoulder[1] + 160} S${px + side * 30 + w(2)},${end - 50} ${px + side * 70 + w(3)},${end}`;
     return (
       <g key={key} fill="none" strokeLinecap="round">
-        <path d={path} stroke={C.ink} strokeWidth={lw + INK * 2} /><path d={path} stroke={armColor} strokeWidth={lw} />
-        <ellipse cx={px + side * 88} cy={end + 2} rx={lw * 1.25} ry={lw * 0.7} fill={look.gloves ?? look.skin ?? C.skin} stroke={C.ink} strokeWidth={INK * 0.9} />
+        <path d={path} stroke={C.ink} strokeWidth={lw * 0.8 + INK * 2} /><path d={path} stroke={armColor} strokeWidth={lw * 0.8} />
+        <ellipse cx={px + side * 72 + w(3)} cy={end + 16} rx={lw * 0.8} ry={lw * 1.15} fill={look.gloves ?? look.skin ?? C.skin} stroke={C.ink} strokeWidth={INK * 0.9} />
       </g>
     );
   };
@@ -362,9 +362,9 @@ export const Stick: React.FC<StickProps> = ({
             const lift = look.browLift ?? 0;
             // Lifted brows sit high on the forehead with a skin coloured edge, so the lie is easy to see over dark hair.
             const by = head[1] - r * (0.24 + 0.3 * lift);
-            const d = `M${bx - r * 0.18},${by + r * 0.08} Q${bx},${by - r * 0.18} ${bx + r * 0.18},${by + r * 0.08}`;
+            const d = `M${bx - r * 0.14},${by + r * 0.05} Q${bx},${by - r * 0.13} ${bx + r * 0.14},${by + r * 0.05}`;
             if (lift > 0) return (
-              <g key={`b${s}`} fill="none" strokeLinecap="round"><path d={d} stroke={look.skin ?? C.skin} strokeWidth={r * 0.32} /><path d={d} stroke={C.ink} strokeWidth={r * 0.13} /></g>
+              <g key={`b${s}`} fill="none" strokeLinecap="round">{s < 0 ? <ellipse cx={head[0] + eyeDX} cy={by} rx={r * 0.56} ry={r * 0.24} fill={look.skin ?? C.skin} /> : null}<path d={d} stroke={C.ink} strokeWidth={r * 0.1} /></g>
             );
             const k = -look.brows! * r * 0.07; // angry (-1): inner ends down; worried (1): inner ends up
             const w = r * 0.11;

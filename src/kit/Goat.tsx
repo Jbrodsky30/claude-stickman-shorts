@@ -44,6 +44,8 @@ export const Goat: React.FC<{ x: number; floor: number; facing?: 1 | -1; scale?:
         // legs tucked under him
         <g key={lx} strokeLinecap="round"><path d={`M${lx},-8 h44`} stroke={ink} strokeWidth={22} /><path d={`M${lx},-8 h38`} stroke={look.coat} strokeWidth={10} /></g>
       )) : <>{leg(-28, 0, look.coat)}{leg(52, 0.5, look.coat)}</>}
+      {/* he swallowed something: it lights up inside him */}
+      {eyeGlow > 0 ? <g opacity={eyeGlow}><ellipse cx={4} cy={bodyY + 4} rx={46} ry={24} fill="#5fe3d0" opacity={0.55} /><ellipse cx={4} cy={bodyY + 4} rx={27} ry={14} fill="#eafffb" /></g> : null}
       {/* neck + head */}
       <path d={`M44,${bodyY - 14} L${hx - 6},${hy + 18}`} stroke={ink} strokeWidth={38} strokeLinecap="round" />
       <path d={`M44,${bodyY - 14} L${hx - 6},${hy + 18}`} stroke={look.coat} strokeWidth={24} strokeLinecap="round" />

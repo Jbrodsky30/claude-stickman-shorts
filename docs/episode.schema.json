@@ -233,6 +233,7 @@
                     "glove",
                     "sandwich",
                     "claw_cut",
+                    "wheel_bucket",
                     "slime",
                     "chair"
                   ],
@@ -298,6 +299,7 @@
                     "glove",
                     "sandwich",
                     "claw_cut",
+                    "wheel_bucket",
                     "slime",
                     "chair",
                     "none"
@@ -342,6 +344,7 @@
                     "glove",
                     "sandwich",
                     "claw_cut",
+                    "wheel_bucket",
                     "slime",
                     "chair",
                     "none"
@@ -461,6 +464,7 @@
                           "glove",
                           "sandwich",
                           "claw_cut",
+                          "wheel_bucket",
                           "slime",
                           "chair"
                         ],
@@ -526,6 +530,7 @@
                           "glove",
                           "sandwich",
                           "claw_cut",
+                          "wheel_bucket",
                           "slime",
                           "chair",
                           "none"
@@ -570,6 +575,7 @@
                           "glove",
                           "sandwich",
                           "claw_cut",
+                          "wheel_bucket",
                           "slime",
                           "chair",
                           "none"
@@ -635,6 +641,7 @@
                     "glove",
                     "sandwich",
                     "claw_cut",
+                    "wheel_bucket",
                     "slime",
                     "chair"
                   ]
@@ -672,7 +679,14 @@
                   ],
                   "default": "whole"
                 },
-                "to": { "type": "number", "description": "Slides to this x (0..1) over the shot" },
+                "front": {
+                  "type": "boolean",
+                  "description": "Drawn in front of the characters"
+                },
+                "to": {
+                  "type": "number",
+                  "description": "Slides to this x (0..1) over the shot"
+                },
                 "until": {
                   "type": [
                     "number",
@@ -951,11 +965,16 @@
                   "enum": [
                     "glow",
                     "rays",
-                    "heartbeat"
+                    "heartbeat",
+                    "trail"
                   ]
                 },
                 "who": {
                   "type": "string"
+                },
+                "to": {
+                  "type": "string",
+                  "description": "trail: who the light runs to"
                 },
                 "at": {
                   "type": [

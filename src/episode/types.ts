@@ -37,8 +37,9 @@ export interface CharacterCue extends Beat {
 }
 
 export interface EffectCue {
-  type: "glow" | "rays" | "heartbeat";
+  type: "glow" | "rays" | "heartbeat" | "trail"; // trail: light running from who to `to`
   who: string;
+  to?: string; // trail: who it runs to
   at?: Cue;
   color?: string;
 }
@@ -51,6 +52,7 @@ export interface PropCue {
   to?: number; // slides to this x (0..1) over the shot
   y?: number; // height over the floor in character heights
   scale?: number;
+  front?: boolean; // drawn in front of the characters
   state?: "whole" | "dropped" | "broken";
 }
 

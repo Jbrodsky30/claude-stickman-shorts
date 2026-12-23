@@ -6,7 +6,7 @@ import { C } from "./style";
  * Props. Units are character units (a person is about 680 tall). Origin = where the hand grips it.
  * box = [left, top, right, bottom] around the grip, used to stand a prop on the floor and to feed it to Nibs.
  */
-export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern", "claw", "talon", "badge", "name_badge", "watch", "boot", "dead_rat", "table", "plate_full", "plate_half", "plate_empty", "plate_covered", "coffee", "coins", "book", "cap", "pen", "dragon", "mic", "portrait", "glove", "sandwich", "claw_cut", "slime", "chair"] as const;
+export const PROP_NAMES = ["mop", "broom", "bucket", "keys", "sword", "shield", "belt", "phone", "caution_sign", "core", "pipe", "puddle", "lantern", "claw", "talon", "badge", "name_badge", "watch", "boot", "dead_rat", "table", "plate_full", "plate_half", "plate_empty", "plate_covered", "coffee", "coins", "book", "cap", "pen", "dragon", "mic", "portrait", "glove", "sandwich", "claw_cut", "wheel_bucket", "slime", "chair"] as const;
 export type PropName = (typeof PROP_NAMES)[number];
 
 export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
@@ -46,6 +46,7 @@ export const PROP_BOX: Record<PropName, [number, number, number, number]> = {
   glove: [-150, -230, 170, 230],
   sandwich: [-80, -60, 80, 24],
   claw_cut: [-330, -150, 330, 150],
+  wheel_bucket: [-90, -190, 90, 0],
   slime: [-200, -60, 200, 20],
   chair: [-80, -330, 80, 0],
 };
@@ -166,12 +167,12 @@ export const PropArt: React.FC<{ kind: PropName; frame?: number }> = ({ kind, fr
       );
     case "claw":
     case "claw_cut": {
-      // One hand of the pit boss, reaching in from the right: scaly knuckles, hooked nails. claw_cut = the top half wiped clean away.
+      // One hand of the pit boss, reaching in from the right: scaly knuckles, hooked nails. claw_cut = the front half wiped clean away, a shiny stump left.
       const cut = kind === "claw_cut";
       const flex = Math.sin(frame / 7) * 5;
       return (
         <g {...ink}>
-          {cut ? <defs><clipPath id="clawCut"><path d="M-400,14 L-250,2 L-120,22 L20,4 L170,24 L330,8 L1500,8 V400 H-400Z" /></clipPath></defs> : null}
+          {cut ? <defs><clipPath id="clawCut"><path d="M20,-400 L34,-80 L18,0 L32,80 L20,400 H1500 V-400Z" /></clipPath></defs> : null}
           <g clipPath={cut ? "url(#clawCut)" : undefined}>
             {[[-70, 17], [0, 0], [70, -17]].map(([y, a], i) => (
               <g key={y} transform={`translate(-30,${y}) rotate(${a + flex * (i - 1)})`}>
@@ -183,9 +184,25 @@ export const PropArt: React.FC<{ kind: PropName; frame?: number }> = ({ kind, fr
             ))}
             <path d="M-40,-96 Q120,-126 330,-96 L1400,-120 V130 L330,106 Q120,126 -40,92 Q-96,0 -40,-96Z" fill="#4d4658" />
             <path d="M70,-108 L112,-168 L138,-112Z M190,-114 L236,-176 L258,-108Z M320,-98 L366,-158 L388,-100Z" fill="#332d3d" />
-            {[[70, -40], [150, 20], [230, -44], [300, 30], [110, 66], [390, -20]].map(([cx, cy], i) => <path key={i} d={`M${cx - 24},${cy} q24,26 48,0`} fill="none" stroke="#7a7188" strokeWidth={8} />)}
+            {[[70, -40], [150, 20], [230, -44], [300, 30], [110, 66], [390, -20]].map(([cx, cy], i) => <path key={i} d={`M${cx - 24},${cy} l24,-18 l24,18`} fill="none" stroke="#6b6279" strokeWidth={8} />)}
           </g>
-          {cut ? <><path d="M-250,2 L-120,22 L20,4 L170,24 L330,8 L1400,8" fill="none" stroke="#5fe3d0" strokeWidth={22} opacity={0.75} /><path d="M-250,2 L-120,22 L20,4 L170,24 L330,8 L1400,8" fill="none" stroke="#eafffb" strokeWidth={9} /></> : null}
+          {cut ? <><path d="M29,-108 L34,-80 L18,0 L32,80 L28,100" fill="none" stroke="#5fe3d0" strokeWidth={34} opacity={0.75} /><path d="M29,-108 L34,-80 L18,0 L32,80 L28,100" fill="none" stroke="#eafffb" strokeWidth={14} /><path d="M-40,-60 l30,-34 M-64,6 h40 M-44,66 l30,30" stroke="#eafffb" strokeWidth={12} /></> : null}
+        </g>
+      );
+    }
+    case "wheel_bucket": {
+      // mop bucket on four little wheels, the front one bent and wobbling
+      const roll = frame * 14;
+      const wheel = (cx: number, bent: boolean) => (
+        <g transform={`translate(${cx},-20) skewX(${bent ? 14 * Math.sin(frame / 2.2) : 0}) scale(${bent ? 0.78 : 1},1) rotate(${roll})`}><circle r={20} fill="#2d2420" /><path d="M-12,0 H12 M0,-12 V12" stroke="#c5ced6" strokeWidth={5} /></g>
+      );
+      return (
+        <g {...ink}>
+          <path d="M-72,-176 L72,-176 L56,-44 L-56,-44Z" fill="#e0b13a" />
+          <ellipse cx={0} cy={-176} rx={72} ry={14} fill="#5a6671" />
+          <path d="M-30,-190 h64 l-8,30 h-48Z" fill="#8895a1" />
+          <path d="M-62,-120 H62" stroke="#f6dc8a" strokeWidth={7} />
+          {wheel(-42, false)}{wheel(42, true)}
         </g>
       );
     }
