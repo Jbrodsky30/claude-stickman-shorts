@@ -1,12 +1,13 @@
 import type { Caption } from "@remotion/captions";
+import type { PlacardData } from "../kit/Placard";
 import type { PropName } from "../kit/Props";
 
 /** The scene script Claude writes. See docs/SCENE-SCRIPT.md and docs/episode.schema.json. */
-export type Mood = "neutral" | "happy" | "sad" | "angry" | "worried" | "surprised" | "smug" | "scared";
+export type Mood = "neutral" | "happy" | "sad" | "angry" | "worried" | "surprised" | "smug" | "scared" | "lying";
 export type Action =
   | "idle" | "walk" | "run" | "wave" | "raise" | "point" | "talk"
-  | "push" | "swing" | "hit" | "kneel" | "sit" | "slip" | "faint" | "fall" | "land" | "climb" | "eat" | "roar" | "rise";
-export type SetName = "village" | "hall" | "plain" | "home" | "cave" | "backend" | "ward" | "pit";
+  | "push" | "swing" | "hit" | "kneel" | "sit" | "slip" | "faint" | "fall" | "tumble" | "panic" | "land" | "climb" | "eat" | "roar" | "rise" | "lurk" | "limp" | "jump" | "sleep" | "grabbed" | "flinch" | "grip" | "hidden";
+export type SetName = "village" | "hall" | "plain" | "home" | "cave" | "backend" | "ward" | "pit" | "closet" | "office";
 export type Framing = "wide" | "medium" | "close" | "over";
 export type Theme = "gold" | "teal" | "red";
 
@@ -29,14 +30,16 @@ export interface CharacterCue extends Beat {
   x?: number; // 0..1 of frame width (standing position)
   from?: number; // walk start, 0..1
   scale?: number; // size multiplier, default 1
+  sleeve?: boolean; // false: front sleeve bitten off and slime on him
   belt?: boolean; // true: wears the belt prop, lose it and the trousers drop. false: already lost
-  tag?: string; // small name plate over the head, e.g. "F RANK"
+  tag?: string; // small name plate over the head, e.g. "F RANK"; on nibs it is a card on his collar
   then?: (Beat & { at: Cue })[]; // later beats, in order
 }
 
 export interface EffectCue {
-  type: "glow" | "rays" | "heartbeat";
+  type: "glow" | "rays" | "heartbeat" | "trail"; // trail: light running from who to `to`
   who: string;
+  to?: string; // trail: who it runs to
   at?: Cue;
   color?: string;
 }
@@ -45,16 +48,23 @@ export interface PropCue {
   kind: PropName;
   x: number; // 0..1
   at?: Cue; // appears at this moment (default: there from the start)
+  until?: Cue; // gone from this moment on
+  to?: number; // slides to this x (0..1) over the shot
   y?: number; // height over the floor in character heights
   scale?: number;
+  front?: boolean; // drawn in front of the characters
   state?: "whole" | "dropped" | "broken";
 }
 
 export interface FeatureCue {
-  type: "pit" | "staff_door" | "red_seal";
+  type: "pit" | "staff_door" | "red_seal" | "grime" | "shaft" | "bite_door" | "lights_out" | "gate"
+    | "job_light" | "gunk_wall" | "memories" | "sign_door" | "break_room" | "time_rack" | "mop_shadow" | "claw_shadow" | "goat_shadow" | "footprints" | "pay_window" | "painted_door" | "closet_door" | "crowd";
   x?: number;
-  at?: Cue; // staff_door: when it opens. red_seal: when it slams shut.
+  at?: Cue; // staff_door: when it opens. red_seal: when it slams shut. grime: when it is wiped open. bite_door: when it bites. lights_out: when the lamps start going out (0 = already dark). gate: when it drops.
   width?: number; // pit width in character heights, default 0.8
+  to?: number; // footprints: where they end, 0..1. mop_shadow: 1 = keeps coming closer
+  text?: string; // sign_door: what the sign says, | for a new line
+  off?: Cue; // closet_door: when it flies off. staff_door: when the lock is bitten out. claw_shadow: when it backs away
 }
 
 export interface HudCue {
@@ -87,6 +97,9 @@ export interface Line {
   speaker?: string; // "narrator" or a cast id (that character's mouth moves)
   text: string;
   highlight?: string[]; // words shown in yellow
+  tone?: string; // how this line is said
+  pause?: number; // with --take: at least this much silence (seconds) before the line.
+  take?: number; // another number gives another reading
   audio?: string; // path under public/, e.g. "audio/voice/ep001-03.wav"
   // Filled in by scripts/render-episode.mjs, never written by hand:
   durationSec?: number;
@@ -103,8 +116,15 @@ export interface Shot {
   characters?: CharacterCue[];
   props?: PropCue[];
   features?: FeatureCue[];
+  placards?: (PlacardData & { at?: Cue; stamp_at?: Cue })[]; // things with writing on them
+  bangs?: { text: string; x?: number; y?: number; at?: Cue }[]; // comic sound words
   hud?: HudCue[];
   card?: StatCardData;
+  hold?: number; // with a take: extra seconds of picture after the last word of this shot
+  stamp?: string; // big words at the top for the first two seconds, e.g. "Ten minutes earlier"
+  message?: { from: string; text: string; at?: Cue }; // a phone text sliding in at the top
+  outro_at?: number; // seconds of quiet before the outro text appears
+  outro?: string; // closing shot: this line big, plus LIKE and SUBSCRIBE; captions are hidden
   effects?: EffectCue[];
   timer?: { label: string; from: number; color?: string };
   sfx?: { name: string; at?: Cue; volume?: number }[];
@@ -115,7 +135,9 @@ export interface EpisodeScript {
   id: string;
   title?: string;
   music?: "drone" | "none";
+  tones?: Record<string, string>; // speaker -> how they always sound, for voice models that take directions
   voices?: Record<string, string>; // speaker -> TTS voice id, e.g. { "narrator": "af_heart", "milo": "am_adam" }
+  take?: { audio: string; pieces: { start: number; from: number; frames: number }[] }; // made by render-episode.mjs --take
   midpoint_shot?: number; // 0 based index of the first shot of Part 2 (Instagram split)
   shots: Shot[];
 }

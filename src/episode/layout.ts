@@ -19,6 +19,9 @@ export interface LaidShot extends Omit<Shot, "lines"> {
   lines: LaidLine[];
 }
 
+/** Frames to add to the normal gap when a line inside a shot asks for a longer pause. */
+const extraPause = (l: Line) => Math.max(0, Math.round(((l.pause ?? 0) - GAP) * FPS));
+
 export const lineSeconds = (l: Line) => l.durationSec ?? l.text.split(/\s+/).filter(Boolean).length / WPS + 0.2;
 
 const bare = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -44,21 +47,26 @@ export const cueSeconds = (at: Cue | undefined, lines: LaidLine[]): number => {
 /** Turns the scene script into frame timings. Pure function, used for metadata and rendering. */
 export const layout = (ep: EpisodeScript): { shots: LaidShot[]; total: number } => {
   let t = 0;
-  const shots = ep.shots.map((s) => {
+  // With one continuous take, scripts/take.mjs has already put the frames on every shot and line.
+  const timed = ep.take ? (ep.shots as LaidShot[]) : null;
+  const shots = ep.shots.map((s, i) => {
     let cur = Math.round(LEAD * FPS);
-    const lines = (s.lines ?? []).map((l) => {
+    const lines = (s.lines ?? []).map((l, j) => {
+      if (timed) return timed[i].lines[j];
       const frames = Math.max(1, Math.round(lineSeconds(l) * FPS));
+      if (j) cur += extraPause(l);
       const laid: LaidLine = { ...l, start: cur, frames, words: l.words ?? textCaptions(l.text, WPS) };
       cur += frames + Math.round(GAP * FPS);
       return laid;
     });
     const need = lines.length ? cur - Math.round(GAP * FPS) + Math.round(TAIL * FPS) : Math.round(2 * FPS);
-    const frames = Math.max(need, Math.round((s.seconds ?? 0) * FPS));
+    const frames = timed ? timed[i].frames : Math.max(need, Math.round((s.seconds ?? 0) * FPS));
     const fix = <T extends { at?: Cue }>(list?: T[]) => list?.map((e) => (e.at === undefined ? e : { ...e, at: cueSeconds(e.at, lines) }));
     const laid: LaidShot = {
       ...s, start: t, frames, lines,
       characters: s.characters?.map((c) => ({ ...c, then: fix(c.then) })),
-      props: fix(s.props), features: fix(s.features), hud: fix(s.hud), effects: fix(s.effects), sfx: fix(s.sfx),
+      props: fix(s.props)?.map((p) => (p.until === undefined ? p : { ...p, until: cueSeconds(p.until, lines) })), features: fix(s.features)?.map((f) => (f.off === undefined ? f : { ...f, off: cueSeconds(f.off, lines) })), bangs: fix(s.bangs),
+      placards: fix(s.placards)?.map((p) => (p.stamp_at === undefined ? p : { ...p, stamp_at: cueSeconds(p.stamp_at, lines) })), hud: fix(s.hud), message: s.message && fix([s.message])![0], effects: fix(s.effects), sfx: fix(s.sfx),
       camera: s.camera && s.camera.shakeAt !== undefined ? { ...s.camera, shakeAt: cueSeconds(s.camera.shakeAt, lines) } : s.camera,
     };
     t += frames;

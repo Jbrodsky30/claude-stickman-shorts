@@ -1,0 +1,654 @@
+{
+ "id": "short1-bait-before-panel",
+ "title": "They Threw the Janitor to the Monster",
+ "music": "drone",
+ "voices": {
+  "narrator": "aiden",
+  "milo": "aiden",
+  "kane": "aiden",
+  "fighter": "aiden",
+  "villager2": "aiden"
+ },
+ "tones": {
+  "narrator": "A young man telling a true story to a friend. Natural, dry humour, clear and close to the microphone. Medium fast.",
+  "milo": "A nervous teenage boy talking out loud in the scene. Slightly higher and quicker than the storyteller.",
+  "kane": "A powerful older captain. Deep, slow, smooth and cold. Never raises his voice.",
+  "fighter": "A big, loud, proud warrior. Rough and booming.",
+  "villager2": "A frightened young student. Higher, breathless, pleading."
+ },
+ "shots": [
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.2,
+    "shake": 18,
+    "shakeAt": 0
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0
+    },
+    {
+     "name": "sub-hit",
+     "at": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "They threw me in because I'm the janitor.",
+     "highlight": [
+      "JANITOR"
+     ],
+     "tone": "Breathless, falling, scared."
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "wide",
+   "camera": {
+    "push": 1.08,
+    "shake": 20,
+    "shakeAt": "monster"
+   },
+   "characters": [
+    {
+     "who": "thrum",
+     "x": 0.66,
+     "facing": -1,
+     "action": "rise",
+     "then": [
+      {
+       "at": "monster",
+       "action": "roar"
+      }
+     ]
+    },
+    {
+     "who": "kane",
+     "x": 0.12,
+     "facing": 1,
+     "mood": "smug"
+    },
+    {
+     "who": "milo",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "pit",
+     "x": 0.66,
+     "width": 1.6
+    }
+   ],
+   "sfx": [
+    {
+     "name": "debris",
+     "at": 0.4
+    },
+    {
+     "name": "train-rumble",
+     "at": "monster",
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "My captain needed bait. The gate only opens when the monster picks somebody.",
+     "highlight": [
+      "BAIT",
+      "SOMEBODY"
+     ],
+     "tone": "Fast and tense."
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.15
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "smug"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Staff are expendable. That's the law.",
+     "highlight": [
+      "EXPENDABLE"
+     ],
+     "tone": "Bored and cold."
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04,
+    "shake": 16,
+    "shakeAt": "service"
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.34,
+     "facing": 1,
+     "mood": "smug",
+     "then": [
+      {
+       "at": "service",
+       "action": "push"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.56,
+     "facing": -1,
+     "mood": "worried",
+     "tag": "JANITOR",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "service",
+       "action": "fall",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "pit",
+     "x": 0.76,
+     "width": 0.85
+    }
+   ],
+   "seconds": 3.6,
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "service"
+    },
+    {
+     "name": "whoosh",
+     "at": "service"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "Thank you for your service.",
+     "highlight": [
+      "SERVICE"
+     ],
+     "tone": "Polite and smooth, no guilt."
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08,
+    "shake": 16,
+    "shakeAt": 0.45
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.6,
+     "facing": -1,
+     "action": "land",
+     "mood": "scared",
+     "then": [
+      {
+       "at": "why",
+       "action": "kneel",
+       "mood": "worried"
+      },
+      {
+       "at": "hold",
+       "mood": "surprised"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "debris",
+     "at": 0.45
+    },
+    {
+     "name": "light-buzz",
+     "at": "door",
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Okay. I'm not dead. Why am I not dead? How am I getting home to my mom?",
+     "highlight": [
+      "DEAD",
+      "MOM"
+     ],
+     "tone": "Out of breath, spiralling faster and faster."
+    },
+    {
+     "speaker": "narrator",
+     "text": "Hold on. Why is there a door?",
+     "highlight": [
+      "DOOR"
+     ],
+     "tone": "Stops himself. Baffled.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.25
+   },
+   "characters": [],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "staff"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "In solid rock. And the sign said, Staff Only.",
+     "highlight": [
+      "STAFF",
+      "ONLY"
+     ],
+     "tone": "Hushed, a pause before the last two words.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 22,
+    "shakeAt": "reached"
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "surprised",
+     "then": [
+      {
+       "at": "reached",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.92,
+     "y": 0.5,
+     "scale": 1.4,
+     "at": "reached"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "train-rumble",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "name": "debris",
+     "at": "reached"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Then the monster reached for me.",
+     "highlight": [
+      "MONSTER",
+      "REACHED"
+     ],
+     "tone": "Fast and frightened.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.12,
+    "shake": 24,
+    "shakeAt": "bit"
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": "bit",
+       "mood": "surprised"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "hatch",
+     "at": 0.1
+    },
+    {
+     "name": "crank",
+     "at": "bit"
+    },
+    {
+     "name": "debris",
+     "at": "bit",
+     "volume": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And something behind that door bit back.",
+     "highlight": [
+      "DOOR",
+      "BIT"
+     ],
+     "tone": "Shocked, thrilled.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.66,
+     "facing": 1,
+     "mood": "surprised",
+     "then": [
+      {
+       "at": "door",
+       "facing": -1,
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.24,
+     "at": "door"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "light-buzz",
+     "at": "door",
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "The claw was gone. And the door was open.",
+     "highlight": [
+      "GONE",
+      "OPEN"
+     ],
+     "tone": "Confused, then slow dread.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.3
+   },
+   "characters": [],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.5,
+     "at": 0
+    }
+   ],
+   "seconds": 3.2,
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.8
+    },
+    {
+     "name": "door-pound",
+     "at": "footsteps",
+     "volume": 0.25
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Then I heard footsteps. Little ones.",
+     "highlight": [
+      "FOOTSTEPS",
+      "LITTLE"
+     ],
+     "tone": "Terrified whisper, slow.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.64,
+     "facing": -1
+    },
+    {
+     "who": "milo",
+     "x": 0.17,
+     "facing": 1,
+     "mood": "surprised"
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.74,
+     "at": 0
+    }
+   ],
+   "seconds": 2.4,
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "goat"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "It was a goat.",
+     "highlight": [
+      "GOAT"
+     ],
+     "tone": "A long breath, then completely baffled and flat.",
+     "pause": 1.1
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.25,
+    "shake": 10,
+    "shakeAt": "hungry"
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.45,
+     "facing": -1,
+     "scale": 1.35,
+     "then": [
+      {
+       "at": "hungry",
+       "mood": "angry"
+      }
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "type": "glow",
+     "who": "nibs",
+     "at": "still",
+     "color": "#5fe3d0"
+    }
+   ],
+   "seconds": 3,
+   "sfx": [
+    {
+     "name": "ending-swell",
+     "at": "still",
+     "volume": 0.7
+    },
+    {
+     "name": "sub-hit",
+     "at": "hungry"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And it was still hungry.",
+     "highlight": [
+      "STILL",
+      "HUNGRY"
+     ],
+     "tone": "Slow, quiet, ominous.",
+     "pause": 0.9
+    }
+   ]
+  },
+  {
+   "set": "backend",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.36,
+     "facing": 1,
+     "mood": "happy",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "like",
+       "action": "wave",
+       "mood": "happy"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.68,
+     "facing": -1
+    }
+   ],
+   "outro": "Full story in bio",
+   "seconds": 3.4,
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 0.75,
+     "volume": 0.5
+    },
+    {
+     "name": "ding",
+     "at": 1.15,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Full story in bio. Like and subscribe.",
+     "tone": "Friendly and quick, a smile in the voice."
+    }
+   ]
+  }
+ ]
+}

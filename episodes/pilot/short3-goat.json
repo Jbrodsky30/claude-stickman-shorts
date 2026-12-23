@@ -1,0 +1,468 @@
+{
+ "id": "short3-goat",
+ "title": "My Goat Ate His Magic Sword",
+ "music": "drone",
+ "shots": [
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12,
+    "shake": 16,
+    "shakeAt": "ate"
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.66,
+     "facing": -1,
+     "mood": "smug",
+     "action": "raise",
+     "hold": "sword",
+     "then": [
+      {
+       "at": "ate",
+       "hold": "none",
+       "mood": "surprised"
+      }
+     ]
+    },
+    {
+     "who": "nibs",
+     "x": 0.3,
+     "facing": 1,
+     "mood": "neutral",
+     "then": [
+      {
+       "at": "ate",
+       "hold": "sword"
+      }
+     ]
+    }
+   ],
+   "bangs": [
+    {
+     "text": "CRUNCH",
+     "x": 0.5,
+     "y": 0.22,
+     "at": "ate"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crank",
+     "at": "ate",
+     "volume": 0.9
+    },
+    {
+     "name": "sub-hit",
+     "at": "ate",
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "My goat ate his magic sword.",
+     "highlight": [
+      "ATE",
+      "SWORD"
+     ],
+     "pause": 0.1
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "angry"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "fighter",
+     "text": "That sword cost more than your house!",
+     "highlight": [
+      "SWORD",
+      "HOUSE"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "surprised",
+     "hold": "mop"
+    },
+    {
+     "who": "nibs",
+     "x": 0.62,
+     "facing": -1,
+     "mood": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "kind": "bucket",
+     "x": 0.44,
+     "until": "bucket"
+    }
+   ],
+   "bangs": [
+    {
+     "text": "CRUNCH",
+     "x": 0.6,
+     "y": 0.24,
+     "at": "bucket"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crank",
+     "at": "bucket",
+     "volume": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Then he ate my bucket, and looked at me like it was my fault.",
+     "highlight": [
+      "BUCKET",
+      "FAULT"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.06,
+    "shake": 10,
+    "shakeAt": 0
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "scared"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "fighter",
+     "text": "Make it stop!",
+     "highlight": [
+      "STOP"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "neutral",
+     "hold": "mop"
+    },
+    {
+     "who": "nibs",
+     "x": 0.62,
+     "facing": -1,
+     "mood": "neutral"
+    }
+   ],
+   "bangs": [
+    {
+     "text": "crunch crunch",
+     "x": 0.62,
+     "y": 0.26,
+     "at": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crank",
+     "at": 0.1,
+     "volume": 0.6
+    },
+    {
+     "name": "crank",
+     "at": "never",
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "He doesn't stop. He never stops chewing.",
+     "highlight": [
+      "NEVER",
+      "CHEWING"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.18
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "neutral",
+     "scale": 1.2
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "stopped",
+     "volume": 0.7
+    }
+   ],
+   "seconds": 2,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Then he stopped.",
+     "highlight": [
+      "STOPPED"
+     ],
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "behind",
+       "facing": -1
+      }
+     ]
+    },
+    {
+     "who": "fighter",
+     "x": 0.44,
+     "facing": -1,
+     "mood": "scared",
+     "then": [
+      {
+       "at": "behind",
+       "facing": 1
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "claw_shadow",
+     "x": 0.74,
+     "at": "big"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "train-rumble",
+     "at": "big",
+     "volume": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Something big was behind us.",
+     "highlight": [
+      "BEHIND"
+     ],
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0.0,
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "fighter",
+     "text": "What is that?",
+     "highlight": [
+      "THAT"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.12,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop"
+    },
+    {
+     "who": "nibs",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "walk",
+     "to": 0.5
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "claw_shadow",
+     "x": 0.78,
+     "at": 0,
+     "off": "scared"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "train-rumble",
+     "at": 0.0,
+     "volume": 0.5
+    },
+    {
+     "name": "whoosh",
+     "at": "scared",
+     "volume": 0.7
+    }
+   ],
+   "seconds": 3.6,
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "I don't know. But it was scared of my goat.",
+     "highlight": [
+      "SCARED",
+      "GOAT"
+     ],
+     "pause": 0.9
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.16,
+     "facing": 1,
+     "mood": "surprised",
+     "hold": "mop"
+    },
+    {
+     "who": "nibs",
+     "x": 0.55,
+     "facing": -1,
+     "mood": "neutral"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crank",
+     "at": 0.8,
+     "volume": 0.5
+    },
+    {
+     "name": "ding",
+     "at": 2.75,
+     "volume": 0.4
+    },
+    {
+     "name": "ding",
+     "at": 3.15,
+     "volume": 0.4
+    }
+   ],
+   "outro": "Full story in bio",
+   "outro_at": 2,
+   "seconds": 5.5
+  }
+ ]
+}

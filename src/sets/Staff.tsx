@@ -128,6 +128,12 @@ export const Ward: React.FC<SetProps> = ({ width: W, height: H, ground, frame })
             {/* bed */}
             <rect x={x - 40 * u} y={ground - 150 * u} width={300 * u} height={40 * u} rx={10 * u} fill="#e9e6f2" stroke={ink} strokeWidth={sw} />
             <ellipse cx={x} cy={ground - 160 * u} rx={46 * u} ry={26 * u} fill="#ffffff" stroke={ink} strokeWidth={sw} />
+            {/* the sleeper: face up, eyes closed */}
+            <g transform={`translate(${x},${ground - 196 * u}) scale(${u})`} stroke={ink} strokeWidth={4} strokeLinecap="round">
+              <circle r={36} fill="#f6d3b8" />
+              <path d="M-36,4 Q-44,-40 0,-38 Q26,-38 32,-16 Q4,-26 -12,-14 Q-22,0 -36,4Z" fill={["#9a95ad", "#6b4a3a", "#3b3342"][i]} />
+              <path d="M-8,4 Q-2,10 4,4 M14,4 Q20,10 26,4 M4,20 H14" fill="none" />
+            </g>
             <ellipse cx={x + 140 * u} cy={ground - 160 * u} rx={110 * u} ry={26 * u} fill="#b7aed6" stroke={ink} strokeWidth={sw} />
             <rect x={x - 30 * u} y={ground - 110 * u} width={14 * u} height={110 * u} fill="#9a95ad" stroke={ink} strokeWidth={sw} />
             <rect x={x + 236 * u} y={ground - 110 * u} width={14 * u} height={110 * u} fill="#9a95ad" stroke={ink} strokeWidth={sw} />

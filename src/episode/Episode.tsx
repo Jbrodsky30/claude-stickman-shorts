@@ -10,8 +10,12 @@ import { Captions, type CapLine, Vignette } from "../kit/Overlays";
 import { EatenProp, HOLD_ANGLE, PlacedProp, PropArt, type PropName } from "../kit/Props";
 import { type Look, STAND, Stick, StickDefs } from "../kit/Stick";
 import { C, FONT } from "../kit/style";
-import { Pit, RedSeal, StaffDoor } from "../sets/Features";
+import { Outro } from "../kit/Outro";
+import { Bang, Placard, PLACARD_SIZE } from "../kit/Placard";
+import { PhoneMessage, Stamp } from "../kit/Cards";
+import { BiteDoor, Gate, Grime, LightsOut, Pit, RedSeal, Shaft, StaffDoor } from "../sets/Features";
 import { Cave, Home, PitFloor } from "../sets/Rooms";
+import { ClawShadow, GoatShadow, Closet, Crowd, Footprints, GunkWall, JobLight, Memories, MopShadow, Office, PaintedDoor, PayWindow, SignDoor, TimeRack } from "../sets/Places";
 import { BackEnd, Ward } from "../sets/Staff";
 import { hallTorches, TorchHall, Village } from "../sets/Village";
 import { FPS, type LaidShot, layout } from "./layout";
@@ -27,7 +31,8 @@ export const episodeMetadata: CalculateMetadataFunction<EpisodeProps> = ({ props
   return { width, height, fps: FPS, durationInFrames: layout(props.script).total };
 };
 
-const FACE: Record<Mood, Pick<Look, "mouth" | "brows">> = {
+const FACE: Record<Mood, Pick<Look, "mouth" | "brows" | "browLift">> = {
+  lying: { mouth: "smile", brows: 0, browLift: 1 },
   neutral: { mouth: "flat", brows: 0 },
   happy: { mouth: "smile", brows: 0 },
   sad: { mouth: "frown", brows: 1 },
@@ -38,9 +43,12 @@ const FACE: Record<Mood, Pick<Look, "mouth" | "brows">> = {
   scared: { mouth: "shock", brows: 2 },
 };
 
+/** Caption colour per speaker, so one storyteller doing every voice can be followed with the sound off. */
+const VOICE_COLOR = (who?: string) => (!who || who === "narrator" ? undefined : who === "kane" ? "#ff9a8a" : who === "milo" ? "#9fe8b4" : "#9fd2ff");
+
 const MONSTERS = ["nibs", "thrum", "dustrat"];
 
-const SetArt: React.FC<{ set: SetName; W: number; H: number; ground: number; frame: number; camX: number; ownDoor: boolean }> = ({ set, W, H, ground, frame, camX, ownDoor }) => {
+const SetArt: React.FC<{ set: SetName; W: number; H: number; ground: number; frame: number; camX: number; ownDoor: boolean; ownTable: boolean }> = ({ set, W, H, ground, frame, camX, ownDoor, ownTable }) => {
   const u = Math.min(W, H) / 1080;
   const p = { width: W, height: H, ground, frame };
   switch (set) {
@@ -51,11 +59,13 @@ const SetArt: React.FC<{ set: SetName; W: number; H: number; ground: number; fra
         {hallTorches(W, H).map(([x, y], i) => <Glow key={i} id={`tg${i}`} x={x} y={y} r={170 * u * (1 + 0.05 * Math.sin(frame / 3 + i))} color="#ff9a3c" strength={0.45} />)}
       </>
     );
-    case "home": return <Home {...p} />;
+    case "home": return <Home {...p} table={ownTable} />;
     case "cave": return <Cave {...p} />;
     case "pit": return <PitFloor {...p} />;
     case "backend": return <BackEnd {...p} door={ownDoor} />;
     case "ward": return <Ward {...p} />;
+    case "closet": return <Closet {...p} />;
+    case "office": return <Office {...p} />;
     default: return (
       <>
         <defs>
@@ -104,6 +114,16 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
     const top = c.who === "nibs" ? 400 : c.who === "thrum" ? 700 : c.who === "dustrat" ? 170 : a.hipH + 190 + 18 + 136 * (lookFor(c.who).headScale ?? 1);
     return { c, i, a, s, x: a.x - dx - (headFirst ? a.facing * 150 * s : 0), y, headTop: y - top * s, chest: y - (c.who === "nibs" ? 180 : c.who === "thrum" ? 190 : c.who === "dustrat" ? 70 : a.hipH + 80) * s };
   });
+  // Held by the collar: the one who is grabbed hangs from the fist of the one with "grip", over the pit.
+  const gripper = chars.find((k) => k.a.action === "grip");
+  const held = gripper && chars.find((k) => k.a.action === "grabbed");
+  if (gripper && held) {
+    const g = gripper;
+    held.x = g.x + g.a.facing * (214 * g.s + 30 * held.s);
+    held.y = g.y - 436 * g.s + (held.a.hipH + 178) * held.s + Math.sin(frame / 9) * 5 * S;
+    held.headTop = held.y - (held.a.hipH + 344) * held.s;
+    if (pit) pit.x = held.x + pit.w * 0.24 * g.a.facing;
+  }
   const byWho = (who: string | undefined) => chars.find((k) => k.c.who === who);
   const focus = byWho(shot.focus) ?? chars.find((k) => k.c.who !== shot.over) ?? chars[0];
 
@@ -138,27 +158,35 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
   const draw = ({ c, i, a, s, x, y, headTop, chest }: (typeof chars)[number]) => {
     if (a.hidden) return null;
     const talking = speaking === c.who;
-    const inPit = pit && ["fall", "climb", "rise"].includes(a.action);
+    const inPit = pit && ["fall", "climb", "rise", "lurk"].includes(a.action);
     const shadowR = (c.who === "thrum" ? 300 : c.who === "nibs" ? 170 : 105) * s;
     let body: React.ReactNode;
     if (c.who === "nibs") {
       const gs = s * 2;
       const lit = (shot.effects ?? []).some((e) => e.who === "nibs" && e.color !== undefined && frame >= Number(e.at ?? 0) * FPS);
-      body = <Goat x={x} floor={y - (a.walking ? Math.abs(Math.sin(frame / 3)) * 8 * s : 0)} scale={gs} facing={a.facing} walking={a.walking} phase={x / (260 * gs)} chew={a.action === "eat" ? 0 : 0.3 * (Math.sin(frame / 5) + 1)} mouthOpen={a.mouthOpen || (talking ? 1 : 0)} brow={a.mood === "angry" ? 1 : a.mood === "worried" ? -0.6 : undefined} eyeGlow={lit ? 1 : 0} />;
-    } else if (c.who === "thrum") body = <Thrum x={x} floor={y} scale={s} facing={a.facing} frame={frame} jaw={a.mouthOpen || (talking ? 0.6 : 0.15)} swipe={a.action === "swing" ? Math.max(0, Math.sin(frame / 7)) : a.action === "raise" ? 0.7 : 0} id={`th${i}`} />;
+      body = <Goat x={x} floor={y - (a.walking ? Math.abs(Math.sin(frame / 3)) * 8 * s : 0)} scale={gs} facing={a.facing} walking={a.walking} phase={x / (260 * gs)} chew={a.action === "eat" ? 0 : 0.3 * (Math.sin(frame / 5) + 1)} mouthOpen={a.mouthOpen || (talking ? 1 : 0)} brow={a.mood === "angry" ? 1 : a.mood === "worried" ? -0.6 : undefined} eyeGlow={lit ? 1 : 0} asleep={a.action === "sleep"} badge={c.tag} mouthful={a.hold ? <g transform={a.hold === "name_badge" ? `translate(26,0) scale(${0.55 * a.facing},0.55)` : a.hold === "talon" ? "translate(-10,-26) rotate(66) scale(0.36)" : "scale(0.36)"}><PropArt kind={a.hold} frame={frame} /></g> : undefined} />;
+      if (a.action === "sleep" || a.action === "grabbed") {
+        const cy = y - 120 * gs;
+        body = <g>
+          <g transform={a.action === "sleep" ? undefined : `rotate(180 ${x} ${cy})`}>{body}</g>
+          {a.action === "sleep" ? [0, 1, 2].map((k) => { const t = ((frame + k * 22) % 66) / 66; return <text key={k} x={x + (90 + t * 90) * s} y={y - (210 + t * 190) * s} fontFamily={FONT.caption} fontWeight={900} fontSize={(44 + t * 44) * s} fill="#fff" stroke={C.ink} strokeWidth={8 * s} paintOrder="stroke" opacity={1 - t}>Z</text>; }) : null}
+        </g>;
+      }
+    } else if (c.who === "thrum") body = <Thrum sunk={a.action === "lurk"} x={x} floor={y} scale={s} facing={a.facing} frame={frame} jaw={a.mouthOpen || (talking ? 0.6 : 0.15)} swipe={a.action === "swing" ? Math.max(0, Math.sin(frame / 7)) : a.action === "raise" ? 0.7 : 0} id={`th${i}`} />;
     else if (c.who === "dustrat") body = <Dustrat x={x} floor={y} scale={s} facing={a.facing} frame={frame + i * 9} walking={a.walking} />;
     else {
       const face = FACE[a.mood];
       const mouth = talking ? (random(`m${c.who}${Math.floor(frame / 4)}`) > 0.45 ? "open" : face.mouth) : face.mouth;
-      const look: Look = { ...lookFor(c.who), ...face, mouth };
+      const look: Look = { ...lookFor(c.who), ...face, mouth, torn: c.sleeve === false };
       const p = talking ? { ...a.pose, headTilt: (a.pose.headTilt ?? 0) + 0.04 * Math.sin(frame / 3) } : a.pose;
-      const held = (k?: PropName) => (k ? <g transform={`scale(${a.facing},1) rotate(${HOLD_ANGLE[k] ?? 0})`}><PropArt kind={k} frame={frame} /></g> : undefined);
+      const held = (k?: PropName) => (k ? <g transform={`scale(${a.facing},1) rotate(${HOLD_ANGLE[k] ?? 0})${k === "glove" ? " translate(0,40) scale(0.42)" : ""}`}><PropArt kind={k} frame={frame} /></g> : undefined);
       const losesBelt = c.belt === false || (!!c.belt && !a.belt);
       body = (
         <Stick
           x={x} floor={y} hip={[x, y - a.hipH * s]} rot={a.rot} scale={s} look={look} facing={a.facing} pose={p}
-          holdF={held(a.hold)} holdB={held(a.hold2)} belt={a.belt ? <PropArt kind="belt" /> : c.who === "milo" ? <g transform={`translate(${-40 * a.facing},6)`}><PropArt kind="keys" frame={frame} /></g> : undefined}
-          pantsDown={losesBelt} eyesClosed={a.dizzy > 0 ? true : eyesClosed(i)}
+          holdF={held(a.hold)} holdB={held(a.hold2)} belt={a.belt ? <PropArt kind="belt" /> : c.who === "milo" && a.hold !== "keys" && a.action !== "limp" ? <g transform={`translate(${-40 * a.facing},6)`}><PropArt kind="keys" frame={frame} /></g> : undefined}
+          noodle={a.action === "limp" ? frame : undefined}
+          pantsDown={losesBelt} eyesClosed={a.dizzy > 0 || a.action === "flinch" ? true : eyesClosed(i)}
         />
       );
     }
@@ -167,7 +195,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
     const hy = lying ? y - 210 * s : headTop - 10 * s;
     return (
       <g key={`${c.who}${i}`}>
-        {a.lift >= 0 && !inPit ? <ellipse cx={x} cy={floor + 4 * S} rx={shadowR * (lying ? 2.6 : 1) * Math.max(0.3, 1 - a.lift / (700 * s))} ry={15 * s} fill="#000" opacity={0.34} /> : null}
+        {a.lift >= 0 && !inPit && a.action !== "tumble" ? <ellipse cx={x} cy={floor + 4 * S} rx={shadowR * (lying ? 2.6 : 1) * Math.max(0.3, 1 - a.lift / (700 * s))} ry={15 * s} fill="#000" opacity={0.34} /> : null}
         <g clipPath={inPit ? "url(#pitClip)" : undefined}>{body}</g>
         {a.action === "hit" && a.impact >= 0 && a.impact < 8 ? <path d={star(150 * s * (0.6 + a.impact / 10))} transform={`translate(${x + a.facing * 90 * s},${chest - 60 * s}) rotate(${frame * 9})`} fill="#fff3b0" stroke="#ff8a3c" strokeWidth={14 * s} strokeLinejoin="round" /> : null}
         {a.action !== "hit" ? <Puffs x={x} y={floor} t={a.impact} s={s} /> : null}
@@ -177,7 +205,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
               return <path key={k} d={star(24 * s)} transform={`translate(${hx + Math.cos(an) * 105 * s},${hy + Math.sin(an) * 30 * s})`} fill="#ffe27a" stroke={C.ink} strokeWidth={5 * s} strokeLinejoin="round" />;
             })
           : null}
-        {c.tag && !lying && !["fall", "land", "slip", "climb"].includes(a.action) ? (
+        {c.tag && c.who !== "nibs" && !lying && !["fall", "tumble", "land", "slip", "climb"].includes(a.action) ? (
           <g transform={`translate(${Math.min(W - 130 * u, Math.max(130 * u, x))},${Math.max(60 * u, headTop - 62 * u)})`}>
             <rect x={-(c.tag.length * 11.5 + 24) * u} y={-27 * u} width={(c.tag.length * 23 + 48) * u} height={54 * u} rx={10 * u} fill="#17131f" stroke={THEME.gold.main} strokeWidth={4 * u} />
             <text y={12 * u} textAnchor="middle" fontFamily={FONT.caption} fontWeight={900} fontSize={33 * u} fill={THEME.gold.main}>{c.tag}</text>
@@ -192,24 +220,66 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
   const fgLeft = focus ? focus.x > W * 0.5 : true;
   const fgS = ((st.tall ? 0.62 : 1.3) * H) / PERSON;
 
+  const placed = (front: boolean) => (shot.props ?? []).map((p, i) => {
+          if (!!p.front !== front) return null;
+          const at = Number(p.at ?? 0) * FPS;
+          if (frame < at || placedEaten(i) || (p.until !== undefined && frame >= Number(p.until) * FPS)) return null;
+          const pop = p.at === undefined ? 1 : interpolate(frame - at, [0, 4, 7], [0.2, 1.15, 1], { extrapolateRight: "clamp" });
+          return <PlacedProp key={`p${i}`} kind={p.kind} x={(p.to === undefined ? p.x : p.x + (p.to - p.x) * progress) * W - dx} floor={floor + (p.kind === "puddle" ? 24 : 6) * S} lift={(p.y ?? 0) * PERSON * S} scale={S * (p.scale ?? 1) * pop} state={p.state} frame={frame} />;
+  });
+
   return (
     <AbsoluteFill style={{ transform: `translate(${sx}px,${sy}px) scale(${1 + (push - 1) * progress + shake / W * 2.4})`, transformOrigin: `${ox}% ${oy}%` }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: "absolute", inset: 0, filter: blur ? `blur(${blur}px)` : undefined }}>
         <rect width={W} height={H} fill="#14111c" />
         <g transform={`translate(${tx},${ty}) scale(${z})`}>
-          <SetArt set={shot.set} W={W} H={H} ground={st.setGround} frame={frame} camX={camX / z} ownDoor={!features.some((f) => f.type === "staff_door")} />
+          <SetArt set={shot.set} W={W} H={H} ground={st.setGround} frame={frame} camX={camX / z} ownTable={!(shot.props ?? []).some((p) => p.kind === "table") && framing !== "close"} ownDoor={!features.some((f) => ["staff_door", "bite_door", "sign_door", "break_room", "time_rack", "mop_shadow"].includes(f.type))} />
         </g>
       </svg>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: "absolute", inset: 0 }}>
         <StickDefs />
         {features.map((f, i) => {
-          const x = (f.x ?? 0.5) * W;
+          const x = f.type === "pit" ? pit!.x : (f.x ?? 0.5) * W;
           const at = Number(f.at ?? 0);
           if (f.type === "red_seal") return <RedSeal key={i} x={x} y={H * (st.tall ? 0.24 : 0.27)} r={(st.tall ? 170 : 190) * u} t={frame / FPS - at} />;
-          if (f.type === "staff_door") return <StaffDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} open={f.at === undefined ? 0 : interpolate(frame / FPS - at, [0, 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
+          if (f.type === "staff_door") return <StaffDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} bitten={f.off !== undefined && frame >= Number(f.off) * FPS} open={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
+          if (f.type === "shaft") return <Shaft key={i} x={x} W={W} H={H} u={u} frame={frame} />;
+          if (f.type === "bite_door") return <BiteDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} t={frame - Math.round(at * FPS)} />;
+          if (f.type === "gate") return <Gate key={i} x={x} floor={floor - 6 * S} s={S} t={f.at === undefined ? -1 : f.at === 0 ? 9 : frame / FPS - at} />;
+          if (f.type === "lights_out") return <LightsOut key={i} W={W} H={H} t={f.at === 0 ? 99 : frame / FPS - at} />;
+          if (f.type === "grime") return <Grime key={i} x={x} floor={floor} s={S} frame={frame} wiped={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
+          const ramp = (cue: typeof f.at, sec: number) => (cue === undefined ? 0 : cue === 0 ? 1 : interpolate(frame / FPS - Number(cue), [0, sec], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+          const base = { x, floor: floor - 14 * S, s: S, frame };
+          switch (f.type) {
+            case "job_light": return <JobLight key={i} {...base} broken={f.at === undefined ? -1 : frame - at * FPS} />;
+            case "gunk_wall": return <GunkWall key={i} W={W} {...base} />;
+            case "memories": return <Memories key={i} W={W} H={H} u={u} frame={frame} />;
+            case "sign_door": return <SignDoor key={i} {...base} text={f.text} rattle={f.at !== undefined && frame >= at * FPS && frame < at * FPS + 14 ? 1 : 0} />;
+            case "break_room": return <SignDoor key={i} {...base} text="BREAK ROOM" peek />;
+            case "closet_door": return <SignDoor key={i} {...base} wood broom={f.width !== undefined} rattle={f.at !== undefined && frame >= at * FPS ? 0.5 : 0} off={ramp(f.off, 0.35)} />;
+            case "time_rack": return <TimeRack key={i} {...base} lit={f.at !== undefined && frame >= at * FPS} />;
+            case "mop_shadow": return f.at !== undefined && frame < at * FPS ? null : <MopShadow key={i} {...base} near={f.to ? progress * f.to : 0} />;
+            case "claw_shadow": return <ClawShadow key={i} x={x} W={W} H={H} floor={floor} frame={frame} up={f.at === undefined ? 1 : ramp(f.at, 0.8)} back={ramp(f.off, 1.1)} />;
+            case "goat_shadow": return <GoatShadow key={i} x={x} W={W} H={H} floor={floor - 10 * S} frame={frame} up={f.at === undefined ? 1 : ramp(f.at, 0.8)} />;
+            case "footprints": {
+              const x1 = (f.to ?? 0.8) * W;
+              const n = Math.max(3, Math.round(Math.abs(x1 - x) / (150 * S)));
+              return <Footprints key={i} x0={x} x1={x1} y={floor + 14 * S} s={S} shown={(frame - at * FPS) / 8 + 1} count={n} />;
+            }
+            case "pay_window": return <PayWindow key={i} {...base} shut={ramp(f.at, 0.2)} />;
+            case "painted_door": return <PaintedDoor key={i} {...base} wiped={ramp(f.at, 0.4)} />;
+            case "crowd": return null; // drawn in front of everyone, below
+          }
           return <Pit key={i} x={x} w={pit!.w} top={pitTop} H={H} s={S} frame={frame} />;
         })}
         {pit ? <defs><clipPath id="pitClip"><rect x={-W} y={-H} width={W * 3} height={H + pitTop} /><rect x={pit.x - pit.w / 2 + 14 * S} y={pitTop - 2} width={pit.w - 28 * S} height={H} /></clipPath></defs> : null}
+        {(shot.placards ?? []).map((d, i) => {
+          const at = Number(d.at ?? 0) * FPS;
+          if (frame < at) return null;
+          const pop = d.at === undefined ? 1 : interpolate(frame - at, [0, 4, 7], [0.3, 1.1, 1], { extrapolateRight: "clamp" });
+          const half = (PLACARD_SIZE[d.style][0] / 2) * u * (d.scale ?? 1) + 24 * u; // keep it inside the frame, tall video too
+          return <g key={`pl${i}`} transform={`translate(${Math.min(W - half, Math.max(half, (d.x ?? 0.5) * W))},${(d.y ?? 0.42) * H})`}><Placard d={d} u={u} pop={pop} stampT={d.stamp ? frame - Number(d.stamp_at ?? 0) * FPS : -1} /></g>;
+        })}
         {(shot.effects ?? []).map((e, i) => {
           const p = byWho(e.who);
           if (!p) return null;
@@ -220,13 +290,21 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           if (e.type === "rays") return <LightRays key={`e${i}`} x={p.x} y={p.chest} len={rad * 1.1 * k} color={e.color ?? "#ffe08a"} t={frame / 30} opacity={k} count={11} />;
           return null;
         })}
-        {(shot.props ?? []).map((p, i) => {
-          const at = Number(p.at ?? 0) * FPS;
-          if (frame < at || placedEaten(i)) return null;
-          const pop = p.at === undefined ? 1 : interpolate(frame - at, [0, 4, 7], [0.2, 1.15, 1], { extrapolateRight: "clamp" });
-          return <PlacedProp key={`p${i}`} kind={p.kind} x={p.x * W - dx} floor={floor + (p.kind === "puddle" ? 24 : 6) * S} lift={(p.y ?? 0) * PERSON * S} scale={S * (p.scale ?? 1) * pop} state={p.state} frame={frame} />;
+        {placed(false)}
+        {(gripper ? [...chars.filter((k) => k !== gripper), gripper] : chars).map(draw)}
+        {placed(true)}
+        {(shot.effects ?? []).map((e, i) => {
+          const from = byWho(e.who), to = byWho(e.to);
+          const k = (frame - Number(e.at ?? 0) * FPS) / 16;
+          if (e.type !== "trail" || !from || !to || k < 0) return null;
+          // sparks of light running in an arc from one to the other
+          return <g key={`tr${i}`}>{Array.from({ length: 16 }, (_, j) => {
+            const q = Math.min(1, k) * (j / 15);
+            const fade = Math.max(0, Math.min(1, 2.4 - k)) * (0.35 + 0.65 * (j / 15));
+            const px = from.x + (to.x - from.x) * q, py = from.chest + (to.chest - from.chest) * q - Math.sin(Math.PI * q) * 260 * S + Math.sin(frame / 3 + j) * 6 * S;
+            return <g key={j} opacity={fade}><circle cx={px} cy={py} r={(16 + 22 * (j / 15)) * S} fill={e.color ?? "#5fe3d0"} opacity={0.55} /><circle cx={px} cy={py} r={(7 + 12 * (j / 15)) * S} fill="#eafffb" /></g>;
+          })}</g>;
         })}
-        {chars.map(draw)}
         {(shot.effects ?? []).map((e, i) => {
           const p = byWho(e.who);
           const t = frame - Number(e.at ?? 0) * FPS;
@@ -244,8 +322,10 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
         {eats.map((e, i) => {
           const g = chars[e.eater];
           const [x0, y0] = heldPos(e);
-          return <EatenProp key={`eat${i}`} id={`eat${i}`} kind={e.kind} t={frame - e.at} x0={x0} y0={y0} mx={g.x + g.a.facing * 118 * g.s * 2} my={g.y - 108 * g.s * 2} facing={g.a.facing} scale={S * (e.kind === "pipe" ? 1 : 1.05)} />;
+          return <EatenProp key={`eat${i}`} id={`eat${i}`} kind={e.kind} t={frame - e.at} x0={x0} y0={y0} mx={g.x + g.a.facing * 118 * g.s * 2} my={g.y - 108 * g.s * 2} facing={g.a.facing} scale={S * (e.from?.type === "placed" ? shot.props?.[e.from.index].scale ?? 1 : 1.05)} />;
         })}
+        {features.some((f) => f.type === "crowd") ? <Crowd W={W} H={H} y={H * (st.tall ? 0.58 : 0.72)} s={u * 0.8} frame={frame} /> : null}
+        {(shot.bangs ?? []).map((b, i) => <Bang key={`b${i}`} text={b.text} x={(b.x ?? 0.5) * W} y={(b.y ?? 0.2) * H} u={u} t={frame - Math.round(Number(b.at ?? 0) * FPS)} />)}
         {fg ? (
           <g style={{ filter: "brightness(0.8)" }}>
             <Stick x={W * (fgLeft ? (st.tall ? 0.1 : 0.15) : st.tall ? 0.9 : 0.85)} floor={H * (st.tall ? 0.52 : 0.6) + HEAD_AT * fgS * PERSON} scale={fgS} look={lookFor(fg)} facing={fgLeft ? 1 : -1} back pose={{ ...STAND, lean: 0.03, headTilt: 0.03 * Math.sin(frame / 22) }} />
@@ -267,7 +347,7 @@ export const Episode: React.FC<EpisodeProps> = ({ script }) => {
       const start = s.start + l.start;
       const next = s.lines[i + 1];
       const end = next ? s.start + next.start : Math.min(s.start + s.frames, start + l.frames + 12);
-      caps.push({ start, end, words: l.words, yellow: (l.highlight ?? []).map((w) => w.toUpperCase()) });
+      if (!s.outro) caps.push({ start, end, words: l.words, yellow: (l.highlight ?? []).map((w) => w.toUpperCase()), color: VOICE_COLOR(l.speaker) });
       spans.push([start, start + l.frames]);
     });
   }
@@ -285,11 +365,14 @@ export const Episode: React.FC<EpisodeProps> = ({ script }) => {
           ))}
         </Sequence>
       ))}
+      {script.take?.pieces.map((p, i) => <Sequence key={`t${i}`} from={p.start} durationInFrames={p.frames} layout="none"><Audio src={staticFile(script.take!.audio)} trimBefore={p.from} /></Sequence>)}
       {script.music === "drone" ? <Audio src={staticFile("audio/music/drone.wav")} loop volume={(f) => 0.35 * duck(f)} /> : null}
       <Vignette strength={0.3} />
       {/* soft shade behind the captions, so they read on any background */}
       <AbsoluteFill style={{ background: `linear-gradient(180deg, transparent ${(st.capTop / H) * 100 - 9}%, rgba(8,6,14,${st.tall ? 0.45 : 0.6}) ${(st.capTop / H) * 100 + 3}%, rgba(8,6,14,${st.tall ? 0.35 : 0.78}) 100%)` }} />
       {shots.map((s, i) => (s.hud?.length ? <Sequence key={`h${i}`} from={s.start} durationInFrames={s.frames}>{s.hud.map((h, j) => <Hud key={j} cue={h} />)}</Sequence> : null))}
+      {shots.map((s, i) => (s.outro ? <Sequence key={`o${i}`} from={s.start + Math.round((s.outro_at ?? 0) * FPS)} durationInFrames={Math.max(1, s.frames - Math.round((s.outro_at ?? 0) * FPS))}><Outro title={s.outro} tall={st.tall} buttonsTop={st.capTop} /></Sequence> : null))}
+      {shots.map((s, i) => (s.stamp || s.message ? <Sequence key={`c${i}`} from={s.start} durationInFrames={s.frames}>{s.stamp ? <Stamp text={s.stamp} tall={st.tall} /> : null}{s.message ? <PhoneMessage from={s.message.from} text={s.message.text} at={Number(s.message.at ?? 0) * FPS} tall={st.tall} /> : null}</Sequence> : null))}
       <Captions lines={caps} size={st.tall ? 1.55 : 1.7} box={{ top: st.capTop, height: st.capHeight, side: st.capSide }} maxChars={st.tall ? 22 : 26} />
       <Grain />
     </AbsoluteFill>

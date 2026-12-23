@@ -3,7 +3,7 @@ import { Glow } from "../kit/Atmos";
 import { C } from "../kit/style";
 
 /** PLACEHOLDER set: small family home at night. Warm planks, window, table, hanging lamp. */
-export const Home: React.FC<{ width: number; height: number; ground: number; frame: number }> = ({ width: W, height: H, ground, frame }) => {
+export const Home: React.FC<{ width: number; height: number; ground: number; frame: number; table?: boolean }> = ({ width: W, height: H, ground, frame, table = true }) => {
   const u = Math.min(W, H) / 1080;
   const ink = C.ink;
   const sw = 4 * u;
@@ -29,11 +29,12 @@ export const Home: React.FC<{ width: number; height: number; ground: number; fra
       {[0, 1, 2].map((i) => (
         <rect key={i} x={W * 0.7 + (30 + i * 80) * u} y={ground - 440 * u} width={44 * u} height={60 * u} rx={8 * u} fill={["#b9795a", "#7f9a8a", "#c9b27a"][i]} stroke={ink} strokeWidth={sw} />
       ))}
-      {/* table */}
-      <rect x={W * 0.38} y={ground - 150 * u} width={W * 0.24} height={22 * u} fill="#8a6447" stroke={ink} strokeWidth={sw} />
-      <rect x={W * 0.4} y={ground - 128 * u} width={18 * u} height={128 * u} fill="#6e4e38" stroke={ink} strokeWidth={sw} />
-      <rect x={W * 0.6 - 18 * u} y={ground - 128 * u} width={18 * u} height={128 * u} fill="#6e4e38" stroke={ink} strokeWidth={sw} />
-      <ellipse cx={W * 0.5} cy={ground - 160 * u} rx={40 * u} ry={12 * u} fill="#d8cdb4" stroke={ink} strokeWidth={sw} />
+      {table ? <>
+        <rect x={W * 0.38} y={ground - 150 * u} width={W * 0.24} height={22 * u} fill="#8a6447" stroke={ink} strokeWidth={sw} />
+        <rect x={W * 0.4} y={ground - 128 * u} width={18 * u} height={128 * u} fill="#6e4e38" stroke={ink} strokeWidth={sw} />
+        <rect x={W * 0.6 - 18 * u} y={ground - 128 * u} width={18 * u} height={128 * u} fill="#6e4e38" stroke={ink} strokeWidth={sw} />
+        <ellipse cx={W * 0.5} cy={ground - 160 * u} rx={40 * u} ry={12 * u} fill="#d8cdb4" stroke={ink} strokeWidth={sw} />
+      </> : null}
       {/* hanging lamp */}
       <line x1={lampX} y1={0} x2={lampX} y2={ground - 560 * u} stroke={ink} strokeWidth={sw} />
       <path d={`M${lampX - 50 * u},${ground - 520 * u} L${lampX + 50 * u},${ground - 520 * u} L${lampX + 28 * u},${ground - 562 * u} L${lampX - 28 * u},${ground - 562 * u}Z`} fill="#c9a24a" stroke={ink} strokeWidth={sw} />

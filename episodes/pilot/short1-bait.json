@@ -1,0 +1,1483 @@
+{
+ "id": "short1-bait",
+ "title": "They Threw the Janitor to the Monster",
+ "music": "drone",
+ "voices": {
+  "narrator": "aiden",
+  "milo": "aiden",
+  "kane": "aiden",
+  "fighter": "aiden",
+  "villager2": "aiden"
+ },
+ "tones": {
+  "narrator": "A young man telling a true story to a friend. Natural, dry humour, clear and close to the microphone. Medium fast.",
+  "milo": "A nervous teenage boy talking out loud in the scene. Slightly higher and quicker than the storyteller.",
+  "kane": "A powerful older captain. Deep, slow, smooth and cold. Never raises his voice.",
+  "fighter": "A big, loud, proud warrior. Rough and booming.",
+  "villager2": "A frightened young student. Higher, breathless, pleading."
+ },
+ "shots": [
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12,
+    "shake": 14,
+    "shakeAt": 0
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared",
+     "action": "tumble",
+     "scale": 1.25
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0
+    },
+    {
+     "name": "sub-hit",
+     "at": 0.1
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "They threw me in the monster pit because I'm the janitor.",
+     "highlight": [
+      "MONSTER",
+      "PIT",
+      "JANITOR"
+     ],
+     "tone": "Breathless, falling, scared."
+    }
+   ],
+   "features": [
+    {
+     "type": "shaft",
+     "x": 0.66
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.42,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "swing",
+     "hold": "mop"
+    }
+   ],
+   "props": [
+    {
+     "kind": "puddle",
+     "x": 0.62
+    },
+    {
+     "kind": "bucket",
+     "x": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "I clean dungeons.",
+     "highlight": [
+      "DUNGEONS"
+     ],
+     "tone": "Relaxed, telling a friend.",
+     "pause": 0.6
+    }
+   ],
+   "stamp": "Ten minutes earlier",
+   "seconds": 2.2
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "fighter",
+     "x": 0.26,
+     "facing": 1,
+     "mood": "smug",
+     "action": "raise",
+     "hold": "sword"
+    },
+    {
+     "who": "milo",
+     "x": 0.8,
+     "facing": -1,
+     "mood": "neutral",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "mop",
+       "action": "swing"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "puddle",
+     "x": 0.62
+    },
+    {
+     "kind": "dead_rat",
+     "x": 0.52,
+     "scale": 1.1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "kill",
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Fighters go in and kill the monsters,",
+     "highlight": [
+      "KILL",
+      "MONSTERS"
+     ],
+     "tone": "Relaxed."
+    },
+    {
+     "speaker": "narrator",
+     "text": "and then I mop up what's left.",
+     "highlight": [
+      "MOP"
+     ],
+     "tone": "Dry."
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "villager4",
+     "x": 0.8,
+     "facing": -1,
+     "mood": "worried",
+     "scale": 0.72
+    },
+    {
+     "who": "villager2",
+     "x": 0.62,
+     "facing": -1,
+     "mood": "happy",
+     "scale": 0.84,
+     "then": [
+      {
+       "at": "students",
+       "action": "wave"
+      }
+     ]
+    },
+    {
+     "who": "kane",
+     "x": 0.27,
+     "facing": 1,
+     "mood": "smug",
+     "tag": "CAPTAIN KANE",
+     "action": "walk",
+     "from": -0.15,
+     "to": 0.27,
+     "then": [
+      {
+       "at": "captain",
+       "action": "talk",
+       "facing": 1
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0,
+     "volume": 0.4
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "So that day this guy, Captain Kane, he's got his students down there.",
+     "highlight": [
+      "CAPTAIN",
+      "KANE",
+      "STUDENTS"
+     ],
+     "tone": "Relaxed.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "wide",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.86,
+     "facing": 1,
+     "mood": "smug"
+    },
+    {
+     "who": "villager4",
+     "x": 0.68,
+     "facing": 1,
+     "mood": "happy",
+     "scale": 0.75
+    },
+    {
+     "who": "villager2",
+     "x": 0.54,
+     "facing": 1,
+     "mood": "happy",
+     "scale": 0.88
+    },
+    {
+     "who": "milo",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "neutral",
+     "hold": "mop",
+     "action": "swing",
+     "scale": 1.15
+    }
+   ],
+   "features": [
+    {
+     "type": "gate",
+     "x": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "puddle",
+     "x": 0.32
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And I'm mopping behind them.",
+     "highlight": [
+      "MOPPING"
+     ],
+     "tone": "Dry."
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 20,
+    "shakeAt": "slams"
+   },
+   "characters": [
+    {
+     "who": "villager2",
+     "x": 0.24,
+     "facing": 1,
+     "mood": "neutral",
+     "scale": 0.85,
+     "then": [
+      {
+       "at": "slams",
+       "mood": "scared",
+       "action": "panic"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.8,
+     "facing": -1,
+     "mood": "neutral",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "slams",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": "shut"
+    },
+    {
+     "type": "gate",
+     "x": 0.5,
+     "at": "slams"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "seal-boom",
+     "at": "slams",
+     "volume": 0.8
+    },
+    {
+     "name": "sub-hit",
+     "at": "shut",
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Then the gate slams shut.",
+     "highlight": [
+      "GATE",
+      "SHUT"
+     ],
+     "tone": "Quieter.",
+     "pause": 0.4
+    }
+   ],
+   "seconds": 2
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "thrum",
+     "x": 0.6,
+     "facing": -1,
+     "mood": "neutral",
+     "action": "idle",
+     "scale": 0.6,
+     "then": [
+      {
+       "at": 0,
+       "action": "lurk"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.14,
+     "facing": 1,
+     "mood": "scared",
+     "hold": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.6,
+     "width": 0.95
+    }
+   ],
+   "sfx": [
+    {
+     "name": "train-rumble",
+     "at": "breathing",
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And I can hear something breathing down in the pit.",
+     "highlight": [
+      "BREATHING",
+      "PIT"
+     ],
+     "tone": "Quieter, uneasy."
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.4,
+     "facing": 1,
+     "mood": "neutral",
+     "action": "talk",
+     "hold": "watch",
+     "then": [
+      {
+       "at": "the",
+       "mood": "smug"
+      }
+     ]
+    },
+    {
+     "who": "villager2",
+     "x": 0.8,
+     "facing": -1,
+     "mood": "worried",
+     "scale": 0.85,
+     "then": [
+      {
+       "at": "somebody",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tick",
+     "at": "watch",
+     "volume": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And Kane checks his watch and goes,",
+     "highlight": [
+      "WATCH"
+     ],
+     "tone": "Low.",
+     "pause": 0.5
+    },
+    {
+     "speaker": "kane",
+     "text": "The gate won't open till the monster gets somebody.",
+     "highlight": [
+      "SOMEBODY"
+     ],
+     "tone": "Calm, like reading a train schedule.",
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "villager2",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "scared"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "villager2",
+     "text": "Can't you just kill it?",
+     "highlight": [
+      "KILL"
+     ],
+     "tone": "Panicking student.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.14
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "smug"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "I could. But it's still gonna grab one of you first.",
+     "highlight": [
+      "ONE",
+      "FIRST"
+     ],
+     "tone": "Calm and reasonable.",
+     "pause": 0.4
+    },
+    {
+     "speaker": "kane",
+     "text": "So who's it gonna be?",
+     "highlight": [
+      "WHO'S"
+     ],
+     "tone": "Pleasant."
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [
+    {
+     "who": "villager2",
+     "x": 0.16,
+     "facing": -1,
+     "mood": "worried",
+     "scale": 0.85
+    },
+    {
+     "who": "villager4",
+     "x": 0.4,
+     "facing": -1,
+     "mood": "worried",
+     "scale": 0.85
+    },
+    {
+     "who": "milo",
+     "x": 0.74,
+     "facing": -1,
+     "mood": "scared",
+     "hold": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Nobody says anything. And I'm standing there thinking, please don't look at me.",
+     "highlight": [
+      "NOBODY",
+      "ME"
+     ],
+     "tone": "Whispering.",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "happy"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "janitor",
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "The janitor.",
+     "highlight": [
+      "JANITOR"
+     ],
+     "tone": "Pleasant, like he found his keys.",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "villager4",
+     "x": 0.18,
+     "facing": 1,
+     "mood": "surprised",
+     "scale": 0.85
+    },
+    {
+     "who": "villager2",
+     "x": 0.44,
+     "facing": 1,
+     "mood": "worried",
+     "scale": 0.85,
+     "then": [
+      {
+       "at": "person",
+       "action": "point"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.78,
+     "facing": -1,
+     "mood": "scared",
+     "hold": "mop",
+     "tag": "JANITOR"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "villager2",
+     "text": "He's a person, though.",
+     "highlight": [
+      "PERSON"
+     ],
+     "tone": "Unsure student.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "smug"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "He's staff. It's legal. I checked.",
+     "highlight": [
+      "STAFF",
+      "LEGAL"
+     ],
+     "tone": "Helpful.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "smug"
+    },
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "scared",
+     "hold": "mop"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.76,
+     "width": 0.85
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Sir, I can't. I gotta make my little brother dinner.",
+     "highlight": [
+      "BROTHER",
+      "DINNER"
+     ],
+     "tone": "Scared, polite.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "happy"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "What's your name?",
+     "highlight": [
+      "NAME"
+     ],
+     "tone": "Kind.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "close",
+   "camera": {
+    "push": 1.06
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "worried"
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "milo",
+     "text": "Milo.",
+     "highlight": [
+      "MILO"
+     ],
+     "tone": "Small voice.",
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 16,
+    "shakeAt": "milo"
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.34,
+     "facing": 1,
+     "mood": "smug",
+     "then": [
+      {
+       "at": "milo",
+       "action": "push"
+      }
+     ]
+    },
+    {
+     "who": "milo",
+     "x": 0.56,
+     "facing": -1,
+     "mood": "worried",
+     "hold": "mop",
+     "then": [
+      {
+       "at": "milo",
+       "action": "fall",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "lights_out",
+     "at": 0
+    },
+    {
+     "type": "pit",
+     "x": 0.76,
+     "width": 0.85
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "milo",
+     "volume": 0.8
+    },
+    {
+     "name": "whoosh",
+     "at": "milo",
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "kane",
+     "text": "We really appreciate you, Milo.",
+     "highlight": [
+      "APPRECIATE"
+     ],
+     "tone": "Warm and polite, like a work email. Then he pushes.",
+     "pause": 0.6
+    }
+   ],
+   "seconds": 3
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 16,
+    "shakeAt": 0.45
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.52,
+     "facing": -1,
+     "mood": "scared",
+     "action": "land",
+     "then": [
+      {
+       "at": "i'm",
+       "action": "sit",
+       "mood": "surprised"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "boot",
+     "x": 0.2
+    },
+    {
+     "kind": "boot",
+     "x": 0.72
+    },
+    {
+     "kind": "boot",
+     "x": 0.84
+    }
+   ],
+   "sfx": [
+    {
+     "name": "debris",
+     "at": 0.45,
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Okay. I'm not dead.",
+     "highlight": [
+      "DEAD"
+     ],
+     "tone": "Out of breath.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "wide",
+   "camera": {
+    "push": 1.14
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "surprised",
+     "then": [
+      {
+       "at": "just",
+       "facing": 1,
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "boot",
+     "x": 0.14,
+     "scale": 1.5
+    },
+    {
+     "kind": "boot",
+     "x": 0.27,
+     "scale": 1.5
+    },
+    {
+     "kind": "boot",
+     "x": 0.36,
+     "scale": 1.5
+    },
+    {
+     "kind": "boot",
+     "x": 0.66,
+     "scale": 1.5
+    },
+    {
+     "kind": "boot",
+     "x": 0.76,
+     "scale": 1.5
+    },
+    {
+     "kind": "boot",
+     "x": 0.88,
+     "scale": 1.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "There's boots down here. Just boots.",
+     "highlight": [
+      "BOOTS"
+     ],
+     "tone": "Slow, noticing it.",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.76,
+     "facing": -1,
+     "mood": "surprised"
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.32
+    }
+   ],
+   "sfx": [
+    {
+     "name": "light-buzz",
+     "at": 0,
+     "volume": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Hold on. Why is there a door?",
+     "highlight": [
+      "DOOR"
+     ],
+     "tone": "Stops himself. Baffled.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.28
+   },
+   "characters": [],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "staff",
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "It says Staff Only.",
+     "highlight": [
+      "STAFF",
+      "ONLY"
+     ],
+     "tone": "Quiet and confused.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.08,
+    "shake": 22,
+    "shakeAt": "huge"
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.32,
+     "facing": 1,
+     "mood": "surprised",
+     "then": [
+      {
+       "at": "huge",
+       "mood": "scared",
+       "action": "panic"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "claw",
+     "x": 0.88,
+     "y": 0.5,
+     "scale": 1.7,
+     "at": "huge"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "train-rumble",
+     "at": 0,
+     "volume": 0.6
+    },
+    {
+     "name": "debris",
+     "at": "huge",
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And then this huge claw comes down at me.",
+     "highlight": [
+      "HUGE",
+      "CLAW"
+     ],
+     "tone": "Fast and frightened.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 26,
+    "shakeAt": "bit"
+   },
+   "characters": [],
+   "sfx": [
+    {
+     "name": "hatch",
+     "at": 0.1
+    },
+    {
+     "name": "crank",
+     "at": "bit"
+    },
+    {
+     "name": "debris",
+     "at": "bit",
+     "volume": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And the door bit it. Took the whole claw off.",
+     "highlight": [
+      "DOOR",
+      "BIT",
+      "CLAW"
+     ],
+     "tone": "Shocked. He can't believe he is saying it.",
+     "pause": 0.7
+    }
+   ],
+   "features": [
+    {
+     "type": "bite_door",
+     "x": 0.26,
+     "at": "bit"
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.12
+   },
+   "characters": [],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.5,
+     "at": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "footsteps",
+     "at": 0.2,
+     "volume": 0.5
+    }
+   ],
+   "lines": [],
+   "seconds": 1.2
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.64,
+     "facing": -1,
+     "hold": "talon"
+    },
+    {
+     "who": "milo",
+     "x": 0.17,
+     "facing": 1,
+     "mood": "surprised"
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.74,
+     "at": 0
+    }
+   ],
+   "seconds": 2.4,
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "goat"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "It was a goat.",
+     "highlight": [
+      "GOAT"
+     ],
+     "tone": "A long breath, then completely baffled and flat.",
+     "pause": 0.3
+    },
+    {
+     "speaker": "narrator",
+     "text": "Chewing on the claw.",
+     "highlight": [
+      "CLAW"
+     ],
+     "tone": "Flat, like he is reading a receipt.",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.25
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.45,
+     "facing": -1,
+     "scale": 1.35,
+     "then": [
+      {
+       "at": "wearing",
+       "hold": "none"
+      }
+     ],
+     "hold": "talon",
+     "tag": "STAFF"
+    }
+   ],
+   "seconds": 2,
+   "sfx": [
+    {
+     "name": "ending-swell",
+     "at": "staff",
+     "volume": 0.7
+    },
+    {
+     "name": "sub-hit",
+     "at": "badge"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "And he's wearing a staff badge.",
+     "highlight": [
+      "STAFF",
+      "BADGE"
+     ],
+     "tone": "Slow. He is reading it off the goat and it makes no sense.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.2
+   },
+   "characters": [
+    {
+     "who": "nibs",
+     "x": 0.38,
+     "facing": 1,
+     "mood": "neutral",
+     "scale": 1.05,
+     "hold": "name_badge",
+     "tag": "STAFF"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sub-hit",
+     "at": "my",
+     "volume": 0.9
+    },
+    {
+     "name": "ending-swell",
+     "at": 0,
+     "volume": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "He's got another one. With my name on it.",
+     "highlight": [
+      "MY",
+      "NAME"
+     ],
+     "tone": "Slow. He wishes he hadn't read it.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "set": "pit",
+   "framing": "close",
+   "camera": {
+    "push": 1.1
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "worried",
+     "then": [
+      {
+       "at": "waiting",
+       "mood": "scared"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "phone-buzz",
+     "at": 0.1,
+     "volume": 0.7
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Oh no. My brother's still waiting on dinner.",
+     "highlight": [
+      "BROTHER'S",
+      "DINNER"
+     ],
+     "tone": "Tiny voice.",
+     "pause": 0.5
+    }
+   ],
+   "message": {
+    "from": "Little brother",
+    "text": "milo im hungry. where r u",
+    "at": 0.1
+   },
+   "seconds": 2.8
+  },
+  {
+   "set": "pit",
+   "framing": "medium",
+   "camera": {
+    "push": 1.0
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.18,
+     "facing": 1,
+     "mood": "scared",
+     "scale": 0.92
+    },
+    {
+     "who": "nibs",
+     "x": 0.7,
+     "facing": -1,
+     "mood": "neutral",
+     "hold": "name_badge",
+     "tag": "STAFF"
+    }
+   ],
+   "outro": "Full story in bio",
+   "outro_at": 2,
+   "seconds": 4.6,
+   "sfx": [
+    {
+     "name": "heartbeat",
+     "at": 0,
+     "volume": 0.6
+    }
+   ],
+   "lines": []
+  }
+ ]
+}

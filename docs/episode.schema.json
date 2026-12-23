@@ -30,7 +30,14 @@
       "additionalProperties": {
         "type": "string"
       },
-      "description": "Speaker to TTS voice id, e.g. {\"narrator\":\"af_heart\",\"milo\":\"am_adam\"}"
+      "description": "Speaker to TTS voice id, e.g. {\"narrator\":\"aiden\",\"milo\":\"aiden\"}. Give everyone the same voice for one storyteller who acts every part"
+    },
+    "tones": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Speaker to how that character always sounds, in plain words, e.g. {\"kane\":\"Low, slow and cold.\"}. Needs a voice model that takes directions (Qwen3-TTS CustomVoice 1.7B); others ignore it"
     },
     "midpoint_shot": {
       "type": "integer",
@@ -56,9 +63,11 @@
               "cave",
               "backend",
               "ward",
-              "pit"
+              "pit",
+              "closet",
+              "office"
             ],
-            "description": "village = golden hour village, hall = dark torch hall, plain = soft backdrop for close dialogue, home = family home at night, cave = dungeon cave with glowing crystals, backend = hidden service corridor with pipes and a STAFF ONLY door, ward = Sleeper ward with beds and heart monitors, pit = bottom of the boss pit"
+            "description": "village = golden hour village, hall = dark torch hall, plain = soft backdrop for close dialogue, home = family home at night, cave = dungeon cave with glowing crystals, backend = hidden service corridor with pipes and a STAFF ONLY door, ward = Sleeper ward with beds and heart monitors, pit = bottom of the boss pit, closet = the janitor's mop closet, office = city pay office"
           },
           "framing": {
             "enum": [
@@ -161,14 +170,24 @@
                     "slip",
                     "faint",
                     "fall",
+                    "tumble",
+                    "panic",
                     "land",
                     "climb",
                     "eat",
                     "roar",
-                    "rise"
+                    "rise",
+                    "lurk",
+                    "limp",
+                    "grip",
+                    "hidden",
+                    "jump",
+                    "sleep",
+                    "grabbed",
+                    "flinch"
                   ],
                   "default": "idle",
-                  "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar and rise (out of the pit) = thrum."
+                  "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. tumble = falling through the air the whole shot, use with the shaft feature. panic = both hands on his head. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar, rise (out of the pit) and lurk (only the head shows over the edge of the pit) = thrum. limp = both arms hang useless. jump = hops to `to`. flinch = eyes squeezed shut. sleep (on his back, snoring) and grabbed (held up by the claw, upside down) = nibs only."
                 },
                 "to": {
                   "type": "number",
@@ -190,7 +209,33 @@
                     "core",
                     "pipe",
                     "puddle",
-                    "lantern"
+                    "lantern",
+                    "claw",
+                    "talon",
+                    "badge",
+                    "name_badge",
+                    "watch",
+                    "boot",
+                    "dead_rat",
+                    "table",
+                    "plate_full",
+                    "plate_half",
+                    "plate_empty",
+                    "plate_covered",
+                    "coffee",
+                    "coins",
+                    "book",
+                    "cap",
+                    "pen",
+                    "dragon",
+                    "mic",
+                    "portrait",
+                    "glove",
+                    "sandwich",
+                    "claw_cut",
+                    "wheel_bucket",
+                    "slime",
+                    "chair"
                   ],
                   "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
                 },
@@ -210,9 +255,11 @@
                     "worried",
                     "surprised",
                     "smug",
-                    "scared"
+                    "scared",
+                    "lying"
                   ],
-                  "default": "neutral"
+                  "default": "neutral",
+                  "description": "lying = eyebrows shoot way up"
                 },
                 "hold": {
                   "enum": [
@@ -229,6 +276,32 @@
                     "pipe",
                     "puddle",
                     "lantern",
+                    "claw",
+                    "talon",
+                    "badge",
+                    "name_badge",
+                    "watch",
+                    "boot",
+                    "dead_rat",
+                    "table",
+                    "plate_full",
+                    "plate_half",
+                    "plate_empty",
+                    "plate_covered",
+                    "coffee",
+                    "coins",
+                    "book",
+                    "cap",
+                    "pen",
+                    "dragon",
+                    "mic",
+                    "portrait",
+                    "glove",
+                    "sandwich",
+                    "claw_cut",
+                    "wheel_bucket",
+                    "slime",
+                    "chair",
                     "none"
                   ],
                   "description": "In the front hand"
@@ -248,6 +321,32 @@
                     "pipe",
                     "puddle",
                     "lantern",
+                    "claw",
+                    "talon",
+                    "badge",
+                    "name_badge",
+                    "watch",
+                    "boot",
+                    "dead_rat",
+                    "table",
+                    "plate_full",
+                    "plate_half",
+                    "plate_empty",
+                    "plate_covered",
+                    "coffee",
+                    "coins",
+                    "book",
+                    "cap",
+                    "pen",
+                    "dragon",
+                    "mic",
+                    "portrait",
+                    "glove",
+                    "sandwich",
+                    "claw_cut",
+                    "wheel_bucket",
+                    "slime",
+                    "chair",
                     "none"
                   ],
                   "description": "In the other hand"
@@ -265,7 +364,7 @@
                 "tag": {
                   "type": "string",
                   "maxLength": 14,
-                  "description": "Small name plate over the head, e.g. F RANK"
+                  "description": "Small name plate over the head, e.g. F RANK. On nibs it is a card on his collar (5 letters or fewer)"
                 },
                 "then": {
                   "type": "array",
@@ -302,14 +401,24 @@
                           "slip",
                           "faint",
                           "fall",
+                          "tumble",
+                          "panic",
                           "land",
                           "climb",
                           "eat",
                           "roar",
-                          "rise"
+                          "rise",
+                          "lurk",
+                          "limp",
+                          "grip",
+                          "hidden",
+                          "jump",
+                          "sleep",
+                          "grabbed",
+                          "flinch"
                         ],
                         "default": "idle",
-                        "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar and rise (out of the pit) = thrum."
+                        "description": "walk and run go to `to`. push = shove. swing = sweep or strike with what is held. hit = gets knocked back. slip = feet fly out, lands on back. faint = already lying down. fall = drops into the pit feature. tumble = falling through the air the whole shot, use with the shaft feature. panic = both hands on his head. land = falls in from above. climb = comes up out of the pit, to `to`. eat = nibs only, needs target. roar, rise (out of the pit) and lurk (only the head shows over the edge of the pit) = thrum. limp = both arms hang useless. jump = hops to `to`. flinch = eyes squeezed shut. sleep (on his back, snoring) and grabbed (held up by the claw, upside down) = nibs only."
                       },
                       "to": {
                         "type": "number",
@@ -331,7 +440,33 @@
                           "core",
                           "pipe",
                           "puddle",
-                          "lantern"
+                          "lantern",
+                          "claw",
+                          "talon",
+                          "badge",
+                          "name_badge",
+                          "watch",
+                          "boot",
+                          "dead_rat",
+                          "table",
+                          "plate_full",
+                          "plate_half",
+                          "plate_empty",
+                          "plate_covered",
+                          "coffee",
+                          "coins",
+                          "book",
+                          "cap",
+                          "pen",
+                          "dragon",
+                          "mic",
+                          "portrait",
+                          "glove",
+                          "sandwich",
+                          "claw_cut",
+                          "wheel_bucket",
+                          "slime",
+                          "chair"
                         ],
                         "description": "eat: the prop to eat. Someone in the shot must hold or wear it, or it must be in props. It then vanishes from them."
                       },
@@ -351,9 +486,11 @@
                           "worried",
                           "surprised",
                           "smug",
-                          "scared"
+                          "scared",
+                          "lying"
                         ],
-                        "default": "neutral"
+                        "default": "neutral",
+                        "description": "lying = eyebrows shoot way up"
                       },
                       "hold": {
                         "enum": [
@@ -370,6 +507,32 @@
                           "pipe",
                           "puddle",
                           "lantern",
+                          "claw",
+                          "talon",
+                          "badge",
+                          "name_badge",
+                          "watch",
+                          "boot",
+                          "dead_rat",
+                          "table",
+                          "plate_full",
+                          "plate_half",
+                          "plate_empty",
+                          "plate_covered",
+                          "coffee",
+                          "coins",
+                          "book",
+                          "cap",
+                          "pen",
+                          "dragon",
+                          "mic",
+                          "portrait",
+                          "glove",
+                          "sandwich",
+                          "claw_cut",
+                          "wheel_bucket",
+                          "slime",
+                          "chair",
                           "none"
                         ],
                         "description": "In the front hand"
@@ -389,12 +552,42 @@
                           "pipe",
                           "puddle",
                           "lantern",
+                          "claw",
+                          "talon",
+                          "badge",
+                          "name_badge",
+                          "watch",
+                          "boot",
+                          "dead_rat",
+                          "table",
+                          "plate_full",
+                          "plate_half",
+                          "plate_empty",
+                          "plate_covered",
+                          "coffee",
+                          "coins",
+                          "book",
+                          "cap",
+                          "pen",
+                          "dragon",
+                          "mic",
+                          "portrait",
+                          "glove",
+                          "sandwich",
+                          "claw_cut",
+                          "wheel_bucket",
+                          "slime",
+                          "chair",
                           "none"
                         ],
                         "description": "In the other hand"
                       }
                     }
                   }
+                },
+                "sleeve": {
+                  "type": "boolean",
+                  "description": "false = front sleeve bitten off and slime on him (Milo after the pit)"
                 }
               }
             }
@@ -424,13 +617,39 @@
                     "core",
                     "pipe",
                     "puddle",
-                    "lantern"
+                    "lantern",
+                    "claw",
+                    "talon",
+                    "badge",
+                    "name_badge",
+                    "watch",
+                    "boot",
+                    "dead_rat",
+                    "table",
+                    "plate_full",
+                    "plate_half",
+                    "plate_empty",
+                    "plate_covered",
+                    "coffee",
+                    "coins",
+                    "book",
+                    "cap",
+                    "pen",
+                    "dragon",
+                    "mic",
+                    "portrait",
+                    "glove",
+                    "sandwich",
+                    "claw_cut",
+                    "wheel_bucket",
+                    "slime",
+                    "chair"
                   ]
                 },
                 "x": {
                   "type": "number",
                   "minimum": 0,
-                  "maximum": 1
+                  "maximum": 1.3
                 },
                 "at": {
                   "type": [
@@ -459,6 +678,22 @@
                     "broken"
                   ],
                   "default": "whole"
+                },
+                "front": {
+                  "type": "boolean",
+                  "description": "Drawn in front of the characters"
+                },
+                "to": {
+                  "type": "number",
+                  "description": "Slides to this x (0..1) over the shot"
+                },
+                "until": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "minimum": 0,
+                  "description": "When it disappears. Seconds into the shot, or one word from this shot's lines"
                 }
               }
             }
@@ -477,7 +712,26 @@
                   "enum": [
                     "pit",
                     "staff_door",
-                    "red_seal"
+                    "red_seal",
+                    "grime",
+                    "shaft",
+                    "bite_door",
+                    "lights_out",
+                    "gate",
+                    "job_light",
+                    "gunk_wall",
+                    "memories",
+                    "sign_door",
+                    "break_room",
+                    "time_rack",
+                    "mop_shadow",
+                    "claw_shadow",
+                    "goat_shadow",
+                    "footprints",
+                    "pay_window",
+                    "painted_door",
+                    "closet_door",
+                    "crowd"
                   ]
                 },
                 "x": {
@@ -492,7 +746,7 @@
                     "string"
                   ],
                   "minimum": 0,
-                  "description": "staff_door: when it opens (leave out = stays shut). red_seal: when it slams on. Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice."
+                  "description": "staff_door: when it opens (leave out = stays shut). red_seal: when it slams on. grime: when it is wiped open. bite_door: when the bite lands. lights_out: when the lamps start going out (0 = already dark). gate: when it drops. Seconds into the shot, or one word from this shot's lines (\"sword\" = when that word is spoken). Prefer the word: it stays in time with the voice. job_light: flickers. sign_door and closet_door: handle rattles. time_rack: the blank card lights up. pay_window: shutter drops. painted_door: a stripe is wiped off. footprints, mop_shadow, claw_shadow: appear."
                 },
                 "width": {
                   "type": "number",
@@ -500,6 +754,25 @@
                   "maximum": 3,
                   "default": 0.8,
                   "description": "pit only, 1 = one person height"
+                },
+                "to": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "footprints: where they end. mop_shadow: 1 = comes closer during the shot"
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 24,
+                  "description": "sign_door: the sign, | starts a new line"
+                },
+                "off": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "minimum": 0,
+                  "description": "closet_door: when it flies off. staff_door: when the lock is bitten out. claw_shadow: when it backs away. Seconds into the shot, or one word from this shot's lines"
                 }
               }
             }
@@ -635,6 +908,49 @@
               }
             }
           },
+          "stamp": {
+            "type": "string",
+            "maxLength": 28,
+            "description": "Big words at the top for the first two seconds of the shot, e.g. \"Ten minutes earlier\""
+          },
+          "message": {
+            "type": "object",
+            "required": [
+              "from",
+              "text"
+            ],
+            "additionalProperties": false,
+            "description": "A phone text that slides in at the top",
+            "properties": {
+              "from": {
+                "type": "string",
+                "maxLength": 24
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "at": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "minimum": 0,
+                "description": "When it arrives. Seconds into the shot, or one word from this shot's lines"
+              }
+            }
+          },
+          "outro_at": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5,
+            "description": "Seconds of quiet picture before the outro text appears. Add them to seconds"
+          },
+          "outro": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Closing shot of every video: this text big on screen with LIKE and SUBSCRIBE buttons, e.g. \"Full story in bio\". Captions are hidden in this shot"
+          },
           "effects": {
             "type": "array",
             "items": {
@@ -649,11 +965,16 @@
                   "enum": [
                     "glow",
                     "rays",
-                    "heartbeat"
+                    "heartbeat",
+                    "trail"
                   ]
                 },
                 "who": {
                   "type": "string"
+                },
+                "to": {
+                  "type": "string",
+                  "description": "trail: who the light runs to"
                 },
                 "at": {
                   "type": [
@@ -746,9 +1067,151 @@
                 "audio": {
                   "type": "string",
                   "description": "Optional existing voice file under public/, e.g. audio/voice/ep001-03.wav"
+                },
+                "tone": {
+                  "type": "string",
+                  "description": "How this one line is said, added to the speaker's entry in tones, e.g. \"Whispered, scared.\""
+                },
+                "take": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Change the number to get a different reading of this line. The same number gives the same reading"
+                },
+                "pause": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3,
+                  "description": "With --take: at least this many seconds of silence before this line, for a reveal or a change of thought"
                 }
               }
             }
+          },
+          "placards": {
+            "type": "array",
+            "description": "Things with writing on them, drawn behind the people",
+            "items": {
+              "type": "object",
+              "required": [
+                "style"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "style": {
+                  "enum": [
+                    "notice",
+                    "timecard",
+                    "paper",
+                    "board",
+                    "calendar",
+                    "sign"
+                  ]
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Middle of it in the frame, 0 = top"
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0.2,
+                  "maximum": 3
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "lines": {
+                  "type": "array",
+                  "maxItems": 5,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 30
+                  }
+                },
+                "struck": {
+                  "type": "string",
+                  "description": "The line that is crossed out, word for word"
+                },
+                "ring": {
+                  "enum": [
+                    "MON",
+                    "TUE",
+                    "WED",
+                    "THU",
+                    "FRI"
+                  ],
+                  "description": "calendar: day with a red ring"
+                },
+                "stamp": {
+                  "type": "string",
+                  "maxLength": 14,
+                  "description": "Ink stamp over it"
+                },
+                "at": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "minimum": 0,
+                  "description": "When it appears. Seconds into the shot, or one word from this shot's lines"
+                },
+                "stamp_at": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "minimum": 0,
+                  "description": "When the stamp lands. Seconds into the shot, or one word from this shot's lines"
+                }
+              }
+            }
+          },
+          "bangs": {
+            "type": "array",
+            "maxItems": 4,
+            "description": "Comic sound words like KNOCK KNOCK, so it works with the sound off",
+            "items": {
+              "type": "object",
+              "required": [
+                "text"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "maxLength": 16
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "at": {
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "minimum": 0,
+                  "description": "When it pops up. Seconds into the shot, or one word from this shot's lines"
+                }
+              }
+            }
+          },
+          "hold": {
+            "type": "number",
+            "minimum": 0,
+            "description": "With --take: extra seconds of picture after the last word, for a look or a joke to land"
           }
         }
       }

@@ -55,6 +55,8 @@ export interface Look {
   goatee?: string;
   moustache?: string;
   shorts?: string; // boxer shorts colour, seen when pantsDown
+  browLift?: number; // 1 = brows shot way up over the hairline or cap (caught lying)
+  torn?: boolean; // after the pit: front sleeve bitten off, slime on him
   brows?: number; // -1 angry, 0 neutral, 1 worried. Leave undefined for no brows.
 }
 
@@ -159,12 +161,13 @@ interface StickProps {
   hideLegs?: boolean;
   rot?: number; // degrees, turns the whole body around the hip (falls, slips). Use with hip.
   back?: boolean; // seen from behind (over the shoulder shots): no face
+  noodle?: number; // frame number: both arms hang to the floor like wet noodles
   belt?: React.ReactNode; // drawn at the waist (local px, belt centre at 0,0)
   pantsDown?: boolean;
 }
 
 export const Stick: React.FC<StickProps> = ({
-  x, floor, hip: hipWorld, scale = 1, facing = 1, pose = STAND, reach = {}, holdF, holdB, look, eyesClosed, lookAt = 0.5, lampAngle = 0.12, hideLegs, rot = 0, back, belt, pantsDown,
+  x, floor, hip: hipWorld, scale = 1, facing = 1, pose = STAND, reach = {}, holdF, holdB, look, eyesClosed, lookAt = 0.5, lampAngle = 0.12, hideLegs, rot = 0, back, belt, pantsDown, noodle,
 }) => {
   const f = facing;
   // Hip at origin; compute feet, then lift so the lowest foot touches the floor (unless hip is pinned).
@@ -208,6 +211,20 @@ export const Stick: React.FC<StickProps> = ({
     );
   };
 
+  /** Arm that quit: a long wobbly noodle that dangles to the shins. */
+  const noodleArm = (side: 1 | -1, key: string) => {
+    const end = 128;
+    const w = (k: number) => Math.sin((noodle ?? 0) / 6 + k) * 13;
+    const px = shoulder[0] + side * 34;
+    const path = `M${shoulder[0]},${shoulder[1]} C${px + side * 64},${shoulder[1] + 40} ${px + side * 12 + w(0)},${shoulder[1] + 90} ${px + side * 56 + w(1)},${shoulder[1] + 160} S${px + side * 30 + w(2)},${end - 50} ${px + side * 70 + w(3)},${end}`;
+    return (
+      <g key={key} fill="none" strokeLinecap="round">
+        <path d={path} stroke={C.ink} strokeWidth={lw * 0.8 + INK * 2} /><path d={path} stroke={armColor} strokeWidth={lw * 0.8} />
+        <ellipse cx={px + side * 72 + w(3)} cy={end + 16} rx={lw * 0.8} ry={lw * 1.15} fill={look.gloves ?? look.skin ?? C.skin} stroke={C.ink} strokeWidth={INK * 0.9} />
+      </g>
+    );
+  };
+
   const leg = (pts: P[], key: string) => {
     const w = look.legW ?? lw;
     const foot = pts[2];
@@ -238,8 +255,8 @@ export const Stick: React.FC<StickProps> = ({
         />
       ) : null}
       {holdB ? <g transform={`translate(${aB[2][0]},${aB[2][1]})`}>{holdB}</g> : null}
-      {limb(aB, armColor, "aB")}
-      {look.gloves ? <Glove p={aB[2]} color={look.gloves} w={lw} /> : null}
+      {noodle !== undefined ? noodleArm(-f as 1 | -1, "aB") : limb(aB, armColor, "aB")}
+      {look.gloves && noodle === undefined ? <Glove p={aB[2]} color={look.gloves} w={lw} /> : null}
       {hideLegs ? null : leg(lB, "lB")}
       {look.outfit ? null : limb([hip, [(hip[0] + neck[0]) / 2, (hip[1] + neck[1]) / 2], neck], look.body, "torso")}
       {hideLegs ? null : leg(lF, "lF")}
@@ -288,7 +305,8 @@ export const Stick: React.FC<StickProps> = ({
         <path d={`M${head[0] - r * 1.02},${head[1] + r * 0.05} A${r * 1.03},${r * 1.03} 0 0 1 ${head[0] + r * 1.02},${head[1] - r * 0.05} Q${head[0] + r * 0.55 * f},${head[1] - r * 0.55} ${head[0] - r * 0.2 * f},${head[1] - r * 0.45} Q${head[0] - r * 0.8 * f},${head[1] - r * 0.35} ${head[0] - r * 1.02},${head[1] + r * 0.05}Z`} fill={look.shortHair} stroke={C.ink} strokeWidth={INK * 0.8} strokeLinejoin="round" />
       ) : null}
       {look.workCap ? (
-        <g>
+        // brows shooting up (caught lying) push the cap up with them
+        <g transform={look.browLift ? `translate(0,${-r * 0.42 * look.browLift}) rotate(${-7 * f},${head[0]},${head[1] - r})` : undefined}>
           <path d={`M${head[0] - r * 1.06},${head[1] - r * 0.28} Q${head[0] - r * 1.1},${head[1] - r * 1.22} ${head[0]},${head[1] - r * 1.24} Q${head[0] + r * 1.1},${head[1] - r * 1.22} ${head[0] + r * 1.06},${head[1] - r * 0.28} Q${head[0]},${head[1] - r * 0.52} ${head[0] - r * 1.06},${head[1] - r * 0.28}Z`} fill={look.workCap} stroke={C.ink} strokeWidth={INK} strokeLinejoin="round" />
           {back ? null : (
             <g>
@@ -341,7 +359,13 @@ export const Stick: React.FC<StickProps> = ({
       {look.brows != null
         ? [-1, 1].map((s) => {
             const bx = head[0] + eyeDX + s * r * 0.24;
-            const by = head[1] - r * 0.24;
+            const lift = look.browLift ?? 0;
+            // Lifted brows sit high on the forehead with a skin coloured edge, so the lie is easy to see over dark hair.
+            const by = head[1] - r * (0.24 + 0.3 * lift);
+            const d = `M${bx - r * 0.14},${by + r * 0.05} Q${bx},${by - r * 0.13} ${bx + r * 0.14},${by + r * 0.05}`;
+            if (lift > 0) return (
+              <g key={`b${s}`} fill="none" strokeLinecap="round">{s < 0 ? <ellipse cx={head[0] + eyeDX} cy={by} rx={r * 0.56} ry={r * 0.24} fill={look.skin ?? C.skin} /> : null}<path d={d} stroke={C.ink} strokeWidth={r * 0.1} /></g>
+            );
             const k = -look.brows! * r * 0.07; // angry (-1): inner ends down; worried (1): inner ends up
             const w = r * 0.11;
             return <line key={`b${s}`} x1={bx - s * w} y1={by + k} x2={bx + s * w} y2={by - k} stroke={C.ink} strokeWidth={Math.max(3, r * 0.06)} strokeLinecap="round" />;
@@ -357,8 +381,14 @@ export const Stick: React.FC<StickProps> = ({
         </g>
       ) : null}
       {holdF ? <g transform={`translate(${aF[2][0]},${aF[2][1]})`}>{holdF}</g> : null}
-      {limb(aF, armColor, "aF", look.band)}
-      {look.gloves ? <Glove p={aF[2]} color={look.gloves} w={lw} /> : null}
+      {look.torn ? (
+        <g fill="#8fce5a" stroke={C.ink} strokeWidth={4} strokeLinejoin="round">
+          <path d={`M${shoulder[0] - 34},${shoulder[1] + 2} q34,-20 66,0 q4,34 -8,34 q-10,0 -10,-16 q-4,40 -16,40 q-12,0 -10,-40 q-8,22 -16,20 q-10,-2 -6,-38Z`} />
+          <circle cx={shoulder[0] + 16 * f} cy={shoulder[1] + 86} r={9} />
+        </g>
+      ) : null}
+      {noodle !== undefined ? noodleArm(f, "aF") : limb(aF, look.torn ? look.skin ?? C.skin : armColor, "aF", look.band)}
+      {look.gloves && noodle === undefined ? <Glove p={aF[2]} color={look.gloves} w={lw} /> : null}
     </g>
   );
 };

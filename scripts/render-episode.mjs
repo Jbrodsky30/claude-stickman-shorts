@@ -6,13 +6,18 @@
  *
  *   --format   wide = 1920x1080 (YouTube), tall = 1080x1920 (TikTok, Reels, Shorts), both (default)
  *   --out-dir  where the MP4s go (default out/<id>)
+ *   --take <wav>  use ONE recording of the whole script; shots follow its pauses. Best pacing. See scripts/take.mjs.
+ *              --take-words <json> gives word times ([{text,start,end}] in seconds) when Whisper is not installed.
  *   --voices   make each line's voice with a text to speech server first (see scripts/voiceover.mjs:
  *              TTS_URL, TTS_MODEL, TTS_API_KEY). Voice per speaker comes from the script's "voices" map,
  *              else the VOICE env var. If speech fails, that line is timed silently and a warning is returned.
  *
+ *   --voice-only  leave out the script's music and sound effects, for when they are mixed separately
+ *   --timing   work out the timing only: writes <id>.timed.json to --out-dir (every shot and word), renders nothing
  *   --check    only validate the script, render nothing (fast, no browser needed)
  *
- * Env: BROWSER_EXECUTABLE (optional path to Chrome), CONCURRENCY (default 4).
+ * Env: BROWSER_EXECUTABLE (optional path to Chrome), CONCURRENCY (default 4),
+ *      SCALE (for example 0.5 for a quick half size draft).
  * Progress goes to stderr. The LAST line on stdout is JSON:
  *   {"ok":true,"id":"ep001","files":["out/ep001/ep001-wide.mp4",...],"durationSec":42.1,
  *    "shotTimes":[0,3.2,...],"splitAt":20.4,"loudness":{"ep001-wide.mp4":-17.0},"warnings":[]}
@@ -21,9 +26,10 @@
  *   {"ok":false,"error":"..."}   (exit code 1)
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { hearWords, quietFinder, readWav, timeTake } from "./take.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const log = (...a) => console.error("[render-episode]", ...a);
@@ -44,6 +50,11 @@ const has = (flag) => {
 const format = opt("--format", "both");
 let outDir = opt("--out-dir", null);
 const voices = has("--voices");
+const voiceOnly = has("--voice-only");
+const timingOnly = has("--timing");
+const takeFile = opt("--take", null);
+const takeWords = opt("--take-words", null);
+if (voices && takeFile) fail("use --voices (one clip per line) or --take (one recording for the whole video), not both");
 const scriptPath = args.find((a) => !a.startsWith("--"));
 if (!scriptPath) fail("usage: node scripts/render-episode.mjs <episode.json> [--format wide|tall|both] [--out-dir dir] [--voices]");
 if (!["wide", "tall", "both"].includes(format)) fail(`--format must be wide, tall or both (got ${format})`);
@@ -98,7 +109,11 @@ if (!errors.length) {
       if (typeof v === "string" && !said.has(bare(v))) errors.push(`${where} is the word "${v}", but nobody says it in this shot`);
     };
     cue(s.camera?.shakeAt, `${at}.camera.shakeAt`);
-    for (const list of ["props", "features", "hud", "effects", "sfx"]) (s[list] ?? []).forEach((e, j) => cue(e.at, `${at}.${list}[${j}].at`));
+    for (const list of ["props", "features", "placards", "bangs", "hud", "effects", "sfx"]) (s[list] ?? []).forEach((e, j) => cue(e.at, `${at}.${list}[${j}].at`));
+    (s.features ?? []).forEach((f, j) => cue(f.off, `${at}.features[${j}].off`));
+    (s.props ?? []).forEach((p, j) => cue(p.until, `${at}.props[${j}].until`));
+    (s.placards ?? []).forEach((p, j) => cue(p.stamp_at, `${at}.placards[${j}].stamp_at`));
+    cue(s.message?.at, `${at}.message.at`);
     const pit = (s.features ?? []).some((f) => f.type === "pit");
     chars.forEach((c, j) => {
       [c, ...(c.then ?? [])].forEach((b, k) => {
@@ -110,7 +125,7 @@ if (!errors.length) {
           if (!b.target) errors.push(`${where}: eat needs a target`);
           else if (!chars.some((o) => o !== c && has(o)) && !(s.props ?? []).some((p) => p.kind === b.target)) errors.push(`${where}: nobody holds "${b.target}" and it is not in props, so Nibs has nothing to eat`);
         }
-        if (["fall", "climb", "rise"].includes(b.action) && !pit) warnings.push(`${where}: "${b.action}" looks right only with a pit in features`);
+        if (["fall", "climb", "rise", "lurk"].includes(b.action) && !pit) warnings.push(`${where}: "${b.action}" looks right only with a pit in features`);
       });
     });
     if (s.framing === "over" && !s.over) errors.push(`${at}: framing over needs "over" (whose shoulder)`);
@@ -143,6 +158,8 @@ const evenWords = (text, sec) => {
   });
 };
 
+if (!ep.shots.at(-1).outro) warnings.push('the last shot has no "outro" (Full story in bio, like and subscribe)');
+
 // ---- Voices + audio facts
 const timingEstimated = [];
 ep.shots.forEach((s, i) => {
@@ -152,14 +169,27 @@ ep.shots.forEach((s, i) => {
       const voice = ep.voices?.[l.speaker ?? "narrator"] ?? ep.voices?.narrator ?? process.env.VOICE;
       if (!voice) warnings.push(`no voice for speaker "${l.speaker ?? "narrator"}" (set "voices" in the script or VOICE); line timed silently`);
       else {
-        const r = spawnSync("node", [path.join(root, "scripts/voiceover.mjs"), name, l.text, "--voice", voice, "--trim", "--loud", "-16"], { cwd: root, encoding: "utf8" });
+        const who = l.speaker ?? "narrator";
+        const tone = [ep.tones?.[who], l.tone].filter(Boolean).join(" ");
+        const extra = [...(tone ? ["--tone", tone] : []), "--take", String(l.take ?? 1)];
+        // An unchanged line keeps its recording, so fixing one line never changes the others.
+        const wav = path.join(root, "public/audio/voice", `${name}.wav`);
+        const keyFile = `${wav}.key`;
+        const key = JSON.stringify([l.text, voice, tone, l.take ?? 1, process.env.TTS_MODEL ?? "", process.env.TTS_URL ?? ""]);
+        if (existsSync(wav) && existsSync(path.join(root, "public/captions", `${name}.json`)) && existsSync(keyFile) && readFileSync(keyFile, "utf8") === key) {
+          l.audio = `audio/voice/${name}.wav`;
+        } else {
+        rmSync(keyFile, { force: true });
+        const r = spawnSync("node", [path.join(root, "scripts/voiceover.mjs"), name, l.text, "--voice", voice, "--trim", "--loud", "-16", ...extra], { cwd: root, encoding: "utf8" });
         if (r.status === 0) {
           l.audio = `audio/voice/${name}.wav`;
+          writeFileSync(keyFile, key);
           const capLine = (r.stdout || "").split("\n").find((x) => x.startsWith("captions"));
           if (capLine) log(`${name}: ${capLine.replace(/^captions\s+\S+\s*/, "")}`);
           if (/estimated|speech regions/.test(capLine ?? "")) timingEstimated.push(name);
         }
         else warnings.push(`voice failed for ${name}: ${(r.stderr || r.stdout || "").trim().split("\n").pop()}`);
+        }
       }
     }
     if (l.audio) {
@@ -188,6 +218,28 @@ ep.shots.forEach((s, i) => {
 
 if (timingEstimated.length) warnings.push(`estimated caption timing (no Whisper) for ${timingEstimated.length} line(s)`);
 
+// ---- One continuous take: the recording decides the timing
+if (takeFile) {
+  const src = path.resolve(takeFile);
+  if (!existsSync(src)) fail(`no such file: ${takeFile}`);
+  const rel = `audio/voice/${ep.id}-take.wav`;
+  const wav = path.join(root, "public", rel);
+  mkdirSync(path.dirname(wav), { recursive: true });
+  const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-ar", "48000", "-ac", "1", wav], { encoding: "utf8" });
+  if (r.status !== 0) fail(`could not read the take: ${r.stderr.trim()}`);
+  let timed;
+  try {
+    const heard = takeWords ? JSON.parse(readFileSync(path.resolve(takeWords), "utf8")) : hearWords(wav, path.join(root, "out/.whisper"));
+    timed = timeTake(ep, heard, probeSeconds(wav) ?? 0, 30, quietFinder(readWav(wav)));
+  } catch (e) {
+    fail(`could not time the take: ${e.message}`);
+  }
+  if (timed.matched < 0.8) fail(`the take does not match the script: only ${Math.round(timed.matched * 100)}% of the words are the same`);
+  if (timed.matched < 1) log(`take: ${Math.round(timed.matched * 100)}% of the words matched, the rest are timed from their neighbours`);
+  warnings.push(...timed.warnings);
+  ep.take = { audio: rel, pieces: timed.pieces };
+}
+
 // ---- Shot timing (same rules as src/episode/layout.ts: keep the two in sync)
 const FPS = 30, LEAD = 0.3, GAP = 0.35, TAIL = 0.5, WPS = 2.6;
 const lineSec = (l) => l.durationSec ?? l.text.split(/\s+/).filter(Boolean).length / WPS + 0.2;
@@ -195,14 +247,28 @@ const shotTimes = [];
 {
   let t = 0;
   for (const s of ep.shots) {
+    if (ep.take) {
+      shotTimes.push(+(s.start / FPS).toFixed(3));
+      continue;
+    }
     let cur = Math.round(LEAD * FPS);
     const ls = s.lines ?? [];
-    for (const l of ls) cur += Math.max(1, Math.round(lineSec(l) * FPS)) + Math.round(GAP * FPS);
+    for (const [j, l] of ls.entries()) cur += (j ? Math.max(0, Math.round(((l.pause ?? 0) - GAP) * FPS)) : 0) + Math.max(1, Math.round(lineSec(l) * FPS)) + Math.round(GAP * FPS);
     const need = ls.length ? cur - Math.round(GAP * FPS) + Math.round(TAIL * FPS) : Math.round(2 * FPS);
     const frames = Math.max(need, Math.round((s.seconds ?? 0) * FPS));
     shotTimes.push(+(t / FPS).toFixed(3));
     t += frames;
   }
+}
+if (voiceOnly) {
+  ep.music = "none";
+  ep.shots.forEach((s) => delete s.sfx);
+}
+if (timingOnly) {
+  const file = path.join(outDir, `${ep.id}.timed.json`);
+  writeFileSync(file, JSON.stringify({ ...ep, shotTimes }, null, 1));
+  console.log(JSON.stringify({ ok: true, id: ep.id, files: [path.relative(process.cwd(), file)], shotTimes, warnings }));
+  process.exit(0);
 }
 const mid = ep.midpoint_shot;
 if (mid != null && !(Number.isInteger(mid) && mid > 0 && mid < ep.shots.length)) {
@@ -255,7 +321,7 @@ for (const f of formats) {
   const final = path.join(outDir, `${ep.id}-${f}.mp4`);
   log(`rendering ${f}…`);
   try {
-    execFileSync("npx", ["remotion", "render", "src/index.ts", "Episode", raw, `--props=${propsFile}`, `--concurrency=${process.env.CONCURRENCY ?? 4}`, ...browser], { cwd: root, stdio: ["ignore", process.stderr, process.stderr] });
+    execFileSync("npx", ["remotion", "render", "src/index.ts", "Episode", raw, `--props=${propsFile}`, `--concurrency=${process.env.CONCURRENCY ?? 4}`, ...(process.env.SCALE ? [`--scale=${process.env.SCALE}`] : []), ...browser], { cwd: root, stdio: ["ignore", process.stderr, process.stderr] });
   } catch (e) {
     fail(`render failed for ${f}: ${e.message}`);
   }
