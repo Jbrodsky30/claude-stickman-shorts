@@ -3149,7 +3149,7 @@
    "characters": [
     {
      "who": "student_small",
-     "x": 0.3,
+     "x": 0.36,
      "facing": 1,
      "mood": "scared",
      "then": [
@@ -3166,7 +3166,7 @@
     },
     {
      "who": "student_tall",
-     "x": 0.16,
+     "x": 0.23,
      "facing": 1,
      "mood": "scared",
      "then": [
@@ -3191,7 +3191,7 @@
     },
     {
      "who": "student_girl",
-     "x": 0.12,
+     "x": 0.08,
      "facing": -1,
      "mood": "sad",
      "then": [
@@ -3383,7 +3383,7 @@
   },
   {
    "set": "pit",
-   "framing": "wide",
+   "framing": "medium",
    "camera": {
     "push": 1.08,
     "shake": 16,
@@ -3414,13 +3414,13 @@
     {
      "kind": "claw",
      "x": 1.3,
-     "y": 0.62,
-     "scale": 2.7,
+     "y": 0.5,
+     "scale": 1.9,
      "at": 1.5,
      "go": 1.7,
      "took": 0.9,
-     "to": 0.86,
-     "to_y": 0.62,
+     "to": 0.88,
+     "to_y": 0.5,
      "front": true
     }
    ],
@@ -5242,14 +5242,14 @@
   },
   {
    "set": "backend",
-   "framing": "wide",
+   "framing": "medium",
    "camera": {
-    "push": 1.1
+    "push": 1.12
    },
    "characters": [
     {
      "who": "milo",
-     "x": 0.2,
+     "x": 0.3,
      "facing": 1,
      "mood": "scared",
      "action": "limp",
@@ -5257,7 +5257,7 @@
     },
     {
      "who": "nibs",
-     "x": 0.08,
+     "x": 0.1,
      "facing": 1,
      "mood": "neutral",
      "action": "sleep",
@@ -5272,7 +5272,7 @@
     },
     {
      "type": "sign_door",
-     "x": 0.5,
+     "x": 0.66,
      "text": "LOCKED"
     }
    ],
