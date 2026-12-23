@@ -187,7 +187,6 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
         <Stick
           x={x} floor={y} hip={[x, y - a.hipH * s]} rot={a.rot} scale={s} look={look} facing={a.facing} pose={p}
           holdF={held(a.hold)} holdB={held(a.hold2)} belt={a.belt ? <PropArt kind="belt" /> : c.who === "milo" && a.hold !== "keys" && a.action !== "limp" ? <g transform={`translate(${-40 * a.facing},6)`}><PropArt kind="keys" frame={frame} /></g> : undefined}
-          noodle={a.action === "limp" ? frame : undefined}
           pantsDown={losesBelt} eyesClosed={a.dizzy > 0 || a.action === "flinch" ? true : eyesClosed(i)}
         />
       );
@@ -240,7 +239,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: "absolute", inset: 0, filter: blur ? `blur(${blur}px)` : undefined }}>
         <rect width={W} height={H} fill="#14111c" />
         <g transform={`translate(${tx},${ty}) scale(${z})`}>
-          <SetArt set={shot.set} W={W} H={H} ground={st.setGround} frame={frame} camX={camX / z} ownTable={!(shot.props ?? []).some((p) => p.kind === "table") && framing !== "close"} ownDoor={!features.some((f) => ["staff_door", "bite_door", "sign_door", "break_room", "time_rack", "mop_shadow"].includes(f.type))} />
+          <SetArt set={shot.set} W={W} H={H} ground={st.setGround} frame={frame} camX={camX / z} ownTable={!(shot.props ?? []).some((p) => p.kind === "table") && framing !== "close"} ownDoor={!features.some((f) => ["staff_door", "bite_door", "sign_door", "break_room", "time_rack", "mop_shadow", "no_door"].includes(f.type))} />
         </g>
       </svg>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" style={{ position: "absolute", inset: 0 }}>
@@ -253,6 +252,7 @@ const ShotView: React.FC<{ shot: LaidShot; index: number }> = ({ shot, index }) 
           if (f.type === "shaft") return <Shaft key={i} x={x} W={W} H={H} u={u} frame={frame} />;
           if (f.type === "bite_door") return <BiteDoor key={i} x={x} floor={floor - 20 * S} s={S} frame={frame} t={frame - Math.round(at * FPS)} />;
           if (f.type === "gate") return <Gate key={i} x={x} floor={floor - 6 * S} s={S} t={f.at === undefined ? -1 : f.at === 0 ? 9 : frame / FPS - at} up={f.off === undefined ? 0 : interpolate(frame / FPS - Number(f.off), [0, 1.3], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
+          if (f.type === "no_door") return null;
           if (f.type === "lights_out") return <LightsOut key={i} W={W} H={H} t={f.at === 0 ? 99 : frame / FPS - at} />;
           if (f.type === "grime") return <Grime key={i} x={x} floor={floor} s={S} frame={frame} wiped={f.at === undefined ? 0 : f.at === 0 ? 1 : interpolate(frame / FPS - at, [0, 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />;
           const ramp = (cue: typeof f.at, sec: number) => (cue === undefined ? 0 : cue === 0 ? 1 : interpolate(frame / FPS - Number(cue), [0, sec], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
