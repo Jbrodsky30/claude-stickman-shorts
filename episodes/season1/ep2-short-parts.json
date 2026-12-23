@@ -1,0 +1,394 @@
+{
+ "id": "ep2-short-parts",
+ "title": "Episode 2 Shorts: opening flashes and closing cards",
+ "music": "none",
+ "shots": [
+  {
+   "set": "cave",
+   "framing": "medium",
+   "camera": {
+    "push": 1.03,
+    "shake": 24,
+    "shakeAt": 0.2
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.28,
+     "facing": 1,
+     "mood": "smug",
+     "action": "push"
+    },
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": -1,
+     "mood": "scared",
+     "hold": "mop",
+     "then": [
+      {
+       "at": 0.3,
+       "action": "fall"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "type": "pit",
+     "x": 0.7,
+     "width": 0.95
+    },
+    {
+     "type": "art",
+     "name": "hook",
+     "layer": "front",
+     "text": "MY BOSS|KILLED ME",
+     "at": 0,
+     "y": 0.12
+    }
+   ],
+   "sfx": [
+    {
+     "name": "shove",
+     "at": 0.1,
+     "volume": 1
+    },
+    {
+     "name": "falling",
+     "at": 0.25,
+     "volume": 0.8
+    }
+   ],
+   "seconds": 1.1
+  },
+  {
+   "set": "square",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.5,
+     "facing": 1,
+     "mood": "sad",
+     "sleeve": false
+    }
+   ],
+   "seconds": 5.5,
+   "outro": "Full story in bio",
+   "outro_at": 2.0
+  },
+  {
+   "set": "office",
+   "framing": "medium",
+   "camera": {
+    "push": 1.06,
+    "shake": 24,
+    "shakeAt": 0.15
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.24,
+     "facing": 1,
+     "mood": "terrified",
+     "no_sleeves": false,
+     "hold": "mop",
+     "sleeve": false
+    }
+   ],
+   "placards": [
+    {
+     "style": "timecard",
+     "x": 0.68,
+     "y": 0.5,
+     "scale": 1.35,
+     "title": "MILO",
+     "lines": [
+      "JANITOR"
+     ],
+     "stamp": "DECEASED",
+     "stamp_at": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stamp",
+     "at": 0.15,
+     "volume": 1
+    }
+   ],
+   "seconds": 1.1,
+   "features": [
+    {
+     "type": "art",
+     "name": "hook",
+     "layer": "front",
+     "text": "I CAME TO|WORK DEAD",
+     "at": 0,
+     "y": 0.12
+    }
+   ]
+  },
+  {
+   "set": "office",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.1,
+     "facing": -1,
+     "mood": "terrified",
+     "hold": "mop",
+     "sleeve": false,
+     "action": "idle"
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "x": 0.6,
+     "name": "hole",
+     "to": 0.86
+    },
+    {
+     "type": "art",
+     "x": 0.6,
+     "name": "counter",
+     "to": 0.86,
+     "layer": "mid",
+     "off": 0
+    }
+   ],
+   "seconds": 5.5,
+   "outro": "Full story in bio",
+   "outro_at": 2.0
+  },
+  {
+   "set": "trophy",
+   "framing": "medium",
+   "camera": {
+    "push": 1.04,
+    "shake": 18,
+    "shakeAt": 0.45
+   },
+   "characters": [
+    {
+     "who": "milo",
+     "x": 0.4,
+     "facing": 1,
+     "mood": "terrified",
+     "hold": "mop",
+     "cap": "cut",
+     "cap_at": 0.45,
+     "sleeve": false,
+     "then": [
+      {
+       "at": 0.42,
+       "action": "kneel"
+      }
+     ]
+    },
+    {
+     "who": "kane",
+     "x": 0.72,
+     "facing": -1,
+     "mood": "angry",
+     "action": "swing",
+     "hold": "sword"
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "name": "move",
+     "layer": "front",
+     "kind": "cap",
+     "keys": [
+      [
+       0.5,
+       0.4,
+       0.84,
+       0,
+       0.9
+      ],
+      [
+       0.8,
+       0.3,
+       1.05,
+       -200,
+       0.9
+      ],
+      [
+       1.3,
+       0.12,
+       0.5,
+       -460,
+       0.9
+      ],
+      [
+       1.6,
+       0.05,
+       0.02,
+       -560,
+       0.9
+      ],
+      [
+       9,
+       0.05,
+       0.02,
+       -560,
+       0.9
+      ]
+     ]
+    },
+    {
+     "type": "art",
+     "name": "hook",
+     "layer": "front",
+     "text": "LEVEL 1 VS.|LEVEL 90",
+     "at": 0,
+     "y": 0.12
+    }
+   ],
+   "sfx": [
+    {
+     "name": "swipe",
+     "at": 0.1,
+     "volume": 1
+    }
+   ],
+   "seconds": 1.1
+  },
+  {
+   "set": "trophy",
+   "framing": "close",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.45,
+     "facing": 1,
+     "mood": "smug"
+    }
+   ],
+   "seconds": 5.5,
+   "outro": "Full story in bio",
+   "outro_at": 2.0
+  },
+  {
+   "set": "closet",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05,
+    "shake": 30,
+    "shakeAt": 0
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.72,
+     "facing": -1,
+     "mood": "angry",
+     "action": "grip",
+     "scale": 0.92
+    },
+    {
+     "who": "milo",
+     "x": 0.44,
+     "facing": 1,
+     "mood": "terrified",
+     "cap": "cut",
+     "hold2": "mop",
+     "scale": 0.9,
+     "sleeve": false,
+     "action": "grabbed"
+    },
+    {
+     "who": "nibs",
+     "x": 0.2,
+     "facing": 1,
+     "mood": "neutral",
+     "tag": "STAFF",
+     "hat": true,
+     "scale": 0.9
+    }
+   ],
+   "features": [
+    {
+     "type": "staff_door",
+     "x": 0.1,
+     "at": 0,
+     "off": 0
+    },
+    {
+     "type": "closet_door",
+     "x": 0.86,
+     "off": 0,
+     "at": 0
+    },
+    {
+     "type": "art",
+     "name": "hook",
+     "layer": "front",
+     "text": "MY BACKUP|IS A GOAT",
+     "at": 0,
+     "y": 0.12
+    }
+   ],
+   "sfx": [
+    {
+     "name": "claw_smash",
+     "at": 0.05,
+     "volume": 1
+    }
+   ],
+   "seconds": 1.1
+  },
+  {
+   "set": "closet",
+   "framing": "medium",
+   "camera": {
+    "push": 1.05
+   },
+   "characters": [
+    {
+     "who": "kane",
+     "x": 0.86,
+     "facing": -1,
+     "mood": "surprised",
+     "action": "sit"
+    }
+   ],
+   "features": [
+    {
+     "type": "art",
+     "x": 0.4,
+     "name": "door_vanish",
+     "at": -3
+    }
+   ],
+   "props": [
+    {
+     "kind": "bucket",
+     "x": 0.66
+    },
+    {
+     "kind": "sandwich",
+     "x": 0.56
+    }
+   ],
+   "seconds": 5.5,
+   "outro": "Full story in bio",
+   "outro_at": 2.0
+  }
+ ]
+}

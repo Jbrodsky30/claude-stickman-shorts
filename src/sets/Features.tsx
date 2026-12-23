@@ -224,9 +224,9 @@ export const BiteDoor: React.FC<{ x: number; floor: number; s: number; frame: nu
 };
 
 /** Way out of the dungeon: a stone arch with daylight behind it. An iron gate drops at t = 0 (seconds). */
-export const Gate: React.FC<{ x: number; floor: number; s: number; t: number }> = ({ x, floor, s, t }) => {
+export const Gate: React.FC<{ x: number; floor: number; s: number; t: number; up?: number }> = ({ x, floor, s, t, up = 0 }) => {
   const w = 760, h = 980;
-  const p = t < 0 ? 0 : t < 0.16 ? (t / 0.16) ** 2 : 1 - 0.03 * Math.abs(Math.sin((t - 0.16) * 22)) * Math.exp(-(t - 0.16) * 8);
+  const p = up > 0 ? 1 - up : t < 0 ? 0 : t < 0.16 ? (t / 0.16) ** 2 : 1 - 0.03 * Math.abs(Math.sin((t - 0.16) * 22)) * Math.exp(-(t - 0.16) * 8);
   const arch = `M${-w / 2},0 V${-h + 300} Q${-w / 2},${-h} 0,${-h} Q${w / 2},${-h} ${w / 2},${-h + 300} V0Z`;
   return (
     <g>
