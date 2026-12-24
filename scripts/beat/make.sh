@@ -3,6 +3,7 @@
 # words.json = [{text,start,end}] in seconds, in the script's order (scripts/beat/guess-words.py makes believable ones before a voice exists)
 set -e; cd "$(dirname "$0")/../.."; V=$1; W=$(realpath "$2"); O=$3; A=$4; S=${5:-1}; mkdir -p "$O"
 [ -z "$BROWSER" ] && BROWSER=$(ls /opt/pw-browsers/chromium_headless_shell-*/*/chrome-headless-shell 2>/dev/null | head -1)
+[ -n "$A" ] && python3 scripts/beat/snap-words.py "$A" "$W" "$O/heard.json" && W="$O/heard.json"
 node --experimental-strip-types --no-warnings scripts/beat/layout.ts "$V" "$W" "$O"
 python3 scripts/beat/sound.py "$V" "$O" $A
 [ "$S" = 0 ] && exit   # scale 0 = sound and props only

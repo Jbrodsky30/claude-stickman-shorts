@@ -46,6 +46,9 @@ from scipy.ndimage import uniform_filter1d
 near = uniform_filter1d((uniform_filter1d(talk, int(.5 * SR)) > .02).astype(float), int(.25 * SR))
 mus *= db(-26 - meter.integrated_loudness(mus)); mus *= db(4 * (1 - near) - 1.5 * near)[:, None]
 fxs *= db(-3.5 * near)[:, None]
+if vo.any():                                                                 # an effect may match the voice for an instant, never bury a word: it dips up to 14 dB under him
+    lev = lambda x, s: np.sqrt(uniform_filter1d(x ** 2, int(s * SR)) + 1e-12); v, f = lev(vo, .2), lev(fxs.mean(1), .05)
+    want = np.where(v > db(-34), np.clip(v * db(-8) / f, db(-14), 1), 1); fxs *= uniform_filter1d(want, int(.05 * SR))[:, None]
 mix = vo[:, None] + mus + fxs; mix *= db(-14 - meter.integrated_loudness(mix))
 for n, x in (("voice", vo), ("effects", fxs), ("music", mus), ("raw", mix)): sf.write(f"{out}/{n}.wav", x, SR, subtype="FLOAT")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{out}/raw.wav", "-af", "aresample=192000,alimiter=limit=0.86:level=false:attack=2:release=60,aresample=48000", "-c:a", "pcm_s16le", f"{out}/mix.wav"], check=True)
