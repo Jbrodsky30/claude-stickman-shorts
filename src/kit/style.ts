@@ -1,7 +1,4 @@
-import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
-import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
-import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
-import { loadFont as loadMarker } from "@remotion/google-fonts/PermanentMarker";
+import { continueRender, delayRender, staticFile } from "remotion";
 
 /**
  * PLACEHOLDER palette. This is NOT the final look of the show.
@@ -21,10 +18,18 @@ export const C = {
   groundDark: "#3f8f4f",
 } as const;
 
-export const FONT = {
-  caption: loadMontserrat("normal", { weights: ["900"], subsets: ["latin"] }).fontFamily,
-  title: loadAnton("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily,
-  mono: loadMono("normal", { weights: ["500", "700", "800"], subsets: ["latin"] }).fontFamily,
-  hand: loadMarker("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily,
+/** Fonts live in public/fonts, so a render needs no internet. */
+const load = (family: string, file: string, weight: string) => {
+  if (typeof document === "undefined") return family;
+  const wait = delayRender(`font ${file}`);
+  const f = new FontFace(family, `url(${staticFile(`fonts/${file}.woff2`)}) format("woff2")`, { weight });
+  f.load().then(() => { (document.fonts as unknown as { add(x: FontFace): void }).add(f); continueRender(wait); }, (e) => { throw e; });
+  return family;
 };
-
+["500", "700", "800"].forEach((w) => load("JetBrains Mono", `jetbrains-mono-latin-${w}-normal`, w));
+export const FONT = {
+  caption: load("Montserrat", "montserrat-latin-900-normal", "900"),
+  title: load("Anton", "anton-latin-400-normal", "400"),
+  mono: "JetBrains Mono",
+  hand: load("Permanent Marker", "permanent-marker-latin-400-normal", "400"),
+};
