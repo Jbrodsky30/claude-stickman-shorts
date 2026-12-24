@@ -10,7 +10,7 @@ export interface BabyProps {
   wag?: number; walk?: number; knock?: number; sq?: number; rot?: number; hug?: number; dark?: number; hat?: boolean; brow?: number;
 }
 const FUR = "#58d3bd", FUR2 = "#8cf0dc", DEEP = "#2f9c93";
-const fluff = (rx: number, ry: number, n: number, seed: number, d = 9) => { const p: string[] = []; for (let i = 0; i < n * 2; i++) { const a = (i / (n * 2)) * Math.PI * 2, k = i % 2 ? d + rnd(i + seed) * 6 : 0; p.push(`${(Math.cos(a) * (rx + k)).toFixed(1)},${(Math.sin(a) * (ry + k)).toFixed(1)}`); } return `M${p.join("L")}Z`; };
+const fluff = (rx: number, ry: number, n: number, seed: number, d = 9) => { const at = (i: number, k: number) => { const a = (i / (n * 2)) * Math.PI * 2; return `${(Math.cos(a) * (rx + k)).toFixed(1)},${(Math.sin(a) * (ry + k)).toFixed(1)}`; }; return `M${at(0, 0)}${Array.from({ length: n }, (_, i) => `Q${at(i * 2 + 1.35, d * 2.2 + rnd(i + seed) * 7)} ${at(i * 2 + 2, 0)}`).join("")}Z`; }; // soft tufts, not spikes
 export const Baby: React.FC<BabyProps> = ({ x, y, s = 1, f = 1, t, eye = 1, gx = 0.2, gy = 0, happy, wet = 0.5, mouth = "smile", open = 0, wag = 0, walk, knock = 0, sq = 1, rot = 0, hug = 0, dark = 0, hat, brow = 0 }) => {
   const id = React.useId().replace(/:/g, ""), c = (h: string) => shade(h, "#0b0818", dark), kn = Math.sin(t * 46) * 7 * knock;
   const tail = Math.sin(t * 21) * 34 * wag, step = (q: number) => (walk === undefined ? 0 : Math.max(0, Math.sin(walk * Math.PI * 2 + q)) * 20);

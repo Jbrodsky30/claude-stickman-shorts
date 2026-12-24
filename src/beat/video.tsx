@@ -19,7 +19,7 @@ const Caps: React.FC<{ words: Word[]; t: number; tint: (w: Word) => string | und
   if (n < 0) return null;
   const p = pages[n], color = tint(p[0]) ?? "#fff", pop = 0.86 + 0.14 * ez(t, p[0].start - 0.03, "pop", 0.18);
   return <div style={{ position: "absolute", left: 60, right: 60, top: 1395, height: 240, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", fontFamily: FONT.caption, fontWeight: 900, fontSize: 84, lineHeight: 1.08, transform: `scale(${pop})`, WebkitTextStroke: "17px #0d0716", paintOrder: "stroke fill", textShadow: "0 7px 0 #0d0716" }}>
-    <div style={{ textWrap: "balance" }}>{p.map((w, i) => { const on = t >= w.start - 0.03, hot = hots.has(w); return <span key={i} style={{ display: "inline-block", margin: hot ? "0 0.2em" : "0 0.13em", color: hot && on ? "#ffd23f" : color, transform: hot ? `scale(${1 + 0.12 * (on ? Math.exp(-(t - w.start) * 7) : 0)})` : undefined }}>{w.text.toUpperCase()}</span>; })}</div>
+    <div style={{ textWrap: "balance" }}>{p.map((w, i) => { const on = t >= w.start - 0.03, hot = hots.has(w); return <span key={i} style={{ display: "inline-block", margin: hot ? "0 0.22em" : "0 0.13em", color: hot && on ? "#ffd23f" : color, transform: hot ? `scale(${1 + 0.08 * (on ? Math.exp(-(t - w.start) * 7) : 0)})` : undefined }}>{w.text.toUpperCase()}</span>; })}</div>
   </div>;
 };
 
