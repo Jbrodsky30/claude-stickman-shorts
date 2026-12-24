@@ -8,7 +8,8 @@ import { Defs, H, W } from "./world";
 /** What each picture gets: t = seconds since its cut, w("word") = when that word is said in it, len, T = whole video time, talk = how open a mouth is. */
 export interface S { t: number; w: (k: string) => number; len: number; T: number; talk: number }
 /** Captions: two to four words, the word being said is lit, big enough for a phone. */
-const Caps: React.FC<{ words: Word[]; t: number; tint: (w: Word) => string | undefined; hot: Set<Word> }> = ({ words, t, tint, hot: hots }) => {
+const Caps: React.FC<{ words: Word[]; t: number; tint: (w: Word) => string | undefined; hot: Set<Word> }> = ({ words: said, t, tint, hot: hots }) => {
+  const words = said.map((w) => Object.assign(w, { text: w.text.replace(/"/g, "") })); // no quote marks on screen; same objects, because hot holds them
   const pages: Word[][] = [];
   let cur: Word[] = [];
   for (const w of words) { cur.push(w); if (/[.,?!]$/.test(w.text) || cur.length >= 4 || cur.map((x) => x.text).join(" ").length > 17) { pages.push(cur); cur = []; } }

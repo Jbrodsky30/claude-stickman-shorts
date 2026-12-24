@@ -158,6 +158,7 @@ export const Beast: React.FC<{ eye: number; t: number; look?: number; rise?: num
   const wp = [[-470, -420, -24], [-330, -560, -12], [-150, -640, -5], [330, -590, 14], [470, -450, 26], [100, -660, 6]];
   return <g transform={`translate(0,${-rise * 60}) scale(${1 + rise * 0.03})`}>
     {wp.map(([x, y, a], i) => <g key={i} transform={`translate(${x},${y + 90}) rotate(${a})`}>{i % 2 ? <><path d="M0,40 V-190" stroke={INK} strokeWidth={26} /><path d="M0,40 V-190" stroke="#8a6440" strokeWidth={11} /><path d="M-24,-180 L0,-270 L24,-180Z" fill="#a9b3c6" {...st} /></> : <><path d="M-15,40 V-110 H15 V40Z" fill="#a9b3c6" {...st} /><path d="M-50,-110 H50 V-134 H-50Z" fill="#8a6440" {...st} /><path d="M-11,-134 V-200 H11 V-134Z" fill="#5a3f2a" {...st} /></>}</g>)}
+    {[-1, 1].map((q) => <path key={q} d={`M${q * 420},-470 Q${q * 640},-560 ${q * 600},-860 Q${q * 800},-560 ${q * 610},-330Z`} fill="#e2d3b0" {...st} strokeWidth={13} />)}
     <path d="M-820,60 Q-800,-300 -560,-420 Q-380,-590 -120,-610 Q180,-640 380,-540 Q640,-420 740,-200 Q800,-60 830,60Z" fill="#4a2c55" {...st} strokeWidth={15} />
     <path d="M-560,-420 Q-380,-590 -120,-610 Q180,-640 380,-540 Q160,-560 -100,-510 Q-380,-470 -560,-420Z" fill="#7a4a80" opacity={0.75} />
     {[[-600, -170], [-520, -60], [560, -200], [470, -70], [640, -80]].map(([x, y], i) => <path key={i} d={`M${x},${y} q34,-32 68,0`} stroke={INK} strokeWidth={9} fill="none" opacity={0.6} />)}
@@ -165,9 +166,11 @@ export const Beast: React.FC<{ eye: number; t: number; look?: number; rise?: num
     <defs><clipPath id={id}><path d={`M-230,-300 Q0,${-300 - 235 * eye} 230,-300 Q0,${-300 + 215 * eye} -230,-300Z`} /></clipPath></defs>
     {eye > 0.02 ? <><Glow x={0} y={-300} r={620} c="#ffd23a" o={0.75 * eye} /><g clipPath={`url(#${id})`}><rect x={-260} y={-560} width={520} height={520} fill="#ffe98a" /><circle cx={look * 90} cy={-300} r={118} fill="#ff8a1f" stroke={INK} strokeWidth={9} /><ellipse cx={look * 90} cy={-300} rx={30 + 8 * Math.sin(t * 7)} ry={104} fill={INK} /><circle cx={look * 90 - 40} cy={-350} r={20} fill="#fff" /></g></> : null}
     <path d={`M-230,-300 Q0,${-300 - 235 * eye} 230,-300 Q0,${-300 + 215 * eye} -230,-300Z`} fill="none" {...st} strokeWidth={17} />
-    {eye < 0.3 ? <path d="M-230,-300 Q0,-262 230,-300 M-150,-284 l-16,40 M0,-280 v46 M150,-284 l16,40" fill="none" stroke="#c79ad0" strokeWidth={9} strokeLinecap="round" /> : null}
+    {eye < 0.05 ? <path d="M-110,-400 L110,-200 M110,-400 L-110,-200" fill="none" stroke="#f2e6c8" strokeWidth={34} strokeLinecap="round" /> : null}
     <path d={`M-300,${-300 - 70 * eye} Q0,${-330 - 300 * eye} 300,${-300 - 70 * eye}`} fill="none" {...st} strokeWidth={13} opacity={0.7} />
     <path d="M-560,-10 Q0,-110 560,-10 Q0,90 -560,-10Z" fill="#1d0c26" {...st} strokeWidth={14} />{[-390, -270, -150, -30, 90, 210, 330].map((x, i) => <path key={i} d={`M${x - 42},${-52 + Math.abs(x) * 0.1} l${42},${i % 2 ? 78 : 58} l42,${-58 - (i % 2 ? 20 : 0)}Z`} fill="#f2e6c8" {...st} strokeWidth={7} />)}
+    {[-1, 1].map((q) => <path key={q} d={`M${q * 34},-150 q${q * 34},-24 ${q * 52},14`} {...st} strokeWidth={14} fill="none" />)}
+    <path d={`M60,10 Q50,${130 - 50 * eye} 130,${190 - 90 * eye} Q250,${220 - 90 * eye} 260,${110 - 60 * eye} Q250,40 240,4Z`} fill="#d3506a" {...st} strokeWidth={12} /><path d={`M150,20 Q150,90 180,${130 - 50 * eye}`} stroke={INK} strokeWidth={8} fill="none" opacity={0.5} />
   </g>;
 };
 /** Stone slab door. shut 0..1 */

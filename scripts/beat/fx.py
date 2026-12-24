@@ -45,3 +45,41 @@ def skid(): t = T(.4); return norm(flt(noise(.4), "band", [900, 4800]) * (1 + .7
 def grab(): return norm(put(.5, [(0, 1.3 * kick(170, 55, .35, .08)), (0, flt(noise(.12), "band", [300, 4200]) * hit(.12, .001, .03)), (.06, .4 * flt(noise(.2), "band", [500, 2500]) * hit(.2, .03, .05))]), .9)
 def lowpad(): d = 3.4; t = T(d); return norm(flt(noise(d), "low", 160) * np.minimum(t / .4, 1) * np.minimum((d - t) / .8, 1), .5)
 def release(): return norm(put(.3, [(0, flt(noise(.05), "band", [600, 5000]) * hit(.05, .0005, .012)), (0, .7 * kick(260, 120, .12, .03))]), .7)
+# ---------- reel 4, the baby monster
+def _vox(f, d, a=(700, 1500), n=12): t = T(d); s = sum(sweep(f * k) / k ** .6 for k in range(1, n)); return flt(s, "band", [a[0] * .7, a[0] * 1.4]) + .7 * flt(s, "band", [a[1] * .8, a[1] * 1.3])     # a small throat: buzz through two mouth shapes
+def meep(d=.34, k=1): t = T(d); return norm(_vox(k * (620 + 330 * np.sin(np.pi * np.minimum(t / d, 1)) ** 1.3 + 14 * np.sin(2 * np.pi * 19 * t)), d, (900, 2300), 8) * np.minimum(t / .015, 1) * np.minimum((d - t) / .09, 1), .8)
+def meep_s(): return meep(.24, 1.13) * .7
+def sob(): return room(put(1.5, [(a, g * meep(.26, k)[: int(.26 * SR)]) for a, g, k in ((0, .8, .8), (.34, .6, .86), (.62, .9, .74), (1.0, .4, .7))]), .7, .25, 4000)
+def giant():
+    d = 2.9; t = T(d); f = 58 * np.exp(-t / 3.5) * (1 + .1 * np.sin(2 * np.pi * 15 * t) + .06 * np.sin(2 * np.pi * 41 * t))
+    v = np.tanh(3 * (sweep(f) + .7 * sweep(f * 2.02) + .6 * sweep(f * 3.1) + .4 * sweep(f * 5.3))); return norm(room((flt(v + .6 * noise(d), "band", [38, 1500])) * np.minimum(t / .1, 1) * np.minimum((d - t) / .9, 1), 2.4, .5, 1800), .95)
+def giantstep(): return norm(sat(put(1.8, [(0, kick(95, 26, 1.7, .5) * 1.4), (0, .4 * flt(noise(.3), "low", 500) * hit(.3, r=.06))] + [(.08 + a, .16 * flt(noise(.06), "band", [500, 4000]) * hit(.06, .001, .012)) for a in rng.uniform(0, .9, 16)]), 1.6), .95)
+def bigstep(): return norm(put(.5, [(0, kick(120, 48, .45, .1)), (0, .3 * flt(noise(.12), "low", 900) * hit(.12, r=.03))]), .8)
+def swords(): return room(put(1.3, [(i * .045, (.5 + .1 * i) * flt(noise(.3), "high", 2500) * np.sin(np.pi * T(.3) / .3) ** 2 * .5) for i in range(4)] + [(.16 + i * .05, .35 * bell([(2100 + 330 * i, 1, 1), (3400 + 410 * i, .7, .8), (5200, .3, .5)], .9, .22)) for i in range(4)]), .8, .25, 8000)
+def squelch(): return norm(put(.6, [(0, flt(noise(.3), "band", [200, 1500]) * hit(.3, .01, .07) * (1 + .9 * np.sin(2 * np.pi * 30 * T(.3)))), (0, .8 * kick(140, 60, .3, .07)), (.12, .5 * sweep(300 - 500 * T(.2)) * hit(.2, .02, .05))]), .8)
+def boing(): t = T(.45); return norm(sweep(240 + 190 * np.exp(-t / .1) + 45 * np.sin(2 * np.pi * 17 * t) * np.exp(-t / .16)) * hit(.45, .003, .12), .6)
+def blink(): return norm(put(.3, [(0, sweep(500 + 1500 * T(.06) / .06) * hit(.06, .002, .03)), (.09, .7 * sweep(900 + 900 * T(.05) / .05) * hit(.05, .002, .025))]), .55)
+def pop(): return norm(put(.25, [(0, sweep(260 + 1300 * T(.09) / .09) * hit(.09, .001, .05)), (0, .3 * flt(noise(.02), "high", 1500) * hit(.02, r=.004))]), .7)
+def chatter(): return norm(put(.6, [(i * .055, (1 - i * .07) * (_key(1500 + 200 * (i % 3))[: int(.05 * SR)] + .7 * flt(noise(.05), "band", [1200, 5000]) * hit(.05, .0004, .006))) for i in range(9)]), .6)
+def rattle(): return norm(put(.6, [(a, rng.uniform(.4, 1) * (_key(rng.uniform(900, 1700)) + .4 * flt(noise(.3), "band", [900, 3500]) * hit(.3, .0005, .008))) for a in np.sort(rng.uniform(0, .38, 11))]), .6)
+def stamp(): return norm(put(.4, [(0, kick(210, 80, .3, .05)), (0, .6 * flt(noise(.05), "band", [500, 3500]) * hit(.05, .0005, .01))]), .8)
+def burp(): t = T(.42); return room(_vox(150 - 60 * t / .42 + 12 * np.sin(2 * np.pi * 27 * t), .42, (480, 1000)) * (1 + .6 * np.sin(2 * np.pi * 34 * t)) * np.minimum(t / .02, 1) * np.minimum((.42 - t) / .1, 1), .6, .2)
+def ping(): return room(put(.8, [(0, bell([(2350, 1, 1), (3890, .5, .7)], .5, .14)), (.24, .5 * bell([(2600, 1, 1), (4100, .5, .7)], .4, .1)), (.38, .3 * bell([(2750, 1, 1)], .3, .08))]), .5, .2, 7000)
+def march(): return room(put(2.0, [(i * .29, (1 - .02 * i) * (kick(130, 55, .25, .05) + put(.25, [(0, .5 * flt(noise(.08), "band", [300, 2400]) * hit(.08, .001, .014))]))) for i in range(6)]), .8, .25)
+def door_open(): return room(put(1, [(0, kick(120, 50, .4, .09)), (0, .7 * flt(noise(.08), "band", [400, 3000]) * hit(.08, .001, .015)), (.03, .5 * sweep(210 + 120 * T(.5) + 25 * np.sin(2 * np.pi * 21 * T(.5))) ** 5 * np.sin(np.pi * T(.5) / .5))]), .9, .3)
+def door_shut(): return room(put(.7, [(0, kick(130, 45, .5, .11)), (0, .6 * flt(noise(.06), "band", [300, 2200]) * hit(.06, .001, .012)), (.04, .3 * _key(1300))]), .8, .3)
+def gurgle(): t = T(.75); return norm(sum(sweep(f + 60 * np.sin(2 * np.pi * r * t + p)) * (.5 + .5 * np.sin(2 * np.pi * (r * 1.7) * t + p)) ** 3 for f, r, p in ((150, 7, 0), (235, 9, 1), (330, 6, 2))) * np.sin(np.pi * t / .75) ** .6, .6)
+def inhale(): d = 1.9; t = T(d); return norm((flt(noise(d), "band", [300, 2600]) + .5 * flt(noise(d), "band", [2000, 6000]) * t / d) * (t / d) ** 1.6 * np.minimum((d - t) / .06, 1), .75)
+def laugh():                                                 # twelve throats, each its own pitch and pace, none in step
+    p = []
+    for i in range(12):
+        f, g, s = rng.uniform(105, 210), rng.uniform(.13, .19), rng.uniform(0, .22)
+        for k in range(int(rng.integers(7, 12))): t = T(.12); p.append((s + k * g, (.9 ** k) * rng.uniform(.5, 1) * _vox(f * (1.25 - .035 * k) * (1 + .1 * np.exp(-t / .03)), .12, (rng.uniform(600, 780), rng.uniform(1100, 1400)), 14) * np.sin(np.pi * t / .12) ** .7))
+        p += [(s + k * g - .03, .25 * flt(noise(.05), "band", [900, 3000]) * np.sin(np.pi * T(.05) / .05)) for k in range(6)]
+    return room(put(2.4, p), .7, .25, 3500)
+def clatter(): return room(put(1, [(a, g * bell([(1700 * k, 1, 1), (2900 * k, .7, .7), (4300 * k, .4, .5)], .5, .1)) for a, g, k in ((0, 1, 1), (.13, .7, 1.1), (.22, .5, .95), (.29, .35, 1.05))] + [(0, .6 * kick(180, 70, .2, .04))]), .8, .25, 7000)
+def pat(): return norm(put(.6, [(a, .8 * flt(noise(.09), "low", 900) * hit(.09, .006, .02) + .3 * kick(150, 90, .09, .02)) for a in (0, .3)]), .6)
+def wag(): return norm(put(1.5, [(i * .15, .8 * kick(150, 85, .12, .025) + .4 * flt(noise(.12), "band", [300, 2000]) * hit(.12, .01, .025)) for i in range(9)]), .5)
+def glass(): return room(put(1.8, [(0, flt(noise(.12), "high", 1800) * hit(.12, .0005, .03)), (0, .8 * kick(200, 70, .2, .04))] + [(a, rng.uniform(.1, .45) * _key(rng.uniform(2400, 6200))) for a in np.sort(rng.exponential(.25, 45).clip(0, 1.4))]), .9, .25, 9000)
+def riser(): d = 2.2; t = T(d); return norm(sum(sweep((70 + 45 * (t / d) ** 2) * m) / m for m in (1, 1.5, 2.01)) * (t / d) ** 1.4 * np.minimum((d - t) / .2, 1), .5)
+from fx_base import boop, crunch, gulp, low_boom, snore, squeak, tick

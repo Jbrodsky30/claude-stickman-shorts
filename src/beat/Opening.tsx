@@ -41,7 +41,7 @@ const Hand = ({ t, w }: S) => {
     <Layer><g transform={`translate(${540 + noise(t * 5, 1) * 14},${mix(1330, 940, ez(t, 0, "snap", 0.3))}) scale(1.36) rotate(4)`}><g transform="translate(14,10)" opacity={0.35}><BigHand skin="#120a24" sleeve="#120a24" curl={curl} /></g><BigHand skin={shade("#ffe0c2", "#8c7f98", 0.32 * ez(t, me, "ease"))} curl={curl} /></g>
       <Glow x={540} y={930} r={300 * sput} c="#ffffff" o={0.8 * sput} />
       {[0, 1, 2, 3].map((i) => <g key={`o${i}`}><g transform={`translate(${[60, 200, 900, 1040][i]},${[1500, 1690, 1660, 1470][i] + Math.sin(t * 4 + i) * 8}) rotate(${[10, 4, -5, -11][i]}) scale(0.74)`}><BigHand skin={shade("#3a2a55", POWERS[i + 1], 0.45)} sleeve="#1a1230" /></g><Glow x={[60, 200, 900, 1040][i]} y={[1420, 1610, 1580, 1390][i]} r={330} c={POWERS[i + 1]} o={0.95} /></g>)}
-      {t > me ? [0, 1, 2].map((i) => { const q = clamp((t - me) / 0.6); return <circle key={i} cx={540 + (i - 1) * 60 + Math.sin(t * 6 + i) * 20} cy={800 - q * (300 + i * 70)} r={(56 + i * 16) * (0.4 + q)} fill="#b9b3c6" stroke={INK} strokeWidth={6} opacity={0.75 * (1 - q)} />; }) : null}</Layer>
+      {t > me ? [0, 1, 2].map((i) => { const q = clamp((t - me) / 0.6); const x = 470 + i * 70, y = 640 - q * (150 + i * 40); return <path key={i} d={`M${x},${y} q${30 + 20 * q},-40 0,-80 t0,-80`} stroke="#d9d3e6" strokeWidth={13 * (1 - q) + 3} fill="none" strokeLinecap="round" opacity={1 - q} />; }) : null}</Layer>
   </Camera>;
 };
 const Tag = ({ t, w }: S) => {
@@ -137,8 +137,8 @@ const StoneShot = ({ t, w }: S) => {
   return <Camera t={t} cam={{ x: val(t, [[0, 400], [0, 560, "slow", s]]), y: val(t, [[0, 960], [h, 930, "ease"]]), z: val(t, [[0, 1.02], [h - 0.1, 1.22, "ease", 0.6], [s, 1.32, "snap"]]), shake: quake(t, s, 18) }}>
     {stoneHall(t)}
     <Layer><g transform="translate(800,1400)"><Stone g={g} t={t} /></g>
-      {[3, 2, 1].map((i) => <Toon key={i} x={400 - i * 170 + 30 * ez(t, a, "snap")} y={1420 + i * 6} s={0.96} pose={P({ hy: -Math.abs(Math.sin((t * 2 + i * 0.3) * Math.PI)) * 5, head: Math.sin(t * 3 + i) * 0.05 })} face={{ eye: t > s ? "wide" : "dot", mouth: t > s ? "o" : i === 2 ? "wobble" : "smile", brow: i === 2 ? 1 : 0, gx: 0.9, sweat: i === 2 }} look={kids[i]} shadow={0.4} light={{ from: 1, rim: "#9ff0ff" }} t={t} />)}
-      <Toon x={val(t, [[0, 380], [a - 0.1, 505, "ease", 0.5]])} y={1430} s={1.06} pose={poses(t, [[0, {}], [a - 0.1, { lean: 0.1, lF: 0.3, lB: -0.35 }, "ease"], [h, { aF: 2.0, eF: 0.2, lean: -0.1, head: -0.15 }, "snap"], [s - 0.07, { aF: 1.75, eF: -0.1, lean: 0.2, lB: -0.3, head: -0.1 }, "snap"]])} face={pick<Face>(t, [[0, { eye: "dot", mouth: "wobble", brow: 1, gx: 1, gy: -0.3 }], [s, { eye: "wide", mouth: "scream", open: 0.6, gx: 1, gy: -0.4 }]])} look={LOOK.kid} shadow={0.4} glowHand={t > s ? "#7fe9ff" : undefined} light={{ from: 1, rim: "#9ff0ff" }} t={t} /></Layer>
+      {[3, 2, 1].map((i) => <Toon key={i} x={400 - i * 170 + 30 * ez(t, a, "snap")} y={1420 + i * 6} s={0.96} pose={P({ hy: -Math.abs(Math.sin((t * 2 + i * 0.3) * Math.PI)) * 5, head: Math.sin(t * 3 + i) * 0.05 })} face={{ eye: t > s ? "wide" : "dot", mouth: t > s ? "o" : i === 2 ? "wobble" : "smile", brow: i === 2 ? 1 : 0, gx: 0.9, sweat: i === 2 }} look={[LOOK.mage, LOOK.archer, LOOK.brute, LOOK.healer][i]} shadow={0.4} light={{ from: 1, rim: "#9ff0ff" }} t={t} />)}
+      <Toon x={val(t, [[0, 380], [a - 0.1, 505, "ease", 0.5]])} y={1430} s={1.06} pose={poses(t, [[0, {}], [a - 0.1, { lean: 0.1, lF: 0.3, lB: -0.35 }, "ease"], [h, { aF: 2.0, eF: 0.2, lean: -0.1, head: -0.15 }, "snap"], [s - 0.07, { aF: 1.75, eF: -0.1, lean: 0.2, lB: -0.3, head: -0.1 }, "snap"]])} face={pick<Face>(t, [[0, { eye: "dot", mouth: "wobble", brow: 1, gx: 1, gy: -0.3 }], [s, { eye: "wide", mouth: "scream", open: 0.6, gx: 1, gy: -0.4 }]])} look={LOOK.mage} shadow={0.4} glowHand={t > s ? "#7fe9ff" : undefined} light={{ from: 1, rim: "#9ff0ff" }} t={t} /></Layer>
     <Dust t={t} c="#aef3ff" /><Flash t={t} at={s} c="#c9f7ff" o={0.45} />
   </Camera>;
 };
@@ -158,11 +158,11 @@ const Sword = ({ t, w }: S) => {
 };
 const Door = ({ t, w }: S) => {
   const d = w("door"), k = clamp(t / d), hit = ring(t, d, 5, 6), turn = t > d + 0.3;
-  const y = mix(1660, 1470, k), sc = mix(1.5, 1.2, k), x = 540 + (t > d ? -hit * 10 : 0), by = y - 290 * sc + hit * 16;
+  const y = mix(1660, 1470, k), sc = mix(1.5, 1.2, k), x = 540 + (t > d ? -hit * 10 : 0), by = y - 232 * sc + hit * 16;
   return <Camera t={t} cam={{ x: 540, y: 950, z: 1 + 0.12 * ez(t, d, "snap"), shake: quake(t, d, 50, 7) }}>
     <Hall t={t} wall="#7a5a86" dark="#2a1b3d" floor="#5c4168" floorY={1400} />
     <Layer><g transform="translate(540,1420)"><path d="M-200,0 V-700 Q0,-900 200,-700 V0Z" fill="#fff0c0" {...st} strokeWidth={15} /><path d="M-270,0 V-720 Q0,-1000 270,-720 V0 H200 V-700 Q0,-900 -200,-700 V0Z" fill="#8a76a8" {...st} strokeWidth={13} /></g><Glow x={540} y={1000} r={620} c="#ffe2a0" o={0.55} />
-      <Toon x={x} y={y} s={sc} back={!turn} pose={t < d ? P({ ...run(t * 1.7, 0.32), aF: 1.3, eF: 0.3, aB: -1.3, eB: -0.3, lean: 0 }) : poses(t, [[d, { aF: 1.3, eF: 0.3, aB: -1.3, eB: -0.3 }], [d, { aF: 1.5, eF: 0.4, aB: -1.5, eB: -0.4, sq: 0.9 }, "hit"], [d + 0.1, { aF: 1.3, eF: 0.3, aB: -1.3, eB: -0.3 }, "pop"]])} face={{ eye: "dot", mouth: "flat", gx: 0, browY: 0.5 }} look={{ ...LOOK.captain, goatee: undefined }} shadow={0.4} flap={0.1} t={t} light={{ from: 1, rim: "#ffe28a" }} />
+      <Toon x={x} y={y} s={sc} back={!turn} pose={t < d ? P({ ...run(t * 1.7, 0.32), aF: 1.0, eF: 0.3, aB: -1.0, eB: -0.3, lean: 0 }) : poses(t, [[d, { aF: 1.0, eF: 0.3, aB: -1.0, eB: -0.3 }], [d, { aF: 1.5, eF: 0.4, aB: -1.5, eB: -0.4, sq: 0.9 }, "hit"], [d + 0.1, { aF: 1.0, eF: 0.3, aB: -1.0, eB: -0.3 }, "pop"]])} face={{ eye: "dot", mouth: "flat", gx: 0, browY: 0.5 }} look={{ ...LOOK.captain, goatee: undefined }} shadow={0.4} flap={0.1} t={t} light={{ from: 1, rim: "#ffe28a" }} />
       <g transform={`translate(${x - 330 * sc},${by}) rotate(${90 + hit * 5}) scale(${sc})`}><LightSword len={745} w={190} /></g><Glow x={540} y={by} r={760} ry={330} c="#ffcf4a" o={0.5} />
       {[250, 830].map((q) => <g key={q}><Burst x={q} y={by} t={t} at={d} r={210} /><Puff x={q} y={by} t={t} at={d} s={1.3} c="#d9c7e2" /></g>)}</Layer>
   </Camera>;
@@ -187,7 +187,7 @@ const Off = ({ t, w }: S) => {
     {stoneHall(t, dark ? 0 : 1)}
     <Layer><g transform="translate(830,1400)"><Stone g={g} t={t} /></g>
       {dark ? null : [2, 1].map((i) => <Toon key={i} x={170 - i * 110 + 60} y={1420} s={0.95} pose={P({ head: 0.05 })} face={{ eye: "dot", mouth: "flat", gx: 0.9 }} look={i === 1 ? LOOK.june : LOOK.brute} shadow={0.4} t={t} />)}
-      <Toon x={510} y={1440} s={1.2} pose={poses(t, [[0, { aF: 0.6, eF: 1.0, head: 0.05 }], [h - 0.12, { aF: 1.72, eF: 0.0, lean: 0.14, lB: -0.3, head: -0.05 }, "snap"]])} face={pick<Face>(t, [[0, { eye: "dot", mouth: "smile", gx: 1, gy: -0.2 }], [h + 0.1, { eye: "wide", mouth: "grin", gx: 1, gy: -0.4 }]])} look={{ ...LOOK.milo, hat: "spiky", suit: false, tag: undefined, top: "#a89a84", legs: "#6d6252" }} shadow={0.4} light={{ from: 1, rim: g > 0.3 ? "#9ff0ff" : undefined }} t={t} /></Layer>
+      <Toon x={510} y={1440} s={1.2} pose={poses(t, [[0, { aF: 0.6, eF: 1.0, head: 0.05 }], [h - 0.12, { aF: 1.72, eF: 0.0, lean: 0.14, lB: -0.3, head: -0.05 }, "snap"]])} face={pick<Face>(t, [[0, { eye: "dot", mouth: "smile", gx: 1, gy: -0.2 }], [h + 0.1, { eye: "wide", mouth: "grin", gx: 1, gy: -0.4 }]])} look={{ ...LOOK.milo, hat: "spiky", suit: false, lv: "?" }} shadow={0.4} light={{ from: 1, rim: g > 0.3 ? "#9ff0ff" : undefined }} t={t} /></Layer>
     {dark ? <g><rect width={W} height={H} fill="#06040d" opacity={1} />
       {blink ? null : [[446, 868, 1.6], [110, 960, 0.9], [262, 990, 0.8], [930, 950, 0.8]].map(([x, y, s], i) => t > o + 0.1 + i * 0.05 ? <g key={i}>{[-1, 1].map((q) => <g key={q}><ellipse cx={x + q * 36 * s} cy={y} rx={27 * s} ry={34 * s} fill="#fff" /><circle cx={x + q * 36 * s + (i === 3 ? -1 : 1) * (i ? 9 : t > o + 0.5 ? 0 : 12) * s} cy={y + (i ? 0 : t > o + 0.5 ? 0 : -6)} r={10 * s} fill={INK} /></g>)}</g> : null)}</g> : null}
   </Camera>;
@@ -258,10 +258,10 @@ const Grin = ({ t, w }: S) => {
 };
 const Eye = ({ t, w }: S) => {
   const k = w("killed"), e = w("eye"), o = val(t, [[0, 0], [w("one") - 0.1, 0.1, "ease"], [e - 0.02, 1, "pop"]]);
-  return <Camera t={t} cam={{ x: 540, y: val(t, [[0, 1080], [k, 960, "ease"], [e - 0.4, 930, "ease"]]), z: val(t, [[0, 1.12], [k - 0.1, 1.02, "ease"], [e - 0.03, 1.4, "snap"]]), r: val(t, [[0, 0], [e, -4, "snap"]]), shake: quake(t, e, 48, 5) }}>
-    <Hall t={t} wall="#53407c" dark="#150e28" floor="#3d2f5e" floorY={1340} warm="#ff8f3a" lit={t > e ? 0.35 : 1} />
-    <Layer><g transform="translate(540,1290) scale(0.98)"><Beast eye={o} t={t} look={val(t, [[0, 0], [e + 0.2, -0.9, "snap"], [e + 0.45, 0.6, "snap"]])} rise={ez(t, e, "ease")} /></g>
-      {[...TEAM.slice(0, 2), LOOK.captain, TEAM[2]].map((l, i) => { const x = [110, 270, 800, 975][i], y = [1420, 1455, 1470, 1430][i]; return <Toon key={i} x={x} y={y} s={i === 2 ? 0.74 : 0.66} f={i < 2 ? 1 : -1} pose={t > e + 0.12 ? P({ lean: -0.1, aF: 0.5, eF: 0.5, sq: 1.03 }) : poses(t, [[0, { aF: 0.3 }], [k - 0.12 + i * 0.04, [{ aF: 2.7 }, { aF: 1.0, eF: 1.9 }, { aF: 0.7, eF: -1.4, aB: -0.7, eB: 1.4 }, { aF: 2.4, eF: 1.5, aB: -2.4, eB: -1.5 }][i], "pop"]])} face={t > e + 0.12 ? { eye: "wide", mouth: "wobble", brow: 1, gx: 0 } : i === 2 ? { eye: "tired", mouth: "smirk", gx: 0.2 } : { eye: "happy", mouth: "grin", gx: 0.2 }} look={l} shadow={0.4} t={t} flap={0.1} light={{ from: 1, rim: t > e ? "#ffd23a" : "#ffb35c", shade: 0.4 }} />; })}</Layer>
+  return <Camera t={t} cam={{ x: 540, y: val(t, [[0, 1080], [k, 960, "ease"], [e - 0.4, 930, "ease"]]), z: val(t, [[0, 1.12], [k - 0.1, 1.02, "ease"], [e - 0.03, 1.75, "snap"]]), r: val(t, [[0, 0], [e, -4, "snap"]]), shake: quake(t, e, 48, 5) }}>
+    <Hall t={t} wall="#53407c" dark="#150e28" floor="#3d2f5e" floorY={1190} warm="#ff8f3a" lit={t > e ? 0.35 : 1} />
+    <Layer><g transform="translate(540,1200) scale(0.7)"><Beast eye={o} t={t} look={val(t, [[0, 0], [e + 0.2, -0.9, "snap"], [e + 0.45, 0.6, "snap"]])} rise={ez(t, e, "ease")} /></g>
+      {[...TEAM.slice(0, 2), LOOK.captain, TEAM[2]].map((l, i) => { const x = [90, 255, 845, 1000][i], y = [1395, 1440, 1450, 1405][i]; return <Toon key={i} x={x} y={y} s={i === 2 ? 0.74 : 0.66} f={i < 2 ? 1 : -1} pose={t > e + 0.12 ? P({ lean: -0.1, aF: 0.5, eF: 0.5, sq: 1.03 }) : poses(t, [[0, { aF: 0.3 }], [k - 0.12 + i * 0.04, [{ aF: 2.7 }, { aF: 1.0, eF: 1.9 }, { aF: 0.7, eF: -1.4, aB: -0.7, eB: 1.4 }, { aF: 2.4, eF: 1.5, aB: -2.4, eB: -1.5 }][i], "pop"]])} face={t > e + 0.12 ? { eye: "wide", mouth: "wobble", brow: 1, gx: 0 } : i === 2 ? { eye: "tired", mouth: "smirk", gx: 0.2 } : { eye: "happy", mouth: "grin", gx: 0.2 }} look={l} shadow={0.4} t={t} flap={0.1} light={{ from: 1, rim: t > e ? "#ffd23a" : "#ffb35c", shade: 0.4 }} />; })}</Layer>
     <Dust t={t} c="#ffb070" n={30} up={90} />
     <Flash t={t} at={k - 0.1} o={0.55} len={0.12} /><Flash t={t} at={e - 0.01} c="#ffd84a" o={0.4} />
   </Camera>;
@@ -305,6 +305,7 @@ const LetGo = ({ t, w, talk, T, len }: S) => {
   const open = ez(t, go, "hit"), y = 1320 + 2600 * clamp(t - go) ** 1.7;
   return <Camera t={t} cam={{ x: 560, y: val(t, [[0, 930], [go, 1010, "ease"]]), z: 1.04 + t * 0.03, r: 2, shake: quake(t, go, 20) }}>
     <Layer d={0.4}><Grad stops={[[0.3, "#ffcf8f"], [0.5, "#c9707b"], [0.7, "#2c1c4c"]]} /><Glow x={420} y={700} r={900} c="#fff0c4" o={0.55} /></Layer>
+    <Layer d={0.5}><path d="M-600,1240 H620 L560,1330 L600,1500 H-600Z" fill="#3a2a55" {...st} /><g transform="translate(150,1240) scale(0.8)"><SlabDoor shut={0.72} light="#fff0c0" /></g><Glow x={150} y={1120} r={520} c="#ffe2a0" o={0.7} /></Layer>
     <Layer d={0.6}><RockSide side={1} edge={1000} c="#4d3474" hi="#6a4a8c" seed={4} /></Layer>
     <Layer><path d="M-400,1500 L200,1512 L470,1490 L500,1570 L450,1660 L480,1800 L420,2900 H-400Z" fill="#46305f" {...st} strokeWidth={14} /><path d="M-400,1500 L200,1512 L470,1490 L488,1540 L200,1562 L-400,1552Z" fill="#ffc78a" opacity={0.7} />
       <Toon x={708} y={y - 20} s={1.12} f={-1} pose={t > go ? P({ ...flail(t, 3), aF: 2.6, aB: 2.3 }) : P({ aF: 0.95 + Math.sin(t * 14) * 0.08, eF: 1.1, aB: 1.15, eB: 1.25, lF: 0.3 + Math.sin(t * 9) * 0.35, kF: 0.6, lB: -0.1 - Math.sin(t * 9) * 0.35, kB: 0.7, sq: 1.06, head: 0.1 })} face={t > go ? { ...FALL, gx: 0.9 } : { eye: "wide", mouth: t > w("miss") ? "wobble" : "teeth", brow: 1.3, gx: 0.9, sweat: true }} look={LOOK.milo} t={t} light={{ from: -1, rim: "#fff0c4" }} />

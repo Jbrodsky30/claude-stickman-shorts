@@ -13,7 +13,7 @@ export interface Face { eye: Eye; mouth: Mouth; brow?: number; browY?: number; g
 export interface Look {
   skin: string; top: string; trim: string; legs: string; boots: string; sleeves?: string; hands?: string;
   hair?: string; hat?: "cap" | "swept" | "spiky" | "long" | "hood" | "helm" | "bun" | "curly" | "none"; hatColor?: string;
-  cape?: [string, string]; armor?: [string, string]; goatee?: string; suit?: boolean; wide?: number; tall?: number; belt?: string; tag?: string; scarf?: string;
+  cape?: [string, string]; armor?: [string, string]; goatee?: string; suit?: boolean; wide?: number; tall?: number; belt?: string; tag?: string; lv?: number | string; scarf?: string;
 }
 const INK = 8;
 const LEG = 98, TOR = 168, UP = 88, FO = 84, R = 105;
@@ -26,9 +26,9 @@ const Tube: React.FC<{ d: string; w: number; c: string }> = ({ d, w, c }) => (
 );
 
 /** The tag he wears in every shot. LV 0 is the joke and the plot. */
-export const NameTag: React.FC<{ name: string; fade?: number }> = ({ name, fade = 0 }) => (
+export const NameTag: React.FC<{ name: string; fade?: number; lv?: number | string }> = ({ name, fade = 0, lv = 0 }) => (
   <g><rect x={-52} y={-32} width={104} height={66} rx={7} fill="#fbf7ea" stroke={C.ink} strokeWidth={6} /><rect x={-52} y={-32} width={104} height={13} fill="#d8433f" stroke={C.ink} strokeWidth={4} />
-    <g textAnchor="middle" fontFamily={FONT.caption} fontWeight={900} fill={C.ink} opacity={1 - fade}><text y={9} fontSize={30}>{name}</text><text y={25} fontSize={12}>JANITOR LV 0</text></g></g>
+    <g textAnchor="middle" fontFamily={FONT.caption} fontWeight={900} fill={C.ink} opacity={1 - fade}><text y={9} fontSize={30}>{name}</text><text y={25} fontSize={lv === "?" ? 17 : 12}>{lv === "?" ? "LV ?" : `JANITOR LV ${lv}`}</text></g></g>
 );
 
 export const FaceArt: React.FC<{ face: Face; k?: number; talk?: number }> = ({ face, talk = 0 }) => {
@@ -174,7 +174,7 @@ export const Toon: React.FC<ToonProps> = ({ x, y, s = 1, f = 1, pose = P(), face
         {look.suit && !back ? <g fill="none"><path d={`M${neck[0] + 10},${neck[1] + 4} L${hip[0] + 12},${hip[1] + 34}`} stroke={C.ink} strokeWidth={5} opacity={0.55} /><path d={`M${(neck[0] + hip[0]) / 2 - 50 * wd},${(neck[1] + hip[1]) / 2 + 22} h${100 * wd}`} stroke={look.trim} strokeWidth={13} /></g> : null}
         {look.armor ? <g stroke={C.ink} strokeWidth={INK} strokeLinejoin="round"><path d={`M${neck[0] - 42 * wd},${neck[1] + 12} Q${neck[0]},${neck[1] - 4} ${neck[0] + 42 * wd},${neck[1] + 12} L${neck[0] + 46 * wd},${neck[1] + 78} Q${(neck[0] + hip[0]) / 2},${neck[1] + 122} ${neck[0] - 48 * wd},${neck[1] + 78}Z`} fill={look.armor[0]} /><path d={`M${neck[0] - 34 * wd},${neck[1] + 60} Q${neck[0]},${neck[1] + 84} ${neck[0] + 36 * wd},${neck[1] + 60}`} fill="none" stroke={look.armor[1]} strokeWidth={9} /></g> : null}
         {look.belt ? <path d={`M${hip[0] - 54 * wd},${hip[1] - 2} Q${hip[0]},${hip[1] + 12} ${hip[0] + 54 * wd},${hip[1] - 2}`} stroke={look.belt} strokeWidth={17} fill="none" /> : null}
-        {look.tag && !back ? <g transform={`translate(${neck[0] * 0.75 + hip[0] * 0.25 + 4},${neck[1] * 0.72 + hip[1] * 0.28 - tagLift * 20}) rotate(${deg(pose.lean) - tagLift * 24}) scale(${f},1)`}><NameTag name={look.tag} fade={tagFade} /></g> : null}
+        {look.tag && !back ? <g transform={`translate(${neck[0] * 0.75 + hip[0] * 0.25 + 4},${neck[1] * 0.72 + hip[1] * 0.28 - tagLift * 20}) rotate(${deg(pose.lean) - tagLift * 24}) scale(${f},1)`}><NameTag name={look.tag} lv={look.lv} fade={tagFade} /></g> : null}
         {back ? cape : null}
         <g transform={`translate(${head}) rotate(${deg(ht)})`}>
           <Hair look={look} back />
