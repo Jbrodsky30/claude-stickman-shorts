@@ -1,8 +1,8 @@
 #!/bin/bash
-# Quick look: sheet.sh props.json out.jpg [every nth frame] [from-to]   -> small numbered pictures in one image
-set -e; [ -z "$BROWSER" ] && BROWSER=$(ls /opt/pw-browsers/chromium_headless_shell-*/*/chrome-headless-shell 2>/dev/null | head -1); N=${3:-20}; R=${4:+--frames=$4}; D=$(mktemp -d)
-npx remotion render src/index.ts Opening "$D/f" --props="$1" --sequence --image-format=jpeg --every-nth-frame=$N --scale=0.3 --muted --log=error $R ${BROWSER:+--browser-executable=$BROWSER} >/dev/null
-python3 - "$D/f" "$2" <<'P'
+# Quick look: sheet.sh Opening props.json out.jpg [every nth frame] [from-to]   -> small numbered pictures in one image
+set -e; [ -z "$BROWSER" ] && BROWSER=$(ls /opt/pw-browsers/chromium_headless_shell-*/*/chrome-headless-shell 2>/dev/null | head -1); N=${4:-20}; R=${5:+--frames=$5}; D=$(mktemp -d)
+npx remotion render src/index.ts "$1" "$D/f" --props="$2" --sequence --image-format=jpeg --every-nth-frame=$N --scale=0.3 --muted --log=error $R ${BROWSER:+--browser-executable=$BROWSER} >/dev/null
+python3 - "$D/f" "$3" <<'P'
 import sys, glob, os, re
 from PIL import Image, ImageDraw
 fs = sorted(glob.glob(sys.argv[1] + "/*"), key=lambda f: int(re.findall(r"\d+", os.path.basename(f))[-1])); c = min(9, len(fs)); w, h = Image.open(fs[0]).size

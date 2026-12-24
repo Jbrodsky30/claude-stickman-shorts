@@ -1,14 +1,11 @@
 import React from "react";
-import { AbsoluteFill, type CalculateMetadataFunction, useCurrentFrame } from "remotion";
-import { C, FONT } from "../kit/style";
+import { FONT } from "../kit/style";
 import { clamp, ez, flail, mix, noise, P, pick, poses, ring, rnd, run, val } from "./motion";
 import { OPENING, TAIL } from "./openingCues";
-import { clean, layoutShots, type Shot, type Word, wordAt } from "./time";
+import { type S, video } from "./video";
 import { type Face, LOOK, handAt, NameTag, Toon } from "./Toon";
-import { Beast, BigHand, Bucket, Burst, Camera, type CamState, Defs, Dust, Flash, Glow, Grad, H, Hall, INK, Layer, LightShield, LightSword, Mop, Mouth, Puff, quake, RockSide, Sandwich, shade, SlabDoor, st, Stone, Streaks, Tunnel, W } from "./world";
+import { Beast, BigHand, Bucket, Burst, Camera, Defs, Dust, Flash, Glow, Grad, H, Hall, INK, Layer, LightShield, LightSword, Mop, Mouth, Puff, quake, RockSide, Sandwich, shade, SlabDoor, st, Stone, Streaks, Tunnel, W } from "./world";
 
-/** What each picture gets: t = seconds since its cut, w("word") = when that word is said in it, len, T = whole video time, talk = how open a mouth is. */
-interface S { t: number; w: (k: string) => number; len: number; T: number; talk: number }
 const wind = { flap: 1 };
 const FALL: Face = { eye: "wide", mouth: "scream", brow: 1, gx: 0.1, gy: -0.6, open: 0.8 };
 const spinMop = (t: number, x: number, y: number, s = 1, v = 260) => <g transform={`translate(${x},${y}) rotate(${t * v}) scale(${s}) translate(0,-250)`}><Mop len={400} sway={20} /></g>;
@@ -113,7 +110,7 @@ const Lunch = ({ t, w }: S) => {
   const mb = poses(t, [[0, { ...sit, aF: 0.9, eF: 1.3, lean: 0.02 }], [b - 0.1, { ...sit, aF: 1.35, eF: 1.35, lean: 0.12, head: 0.1 }, "snap"], [b + 0.45, { ...sit, aF: 0.9, eF: 1.3, lean: -0.05, head: -0.05 }, "ease"]]);
   const jp = poses(t, [[0, { ...sit, aF: 0.9, eF: 1.2, head: 0.1 }], [0.15, { ...sit, aF: 1.3, eF: 0.55, lean: 0.12 }, "snap"], [b + 0.1, { ...sit, aF: 0.8, eF: 1.2, lean: -0.1, head: -0.18 }, "snap"]]);
   const laugh = Math.abs(Math.sin(t * 13)) * 7;
-  return <Camera t={t} cam={{ x: W / 2, y: H / 2 + 40, z: 1.02 + t * 0.045 }}>
+  return <Camera t={t} cam={{ x: W / 2, y: H / 2 + 190, z: 1.02 + t * 0.045 }}>
     {lunchSet(t, 0)}
     <Layer><g transform="translate(330,1450)"><Bucket s={1.35} /></g><g transform="translate(745,1450)"><Bucket s={1.35} /></g>
       <Toon x={330} y={1480 + (t > b + 0.45 ? laugh : 0)} s={1.12} pose={mb} face={pick<Face>(t, [[0, { eye: "dot", mouth: "smile", gx: 0.9 }], [b - 0.08, { eye: "shut", mouth: "scream", open: 0.3, gx: 0.6 }], [b + 0.12, { eye: "happy", mouth: "smile", gx: 0.8 }]])} look={LOOK.milo} light={{ from: 1, rim: "#ffe9a8", shade: 0.26 }} holdF={<g transform="translate(6,34) rotate(118)"><Sandwich s={0.95} /></g>} t={t} />
@@ -124,7 +121,7 @@ const Lunch = ({ t, w }: S) => {
 };
 const Blank = ({ t, w }: S) => {
   const q = w("who"), k = ez(t, q - 0.05, "ease", 0.3), sit = { hy: 98, lF: 1.35, kF: 1.35, lB: 1.2, kB: 1.25 };
-  return <Camera t={t} cam={{ x: val(t, [[0, 540], [0, 590, "slow"]]), y: 900, z: val(t, [[0, 1.12], [0, 1.28, "slow"], [q - 0.05, 1.42, "snap"]]), shake: quake(t, q, 8) }}>
+  return <Camera t={t} cam={{ x: val(t, [[0, 540], [0, 590, "slow"]]), y: 1110, z: val(t, [[0, 1.12], [0, 1.28, "slow"], [q - 0.05, 1.42, "snap"]]), shake: quake(t, q, 8) }}>
     {lunchSet(t, k)}
     <Layer><g transform="translate(330,1450)"><Bucket s={1.35} /></g><g transform="translate(745,1450)"><Bucket s={1.35} /></g>
       <Toon x={330} y={1480} s={1.12} pose={poses(t, [[0, { ...sit, aF: 0.9, eF: 1.3 }], [q + 0.05, { ...sit, aF: 0.5, eF: 0.9, lean: -0.08, head: -0.08 }, "snap"]])} face={pick<Face>(t, [[0, { eye: "dot", mouth: "smile", gx: 0.9 }], [q + 0.12, { eye: "wide", mouth: "wobble", brow: 1, gx: 1 }]])} look={LOOK.milo} tagFade={ez(t, q, "slow", 0.45)} light={{ from: 1, rim: k > 0.5 ? "#b9c6e6" : "#ffe9a8", shade: 0.3 }} t={t} holdF={<g transform="translate(6,34) rotate(118)"><Sandwich s={0.95} /></g>} />
@@ -316,34 +313,6 @@ const LetGo = ({ t, w, talk, T, len }: S) => {
   </Camera>;
 };
 const SCENES: Record<string, React.FC<S>> = { fall: Fall, hand: Hand, tag: Tag, drop: Drop, maw: Maw, scream: Scream, lunch: Lunch, blank: Blank, stone: StoneShot, sword: Sword, door: Door, shield: Shield, off: Off, mop: MopShot, slime: Slime, boots: Boots, coat: Coat, grin: Grin, eye: Eye, run: Run, collar: Collar, sorry: Sorry, letgo: LetGo };
-
-/** Captions: two to four words, the word being said is lit, big enough for a phone. */
-const HOT: Record<string, string> = { fall: "power", hand: "me", tag: "janitor", drop: "falling", maw: "mouth", scream: "june", lunch: "friend", blank: "who", stone: "stone", sword: "sword", door: "door", shield: "shield", off: "off", mop: "mop", slime: "team", boots: "boots", coat: "janitor", grin: "name", eye: "eye", run: "closing ran", collar: "collar", sorry: "sorry alive", letgo: "miss janitor" };
-const Caps: React.FC<{ words: Word[]; t: number; kaneFrom: number; hot: Set<Word> }> = ({ words, t, kaneFrom, hot: hots }) => {
-  const pages: Word[][] = [];
-  let cur: Word[] = [];
-  for (const w of words) { cur.push(w); if (/[.,?!]$/.test(w.text) || cur.length >= 4 || cur.map((x) => x.text).join(" ").length > 17) { pages.push(cur); cur = []; } }
-  if (cur.length) pages.push(cur);
-  for (let i = 1; i < pages.length; i++) if (pages[i].length === 1 && !/[.,?!]$/.test(pages[i - 1][pages[i - 1].length - 1].text)) { if (pages[i - 1].length > 2) pages[i].unshift(pages[i - 1].pop()!); else { pages[i - 1].push(...pages[i]); pages.splice(i, 1); i--; } }
-  const n = pages.findIndex((p, i) => t >= p[0].start - 0.03 && t < Math.min(pages[i + 1]?.[0].start - 0.03 || 1e9, p[p.length - 1].end + 0.35));
-  if (n < 0) return null;
-  const p = pages[n], kane = p[0].start >= kaneFrom, pop = 0.86 + 0.14 * ez(t, p[0].start - 0.03, "pop", 0.18);
-  return <div style={{ position: "absolute", left: 60, right: 60, top: 1395, height: 240, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", fontFamily: FONT.caption, fontWeight: 900, fontSize: 84, lineHeight: 1.08, transform: `scale(${pop})`, WebkitTextStroke: "17px #0d0716", paintOrder: "stroke fill", textShadow: "0 7px 0 #0d0716" }}>
-    <div style={{ textWrap: "balance" }}>{p.map((w, i) => { const on = t >= w.start - 0.03, hot = hots.has(w); return <span key={i} style={{ display: "inline-block", margin: "0 0.13em", color: hot && on ? "#ffd23f" : kane ? "#ffb3a3" : "#fff", transform: hot ? `scale(${1 + 0.12 * (on ? Math.exp(-(t - w.start) * 7) : 0)})` : undefined }}>{w.text.toUpperCase()}</span>; })}</div>
-  </div>;
-};
-export interface OpeningProps { words: Word[]; env?: number[]; noCaps?: boolean; [k: string]: unknown }
-export const openingShots = (words: Word[]): Shot[] => layoutShots(OPENING, words, TAIL);
-export const openingMeta: CalculateMetadataFunction<OpeningProps> = ({ props }) => { const s = openingShots(props.words); return { durationInFrames: Math.round(s[s.length - 1].to * 30) }; };
-export const Opening: React.FC<OpeningProps> = ({ words, env, noCaps }) => {
-  const T = useCurrentFrame() / 30, shots = openingShots(words);
-  const s = [...shots].reverse().find((x) => T >= x.from - 0.001) ?? shots[0], Scene = SCENES[s.id];
-  const w = (k: string) => { const a = wordAt(s.words, k); if (a === undefined) throw new Error(`${s.id}: no word ${k}`); return a - s.from; };
-  const speaking = words.some((x) => T >= x.start && T < x.end);
-  const talk = env ? env[Math.round(T * 30)] ?? 0 : speaking ? 0.3 + 0.7 * Math.abs(Math.sin(T * 17)) : 0;
-  return <AbsoluteFill style={{ background: "#0d0716" }}>
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%"><Defs /><Scene t={T - s.from} w={w} len={s.to - s.from} T={T} talk={talk} /><rect width={W} height={H} fill="url(#vig)" /><rect y={1300} width={W} height={620} fill="url(#capfade)" /></svg>
-    {noCaps ? null : <Caps words={words} t={T} hot={new Set(shots.flatMap((x) => x.words.filter((q) => (HOT[x.id] ?? "").split(" ").includes(clean(q.text)))))} kaneFrom={shots.find((x) => x.id === "sorry")!.words[0].start} />}
-  </AbsoluteFill>;
-};
-void C; void (null as unknown as CamState);
+export const opening = video({ defs: OPENING, tail: TAIL, scenes: SCENES,
+  hot: { fall: "power", hand: "me", tag: "janitor", drop: "falling", maw: "mouth", scream: "june", lunch: "friend", blank: "who", stone: "stone", sword: "sword", door: "door", shield: "shield", off: "off", mop: "mop", slime: "team", boots: "boots", coat: "janitor", grin: "name", eye: "eye", run: "closing ran", collar: "collar", sorry: "sorry alive", letgo: "miss janitor" },
+  tint: { sorry: "#ffb3a3", letgo: "#ffb3a3" } });

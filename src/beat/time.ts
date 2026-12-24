@@ -4,7 +4,7 @@
  */
 export interface Word { text: string; start: number; end: number }
 export type Cue = [word: string, offset: number, sound: string, gainDb?: number, pan?: number];
-export interface ShotDef { id: string; say: string; lead?: number; cues?: Cue[] }
+export interface ShotDef { id: string; say: string; lead?: number; hold?: number; cues?: Cue[] }
 export interface Shot { id: string; from: number; to: number; words: Word[]; cues: { t: number; sound: string; gain: number; pan: number }[] }
 
 export const clean = (w: string) => w.toLowerCase().replace(/[^a-z0-9']/g, "");
@@ -12,6 +12,17 @@ export const clean = (w: string) => w.toLowerCase().replace(/[^a-z0-9']/g, "");
 export const wordAt = (words: Word[], key: string): number | undefined => {
   const [w, n] = key.split("#");
   return words.filter((x) => clean(x.text) === w)[Number(n ?? 1) - 1]?.start;
+};
+/** `hold` on a shot = at least this much quiet after its last word. Real takes rush the jokes, so make.sh opens the gap in the voice file too. */
+export const openHolds = (defs: ShotDef[], words: Word[]) => {
+  const cuts: { at: number; add: number }[] = [], out = words.map((w) => ({ ...w }));
+  let i = 0, plus = 0;
+  for (const d of defs) {
+    for (const n = i + d.say.split(/\s+/).filter(Boolean).length; i < n; i++) if (out[i]) { out[i].start += plus; out[i].end += plus; }
+    const a = words[i - 1], b = words[i], add = d.hold && a && b ? d.hold - (b.start - a.end) : 0;
+    if (add > 0.02) { cuts.push({ at: (a.end + b.start) / 2, add }); plus += add; }
+  }
+  return { words: out, cuts };
 };
 /** Cuts land a hair before the word (default 2 frames): the eye needs the picture ready when the word arrives. */
 export const LEAD = 0.067;
